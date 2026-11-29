@@ -61,7 +61,7 @@ The root configuration file governing server launch, audio ingestion, hardware d
 | `sensibility` | int | `50` | `1` to `100` | `AudioIngestion`, `Mode_master` | Audio sensitivity gain percentage. Lower = less reactive, higher = triggers on quiet sounds. |
 | `auto_transition_time` | int | `80` | $\ge 10$ (seconds) | `Mode_master`, `transitions` (director) | Interval between automatic timer-driven transitions. Changed live from the Live Deck and persisted. |
 | `startup_grace_period` | float | `3.0` | $\ge 0.0$ (seconds) | `transitions` (director) | Initial stabilization grace period upon boot where automatic and musical transitions are suppressed. |
-| `analyzer_model` | string | `"MultiBandOnsetAudioAnalyzer"` | `"DyadicMetricalAudioAnalyzer"`, `"MultiBandOnsetAudioAnalyzer"`, `"AudioAnalyzer"` | `Listener`, `Mode_master`, `mode_studio`, `music_studio` | Active rhythm tracking model instantiated by `Listener`. `"DyadicMetricalAudioAnalyzer"` (default) adds a metrical sub-pulse arbiter on top of the 32-band engine; `"MultiBandOnsetAudioAnalyzer"` provides 32-band onset derivatives and anti-phase disambiguation (stable fallback); unknown names log a warning and use the default; `"AudioAnalyzer"` provides the single-ODF baseline. |
+| `analyzer_model` | string | `"MultiBandOnsetAudioAnalyzer"` | `"DyadicMetricalAudioAnalyzer"`, `"MultiBandOnsetAudioAnalyzer"`, `"AudioAnalyzer"` | `Listener`, `Mode_master`, `mode_studio`, `music_studio` | Active rhythm tracking model instantiated by `Listener`. `"MultiBandOnsetAudioAnalyzer"` (default, the main analyzer since 2026-11-27) provides 32-band onset derivatives and anti-phase disambiguation, and writes the six signals `no_beat`, `kick`, `kick_present`, `band_bass`, `band_mid`, `band_high` of `listener.signals`; `"DyadicMetricalAudioAnalyzer"` (the default until 2026-11-27) is the same model plus a metrical sub-pulse arbiter that inserts half-beats and can double the reported tempo; `"AudioAnalyzer"` provides the single-ODF baseline and does not write the six signals; unknown names log a warning and use the default. |
 | `log_level` | string | `"INFO"` | `"DEBUG"`, `"INFO"`, `"WARNING"`, `"ERROR"` | `Main.py` | Logger verbosity level for console and `vialactee.log` rotating file handler. |
 | `led_latency` | float | `0.0` | Seconds (float) | `BaseAudioAnalyzer` | LED pipeline lag: time between a frame command and the light being visible (ESP32 transport, strip refresh). Calibrated constant. |
 | `audio_output_latency` | float | `0.0` | Seconds (float) | `BaseAudioAnalyzer` | Speaker/DAC lag: time between the sample leaving the DAC and the sound being heard (e.g. wired ~0.01, Bluetooth ~0.15-0.25). The analyzers use the net `hardware_latency = led_latency - audio_output_latency` (see AXIOM-05). The former `latency` key is removed and ignored. |
@@ -99,14 +99,15 @@ The `"audio_preset"` setting automates audio input and output device selection a
 #### 2. `"spotify_aux"` (Spotify In, AUX Jack Out with 5s Prediction)
 * **Goal:** Play Spotify on your computer, analyze 5s ahead for predictive lights, and play out through the **3.5mm AUX jack** to an external sound system / speakers with 5s delay.
 * **Input Device:** Virtual Audio Cable (`"Line 1 (Virtual Audio Cable)"` / `"CABLE Output"`).
-* **Output Device:** AUX / Headphone Jack (`"Speakers 2"`, `"Casque"`, `"Headphones"`, or external output).
+* **Output Device:** AUX / Headphone Jack (`"Speakers 2"`, `"Casque"`, `"Headphones"`, or external output). This preset picks the output by its name (then the first device named `"speakers"` / `"haut-parleur"`); it does not follow the Windows default output. `output_latency_by_device` still applies to the output it picks.
 * **`fakeDelay`:** `5.0s`.
 * **Setup Required:** In Windows Volume Mixer, route Spotify's output to *Line 1 (Virtual Audio Cable)*. Connect external sound system to the 3.5mm AUX jack.
 
 #### 3. `"aux"` (External Player / Phone into AUX Jack with 5s Prediction)
 * **Goal:** An external phone, DJ deck, or instrument is plugged into the computer's 3.5mm jack.
 * **Input Device:** Line In / Mic In (`"line in"`, `"entrée ligne"`, `"aux"`).
-* **Output Device:** The Windows default output, unless it is the virtual cable; then PC Speakers (`"speakers"`, `"haut-parleur"`).
+* **Output Device:** The Windows default output, unless it is the virtual cable; then the first device named `"speakers"`, `"haut-parleur"`, `"line out"`, `"casque"` or `"headphones"`.
+* **Bluetooth:** As for `"spotify"`: select the speaker in Windows before starting, and give its delay with `output_latency_by_device`.
 * **`fakeDelay`:** `5.0s`.
 * **Audio Flow:** Audio enters through the 3.5mm jack, is analyzed 5s in advance, and plays out of the speakers 5 seconds later in sync with the chandelier.
 
@@ -205,6 +206,7 @@ Maps human-readable visual mode names to Python module/class names in `/modes/`,
 }
 ```
 
+* **Two Lists:** `standard_modes` holds the 13 modes drawn segment by segment; `global_modes` holds the 16 Global Modes (`IS_GLOBAL = True`, see [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md)) drawn on the whole chandelier at once, with the same entry format. Every segment loads both lists; the transition sector casts from `standard_modes`, or from `global_modes` when the global scope is selected.
 * **Dynamic Discovery:** `Mode_master` reads `modes.json` at startup, dynamically imports `modes.<module>.<class>`, and passes `ModeProfile(name, dna, tags)` into `TransitionService` via `TransitionBridge.build_mode_profiles()`.
 * **Vocabulary Enforcement:** `tests/test_mode_helpers.py` verifies that every mode in `standard_modes` defines valid `dna` floats in `[0.0, 1.0]`, carries valid `namespace:value` tags matching `vocabulary`, and has `lead:<X>` matching its Python `LEAD` constant.
 

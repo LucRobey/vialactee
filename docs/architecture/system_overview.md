@@ -30,7 +30,7 @@ graph TD
     %% Music Analysis Sector (Sealed Room)
     subgraph Music [Music Analysis Sector - music.api]
         ListenerFacade["Listener (Facade & 5.0s Lookahead Queue)"]
-        AudioIngest["AudioIngestion (Dual-Res Mel: 8 & 32 Bands)"]
+        AudioIngest["AudioIngestion (Dual-Res Mel: 16 & 32 Bands)"]
         AudioAnalyz["MultiBandOnsetAudioAnalyzer (32-Band Onset Engine)"]
         ContextEng["MusicalContextEngine (3-Tier Musical Context)"]
     end
@@ -42,12 +42,12 @@ graph TD
         TransBridge["TransitionBridge -> transitions.api (TransitionService)"]
     end
 
-    Mic -->|Raw PCM Push| ListenerFacade
+    Mic -->|Raw PCM Push + Analyzer Steps (60 per second of music)| ListenerFacade
     Conn -->|Commands & Overrides| ModeMaster
     ModeMaster -->|State Dirty & Snapshots| Conn
     ListenerFacade -->|PCM Chunks| AudioIngest
     AudioIngest -->|32-Band Mel Energies| AudioAnalyz
-    AudioIngest -->|8-Band Smoothed FFT & Power| ListenerFacade
+    AudioIngest -->|16-Band Smoothed FFT & Power| ListenerFacade
     AudioAnalyz -->|Live & Delayed Rhythm Signals| ContextEng
     ContextEng -->|3-Tier Context| ListenerFacade
     ListenerFacade -->|Delayed FFT & MusicalContext| ModeMaster
@@ -84,7 +84,7 @@ graph TD
     HwFac -->|ESP32 Network Mode| UDP
     HwFac -->|Raspberry Pi GPIO Mode| Rpi
     UDP -->|UDP 127.0.0.1:9001/9002| FakeESP
-    UDP -->|UDP 192.168.0.26:9001/9002| PhysESP
+    UDP -->|UDP esp32_ip:9001/9002| PhysESP
 ```
 
 ---
@@ -97,6 +97,8 @@ graph TD
    - Hot-path operations are zero-allocation NumPy slice assignments (AXIOM-02).
 2. **The 60.0 Hz Audio Onset Sampling:**
    - Audio feature extraction in `music/MultiBandOnsetAudioAnalyzer.py` samples at 60 Hz to ensure precise onset detection.
+   - The analyzer is stepped by the audio connector, one step per 735 samples of audio (`connectors/Local_AudioFile.py` for a file, `connectors/Local_Microphone.py` for live sound), not by the visual loop. `Mode_master.update()` steps it only when no audio connector does, and calls `listener.begin_display_frame()` once per frame so that a signal lasting one step (a beat, a drop landing) is seen for exactly one frame (see [`docs/architecture/audio_pipeline.md`](./audio_pipeline.md) §1.1).
+   - Once per step the same analyzer writes six slots of `listener.signals` at speaker time, through `music/BandKickSignals.py`: `kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high` (see [`docs/contracts/music_analyzer_contract.md`](../contracts/music_analyzer_contract.md) §6).
    - Lookahead buffer maintains a continuous 5.0-second delay queue, back-projecting beat phase to speaker time $T_{\text{speaker}}$ (AXIOM-05).
 3. **Decoupled Telemetry:**
    - `Connector.on_frame_tick()` executes in 0.0 ms when no clients are connected.

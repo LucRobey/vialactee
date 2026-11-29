@@ -148,6 +148,8 @@ Deterministic boolean badges encapsulate threshold and Schmitt-trigger logic for
 | **`is_drop_imminent`**| Countdown $\le 0.40\text{s}$ in `BUILDUP`. | Consumed by `transitions/` (`MusicSnapshot`); **never** used in concrete modes for pre-drop blackouts. |
 | **`is_structural_cut`**| High for $1.2\text{s}$ dwell upon `is_song_change` or `is_verse_chorus_change`. | Telemetry and macro sectional tracking. |
 
+The engine is evaluated 60 times per second of music and the display loop draws 30 times a second. The two one-frame badges (`is_real_beat`, `is_drop_impact`) last one analyzer tick; they are held until the display loop calls `listener.begin_display_frame()`, so a mode sees each of them for exactly one display frame (see [`docs/contracts/music_analyzer_contract.md`](../contracts/music_analyzer_contract.md) §1.1).
+
 ---
 
 ## 6. Semantic Helpers & Snapshot
@@ -169,7 +171,7 @@ Convenience properties derived from the scene:
 - **AXIOM-01 (Frame Budget):** Execution time $\le 0.04\text{ms}$ per frame (budget: $0.15\text{ms}$).
 - **AXIOM-02 (Zero Dynamic Heap Allocations):** Pre-allocated scalar state variables, identity comparisons (`is`), module-level alias sets, zero tuple unpacking.
 - **AXIOM-06 (Perceptual Rhythm Stability):** Dual-threshold Schmitt trigger deadbands and minimum dwell times prevent 60 FPS state chattering.
-- **AXIOM-07 (Code Governance):** `music/MusicalContextEngine.py` strictly adheres to the 500-line cap (currently 477 lines).
+- **AXIOM-07 (Code Governance):** `music/MusicalContextEngine.py` strictly adheres to the 500-line cap (currently 431 lines).
 
 ---
 

@@ -3,6 +3,12 @@
 Second version of the list, after the web survey and the owner's techno requirement. It supersedes the ranking
 in `papers/P1_source_of_truth.md` section 3 (to be merged there at the next revision).
 
+**Note, 2026-11-28.** The "Local tool" column is the state of 2026-11-23. Since then the trained drum model
+(ADTOF) was installed, and three of the variables marked "to build" were built by direct measurement (kick
+present, brightness rising, number of layers). The owner closed the list on 2026-11-25: it became the 36 signals of
+`config/music_signals.json`. What the truth holds for each, and at which level of evidence, is in
+`research/truth/README.md`.
+
 - **Local tool**: free, runs on the PC. "have" = already produced for the 20 tracks. "to install" = found by
   search, not tried.
 - **Moises adds**: what a paid Moises subscription would add. Not tested by us. Stems are exported as audio

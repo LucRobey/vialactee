@@ -2,6 +2,8 @@
 
 This logbook maintains the persistent chronological scientific narrative of all hypotheses formulated, models evaluated, qualitative findings, and outcomes. Autonomous agents and human researchers must append entries here for every substantive research cycle.
 
+> **Note, 2026-11-28.** This logbook covers the older beat research (cycles of 2026-09 and 2026-10, graded by `research/benchmarks/run_benchmark.py`). Its scores were measured on a bench that did not match the installation and with some wrong references (corrected on 2026-11-22); "promoted to production" and "champion" in the entries below describe those dates. Research cycles since 2026-11-25 are run and recorded in the music lab, [`research/scoreboard/`](../scoreboard/README.md) (`STATUS.md`, `runs/`), not here. The main analyzer of the installation is `MultiBandOnsetAudioAnalyzer` since 2026-11-27 (`DyadicMetricalAudioAnalyzer` until then); the current measure is `research/scoreboard/SCOREBOARD.md`.
+
 ---
 
 ## Logbook Entries

@@ -8,6 +8,7 @@
 > **Implementation File:** [`research/experiments/models/DyadicMetricalAudioAnalyzer.py`](file:///c:/Users/Users/Desktop/vialactée/vialactee/research/experiments/models/DyadicMetricalAudioAnalyzer.py)  
 > **PROMOTED TO PRODUCTION (2026-10-05):** the canonical implementation is now `music/DyadicMetricalAudioAnalyzer.py`, subclassing the production `music/MultiBandOnsetAudioAnalyzer.py`. `research/experiments/models/DyadicMetricalAudioAnalyzer.py` is an alias. Contract mapping: while the sub-pulse is active, `bpm` is `effective_bpm` (2 x tactus) and `beat_phase` wraps once per metrical beat. See `RESEARCH_HISTORY.md` (promotion milestone) for parity results and open items.  
 > **Research Cycle:** 012  
+> **Note, 2026-11-28:** no longer the production default or the champion. Since 2026-11-27 the main analyzer of the installation is `MultiBandOnsetAudioAnalyzer` (owner's decision): on the 20 truth tracks, through the real path, it scores beat 81 and tempo 75, against 78 and 67 for this model (`research/scoreboard/SCOREBOARD.md`). This model is still selectable (`analyzer_model` in `config/app_config.json`), and what is said below about how its sub-pulse works is still true of it. The scores of section 4 come from the older benchmark, where the references of Nightcall and Pumped Up Kicks were at double tempo (corrected on 2026-11-22).  
 
 ---
 

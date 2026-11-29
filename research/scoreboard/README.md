@@ -8,13 +8,18 @@ About 2 minutes for 2 models on 20 tracks (5 workers). Writes `SCOREBOARD.md` (r
 (every number, track by track). Recordings go to `output/` (not committed). Tests:
 `python -m pytest research/tests/test_scoreboard_grading.py`.
 
+Without `--model` it scores two models (`scoreboard.DEFAULT_MODELS`): `MultiBandOnsetAudioAnalyzer`, the main
+analyzer of the installation since 2026-11-27, and `DyadicMetricalAudioAnalyzer`, the same model plus the half-beat
+"sub-pulse", which was the main one until then. On this page and in the lab's reports, "production" means the
+main analyzer. `--out FOLDER` writes the two files to another folder (one per research run).
+
 | File | Role |
 |---|---|
 | `record.py` | plays one song through the production `Listener` with the 5 s look-ahead and records every slot of `listener.signals` at speaker time, plus a few existing signals to try as candidates |
 | `grade.py` | the grading of each kind of signal: moments (hits, misses, false alarms), stretches (right while on, right while off, delay at the edges), levels (how well the curve is followed, and how late), tempo (right level, double, half) |
 | `scoreboard.py` | runs the tracks, grades each signal of `config/music_signals.json` against the truth value it mirrors, grades the candidates |
 | `report.py` | writes `SCOREBOARD.md` |
-| `live_path.py` | replays the road live sound takes (Spotify, aux) next to the audio-file road, and what a 30 FPS display loop sees of the one-frame flags; see `runs/live_path/LIVE_PATH.md` |
+| `live_path.py` | replays the road live sound takes (Spotify, aux) next to the audio-file road, as it was until 2026-11-27 (the display loop stepped the analyzer) and as it is now (the connector steps it by the audio received, and the display loop collects the one-frame signals), and what a 30 FPS display loop sees of the one-frame flags; see `runs/live_path/LIVE_PATH.md` |
 | `compare.py` | before and after of two models of one run: the gate, the new signals on open and check tracks, the cost per tick |
 
 ## A research run
@@ -31,7 +36,10 @@ A candidate is a class in `research/experiments/models/` that subclasses an anal
 `PY` is `research/analyzer_trials/.venv/Scripts/python.exe`. The step-by-step procedure for an agent working
 alone is `.agents/skills/vialactee-researcher/SKILL.md`.
 
-- **Open and check tracks** are listed in `split.json` (provisional: the list is the owner's to fix). `grade`
+- **The baseline** of every run (`cycle.BASELINE`, "production" in `OPEN.md`, `CHECK.md` and `STATUS.md`) is the
+  main analyzer, `MultiBandOnsetAudioAnalyzer`.
+- **Open and check tracks** are listed in `split.json`: 10 open tracks (the odd numbers) and 10 check tracks (the
+  even numbers). The list is provisional: it is the owner's to fix. `grade`
   never plays the check tracks. `check` gives one number per signal and no track detail, and freezes the run:
   a new idea is a new run. The track detail of a check is kept in `output/check/` (not committed).
 - **The gate**: no signal production already has may lose more than 1 point on average (`compare.GATE_MARGIN`,
@@ -57,8 +65,9 @@ that holds two models.
 - Everything is compared on the song's own clock, at speaker time: frame k of the run is the music heard at
   k / 60 s minus the look-ahead.
 - **Checked truth** counts only truth allowed to grade (levels H, A, M2, X of `research/truth/README.md`).
-  **All truth** adds what one tool alone says (M1) and is indicative. Weak truth (W) is never used, for moments and for stretches alike; an estimate
-  that lands on a truth value that may not grade is ignored, not counted as a false alarm.
+  **All truth** adds what one tool alone says (M1) and is indicative. Weak truth (W) is never used, for moments and for stretches alike
+  (the build-ups and the possible drops of `research/truth/buildups.py` are W). A moment reported on a truth value
+  that may not grade is ignored, not counted as a false alarm.
 - A beat reported inside a no-beat stretch is not graded.
 - A stretch signal (silence, no beat, kick present) is graded only on tracks where the truth has such a stretch. On the
   other tracks a wrong "on" costs nothing: a known gap, to be measured by hand for now.
@@ -73,5 +82,5 @@ that holds two models.
 
 Some existing signals are close to an empty slot without meaning quite the same thing. They are graded as if
 they filled it, to tell cheap wins from real research: the beat tag as kick / snare / hat, "not locked" and low
-beat trust as `no_beat`, the 16 bands grouped as bass / mid / high, sudden rises of the lowest band as kicks,
-the "song change" flag as `section_change`.
+beat trust as `no_beat`, the 16 bands grouped as bass / mid / high, sudden rises of the lowest band as kicks, the lowest band as
+`kick_level`, the "song change" flag as `section_change`.

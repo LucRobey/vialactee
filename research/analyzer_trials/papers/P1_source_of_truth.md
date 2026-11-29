@@ -3,6 +3,13 @@
 Status: DRAFT 1, 2026-11-23. Thresholds and numbers marked **open** are not chosen yet.
 When approved, this replaces `research/benchmarks/source_of_truth.md`.
 
+**Note, 2026-11-28.** The truth this paper proposes exists: `research/truth/` (its `README.md` says what is built
+and at which level). Sections 3 and 4 give the state of 2026-11-23. Since then: a sixth level was added (**X**,
+exact measurement of the mix, which may grade); the trained drum model was installed (kick hits at M2 where a
+measured peak agrees); the owner checked the no-beat lane on all 20 songs (2026-11-27); build-ups and possible
+drops have a weak first guess (W). The held-out list of section 6 is still not settled: the labs use a
+provisional split of 10 and 10 (`research/scoreboard/split.json`).
+
 ## 1. In one paragraph
 
 The source of truth is, for each song, a file that says what is in the music and when: where the beats are,

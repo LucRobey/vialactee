@@ -18,7 +18,8 @@ Vialactée is an asynchronous Python server (Raspberry Pi 4) that drives a 1,304
 | How to author or operate something | [`docs/manuals/`](../docs/manuals/mode_authoring_guide.md) |
 | Why something was changed, what was tried | [`work_history/`](../work_history/README.md) + `git log` |
 | What a directory contains | [`docs/README.md`](../docs/README.md) and [`docs/architecture/`](../docs/architecture/system_overview.md) |
-| Current rhythm-research SOTA | `research/experiments/LEADERBOARD.md` |
+| How well the analyzer does today, signal by signal | `research/scoreboard/SCOREBOARD.md` (the older beat benchmark's `research/experiments/LEADERBOARD.md` is history) |
+| Where the two research labs stand, what waits for the owner | `research/scoreboard/STATUS.md`, `research/choreography/STATUS.md`, `research/INBOX.md` |
 | Historical snapshots (never system truth) | [`docs/archive/`](../docs/archive/), `.agents/reviews/` |
 
 ## Domain skills
@@ -37,6 +38,6 @@ Vialactée is an asynchronous Python server (Raspberry Pi 4) that drives a 1,304
 1. `git status` and `git log --oneline -n 10`. If the tree holds work that is not yours, tell the user before touching it.
 2. Make the change; respect the sealed rooms (`music/` via `music.api`, `transitions/` via `transitions.api`, `mood/` via `mood.api`).
 3. `python -m pytest -q` (governance tests in `tests/governance/` enforce the axioms).
-4. Write the `work_history/` log, then commit per logical step (Conventional Commits) as described in the project skill.
+4. Write the `work_history/` log, then commit per logical step (Conventional Commits) as described in the project skill. An agent running a lab cycle (`vialactee-researcher`, `vialactee-choreographer`) stays inside what `research/guard.py` allows and does not commit: the supervisor does.
 
 > Previous long-form version of this file: [`docs/archive/AGENT_context_snapshot_2026-10-14.md`](../docs/archive/AGENT_context_snapshot_2026-10-14.md).

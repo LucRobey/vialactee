@@ -12,6 +12,8 @@ The **Anticipation Flywheel ("Oracle")** rhythm tracking engine is a predictive,
 
 Since 2026-11-27 the production engine is `music/MultiBandOnsetAudioAnalyzer.py` (Cycle 008): on the scoreboard against the corrected truth it follows beat and tempo better than its subclass `music/DyadicMetricalAudioAnalyzer.py` (Cycle 012, the default until then, still selectable), whose sub-pulse layer described in section E inserts half-beats, backed by standalone compiled `music/comb_kernels.py`. Sections A-D describe the parent engine; section E describes what the Dyadic layer adds.
 
+The engine is advanced one step per 1/60 s of audio by the audio connector, for an audio file and for live sound alike, not at the pace of the 30 FPS display loop, which steps it only when no audio connector does (see [`docs/architecture/audio_pipeline.md`](./audio_pipeline.md) §1.1). Once per step it also writes six slots of `listener.signals` at speaker time, through `music/BandKickSignals.py`: `kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high`. They are measured beside the beat tracking described below and do not change it (see [`docs/contracts/music_analyzer_contract.md`](../contracts/music_analyzer_contract.md) §6).
+
 ---
 
 ## 2. Mathematical Pipeline
@@ -42,7 +44,7 @@ $$f(\text{BPM}) = \log_2\left(\frac{\text{BPM}}{60}\right) \pmod 1$$
 The lookahead phase $\phi_{\text{ingest}}$ is back-projected to speaker playback time $T_{\text{speaker}}$:
 $$\Delta\phi = \frac{\text{BPM}}{60} \times (\text{lookahead\_seconds} - \Delta t_{\text{dynamic\_audio\_latency}} - \Delta t_{\text{hardware\_latency}})$$
 $$\phi_{\text{target}} = (\phi_{\text{ingest}} - \Delta\phi) \pmod 1$$
-- **Sign convention:** the lookahead is *added* to the back-shift; `dynamic_audio_latency` (age of the analysed audio, so the ingest phase is already stale by that amount) and `hardware_latency` (config `led_latency` - `audio_output_latency`, i.e. net visual lag = LED lag - audio-output lag, positive when the lights appear later than the sound) are *subtracted*. See AXIOM-05.
+- **Sign convention:** the lookahead is *added* to the back-shift; `dynamic_audio_latency` (age of the analysed audio, so the ingest phase is already stale by that amount) and `hardware_latency` (config `led_latency` - `audio_output_latency`, i.e. net visual lag = LED lag - audio-output lag, positive when the lights appear later than the sound) are *subtracted*. See AXIOM-05. The delay of a Bluetooth speaker is not reported by the driver: `output_latency_by_device` in `config/app_config.json` sets `audio_output_latency` at start when the chosen output's name contains one of its keys (`config/Configuration_manager.py`).
 
 - **Continuous Advance:** Advanced frame-by-frame via:
   $$\text{speaker\_phase} \leftarrow \left(\text{speaker\_phase} + \frac{\text{BPM}}{60} \cdot \Delta t\right) \bmod 1.0$$
@@ -50,6 +52,8 @@ $$\phi_{\text{target}} = (\phi_{\text{ingest}} - \Delta\phi) \pmod 1$$
 - **Real vs. Dropped Beat Classification:** On downbeat zero-crossings (`speaker_phase >= 1.0`), local acoustic energy in the speaker window validates real downbeats vs silent breakdown coasting (`is_real_beat` vs `is_dropped_beat`).
 
 ### E. Dyadic Metrical Layer (`DyadicMetricalAudioAnalyzer`)
+This section applies only when `analyzer_model` is `"DyadicMetricalAudioAnalyzer"`. The main analyzer since 2026-11-27 has no sub-pulse: it emits one beat per tactus cycle and `Listener.bpm` stays between 60 and 200.
+
 The flywheel tracks the nominal **tactus** in $[60, 200]\text{ BPM}$ with high inertia and emits the primary beat at phase wrap ($\phi = 0$). At the mid-cycle crossing ($\phi = 0.5$) a **causal, scale-invariant sub-pulse arbiter** decides whether a metrical sub-beat exists, using only dimensionless energy ratios against rolling baselines (invariant to mastering loudness):
 - `alt_sig`: alternating snare backbeat at half-time tempo ($\text{BPM} \le 105$): kick-dominant downbeat, clean snare at the midpoint, low hi-hat sizzle, low midpoint kick leakage (e.g. *Nightcall*).
 - `bal_k`: driving balanced percussion at $126.6\text{--}129.5\text{ BPM}$ (e.g. *Pumped Up Kicks*).

@@ -3,6 +3,11 @@
 Written 2026-11-22 for an agent continuing this work. Everything below was established in one long session.
 Read this file, then `PLAN.md` (same folder), then `work_history/2026-11-22_ground_truth_loader_fix_and_rescore.md`.
 
+**Note, 2026-11-28.** Section 1b is the part that was kept up to date (until 2026-11-27): start there. Sections 3
+to 7 describe 2026-11-22 and 23; a dated note says so wherever one of them is no longer true. Everything this
+file describes has been committed and pushed since. For the two labs as they are now, read `research/README.md`
+(the table at the top), then `research/scoreboard/README.md` and `research/choreography/README.md`.
+
 ## 1. What the owner wants
 
 Vialactée is a music-reactive LED installation (1,304 LEDs, 11 segments, Raspberry Pi; the repo calls it the
@@ -21,10 +26,14 @@ the design through **four papers**:
 - **P4** How research runs in both labs: roles, cycle, gates, logs, what needs the owner.
 
 First drafts of all four were written on 2026-11-23 in `papers/` (start with `papers/README.md`). The owner has
-not read them yet; each ends with the decisions asked from the owner. `FEATURE_CATALOG.md` and `feature_table.html`
+not read them yet (P1 was answered the same day, see 1b; P2 to P4 are still not answered); each ends with the
+decisions asked from the owner. `FEATURE_CATALOG.md` and `feature_table.html`
 were the raw material for P1/P2.
 
-## 1b. State on 2026-11-23 (read this first)
+## 1b. State from 2026-11-23 to 2026-11-27, in the order things happened (read this first)
+
+The entries below are dated and each was true when written; a later entry may replace an earlier one. The last
+entries, and the note of 2026-11-28 at the end of this list, give the present state.
 
 - The owner answered P1: five levels of evidence yes; importance ranking yes; drum model (ADTOF) yes; one
   week of ear time offered, this week, if the labelling tools exist. The held-out answer ("the 20 songs") is
@@ -50,7 +59,8 @@ were the raw material for P1/P2.
   the list in `config/music_signals.json`, section 6 of `docs/contracts/music_analyzer_contract.md`, and parity
   tests. Log: `work_history/2026-11-25_truth_mirrored_signal_contract.md`.
 - **The scoreboard exists**: `research/scoreboard/` (`SCOREBOARD.md`, log
-  `work_history/2026-11-25_first_scoreboard_against_truth.md`). Production model: beat 77, tempo 67 (double 25%
+  `work_history/2026-11-25_first_scoreboard_against_truth.md`). Production model of that date
+  (`DyadicMetricalAudioAnalyzer`; the main analyzer changed on 2026-11-27, see below): beat 77, tempo 67 (double 25%
   of the time), silence 98, loudness 66, brightness 20, section change never fires (the verse / chorus branch of
   `music/StructuralNoveltyDetector.py` is unreachable). Cheap candidates: the four bands, kick from the low band.
 - 2026-11-27, pilot research cycle (log `work_history/2026-11-27_music_lab_pilot_cycle_bands_and_kick.md`):
@@ -59,7 +69,8 @@ were the raw material for P1/P2.
   `research/scoreboard/runs/2026-11-27_bands_kick/` with `PROPOSAL.md` for the owner. **Promoted the same day with
   the owner's approval:** the five signals are now written by the production `DyadicMetricalAudioAnalyzer` through
   `music/BandKickSignals.py` (`MusicSignals.PRODUCED`, status `produced` in `config/music_signals.json`); scores
-  identical to the pilot's; the candidate file is kept as an empty alias. No mode reads them yet, the owner has
+  identical to the pilot's; the candidate file is kept as an empty alias. No mode reads them yet (four modes of
+  the installation do since later that day: see the note of 2026-11-28 below), the owner has
   not rated them, and their cost on the Raspberry Pi is not measured. Log:
   `work_history/2026-11-27_band_and_kick_signals_promoted.md`.
   The scoreboard now runs any candidate (`--model NAME --out runs/<run>`), and `research/scoreboard/compare.py`
@@ -108,14 +119,27 @@ were the raw material for P1/P2.
   Scores equal the candidate's on 20 tracks. Not seen by the owner on the installation yet. Run `2026-11-27_best_beat`: candidate
   `MultiBandSixSignalsAudioAnalyzer` = the parent model (no sub-pulse) plus the six signals. Beat 78 to 81 and tempo
   67 to 75 on the 20 tracks, entirely from Pumped Up Kicks, Nightcall and Sweet Child O' Mine; six signals unchanged.
-  `runs/2026-11-27_best_beat/ALL_MODELS.md` ranks every analyzer on the real path: the installation's is sixth of
-  eight on beat. Log: `work_history/2026-11-27_best_beat_follower_with_the_six_signals.md`.
+  `runs/2026-11-27_best_beat/ALL_MODELS.md` ranks every analyzer on the real path: `DyadicMetricalAudioAnalyzer`,
+  the installation's until this change, is sixth of eight on beat. Log:
+  `work_history/2026-11-27_best_beat_follower_with_the_six_signals.md`.
 - Four fixes from a research pass are in the choreography lab: perceived brightness, 60 fps timing, a flash-safety
   count, false-flash counts and a wrong-on-purpose control version.
 - **Next**: the owner watches and chooses; then tune the mode, the kick or the measure according to the
   verdicts. Still open: the owner's reading of the pilot proposal, papers P2 to P4, the held-out list.
 - **In parallel**: the owner reviews tracks in the tool. Then techno tracks to add to the 20 (the owner was asked to
   pick some), SongFormer for sections, and a rule for drops and build-ups.
+- **Note, 2026-11-28 (documentation audit), what the entries above do not say:**
+  - The pilot proposal is no longer open: the owner approved it on 2026-11-27. Nothing waits in the music lab.
+    What waits for the owner is in `research/INBOX.md`: 12 clips to watch, and the standing questions of
+    `research/OWNER_QUESTIONS.md` (drops, build-ups and section changes by ear, papers P2 to P4, the tracks kept aside).
+  - Four lab modes were promoted to the installation on 2026-11-27, at the owner's request and before the owner
+    had watched their clips: `Beat_blast_kick_mode`, `Ripple_kick_mode`, `Band_vu_mode`, `Avalanche_bands_mode`
+    (copies in `modes/`, registered in `config/modes.json`). They read `listener.signals` (the kick, the three
+    bands) with fallbacks. Log: `work_history/2026-11-27_global_modes_promoted_from_the_lab.md`.
+  - The choreography lab no longer draws a candidate analyzer by default (`build_clips.DEFAULT_CANDIDATE` is
+    empty): its feeds are the truth, today's analyzer and the hidden control.
+  - The sound now goes to the output Windows is set to use, with an optional delay per device
+    (`output_latency_by_device` in `config/app_config.json`, described in `docs/reference/configuration_schemas.md`).
 
 ## 2. Owner rulings (do not re-ask)
 
@@ -125,15 +149,23 @@ were the raw material for P1/P2.
   (`fakeDelay = 5.0`, `audio_preset: "spotify"`). The room-microphone case is out of scope.
 - **Signal list**: a data file outside `music/`, with its status record in `research/`. The benchmark *proposes*
   status changes; only the owner makes a signal trusted by editing the contract.
-- **New agent skills may be added** (update `tests/governance/test_skills_governance.py`, which pins five).
+- **New agent skills may be added** (update `tests/governance/test_skills_governance.py`, which pinned five then
+  and pins six since 2026-11-27).
 - **List every wanted signal now**, but fully define only those that have truth.
 - **Importance of a signal** = value for the show x realistic chance the live analyzer can produce it. Lyrics are
   explicitly unimportant.
 - Existing `research/benchmarks/` and `research/experiments/` stay in place as the music lab (the owner was asked
-  whether to rename them for symmetry and did not answer; default is keep).
+  whether to rename them for symmetry and did not answer; default is keep). Since 2026-11-25 the music lab is
+  `research/scoreboard/`: candidates still live in `research/experiments/models/`, and the rest of the two older
+  folders is kept as history and for the synthetic check of AXIOM-08.
 - These are also saved in the agent memory folder for this project.
 
-## 3. State of the repository (nothing is committed)
+## 3. State of the repository on 2026-11-22 (all of it committed and pushed since)
+
+**Note, 2026-11-28.** This section is the state of 2026-11-22, when nothing was committed. The work listed
+below was committed and pushed on 2026-11-25 (`7e334bc` to `61d9f9c`), and so was all the later work of section
+1b: the working tree was clean on 2026-11-28. `.claude/launch.json` now starts three pages
+(`choreography-clips`, `truth-review`, `beat-viewer`). For the present state run `git status` and `git log`.
 
 Modified, tracked:
 - `research/benchmarks/engine/evaluator.py`: loader fix (see section 4).
@@ -153,6 +185,13 @@ The owner was offered a commit and has not answered. Repo rules: Conventional Co
 never `git add -A`, never force.
 
 ## 4. The benchmark problems found and what was done
+
+**Note, 2026-11-28.** In this section "production" is `DyadicMetricalAudioAnalyzer`, the main analyzer on
+2026-11-22. The owner changed the main analyzer to `MultiBandOnsetAudioAnalyzer` on 2026-11-27 (section 1b), so
+"whether to change the production default" below is decided. The scores below come from the older benchmark and
+from a first test through the `Listener`; the measure used today is `research/scoreboard/SCOREBOARD.md`. The
+three ledgers named under "Not fixed" got a dated note at their top on 2026-11-28; their rows and entries are
+unchanged.
 
 **Loader bug (fixed).** `load_audio_file` returned cached `.npz` audio (stored at 44.1 kHz) labelled with the
 rate the caller asked for. Callers asking 22.05 kHz got half-speed audio: `extract_neural_reference.py` and
@@ -235,8 +274,10 @@ Findings from the trials:
 - "No beat" is detected where Beat This and BeatNet stop landing together for 5 s and 6 beats. Drum loudness
   cannot find it (out-of-time percussion is loud). Tuned on two tracks only.
 - **Known weak**: the kick/snare/hat split (one label per hit, hats hidden behind kicks) and the vocal on/off
-  rule (says 100% on instrumentals). A trained drum model (ADTOF) was proposed, not installed.
-- `hand_labels.json` holds the only human labels: Plastic People (three breaks, one confirmed "beat present")
+  rule (says 100% on instrumentals). A trained drum model (ADTOF) was proposed, not installed (installed
+  since: `run_adtof.py`).
+- `hand_labels.json` holds the only human labels (of 2026-11-22; the owner's corrections made since in the review
+  tool are in `research/truth/labels/`): Plastic People (three breaks, one confirmed "beat present")
   and Bohemian Rhapsody (two regions wrongly flagged). It records which edges the owner timed and which he only
   accepted as displayed.
 
@@ -252,6 +293,13 @@ Findings from the trials:
 6. Music lab: evaluator through `Listener` with the real look-ahead; per-signal scores.
 7. Choreography lab.
 8. Roles, automation, pilot cycles.
+
+**Note, 2026-11-28, where the chapters stand:** 3 was done in another form on 2026-11-27 (truth is replayed by
+`research/choreography/feeds.py`, not into `tools/choreography_probe.py`; the test is
+`tests/governance/test_lab_isolation.py`). 4 is not done: the owner has not answered P2 to P4, and what was built
+landed in the contracts and the READMEs directly. 5 is done (`research/truth/`). 6 is done (`research/scoreboard/`).
+7 is done as a first version (`research/choreography/`; its README lists what is not built). 8 is done
+(2026-11-27, section 1b).
 
 Points the critique established and the plan adopted:
 - The contract already half exists: `docs/contracts/music_analyzer_contract.md` lists 73 live signals with trust
@@ -271,7 +319,8 @@ Entry point `.agents/AGENT.md`, then `.agents/CONSTITUTION.md`. Sealed sectors `
 are reached only through their `api.py`. 500-line cap on production files. `docs/axioms/` changes need the owner.
 Every session writes a `work_history/` log and an index row. The existing research skills
 (`.agents/skills/vialactee-researcher`, `-research-manager`) are written for another tool's commands and cover
-beat tracking only.
+beat tracking only. (No longer true: both were rewritten for the two labs on 2026-11-27, and
+`vialactee-choreographer` was added.)
 
 ## 8. Working with the owner
 

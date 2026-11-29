@@ -23,9 +23,17 @@ python Main.py
 ```
 This spawns:
 - The async audio ingestion and beat tracking engine.
-- The 13 active visual mode animations across all segments.
+- The visual modes: 13 standard modes animated segment by segment, and 16 Global Modes that draw on the whole chandelier at once.
 - The Pygame visualizer (`hardware/Fake_leds.py`) reconstructing chandelier geometry from `config/segments_small.json` or `config/segments_full.json`.
 - The Web App API server on `http://localhost:8080` (if `startServer: true` in `config/app_config.json`).
+
+#### Sound: where it comes from, where it goes
+Set `"audio_preset"` in `config/app_config.json` (all presets: [Audio Presets](./docs/reference/configuration_schemas.md#3-audio-presets-audio_preset)):
+- **Spotify on this PC** (`"spotify"`, the default): send Spotify to a virtual audio cable in the Windows volume mixer. The program analyzes the music, then plays it 5 seconds later, so the lights know what is coming.
+- **A phone or a deck on the line input** (`"aux"`): same 5-second delay.
+- **An MP3 or WAV file:** `python Main.py --song "Palladium"` (a path, or a name found in `assets/musics/mp3_files/`).
+- **Which output:** with `"spotify"` and `"aux"`, and for a file played under them, the sound goes to the output Windows is set to use. `"spotify_aux"` picks a headphone or line output by its name instead.
+- **Bluetooth speaker:** connect it and select it as the Windows output *before* starting the program (the device list is read once at start). A Bluetooth speaker plays late and its driver does not say by how much: give the delay in `"output_latency_by_device"`, for example `{"JBL": 0.2}` (part of the device name, seconds), and adjust by ear.
 
 ### 3. Run Fast CI & Governance Verification
 ```bash
@@ -54,6 +62,6 @@ Vialactée is strictly governed by **The 9 Untouchable Golden Axioms (Tier 0)**:
 All documentation is hierarchically classified into the [5-Tier Documentation Authority Matrix](./docs/README.md):
 - **[Documentation Portal](./docs/README.md)**: Central table of contents & task-based navigation map.
 - **[System Architecture Blueprints](./docs/architecture/system_overview.md)**: Deep dive into the audio pipeline, rhythm tracker, transition service, and hardware abstraction.
-- **[Reference Catalogs & Schemas](./docs/reference/modes_catalog.md)**: Complete catalog of the 13 active mounted visual modes, configuration schemas, and coordinate matrices.
+- **[Reference Catalogs & Schemas](./docs/reference/modes_catalog.md)**: Complete catalog of the 13 active mounted visual modes, the list of the 16 Global Modes, configuration schemas, and coordinate matrices.
 - **[Operational Manuals](./docs/manuals/mode_authoring_guide.md)**: Step-by-step guides for authoring modes, Raspberry Pi deployment, developer tools, and the web interface.
 - **[AI Agent Onboarding](./.agents/AGENT.md)**: Primary router for AI agents working in this repository.

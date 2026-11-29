@@ -2,6 +2,8 @@
 
 The `research/benchmarks/` directory houses the immutable evaluation harness for beat tracking, rhythm analysis, and structural event detection. It provides a permanent, reproducible ground truth hierarchy and standardized scorecard metrics across all model iterations.
 
+> **Note, 2026-11-28.** This is the older beat benchmark. It still runs, and it is kept as history and for the synthetic regression check of AXIOM-08, but it is no longer how a signal is improved or how the analyzer is measured: `run_benchmark.py` scores the beat only, on a simplified audio front end (`MockAudioIngestion`) without the 5 s look-ahead of the installation. The current measure is the scoreboard of the music lab, [`research/scoreboard/`](../scoreboard/README.md), which plays the 20 tracks of the source of truth ([`research/truth/`](../truth/README.md)) through the production `Listener`. The main analyzer of the installation is `MultiBandOnsetAudioAnalyzer` since 2026-11-27. In this benchmark `--model` defaults to the legacy `AudioAnalyzer`, and the alias `--model production` still loads `DyadicMetricalAudioAnalyzer`, the main analyzer until that date.
+
 ---
 
 ## Architecture Overview
@@ -32,7 +34,7 @@ research/benchmarks/
 
 ## The 3-Tier Source of Truth Hierarchy
 
-For complete details and instructions on how to enrich each tier, see **[`source_of_truth.md`](file:///c:/Users/Users/Desktop/vialactée/vialactee/research/benchmarks/source_of_truth.md)**.
+For complete details and instructions on how to enrich each tier, see **[`source_of_truth.md`](source_of_truth.md)**.
 
 ### Tier 1: Synthetic "Clean Room" Tracks (`research/benchmarks/ground_truth/synthetic_cache/`)
 Synthesized audio waveforms with exact millisecond mathematical timestamps:

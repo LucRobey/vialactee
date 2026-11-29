@@ -4,6 +4,13 @@ Status: DRAFT 1, 2026-11-23. Numbers marked **open** are not chosen yet.
 When approved, this lands as an amendment to `docs/contracts/mode_contract.md` and
 `docs/contracts/global_mode_contract.md`. It does not replace them.
 
+**Note, 2026-11-28.** Not answered by the owner yet. A first version of the lab was built on 2026-11-27:
+`research/choreography/` (its `README.md` says what exists and what is not built). It differs from this draft:
+the feeds are the truth, today's analyzer and a hidden control (no "realistic" feed, no error profiles); the
+measures are a gate of five rules (`check_mode.py`); the passages are the same three every time (no held-out
+tracks, hidden references or repeats). Four lab modes were copied into `modes/` on 2026-11-27 at the owner's
+request, before the owner had chosen between their clips (`research/choreography/BACKLOG.md`, last paragraph).
+
 ## 1. In one paragraph
 
 The choreography lab improves the light show. It has no ground truth: nobody can compute whether a show is

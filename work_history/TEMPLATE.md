@@ -5,8 +5,8 @@
 > **Agent / Model:** Gemini 3.8 Flash / Claude 3.7 Sonnet / User  
 > **Primary Goal:** Brief 1-line summary of what this session aimed to accomplish.  
 > **Status:** [COMPLETED / IN PROGRESS / BLOCKED]  
-> **Commits:** `<short-hash>` `<short-hash>` (pushed: yes / no)  
-> **Skills Used:** none | `vialactee-mode-creator`, `vialactee-dsp-engine`  
+> **Commits:** `<short-hash>` `<short-hash>` (pushed: yes / no) | none (the supervisor commits), for an agent running one cycle of a research lab  
+> **Skills Used:** none | `vialactee-mode-creator`, `vialactee-dsp-engine`, `vialactee-researcher`, `vialactee-choreographer`, `vialactee-research-manager`  
 > **Skill Friction:** none | `<skill>: <what was missing, misleading, or unnecessary>`
 
 ---
@@ -24,11 +24,11 @@
 Group changes logically by component or feature:
 
 ### Component / Area 1
-* **[NEW / MODIFY / DELETE]** [`path/to/file.py`](file:///c:/Users/Users/Desktop/vialactée/vialactee/path/to/file.py):
+* **[NEW / MODIFY / DELETE]** [`path/to/file.py`](../path/to/file.py):
   * Detailed bullet point on what changed and why.
 
 ### Component / Area 2
-* **[NEW / MODIFY / DELETE]** [`path/to/another_file.py`](file:///c:/Users/Users/Desktop/vialactée/vialactee/path/to/another_file.py):
+* **[NEW / MODIFY / DELETE]** [`path/to/another_file.py`](../path/to/another_file.py):
   * Description of changes.
 
 ---

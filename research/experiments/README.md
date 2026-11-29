@@ -2,6 +2,8 @@
 
 The `research/experiments/` directory is the persistent research ledger for Vialactée. It tracks all historical algorithm runs, preserves immutable scorecard results, archives telemetry tensors for AI analysis, and hosts the automated leaderboard.
 
+> **Note, 2026-11-28.** This ledger belongs to the older beat research (2026-09 and 2026-10). It is kept as history and for the synthetic regression check of AXIOM-08. Since 2026-11-25 a signal is improved in the music lab, [`research/scoreboard/`](../scoreboard/README.md): a candidate still lives in `models/` here, but it is graded against the source of truth with `python -m research.scoreboard.cycle` (run folders in `research/scoreboard/runs/`, status in `research/scoreboard/STATUS.md`), and the owner decides. The main analyzer of the installation is `MultiBandOnsetAudioAnalyzer` since 2026-11-27; its scores are in `research/scoreboard/SCOREBOARD.md`, not in `LEADERBOARD.md`.
+
 ---
 
 ## Directory Structure
@@ -60,4 +62,4 @@ Each `--save-run` execution creates an immutable directory inside `research/expe
    ```bash
    python -m research.benchmarks.compare_runs research/experiments/runs/RUN_BASELINE research/experiments/runs/RUN_MY_ATTEMPT
    ```
-5. If the candidate achieves a higher score without regressions, propose integrating the logic into `music/AudioAnalyzer.py`.
+5. A higher score on this benchmark is no longer enough to propose a change to `music/`: grade the candidate in the music lab (`research/scoreboard/README.md`, "A research run"). A proposal goes to the owner, who decides.

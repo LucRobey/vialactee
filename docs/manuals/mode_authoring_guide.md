@@ -42,6 +42,8 @@ Every visual animation subclasses `modes.Mode.Mode` ([`modes/Mode.py`](../../mod
   - Timing helpers: `self.dt`, `self.fps_ratio` (`self.dt * 60.0`), and `self.alpha(rate_hz)` ($1 - e^{-\text{dt} \cdot \text{rate\_hz}}$)
   - Audio/rhythm helpers: `self.rhythm_lock`, `self.beat_pulse(sharpness=2.2)`, `self.drop_hit`, `self.drop_decay`
   - Mood modifiers: `self.mood_pace`, `self.mood_sharpness`, `self.mood_trail`, `self.mood_accent`
+- **One-frame signals (`is_beat`, `is_real_beat`, `self.drop_hit`, ...):** the analyzer steps 60 times per second of music and a mode draws 30 times a second. Each one-frame signal is held until the next frame the modes draw, so a mode sees every event exactly once, up to one frame (33 ms) late. For motion that must stay tight on the beat, follow the continuous `beat_phase`; keep one-frame signals for triggers. See section 1.1 of [`docs/contracts/music_analyzer_contract.md`](../contracts/music_analyzer_contract.md).
+- **`self.listener.signals`:** a record of 36 slots (`kick`, `band_bass`, `no_beat`, ...) listed in [`config/music_signals.json`](../../config/music_signals.json). A slot is `None` until something produces it (for example during the first 5 seconds, or with the legacy `AudioAnalyzer`), so a mode that reads one must give a fallback for `None`. Four Global Modes read it today (see section 5 of the catalog). Section 6.1 of [`docs/contracts/music_analyzer_contract.md`](../contracts/music_analyzer_contract.md) says when a mode may rely on a slot: read it before a new mode depends on one.
 
 ---
 
@@ -129,7 +131,7 @@ class Custom_pulse_mode(Mode):
 ## 4. Registration & Testing Workflow
 
 1. Place your mode in `modes/Your_new_mode.py`.
-2. Register in [`config/modes.json`](../../config/modes.json) with its 4-float `dna` vector and controlled vocabulary `tags` (`lead:<LEAD>` must match the class `LEAD` attribute):
+2. Register in [`config/modes.json`](../../config/modes.json), under `standard_modes` (a Global Mode goes under `global_modes` and follows [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md)), with its 4-float `dna` vector and controlled vocabulary `tags` (`lead:<LEAD>` must match the class `LEAD` attribute):
    ```json
    {
      "name": "Your New Mode",
@@ -139,10 +141,10 @@ class Custom_pulse_mode(Mode):
      "tags": ["lead:beat", "form:bar", "origin:center", "color:palette", "layer:pulse"]
    }
    ```
-3. Document the mode in [`docs/reference/modes_catalog.md`](../reference/modes_catalog.md) and update the mode count in [`docs/README.md`](../README.md) and [`docs/architecture/system_overview.md`](../architecture/system_overview.md).
-4. Profile and tune interactively in Mode Studio:
+3. Document the mode in [`docs/reference/modes_catalog.md`](../reference/modes_catalog.md) (a Global Mode: one row in its section 5) and update the mode count in [`docs/README.md`](../README.md) and [`docs/architecture/system_overview.md`](../architecture/system_overview.md).
+4. Profile and tune interactively in Mode Studio (`--mode` takes a substring of the module name):
    ```bash
-   python tools/mode_studio.py --mode "Your New Mode"
+   python tools/mode_studio.py --mode "your_new"
    ```
 5. Verify contract compliance and zero-allocation invariants:
    ```bash

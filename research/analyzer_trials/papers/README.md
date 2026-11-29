@@ -3,6 +3,13 @@
 Plan chapter 2. Drafts kept here, outside `docs/`, until approved. Thresholds are left open on purpose:
 they are set after the thin slice (chapter 3) and the first truth-quality measurements.
 
+**Note, 2026-11-28.** The owner answered P1 on 2026-11-23. P2, P3 and P4 are still not answered
+(`research/OWNER_QUESTIONS.md`). Much of what the papers propose was built from 2026-11-25 to 2026-11-27, sometimes
+in a simpler form: `research/truth/`, `config/music_signals.json` and `listener.signals`, `research/scoreboard/`
+(the real-path bench and the per-signal gate), `research/choreography/`. Those names are no longer proposals.
+Where a paper and what was built differ, the README of each folder says what exists; each paper has a dated
+note under its title.
+
 | Paper | Question it answers | Lands as |
 |---|---|---|
 | [P1 Source of truth](P1_source_of_truth.md) | What do we know about each song, and how sure are we? | replaces `research/benchmarks/source_of_truth.md` |

@@ -1,6 +1,6 @@
 # Researcher Reference: Scorecard Schema, Exit Codes & Windows Command Safety
 
-> Loaded on demand from [`SKILL.md`](../SKILL.md).
+> **Note (2026-11-28):** this page describes the tools of the older beat benchmark (`research/benchmarks/`), kept as history and for the synthetic regression check of AXIOM-08. [`SKILL.md`](../SKILL.md) no longer uses it: the music lab grades with `research/scoreboard/cycle.py`, and its scores are those of `research/scoreboard/SCOREBOARD.md`, not the keys below.
 
 - **Windows / PowerShell Command Safety:**
   - **Never use multi-statement inline `python -c "..."` commands** in PowerShell. Nested single/double quotes, f-strings, and semicolons get stripped by PowerShell, causing `SyntaxError: unterminated string literal` or `NameError: name 'np' is not defined`.

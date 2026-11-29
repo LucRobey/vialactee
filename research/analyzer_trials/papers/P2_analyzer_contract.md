@@ -3,6 +3,14 @@
 Status: DRAFT 1, 2026-11-23. Numbers marked **open** are not chosen yet.
 When approved, this lands as an amendment to `docs/contracts/music_analyzer_contract.md`. It does not replace it.
 
+**Note, 2026-11-28.** Not answered by the owner yet, but partly built (see section 10). The bench that grades
+through the real path exists: `research/scoreboard/`. The status record proposed in section 2 is
+`research/scoreboard/STATUS.md` (there is no `research/truth/SIGNAL_STATUS.md`). "Production" in this paper is
+`DyadicMetricalAudioAnalyzer`; since 2026-11-27 the main analyzer is `MultiBandOnsetAudioAnalyzer`, which does not
+double the tempo on Nightcall and Pumped Up Kicks. Six of the wanted signals are now produced by the analyzer:
+`no_beat` ("beat present" of section 6), `kick`, `kick_present`, `band_bass`, `band_mid`, `band_high`. The
+"Live today" columns of sections 6 and 7 are the state of 2026-11-23.
+
 ## 1. In one paragraph
 
 The contract is the list of music signals. It is the only thing the two labs share: the music lab works to

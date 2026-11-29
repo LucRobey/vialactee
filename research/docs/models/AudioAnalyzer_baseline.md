@@ -5,7 +5,8 @@
 > **Date:** 2026-09-05  
 > **Version:** `1.2.0-baseline`  
 > **Base Class:** [`music.BaseAudioAnalyzer.BaseAudioAnalyzer`](file:///c:/Users/Users/Desktop/vialactée/vialactee/music/BaseAudioAnalyzer.py)  
-> **Implementation File:** [`music/AudioAnalyzer.py`](file:///c:/Users/Users/Desktop/vialactée/vialactee/music/AudioAnalyzer.py)
+> **Implementation File:** [`music/AudioAnalyzer.py`](file:///c:/Users/Users/Desktop/vialactée/vialactee/music/AudioAnalyzer.py)  
+> **Note, 2026-11-28:** this card describes 2026-09-05. `AudioAnalyzer` is now the legacy analyzer, not the production engine: the main analyzer of the installation is `MultiBandOnsetAudioAnalyzer` (since 2026-11-27; `DyadicMetricalAudioAnalyzer` before it). `AudioAnalyzer` is still selectable, and it does not write the six new slots of `listener.signals`.
 
 ---
 

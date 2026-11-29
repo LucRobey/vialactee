@@ -1,11 +1,11 @@
 # Modes Visual Catalog (All 13 Active Modes)
 
 > **Location:** `docs/reference/modes_catalog.md` (Tier 1 Canonical Specification)  
-> **Registry:** [`config/modes.json`](../../config/modes.json) (13 mounted active modes)  
+> **Registry:** [`config/modes.json`](../../config/modes.json) (`standard_modes`: the 13 mounted active modes of sections 1 to 4; `global_modes`: the 16 Global Modes of section 5)  
 > **Source Directory:** [`modes/`](../../modes/)  
 > **Sector Contract:** [`docs/contracts/mode_contract.md`](../contracts/mode_contract.md)
 
-This catalog provides the canonical visual description, orientation support, lead/secondary choreographic drivers (Law 7), behavioral characteristics, and live-tunable parameter schemas for all 13 active mounted modes in Vialactée.
+This catalog provides the canonical visual description, orientation support, lead/secondary choreographic drivers (Law 7), behavioral characteristics, and live-tunable parameter schemas for all 13 active mounted modes in Vialactée (the modes drawn segment by segment). The 16 Global Modes, which draw on the whole chandelier at once, are listed in section 5; their rules are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md).
 
 ---
 
@@ -31,7 +31,7 @@ This catalog provides the canonical visual description, orientation support, lea
 
 ## 2. Live Web UI Configurable Settings (`get_settings_schema()`)
 
-Seven modes override `Mode.get_settings_schema()` to expose live-tunable parameters to the Web UI (`ModeSettings.tsx`) and `tools/mode_studio.py` (persisted under `mode_settings` in `config/app_config.json`):
+Seven of these 13 modes override `Mode.get_settings_schema()` to expose live-tunable parameters to the Web UI (`ModeSettings.tsx`) and `tools/mode_studio.py` (persisted under `mode_settings` in `config/app_config.json`):
 
 | Mode | Schema Key (`key`) | Attribute (`attr`) | `infos` Startup Key | Label | Control | Default | Range / Options |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ Seven modes override `Mode.get_settings_schema()` to expose live-tunable paramet
 | **Opposite Sides** ([`Opposite_sides_mode`](../../modes/Opposite_sides_mode.py)) | `sparkCount` | `spark_count` | `opposite_sides_spark_count` | Spark Count | `slider` | `5` | `0 .. 12` (step `1`, integer) |
 | **Hyper Strobe** ([`Hyper_strobe_mode`](../../modes/Hyper_strobe_mode.py)) | `fluxThreshold` | `flux_threshold` | `strobe_flux_threshold` | Trigger Threshold | `slider` | `0.7` | `0.0 .. 1.0` (step `0.05`) |
 | | `decayRatio` | `decay_ratio` | `strobe_decay_ratio` | Decay | `slider` | `0.3` | `0.01 .. 1.0` (step `0.05`) |
-| | `listenBand` | `listen_band` | `strobe_listen_band` | Trigger Band | `list` | `1` | `0 .. 7` (`Band 1`..`Band 8`) |
+| | `listenBand` | `listen_band` | `strobe_listen_band` | Trigger Band | `list` | `1` | `0 .. 15` (`Band 1`..`Band 16`) |
 | **Chromatic Chaser** ([`Chromatic_chaser_mode`](../../modes/Chromatic_chaser_mode.py)) | `speed` | `speed` | `chaser_speed` | Travel Speed | `slider` | `2.0` | `0.2 .. 8.0` (step `0.2`) |
 | | `fadeRatio` | `fade_ratio` | `chaser_fade_ratio` | Trail Fade | `slider` | `0.05` | `0.01 .. 0.5` (step `0.01`) |
 | | `bounceEnabled` | `bounce_enabled` | `chaser_bounce_enabled` | Bounce At Edges | `switch` | `True` | `True`, `False` |
@@ -62,7 +62,7 @@ Seven modes override `Mode.get_settings_schema()` to expose live-tunable paramet
 
 ## 3. Mood-Modulated Autonomous Modes (`modes/*_mode.py`)
 
-All remaining modes (`Bary_rainbow_mode`, `Middle_bar_mode`, `Proportion_rainbow_mode`, `Coloured_middle_wave_mode`, `Power_bar_mode`, `Extending_waves_mode`) self-tune their internal physics, speeds, and trails via the continuous `Mode` scene modifiers (`self.mood_pace`, `self.mood_sharpness`, `self.mood_trail`, `self.mood_accent`) and mood palette (`self.mood_colors`, `self.palette_lut`, `self.highlight_color`).
+All remaining modes of the 13 (`Bary_rainbow_mode`, `Middle_bar_mode`, `Proportion_rainbow_mode`, `Coloured_middle_wave_mode`, `Power_bar_mode`, `Extending_waves_mode`) self-tune their internal physics, speeds, and trails via the continuous `Mode` scene modifiers (`self.mood_pace`, `self.mood_sharpness`, `self.mood_trail`, `self.mood_accent`) and mood palette (`self.mood_colors`, `self.palette_lut`, `self.highlight_color`).
 
 ---
 
@@ -84,3 +84,29 @@ All remaining modes (`Bary_rainbow_mode`, `Middle_bar_mode`, `Proportion_rainbow
 | **Power Bar** | `(0.70, 0.75, 0.60, 0.35)` | `lead:level`, `axis:vertical`, `form:bar`, `origin:bottom`, `color:palette`, `layer:meter` |
 | **Extending Waves** | `(0.60, 0.50, 0.60, 0.50)` | `lead:spectrum`, `axis:horizontal`, `form:wave`, `origin:center`, `color:own-hue`, `layer:meter` |
 
+---
+
+## 5. Global Modes (`global_modes` in [`config/modes.json`](../../config/modes.json))
+
+The 16 Global Modes (`IS_GLOBAL = True`) draw one picture on the whole chandelier instead of one animation per segment. Their contract, the three families and their laws are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md); their tests are `tests/test_global_modes.py`, `tests/test_cast_modes.py` and `tests/test_ensemble_modes.py`. A class without a `FAMILY` attribute is a field mode.
+
+| # | Mode Name | Python Class | Family | Lead | Secondary | Settings (`key`) |
+|:---:|:---|:---|:---:|:---:|:---:|:---|
+| 1 | **Monolithic Beat Blast** | [`Monolithic_beat_blast_mode`](../../modes/Monolithic_beat_blast_mode.py) | field | `beat` | `transient` | `wave_speed`, `wave_width` |
+| 2 | **Architectural VU Equalizer** | [`Architectural_vu_equalizer_mode`](../../modes/Architectural_vu_equalizer_mode.py) | field | `level` | `spectrum` | `gain`, `decay_rate` |
+| 3 | **Concentric Radial Ripple** | [`Concentric_radial_ripple_mode`](../../modes/Concentric_radial_ripple_mode.py) | field | `beat` | `level` | `ring_speed` |
+| 4 | **Horizon Scanning Blade** | [`Horizon_scanning_blade_mode`](../../modes/Horizon_scanning_blade_mode.py) | field | `beat` | `transient` | `sweep_speed`, `blade_width` |
+| 5 | **Spectral Avalanche** | [`Spectral_avalanche_mode`](../../modes/Spectral_avalanche_mode.py) | field | `spectrum` | `beat` | `gravity` |
+| 6 | **Tableaux** | [`Tableaux_mode`](../../modes/Tableaux_mode.py) | cast | `beat` | `level` | `look`, `bars_per_pose` |
+| 7 | **Bar Clock** | [`Bar_clock_mode`](../../modes/Bar_clock_mode.py) | cast | `beat` | `transient` | `look`, `show_rungs` |
+| 8 | **Construction** | [`Construction_mode`](../../modes/Construction_mode.py) | cast | `beat` | `transient` | `look`, `blackout_steps` |
+| 9 | **Flip-Flop** | [`Flip_flop_mode`](../../modes/Flip_flop_mode.py) | cast | `beat` | `transient` | `look`, `checker` |
+| 10 | **Negative Space** | [`Negative_space_mode`](../../modes/Negative_space_mode.py) | cast | `transient` | `level` | `look`, `cut_beats` |
+| 11 | **Mosaic** | [`Mosaic_mode`](../../modes/Mosaic_mode.py) | cast | `beat` | `none` | `look` |
+| 12 | **Stalagmites** | [`Stalagmites_mode`](../../modes/Stalagmites_mode.py) | ensemble | `transient` | `spectrum` | `gain`, `fall_rate`, `smoothness`, `sparkle_density`, `mood_palette` |
+| 13 | **Beat Blast Kick** | [`Beat_blast_kick_mode`](../../modes/Beat_blast_kick_mode.py) | field | `transient` | `spectrum` | `wave_speed`, `wave_width` |
+| 14 | **Ripple Kick** | [`Ripple_kick_mode`](../../modes/Ripple_kick_mode.py) | field | `transient` | `spectrum` | `ring_speed` |
+| 15 | **Band VU** | [`Band_vu_mode`](../../modes/Band_vu_mode.py) | field | `spectrum` | `transient` | none |
+| 16 | **Avalanche Bands** | [`Avalanche_bands_mode`](../../modes/Avalanche_bands_mode.py) | field | `transient` | `spectrum` | `gravity` |
+
+Rows 13 to 16 were added on 2026-11-27 at the owner's request, before the owner had watched the lab clips. They are Monolithic Beat Blast, Concentric Radial Ripple, Architectural VU Equalizer and Spectral Avalanche adapted to the analyzer's new outputs: they read slots of `listener.signals` (among `kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high`, `drop` and `loudness`; the exact list is at the top of each file), each with a fallback for when the slot is empty (`None`). The originals are unchanged. The lab copies they come from stay in `research/choreography/candidates/`.

@@ -1,7 +1,10 @@
 # research/truth: the source of truth, automatic draft
 
-One file per track saying what is in the music and when. This folder holds the **machine pass**, built before
-the owner's review by ear. Design: `research/analyzer_trials/papers/P1_source_of_truth.md`. Variables wanted:
+One file per track (20 tracks) saying what is in the music and when. This folder holds the **machine pass**, with
+the owner's corrections by ear laid over it. State on 2026-11-28: the owner has checked the no-beat lane on all
+20 songs (`labels/`: corrected by hand on 8, accepted as drawn on 12); every other lane is still the machine's
+draft. `REVIEW_LIST.md` says what the owner's ear should check next. Design:
+`research/analyzer_trials/papers/P1_source_of_truth.md`. Variables wanted:
 `research/analyzer_trials/VARIABLE_LIST.md`.
 
 ## Build
@@ -35,7 +38,9 @@ then open http://127.0.0.1:8766 (or start `truth-review` from `.claude/launch.js
 sound, one combined beat lane, one lane per drum piece, per kind of stretch and per curve. Marks and stretches
 can be dragged, added, deleted; a beat can be made the "1" of the bar. Every change is saved at once to
 `labels/<id>.json`. Those files are the owner's word and are committed; `build_truth.py` reads them and never
-writes them. Run `build_truth.py` again to fold the corrections into `tracks/<id>.json`.
+writes them. Run `build_truth.py` again to fold the corrections into `tracks/<id>.json`; then
+`python -m research.truth.review_list` rewrites `REVIEW_LIST.md`, and the scoreboard
+(`research/scoreboard/README.md`) is run again to grade against the corrected truth.
 
 ## The live mirror
 
@@ -48,7 +53,8 @@ if a value is added to the truth without a slot, or the reverse.
 
 Every value carries one: **H** timed by ear, **A** accepted by ear, **M2** two tools agree, **M1** one tool,
 **W** known weak, **X** exact by construction (a direct measurement of the mix). Only H, A, M2 and X may grade
-the analyzer.
+the analyzer. M1 is shown by the scoreboard as indicative only ("all truth"); W is never counted at all
+(`research/scoreboard/README.md`, "Rules of the grading").
 
 ## What a truth file holds
 
@@ -56,8 +62,10 @@ the analyzer.
 |---|---|---|
 | `beats` | time, main beat or half-beat, votes of the three trackers, tempo, position in the bar, strength, drum pieces on the beat | M2 where two trackers agree |
 | `meter` | beats per bar, and whether the two trackers count bars the same way | M2 / M1 per beat (`bar_pos_level`) |
-| `regions.no_beat`, `regions.beat_confirmed` | no beat to follow; stretches the owner confirmed have a beat | H / A on 2 tracks, M1 elsewhere |
+| `regions.no_beat`, `regions.beat_confirmed` | no beat to follow; stretches the owner confirmed have a beat | H / A on all 20 tracks since 2026-11-27 (14 have a no-beat stretch, 6 have none) |
 | `regions.kick_present`, `regions.breakdown`, `moments` | where the kick keeps coming; where it leaves and returns, with the loudness jump | M2 where the trained model agrees with the measurement |
+| `drops` | a kick return with a jump in loudness of 3 dB or more (M1); other places where the music comes back, as possible drops (`buildups.py`, W) | M1 / W until the owner checks them |
+| `regions.buildup` | tension rising before the music comes back: a first guess (`buildups.py`) | W until the owner checks them |
 | `drums.pieces` | kick, snare, tom, hat, cymbal hits from the trained model (ADTOF), each `[time, strength, level]` | kick M2 when a measured low-band peak matches; others M1 / W |
 | `regions.bass_present`, `drums_present`, `vocal_present`, `other_present` | a stem is loud in itself and not far under the mix | M1 |
 | `regions.silence` | mix under -50 dB | X |
@@ -75,6 +83,8 @@ value is dropped.
 - Kick stretches matched the owner's three timed edges on Plastic People within 0.7 s. That is one track.
 - The drum model was trained on rock, metal and pop with acoustic kits. Its hits on electronic tracks are unchecked.
 - "M2" for a drum piece other than the kick does not exist yet: mix and stem are two runs of one model.
-- Risers are a first guess. Drops and build-ups are not detected at all; only "the kick returns" is.
+- Risers are a first guess. No tool finds a drop or a build-up: "the kick returns" is measured, and the
+  build-ups and possible drops of `buildups.py` are weak guesses (level W) that the scoreboard never counts.
+  They become truth only when the owner has accepted, moved or redrawn them in the review tool.
 - Bars are counted in blocks of 16 beats; a block where the two trackers disagree follows one of them and is
   marked M1.

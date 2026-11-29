@@ -5,7 +5,8 @@ One run works on one line. When you take a line, change its state to `taken by <
 to `proposed (<run>): <one-line result>` when a proposal waits for the owner, `done (<run>): <one-line result>` when the idea is
 finished or dropped, or back to `open` with a note on what was learned. Add new ideas at the end.
 
-Scores are those of `SCOREBOARD.md` (production, 20 tracks, 0 to 100). "Truth" says whether the result can be
+Scores are those of `SCOREBOARD.md` (production, which is the main analyzer `MultiBandOnsetAudioAnalyzer` since
+2026-11-27; 20 tracks, 0 to 100). "Truth" says whether the result can be
 trusted: **checked** = two tools agree, the owner's ear, or an exact measurement; **one tool only** = a single
 model's opinion, good to explore, not enough to propose.
 

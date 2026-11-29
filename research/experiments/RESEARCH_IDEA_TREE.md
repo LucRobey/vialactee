@@ -2,6 +2,8 @@
 
 This document is the living knowledge repository, genealogical tree, and prioritized backlog for autonomous rhythm research in the Vialactée laboratory. It maps the lineage of historical experiments, tracks current active hypotheses, and maintains the record of pruned dead ends.
 
+> **Note, 2026-11-28.** This tree belongs to the older beat research and is no longer how a signal is improved: the work list of the music lab is [`research/scoreboard/BACKLOG.md`](../scoreboard/BACKLOG.md). Section 0 below is the state of 2026-10-05. Since 2026-11-27 the main analyzer of the installation is `MultiBandOnsetAudioAnalyzer` (owner's decision); `DyadicMetricalAudioAnalyzer` is still selectable and is no longer the production default or the champion. The scores quoted in this tree (79.2% and the others) come from a bench that did not match the installation, with some wrong references; the current measure is `research/scoreboard/SCOREBOARD.md` (beat 81 and tempo 75 for MultiBandOnset, 78 and 67 for DyadicMetrical, on the 20 truth tracks). In `research/benchmarks/run_benchmark.py` the alias `--model production` still loads `DyadicMetricalAudioAnalyzer`.
+
 ---
 
 ## 0. Production Status (2026-10-05)

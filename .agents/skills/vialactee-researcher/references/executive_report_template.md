@@ -1,6 +1,8 @@
 # Researcher Reference: Executive Reporting Format (Mandatory)
 
-> Loaded on demand from [`SKILL.md`](../SKILL.md). Baseline numbers in the table are placeholders; take current baselines from `research/experiments/LEADERBOARD.md`.
+> **Note (2026-11-28):** this page belongs to the older research process (the beat benchmark and its leaderboard) and is kept as history. [`SKILL.md`](../SKILL.md) no longer uses it: a cycle of the music lab ends with the report of its section 6 and, when there is one, the `PROPOSAL.md` of the run. The current measure of the analyzer is `research/scoreboard/SCOREBOARD.md`.
+>
+> Baseline numbers in the table are placeholders; the older baselines are in `research/experiments/LEADERBOARD.md`.
 
 ## 6. Executive Reporting Format (Mandatory)
 

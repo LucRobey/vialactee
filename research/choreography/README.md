@@ -24,7 +24,7 @@ Only the owner's choice promotes a mode.
 | `status.py` | writes `STATUS.md`: where every lab mode stands and what waits for the owner |
 | `records.py` | reads and writes the three small records below, and holds the "waiting" rule |
 | `clip_server.py`, `clips.html` | the page where the owner watches versions side by side and chooses. Waiting clips come first |
-| `candidates/` | lab modes. Not registered, never run on the installation |
+| `candidates/` | lab modes. Not registered: the installation never runs these files. Four of them were copied into `modes/` on 2026-11-27 (see the end of `BACKLOG.md`); for a name that exists in both places, the lab draws the copy here |
 | `verdicts.jsonl` | every choice the owner makes, appended. Committed: it is the owner's word |
 | `queue.json` | the clips nominated for the owner. Committed. An entry waits until a verdict line names its clip |
 | `gates.json` | the latest gate result of each mode. Committed (the full reports are in `output/`, which is not) |
@@ -62,9 +62,11 @@ All commands run from the repository root. `PY` stands for `research/analyzer_tr
 3. **If it failed, change the mode and run the gate again.** Never change a limit to make a mode pass.
 4. **If it passed, nominate.** Without `--against`, the owner compares the feeds of your mode. With
    `--against Other_mode`, the owner compares your mode with another one (a lab mode or a registered mode from
-   `modes/`), both hearing the same feed (`--feed today`, the default, or `truth`, or `candidate`).
+   `modes/`), both hearing the same feed (`--feed today`, the default, or `truth`; `--feed candidate` is accepted
+   but cannot be built from `nominate`, which has no way to name the research analyzer: see "The feeds").
    `nominate` refuses a mode that never went through the gate, failed it, or changed since. Exit code 1 = refused.
-5. **Run `status`** and commit `gates.json`, `queue.json` and `STATUS.md` with the mode.
+5. **Run `status`.** `gates.json`, `queue.json` and `STATUS.md` are committed with the mode, by the supervisor: a
+   lab agent does not commit unless its launch message says so.
 6. **Wait for the owner.** Only the owner's choice on the clip page says a show is good.
 
 To build single clips by hand, without the gate or the queue:
@@ -78,7 +80,8 @@ draws the waiting ones again (`--all` for the judged ones too).
 
 ## The gate
 
-`check_mode.py` draws the mode on the three standard passages, on every feed, and answers five questions.
+`check_mode.py` draws the mode on the three standard passages, on every feed (truth, today, control; and a
+research analyzer's recording with `--candidate NAME`), and answers five questions.
 A mode passes when no rule fails. **Every limit is a provisional proposal, not a decision of the owner.** The
 limits are named constants at the top of `check_mode.py`.
 
@@ -94,7 +97,8 @@ limits are named constants at the top of `check_mode.py`.
   a show that travels in space at a constant total light is not called frozen.
 - Rule 4 answers "not applicable" (neither pass nor fail) when it has nothing to count: the mode does not
   flash, the passage has too few hits, or the mode draws exactly the same frames on the truth and on the
-  control (it does not read the hits the lab feeds: every registered mode of `modes/` is in this case today).
+  control (it does not read the hits the lab feeds: every registered mode of `modes/` is in this case, except
+  the four that came from this lab on 2026-11-27 and read `listener.signals`).
 - Rule 5 is only an indication. The installation draws 30 frames a second on a Raspberry Pi, which is several
   times slower than a PC. Above 5 ms the report asks for a timing on the Pi.
 - Everything else the profile measures is listed in `GATE.md` as "reported, not judged".
@@ -132,12 +136,18 @@ The same mode is drawn on the same passage once per feed:
 | Feed | The mode hears | It shows |
 |---|---|---|
 | truth | every signal of the contract, from the truth file | the best the idea can look |
-| candidate | the signals a research analyzer produced on that song (the music lab's recording) | what the installation could do |
-| today | the production analyzer as it is; empty slots fall back inside the mode | what the installation does now |
+| candidate | the signals a research analyzer produced on that song (the music lab's recording) | what the installation could do. Only on request (see below) |
+| today | the production analyzer as it is (the main analyzer, `MultiBandOnsetAudioAnalyzer` since 2026-11-27); empty slots fall back inside the mode | what the installation does now |
 | control | the truth with every hit moved half a beat late | a version that is wrong on purpose. Not shown to the owner. A mode tied to the music must come out clearly worse on it |
 
+There is no candidate feed by default (`build_clips.DEFAULT_CANDIDATE` is empty): the signals of the first
+research analyzer were promoted to the installation on 2026-11-27, so its version would be the same as "today".
+`build_clips --candidate NAME` and `check_mode --candidate NAME` add it, when the music lab has recorded that
+analyzer on the song (`research/scoreboard/output/NAME/<track>.npz`). A clip built without it shows truth and
+today (and the hidden control).
+
 Everything else the mode reads (energy, beat phase, mood colours) comes from the production `Listener` in
-all three cases, so the versions differ only by the signals under test.
+every case, so the versions differ only by the signals under test.
 
 ## Brightness, timing and safety
 
@@ -176,8 +186,11 @@ all three cases, so the versions differ only by the signals under test.
 - limits decided by the owner: the five rules of the gate use provisional limits, and the other numbers of the
   profile have none (they describe, they do not judge);
 - flash safety for saturated red, and a cost measured on the Raspberry Pi instead of a PC;
-- the lab steps the `Listener` 60 times a second and draws the mode on every step, while `core/Mode_master.py`
-  updates and draws 30 times a second (see the session log of 2026-11-27): the lab is not yet faithful on this;
+- the lab steps the `Listener` 60 times a second and draws the mode on every step. The installation also steps
+  the analyzer 60 times a second (by the audio; on live sound since 2026-11-27), but `core/Mode_master.py` draws 30 times a
+  second and collects the one-frame signals (a beat, a kick, a drop) once per drawn frame with
+  `listener.begin_display_frame()`, so there such a signal can show up to 33 ms late. The lab does neither: it is
+  not yet faithful on this (see `work_history/2026-11-27_live_sound_path_runs_analyzer_at_half_rate.md`);
 - "what drives it": the profile under the mute test (beat, level, spectrum, hits muted in turn);
 - passages drawn at random on held-out tracks, hidden references, repeated pairs (the gate and the queue use
   the same three standard passages every time);

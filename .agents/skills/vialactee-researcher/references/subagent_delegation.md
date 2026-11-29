@@ -1,6 +1,6 @@
 # Researcher Reference: Lean Subagent Delegation & Red-Teaming
 
-> Loaded on demand from [`SKILL.md`](../SKILL.md).
+> **Note (2026-11-28):** this page belongs to the older research process and is kept as history. [`SKILL.md`](../SKILL.md) no longer uses it: an agent of the music lab works alone, one cycle per launch, and the tools named below are those of the older beat benchmark (`research/benchmarks/`).
 
 ## 5. Lean Subagent Delegation & Adversarial Red-Teaming
 

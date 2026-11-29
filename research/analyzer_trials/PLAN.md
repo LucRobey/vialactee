@@ -21,6 +21,15 @@ amendments to the documents that already cover each subject.
 
 ## Chapters
 
+**Note, 2026-11-28, where the chapters stand.** 0 and 1: done. 2: drafted; the owner answered P1 on 2026-11-23,
+P2 to P4 are not answered. 3: done in another form on 2026-11-27 (truth is replayed by
+`research/choreography/feeds.py`, and `tests/governance/test_lab_isolation.py` keeps the labs apart). 4: not done.
+5: done (`research/truth/`, 20 tracks, with the owner's corrections in `research/truth/labels/`). 6: done
+(`research/scoreboard/`). 7: done as a first version (`research/choreography/`). 8: done on 2026-11-27 (three
+lab skills in `.agents/skills/`, `research/scoreboard/cycle.py`, `research/choreography/check_mode.py` and
+`nominate.py`). The "champion" of chapter 1, `DyadicMetricalAudioAnalyzer`, is no longer the main analyzer:
+since 2026-11-27 it is `MultiBandOnsetAudioAnalyzer` (owner's decision). Details: `HANDOFF.md`, section 1b.
+
 **0. Owner decisions.** Settled: AXIOM-08's ban on modifying ground truth applies to normal research work, not to
 this work, whose purpose is to build the ground truth (owner ruling, 2026-11-22). Also settled the same day:
 the signal list is a data file outside `music/` with its status record in `research/`; new agent skills may be

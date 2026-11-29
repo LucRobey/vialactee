@@ -1,5 +1,7 @@
 # 🎯 Source of Truth: Vialactée Ground Truth Architecture
 
+> **Note, 2026-11-28.** This page describes the beat references of the older beat benchmark (three tiers, beats only). The source of truth the two research labs use today is [`research/truth/`](../truth/README.md): 20 tracks, every signal of `config/music_signals.json`, each value with its level of evidence, corrected by the owner's ear. The analyzer is graded against it by [`research/scoreboard/`](../scoreboard/README.md). Twelve of the Tier 2 references were corrected on 2026-11-22 (see `research/analyzer_trials/HANDOFF.md`, section 4).
+
 The Vialactée benchmark harness relies on **immutable, reproducible ground truth** to evaluate real-time music tracking algorithms (`AudioAnalyzer`). 
 
 Evaluating beat tracking cannot rely on a single data type:

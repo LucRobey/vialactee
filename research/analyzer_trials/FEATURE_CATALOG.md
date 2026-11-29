@@ -9,6 +9,10 @@ for a causal, real-time analyzer on the Pi: *easy* (energy-like, no lookahead), 
 model), *hard* (needs seconds of context or a large model), *offline only* (needs the whole song).
 Tools marked "not tried" were found by search only: install, licence and quality are unverified.
 
+**Note, 2026-11-28.** The "Have" and "not tried" marks are the state of 2026-11-22 and 23. Since then ADTOF was
+installed (`run_adtof.py`) and a truth file per track was built: what exists today is listed in
+`research/truth/README.md`, and what the live analyzer produces today is in `research/scoreboard/SCOREBOARD.md`.
+
 ## 1. Pulse and meter
 
 | Information | Use for lights | Offline source | Have | Live later |

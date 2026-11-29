@@ -1,6 +1,6 @@
 # Researcher Reference: First-Principles Redesign Playbook
 
-> Loaded on demand from [`SKILL.md`](../SKILL.md). Cycle results quoted below are historical snapshots; `research/experiments/LEADERBOARD.md` is the authority for current SOTA numbers.
+> **Note (2026-11-28):** this page belongs to the older research process (the beat benchmark and its leaderboard) and is kept as history. [`SKILL.md`](../SKILL.md) no longer uses it. The cycle results quoted below come from that benchmark; the current measure is `research/scoreboard/SCOREBOARD.md`. "Current SOTA" in section 4.6 means the best of that benchmark at the time. Since 2026-11-27 `MultiBandOnsetAudioAnalyzer` is the main analyzer of the installation, on the owner's decision (beat 81, tempo 75 on the 20 truth tracks of the scoreboard); it now works on 32 bands, not the 16 quoted in 4.6. A candidate is now built and graded as [`SKILL.md`](../SKILL.md) says.
 
 ## 4. First-Principles Mathematical Redesign & Architectural Freedom
 

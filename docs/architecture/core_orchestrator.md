@@ -38,6 +38,7 @@ classDiagram
         <<music.api>>
         +context : MusicalContextEngine
         +update()
+        +begin_display_frame()
     }
 
     class TransitionService {
@@ -113,7 +114,7 @@ Paced by `update_forever()` to the target framerate (default **30 FPS** per [AXI
 ```mermaid
 graph TD
     subgraph main_loop [Mode_master.update_forever - 30 FPS]
-        L1["1. listener.update()<br/><i>skipped when externally clocked</i>"]
+        L1["1. listener.update()<br/><i>skipped when externally clocked</i><br/>listener.begin_display_frame()"]
         L2["2. leds.show()<br/><i>flushes the previous frame</i>"]
         L3["3. segment.update(transition_status, blend, dt) for every Segment"]
         L4["4. TransitionBridge.build_music_snapshot(listener)"]
@@ -130,7 +131,7 @@ graph TD
     end
 ```
 
-1. **Audio sync:** `listener.update()` fetches the latest FFT and rhythm state (skipped when `listener.is_externally_clocked` is true).
+1. **Audio sync:** `listener.update()` fetches the latest FFT and rhythm state (skipped when `listener.is_externally_clocked` is true, which is the case whenever an audio connector steps the analyzer: an audio file, or live sound since 2026-11-27; see [`docs/architecture/audio_pipeline.md`](./audio_pipeline.md) §1.1). Then `listener.begin_display_frame()` collects the one-frame signals (beats, drop landing, section changes) raised by the analyzer since the previous frame, so that the modes see each of them for exactly one frame.
 2. **Hardware flush:** `leds.show()` flushes the **previous frame's** buffer to the strips to minimize latency. On Raspberry Pi (`onRaspberry`, `HARDWARE_MODE == "rpi"`, or `_is_rpi_hardware`), blocking `show()` runs in `loop.run_in_executor(None, led_strip.show)`; on Windows Pygame simulation, `led_strip.show()` runs on the main thread.
 3. **Segment execution:** Every `seg.update(transition_status, blend, dt=dt)` renders its active mode, blends `dual_rgb_list` into `rgb_list` during an active transition, and flushes to the strip buffer via `seg.update_leds()`.
 4. **Music snapshot:** `TransitionBridge.build_music_snapshot(self.listener)` freezes what the sectors need to know about the music this frame.

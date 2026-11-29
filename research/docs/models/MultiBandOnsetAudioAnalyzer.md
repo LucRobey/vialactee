@@ -9,6 +9,7 @@
 > **Production Implementation:** [`music/MultiBandOnsetAudioAnalyzer.py`](file:///c:/Users/Users/Desktop/vialactée/vialactee/music/MultiBandOnsetAudioAnalyzer.py)  
 > **Research Prototype:** [`research/experiments/models/MultiBandOnsetAudioAnalyzer.py`](file:///c:/Users/Users/Desktop/vialactée/vialactee/research/experiments/models/MultiBandOnsetAudioAnalyzer.py)  
 > **Research Cycle:** 008  
+> **Note, 2026-11-28:** this model is the main analyzer of the installation since 2026-11-27 (owner's decision), in place of `DyadicMetricalAudioAnalyzer`, which is built on it. Since that date it also writes six slots of `listener.signals` (`no_beat`, `kick`, `kick_present`, `band_bass`, `band_mid`, `band_high`) through `music/BandKickSignals.py`. Its current scores are in `research/scoreboard/SCOREBOARD.md`.  
 
 ---
 
