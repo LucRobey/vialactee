@@ -25,6 +25,7 @@ What changes from `modes/Concentric_radial_ripple_mode.py`, and why:
   `band_high`: bass and treble are read apart by place and by colour.
 
 Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
 
     kick                    fallback: a real beat while the beat tracker is locked (what the original pumped on)
     kick_present, no_beat   fallback: the beat tracker's lock (rhythm_lock above 0.4 = kick present)

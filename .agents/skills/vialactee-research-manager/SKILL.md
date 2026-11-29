@@ -54,6 +54,7 @@ Do not take the report as proof. Check, then commit.
 
 - **A music proposal**: `PY -m research.scoreboard.cycle decide <run> --decision approved|refused --note "..."`, only on the owner's own words in the conversation. Then promote (section 5) if approved.
 - **Clips**: the owner chooses on the clip page (`choreography-clips` in `.claude/launch.json`, port 8768). The page writes `verdicts.jsonl` and refreshes the status and the inbox. Never write a verdict yourself.
+- **The truth**: the owner corrects it by ear on the review page (`truth-review` in `.claude/launch.json`, port 8766); the page saves the corrections in `research/truth/labels/`, and [`research/truth/REVIEW_LIST.md`](../../../research/truth/REVIEW_LIST.md) says where the owner's ear is most useful. Never write a label yourself.
 - **A standing question** answered: remove its line from `research/OWNER_QUESTIONS.md` and write the answer where it belongs (the split file, a gate limit, a paper).
 
 ## 5. Promoting an approved music result
@@ -69,11 +70,11 @@ A separate, small piece of work, done by you, never by the lab agent. The promot
 
 ## 6. Promoting a mode the owner chose
 
-Also separate work, under [`vialactee-mode-creator`](../vialactee-mode-creator/SKILL.md): the mode moves from `research/choreography/candidates/` to `modes/` with its registration and tests. Two conditions: every signal it needs exists on the installation (or its fallback is what the owner saw), and it stays "provisional" until the owner has seen it on the real installation. The lab draws on a screen.
+Also separate work, under [`vialactee-mode-creator`](../vialactee-mode-creator/SKILL.md): the mode is copied from `research/choreography/candidates/` to `modes/` with its registration (`standard_modes` or `global_modes` of `config/modes.json`), its row in the catalog and its tests. The lab copy stays where it is: its gate and its queued clips were measured on that code. Two conditions: every signal it needs exists on the installation (or its fallback is what the owner saw), and it stays "provisional" until the owner has seen it on the real installation. The lab draws on a screen. The four Global Modes added on 2026-11-27 are the example ([log](../../../work_history/2026-11-27_global_modes_promoted_from_the_lab.md)); they were added at the owner's request before the owner had watched their clips.
 
 ## 7. What only the owner decides
 
-Which tracks are kept aside (`research/scoreboard/split.json`), the gate limits of both labs, any change to the truth, any trust level of a signal, any change to `music/`, `modes/`, `core/`, and any axiom. Research never edits the truth; correcting it is separate truth-building work (`research/truth/`), on the owner's ruling.
+Which tracks are kept aside (`research/scoreboard/split.json`), the gate limits of both labs, any change to the truth, any trust level of a signal (none is rated yet; a mode may still read an unrated signal knowingly, contract section 6.1 rule 6), any change to `music/`, `modes/`, `core/`, and any axiom. Research never edits the truth; correcting it is separate truth-building work (`research/truth/`), on the owner's ruling.
 
 ## 8. Keeping the lists useful
 

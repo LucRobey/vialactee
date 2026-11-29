@@ -26,6 +26,8 @@ A mode never imports from `mood.*`, `transitions.*`, `connectors.*`, or `hardwar
 ### Door 1 — Music & Context (`self.listener` and `self.listener.context`)
 Defined and trust-rated in [`docs/contracts/music_analyzer_contract.md`](./music_analyzer_contract.md) (§2). Per-signal trust (`HIGH` / `MEDIUM` / `LOW`) is stated only in [`music_analyzer_contract.md`](./music_analyzer_contract.md); trust is guidance, not a test-enforced rule.
 
+A mode may also read `self.listener.signals`, the truth-mirrored record, whose slots the owner has not rated: with a fallback for every slot, and a file header that names the slots and says they are not rated (owner's decision of 2026-11-28; [`music_analyzer_contract.md`](./music_analyzer_contract.md) §6.1 rule 6).
+
 #### Handling Signals by Trust in `modes/`
 
 | Trust Level (from `music_analyzer_contract.md`) | How `modes/` Should Handle Signals at This Trust Level |
@@ -130,7 +132,9 @@ Macro scenes (`CHILL`, `GROOVE`, `BUILDUP`, `DROP_IMPACT`) are **already handled
 - **Hard flashes / strobes / wave spawns** must fire on **1-frame events only**:
   - A verified acoustic beat: `is_beat and is_real_beat and beat_trust > 0.4` (or debounced `beat_phase` wrap when `is_locked`), **or**
   - The 1-frame drop arrival helper: `self.drop_hit`, **or**
-  - A real spectral onset peak (`band_flux` above threshold) when the beat tracker is unlocked.
+  - A real spectral onset peak (`band_flux` above threshold) when the beat tracker is unlocked, **or**
+  - A heard hit of the signal record (`listener.signals.kick`, or another drum slot, above 0), with one of the triggers above as the fallback while the slot is `None`.
+- **One-frame events and the display loop:** the analyzer steps 60 times per second of music and the display draws 30 times a second. `Listener` holds each one-frame signal (`is_beat`, `is_real_beat`, `ctx.is_drop_impact` and so `self.drop_hit`) until the display loop collects it, so a mode sees each event for exactly one display frame, up to one display frame (33 ms) late. `beat_phase` has no such delay: effects that must be tight follow it (see [`music_analyzer_contract.md`](./music_analyzer_contract.md) §1.1).
 - **Never** hold a full-strip flash for the duration of `DROP_IMPACT`. If a mode wants extra energy after a drop lands, modulate amplitude gently with `self.drop_decay` (at most `+20..30%` boost, decaying smoothly to `0`).
 
 ---

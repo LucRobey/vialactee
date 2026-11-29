@@ -26,6 +26,7 @@ general flashes in any one second, a flash being a swing of 10% or more of full 
   act on them, and the full punch has room above them.
 
 Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
 
     kick, snare            fallback: a beat whose dominant drum is tagged kick / snare by the production analyzer
     band_bass / mid / high fallback: the 16-band spectrum, grouped in three

@@ -8,8 +8,8 @@ fully autonomous lighting at 30 FPS on Raspberry Pi 4 hardware with zero live hu
 ### Article II: The 5 Non-Negotiable Technical Laws
 1. **The 33.33ms Frame Budget (Raspberry Pi 4 Safety)**:
    - Target framerate is **30 FPS** (33.33 ms frame period).
-   - Total compute (DSP + 11 modes + spatial blend + UDP packing) must complete in **≤ 20.0 ms** on ARM Cortex-A72.
-   - A minimum **13.33 ms (40%)** safety margin is reserved for OS scheduling jitter.
+   - The analyzer steps twice per display frame, in the audio task (**≤ 3.5 ms** per step); the display loop (11 modes + spatial blend + UDP packing) must complete in **≤ 16.5 ms**. Total compute **≤ 23.5 ms** on ARM Cortex-A72 (AXIOM-01, recounted 2026-11-28).
+   - A minimum **9.83 ms (29.5%)** safety margin is reserved for OS scheduling jitter.
 2. **Zero Heap Allocations in the LED Render Hot Path**:
    - No Python object instantiation, dynamic NumPy allocations (`np.where`, `np.zeros`), or coroutine task creation inside the 30 FPS LED rendering loop (Modes, Math, DSP, Blending).
    - Pre-allocated buffers and in-place operations (`out=`, `np.putmask`, `memoryview`) are mandatory.

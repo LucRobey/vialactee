@@ -138,6 +138,8 @@ Signal trust ratings are defined in [`docs/contracts/music_analyzer_contract.md`
 - 🟡 **MEDIUM Trust:** Gate or blend smoothly with `self.rhythm_lock` or `self.beat_pulse()`. Never branch conditionally on `beat_trust == 0.0` or allow an unverified phase wrap to trigger full-strip flashes.
 - 🟠 **LOW Trust:** Never branch directly on raw scene flags (`ctx.scene == "DROP_IMPACT"`). Use continuous modifiers (`self.mood_*`) and sanctioned helpers (`self.drop_hit`, `self.drop_decay`).
 
+A Global Mode may also read `self.listener.signals`, the truth-mirrored record, whose slots the owner has not rated: with a fallback for every slot, and a file header that names the slots and says they are not rated (owner's decision of 2026-11-28; [`docs/contracts/music_analyzer_contract.md`](./music_analyzer_contract.md) §6.1 rule 6). `Beat_blast_kick_mode`, `Ripple_kick_mode`, `Band_vu_mode` and `Avalanche_bands_mode` do.
+
 ---
 
 ### Door 2 — Mood Palette & Modifiers (bound by `Mode_master` from `mood.api`)
@@ -328,7 +330,10 @@ High-energy optical impacts must be strictly partitioned into 1-frame spikes and
    Hard strobes, shockwave emissions, and laser sparks must trigger strictly on **1-frame boolean events**:
    - `self.drop_hit` (strictly 1 frame on drop arrival),
    - `ctx.is_real_beat and ctx.is_locked` (acoustically validated beat tick),
-   - `band_flux[b] > threshold` with an enforced refractory cooldown ($\ge 0.12\text{s}$).
+   - `band_flux[b] > threshold` with an enforced refractory cooldown ($\ge 0.12\text{s}$),
+   - a heard hit of the signal record (`listener.signals.kick`, or another drum slot, above 0), with one of the triggers above as the fallback while the slot is `None`.
+
+   The analyzer steps 60 times per second of music and the display draws 30 times a second: `Listener` holds each one-frame signal until the display loop collects it, so a mode sees each event for exactly one display frame, up to one display frame (33 ms) late; `beat_phase` has no such delay (see [`docs/contracts/music_analyzer_contract.md`](./music_analyzer_contract.md) §1.1).
 2. **Multi-Frame Dwell Modulation:**
    To sustain post-drop intensity, modulate visual parameters gently using `self.drop_decay` (at most $+20..30\%$ amplitude boost, decaying smoothly to zero). Never hold a full-strip flash across frames.
 3. **The White-Crest Highlight Rule:**
@@ -372,11 +377,13 @@ Every parameter declared in `get_settings_schema()` is exposed to the React Web 
 The chandelier refresh cycle is strictly **30 FPS** ($33.33\text{ ms}$ per frame):
 
 $$\begin{aligned}
-T_{\text{audio}} &\le 3.00\text{ ms} \quad (\text{FFT, Flywheel, Context Engine}) \\
+T_{\text{audio}} &\le 7.00\text{ ms} \quad (\text{two analyzer steps of } \le 3.5\text{ ms: FFT, Flywheel, Context Engine}) \\
 T_{\text{global\_render}} &\le 10.00\text{ ms} \quad (\text{All 11 segments combined}) \\
 T_{\text{neopixel\_tx}} &\le 15.00\text{ ms} \quad (\text{DMA NeoPixel transmission}) \\
-T_{\text{margin}} &\ge 5.33\text{ ms} \quad (\text{Headroom guard})
+T_{\text{margin}} &\ge 1.33\text{ ms} \quad (\text{Headroom guard})
 \end{aligned}$$
+
+This breakdown is the case where the Raspberry Pi drives the NeoPixels itself. Since 2026-11-28 it counts the analyzer twice per frame, as AXIOM-01 does (it counted it once, which left 5.33 ms): with 15 ms of transmission the headroom is thin. With the ESP32 output the transmission is a network push of $\le 3.0\text{ ms}$ and AXIOM-01's budget applies. None of it has been measured on the Raspberry Pi since 2026-11-27.
 
 1. **AXIOM-01 Compute Cap:**
    Each segment instance must execute in **$\le 0.20\text{ ms}$** on Raspberry Pi 4B hardware, ensuring the complete 11-segment installation renders in $< 10.0\text{ ms}$.

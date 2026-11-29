@@ -162,6 +162,28 @@ class TestMusicSignalsContract(unittest.TestCase):
         self.assertEqual(listener.signals.brightness, 0.123)             # the model's value, not the copied one
         self.assertIsNotNone(listener.signals.loudness)                  # the other bridged slots are still copied
 
+    def test_a_mode_that_reads_the_record_says_the_signals_are_not_rated(self):
+        """Owner's decision of 2026-11-28 (contract section 6.1, rule 6): a mode may read unrated slots, knowingly."""
+        import ast
+        import glob
+
+        reads = re.compile(r'listener\.signals|["\']signals["\']')
+        paths = glob.glob(os.path.join(REPO_ROOT, "modes", "*.py")) + \
+            glob.glob(os.path.join(REPO_ROOT, "research", "choreography", "candidates", "*.py"))
+        readers = []
+        for path in sorted(paths):
+            with open(path, "r", encoding="utf-8") as f:
+                source = f.read()
+            body = source.split('"""', 2)[2] if source.count('"""') >= 2 else source      # the code, without the file header
+            if not reads.search(body):
+                continue
+            readers.append(os.path.basename(path))
+            header = ast.get_docstring(ast.parse(source)) or ""
+            with self.subTest(mode=os.path.relpath(path, REPO_ROOT)):
+                self.assertIn("listener.signals", header, "the file header must name the slots read from listener.signals")
+                self.assertRegex(header, r"(?i)rated by the owner", "the file header must say the slots are not rated by the owner")
+        self.assertIn("Beat_blast_kick_mode.py", readers, "the check found no mode that reads the record: its pattern is out of date")
+
 
 if __name__ == "__main__":
     unittest.main()

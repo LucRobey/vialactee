@@ -16,6 +16,7 @@
    High-energy visual effects (e.g. `Hyper_strobe_mode`, sharp flashes, explosive boundary impacts in `Impact_shockwave_mode`) must be strictly gated using `listener.is_real_beat`.
    - `is_real_beat == True`: High-confidence physical acoustic energy transient verified at speaker time.
    - `is_real_beat == False` (coasting/ghost beat from the flywheel): Flashes, strobes, and violent transitions are strictly suppressed.
+   - A heard drum hit of the signal record (`listener.signals.kick` above 0) is a physical transient at speaker time too and may gate such an effect, with `is_real_beat` as the fallback while the slot is empty (owner's decision, 2026-11-28; the slot is not rated by the owner, see `docs/contracts/music_analyzer_contract.md` §6.1 rule 6).
 3. **Ghost Beat Freedom:**
    During ambient breakdowns or vocal solos with zero percussion, the Anticipation Flywheel may coast in freewheeling mode to track the internal tempo, but high-impact visual strobes must remain dormant until real percussive energy returns.
 

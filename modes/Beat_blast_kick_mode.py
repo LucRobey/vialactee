@@ -28,6 +28,7 @@ What changes from `modes/Monolithic_beat_blast_mode.py`, and why:
 - A drop lights every ring for about half a second (only as a full punch, so it counts in the ration).
 
 Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
 
     kick                    fallback: a real beat while the beat tracker is locked (what the original flashed on)
     kick_present, no_beat   fallback: the beat tracker's lock (rhythm_lock above 0.4 = kick present)

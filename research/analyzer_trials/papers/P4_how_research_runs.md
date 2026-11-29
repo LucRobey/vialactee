@@ -4,6 +4,14 @@ Status: DRAFT 1, 2026-11-23. Numbers marked **open** are not chosen yet.
 When approved, this lands as changes to the research skills in `.agents/skills/` and as a request to amend
 AXIOM-08 (an axiom changes only by your decision).
 
+**Note, 2026-11-28.** Not answered by the owner yet. The labs were made ready for agents on 2026-11-27 in a
+smaller form than this draft: three lab skills, not five (`vialactee-researcher` for one cycle of the music lab,
+`vialactee-choreographer` for one cycle of the choreography lab, `vialactee-research-manager` supervising both;
+six skills in all, no separate truth keeper). The music cycle of section 3 is `research/scoreboard/cycle.py`
+(the gate is in `compare.py`); the choreography cycle of section 4 is `research/choreography/check_mode.py` and
+`nominate.py`. The logs of section 6 are `STATUS.md` in each lab and `research/INBOX.md` (the briefing). AXIOM-08 was
+rewritten on 2026-11-28 on the owner's decision, around the four points of section 9; the earlier way of working is kept in it as "the old way".
+
 ## 1. In one paragraph
 
 Two labs, same way of working as the existing beat research: a manager picks ideas, researchers try them, a

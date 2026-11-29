@@ -25,6 +25,7 @@ What changes from `modes/Architectural_vu_equalizer_mode.py`, and why:
 - The breaks. Nothing pumps on the beat tracker: in a break the meters follow the levels, and no cap is drawn.
 
 Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
 
     band_bass / mid / high  fallback: the 16-band spectrum, grouped in three
     kick                    fallback: a beat whose dominant drum is tagged kick by the production analyzer

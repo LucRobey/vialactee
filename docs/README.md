@@ -29,7 +29,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 | **Core Orchestrator & Segment Loop (`core/`)** | [`docs/architecture/core_orchestrator.md`](./architecture/core_orchestrator.md)<br/>[`docs/architecture/system_overview.md`](./architecture/system_overview.md) | [`docs/reference/configuration_schemas.md`](./reference/configuration_schemas.md) |
 | **Web Remote Interface (`wabb-interface/` & `connectors/`)** | [`docs/architecture/api_and_wire_protocol.md`](./architecture/api_and_wire_protocol.md) | [`docs/manuals/web_interface_manual.md`](./manuals/web_interface_manual.md)<br/>[`docs/manuals/web_ui_design_system.md`](./manuals/web_ui_design_system.md) |
 | **Hardware, ESP32 UDP & Raspberry Pi (`hardware/`)** | [`docs/architecture/hardware_abstraction.md`](./architecture/hardware_abstraction.md)<br/>[`docs/reference/coordinates_matrix.md`](./reference/coordinates_matrix.md) | [`docs/manuals/raspberry_pi_deployment.md`](./manuals/raspberry_pi_deployment.md) |
-| **MIR Rhythm Research (`research/`)** | [`docs/axioms/AXIOM-08_RESEARCH_REGRESSION.md`](./axioms/AXIOM-08_RESEARCH_REGRESSION.md)<br/>[`research/README.md`](../research/README.md) | [`.agents/skills/vialactee-researcher/SKILL.md`](../.agents/skills/vialactee-researcher/SKILL.md)<br/>[`.agents/skills/vialactee-research-manager/SKILL.md`](../.agents/skills/vialactee-research-manager/SKILL.md) |
+| **Research Labs (`research/`): the music lab (`research/scoreboard/`) and the choreography lab (`research/choreography/`)** | [`research/README.md`](../research/README.md)<br/>[`research/scoreboard/README.md`](../research/scoreboard/README.md)<br/>[`research/choreography/README.md`](../research/choreography/README.md)<br/>[`research/truth/README.md`](../research/truth/README.md)<br/>[`docs/axioms/AXIOM-08_RESEARCH_REGRESSION.md`](./axioms/AXIOM-08_RESEARCH_REGRESSION.md) | [`.agents/skills/vialactee-researcher/SKILL.md`](../.agents/skills/vialactee-researcher/SKILL.md)<br/>[`.agents/skills/vialactee-choreographer/SKILL.md`](../.agents/skills/vialactee-choreographer/SKILL.md)<br/>[`.agents/skills/vialactee-research-manager/SKILL.md`](../.agents/skills/vialactee-research-manager/SKILL.md) |
 
 ---
 
@@ -37,14 +37,14 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 *Inviolable architectural and mathematical laws enforced by automated CI governance tests (`tests/governance/`). Never violate or weaken an Axiom.*
 
 - **[`docs/axioms/README.md`](./axioms/README.md)** — Master Index of the 9 Golden Axioms
-  1. **[`AXIOM-01_FRAME_BUDGET.md`](./axioms/AXIOM-01_FRAME_BUDGET.md)** — 30 FPS Visual Loop ($\le 20.0\text{ ms}$ budget) & 60 Hz Audio Sampling
+  1. **[`AXIOM-01_FRAME_BUDGET.md`](./axioms/AXIOM-01_FRAME_BUDGET.md)** — 30 FPS Visual Loop, two 60 Hz analyzer steps per frame ($\le 23.5\text{ ms}$ budget)
   2. **[`AXIOM-02_ZERO_ALLOCATION.md`](./axioms/AXIOM-02_ZERO_ALLOCATION.md)** — Zero Dynamic Heap Allocations in Hot Path & Decoupled Telemetry
   3. **[`AXIOM-03_HARDWARE_GEOMETRY.md`](./axioms/AXIOM-03_HARDWARE_GEOMETRY.md)** — Physical Chandelier Geometry & Vertical Bottom-Up Invariant
   4. **[`AXIOM-04_NETWORK_PROTOCOLS.md`](./axioms/AXIOM-04_NETWORK_PROTOCOLS.md)** — UDP Packet MTU Safety ($\le 1,202\text{ B}$) & WebSocket Throttling ($\le 10\text{ Hz}$)
   5. **[`AXIOM-05_LOOKAHEAD_SYNC.md`](./axioms/AXIOM-05_LOOKAHEAD_SYNC.md)** — 5.0s Lookahead Buffer & Speaker Cone Back-Projection ($< 50\text{ ms}$)
   6. **[`AXIOM-06_PERCEPTUAL_RHYTHM.md`](./axioms/AXIOM-06_PERCEPTUAL_RHYTHM.md)** — Perceptual Invariance, Graceful Confidence Decay & `is_real_beat` Strobe Gating
   7. **[`AXIOM-07_CODE_GOVERNANCE.md`](./axioms/AXIOM-07_CODE_GOVERNANCE.md)** — 500-Line Module Cap, Monotonic Ratchet & Automated Test Enforcement
-  8. **[`AXIOM-08_RESEARCH_REGRESSION.md`](./axioms/AXIOM-08_RESEARCH_REGRESSION.md)** — Clean-Room Evaluation & Zero-Regression Gate
+  8. **[`AXIOM-08_RESEARCH_REGRESSION.md`](./axioms/AXIOM-08_RESEARCH_REGRESSION.md)** — Research Integrity: truth, scoreboard, per-signal gate, the owner's decision
   9. **[`AXIOM-09_PLATFORM_AGNOSTIC_DSP.md`](./axioms/AXIOM-09_PLATFORM_AGNOSTIC_DSP.md)** — Scoped DSP Mathematical Invariance Across OS & Input Sources
 
 ---
@@ -67,7 +67,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 ### System Architecture (`docs/architecture/`)
 - **[`system_overview.md`](./architecture/system_overview.md)** — High-Level Dataflow, Dual-Loop Concurrency Model & Module Map
 - **[`core_orchestrator.md`](./architecture/core_orchestrator.md)** — `Mode_master`, `Segment` Dual-Buffer Lifecycle, `TransitionBridge`, `CommandRouter` & `AppConfigStore`
-- **[`audio_pipeline.md`](./architecture/audio_pipeline.md)** — Audio Ingestion, Dual-Resolution Mel Filterbanks (8 & 32 Bands), 12-Tone Chromagram & 5.0s Delay Queue
+- **[`audio_pipeline.md`](./architecture/audio_pipeline.md)** — Audio Ingestion, Dual-Resolution Mel Filterbanks (16 & 32 Bands), 12-Tone Chromagram & 5.0s Delay Queue
 - **[`rhythm_engine.md`](./architecture/rhythm_engine.md)** — Multi-Band Onset Engine, Dyadic Metrical Hierarchy, Anticipation Flywheel ("Oracle") & Structural Novelty
 - **[`structural_novelty.md`](./architecture/structural_novelty.md)** — Short-Term vs Long-Term Memory (STM/LTM) Novelty, Verse/Chorus Boundaries & Song-Cut Detection
 - **[`musical_context_engine.md`](./architecture/musical_context_engine.md)** — 3-Tier Visual Conductor (`MusicalContextEngine`): Continuous Kinetics, 4 Macro Scenes & Micro Badges
@@ -75,7 +75,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 - **[`api_and_wire_protocol.md`](./architecture/api_and_wire_protocol.md)** — HTTP REST Endpoints, Full-Duplex WebSocket Schema & Binary UDP Pixel Framing
 
 ### Reference Catalogs (`docs/reference/`)
-- **[`modes_catalog.md`](./reference/modes_catalog.md)** — Complete Visual & Behavioral Catalog of All 13 Active Mounted Modes & Settings Schemas
+- **[`modes_catalog.md`](./reference/modes_catalog.md)** — Complete Visual & Behavioral Catalog of All 13 Active Mounted Modes & Settings Schemas, and the List of the 16 Global Modes
 - **[`configuration_schemas.md`](./reference/configuration_schemas.md)** — Master Reference for `app_config.json`, `modes.json`, `segments_*.json` & Audio Presets
 - **[`coordinates_matrix.md`](./reference/coordinates_matrix.md)** — Exact 2D Spatial Coordinate Grid & Segment Wiring Lookup Tables
 
@@ -86,7 +86,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 
 - **[`mode_authoring_guide.md`](./manuals/mode_authoring_guide.md)** — How to Write, Vectorize, Configure & Register a New Visual Mode
 - **[`raspberry_pi_deployment.md`](./manuals/raspberry_pi_deployment.md)** — Raspberry Pi Provisioning, ALSA Loopback, GPIO DMA & ESP32 Firmware Flashing
-- **[`developer_tools.md`](./manuals/developer_tools.md)** — Using `Fake_leds.py`, `tools/mode_studio.py`, `tools/music_studio.py` & `run_benchmark.py`
+- **[`developer_tools.md`](./manuals/developer_tools.md)** — Using `Fake_leds.py`, `tools/mode_studio.py`, `tools/music_studio.py`, `run_benchmark.py` & Where the Research Lab Tools Are
 - **[`web_interface_manual.md`](./manuals/web_interface_manual.md)** — Operating & Connecting to the React `wabb-interface` (Live Deck, Topology, Mode Settings, System)
 - **[`web_ui_design_system.md`](./manuals/web_ui_design_system.md)** — Tactile Lego Design System, `LEGO_MATH` 30px Stud Grid, `<FitBoard>` & Component Architecture
 
@@ -97,7 +97,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 
 - **[`.agents/AGENT.md`](../.agents/AGENT.md)** — Master Agent Entry Point & Verification Checklist
 - **[`.agents/CONSTITUTION.md`](../.agents/CONSTITUTION.md)** — Agent Constitutional Summary (Mirroring Tier 0 Axioms)
-- **[`.agents/skills/`](../.agents/skills/)** — Domain-Specific Skills (`vialactee-project`, `vialactee-dsp-engine`, `vialactee-mode-creator`, `vialactee-researcher`, `vialactee-research-manager`)
+- **[`.agents/skills/`](../.agents/skills/)** — The Six Domain-Specific Skills (`vialactee-project`, `vialactee-dsp-engine`, `vialactee-mode-creator`, `vialactee-researcher`, `vialactee-choreographer`, `vialactee-research-manager`)
 - **[`work_history/README.md`](../work_history/README.md)** — Chronological Engineering Session Ledger
 
 ---

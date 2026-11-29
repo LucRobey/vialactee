@@ -42,7 +42,7 @@ One file, `research/choreography/candidates/<Mode_name>.py`, file name = class n
 Rules:
 
 - **Say the idea in one sentence** at the top of the file. If you cannot, the mode is not ready.
-- **Read signals from `listener.signals`** (the list is `config/music_signals.json`), and give **a fallback for every one**: a slot can be `None` on the installation. A mode that only works on perfect signals is worth nothing.
+- **Read signals from `listener.signals`** (the list is `config/music_signals.json`), and give **a fallback for every one**: a slot can be `None` on the installation. A mode that only works on perfect signals is worth nothing. None of these signals is rated by the owner yet: the file header must list the slots you read and say so ("None of these signals is rated by the owner yet"); a test checks it.
 - **Fast.** The installation draws 30 frames a second on a Raspberry Pi. Create arrays in the constructor; no new array in `run()`; NumPy on whole segments, no loop over LEDs. Only the speed rules of [`vialactee-mode-creator`](../vialactee-mode-creator/SKILL.md) apply to a lab mode: no registration, no settings schema, no catalog entry.
 - **Safe by construction.** Never more than three flashes in any one second. The gate only tries three passages, none faster than about 128 beats a minute, so passing it does not prove safety: build the limit into the mode (a minimum time between two full flashes), and try it on made-up fast hits. A punch can also be a quick rise in brightness without going through dark.
 - **Brightness is what the eye sees.** A tenth of the value already looks a third as bright. A "small" resting light eats the punch.

@@ -9,7 +9,7 @@ Sibling of [`mood_contract.md`](mood_contract.md) and [`transition_contract.md`]
 **Wall rules** (enforced by [`tests/governance/test_music_isolation.py`](../../tests/governance/test_music_isolation.py) and [`tests/governance/test_docs_parity.py`](../../tests/governance/test_docs_parity.py))
 1. Nothing in `music/` imports project code outside `music/` (`core/`, `modes/`, `connectors/`, `hardware/`, `transitions/`, `mood/`, ...). Only the Python standard library, `numpy`, and `music/` itself.
 2. Production code outside `music/` imports **only** `music.api`. (Tests, `research/`, and developer studios in `tools/` / `scripts/` may import internal modules directly for benchmarking and diagnostics.)
-3. None of the 10 music modules (`AudioIngestion.py`, `BaseAudioAnalyzer.py`, `AudioAnalyzer.py`, `MultiBandOnsetAudioAnalyzer.py`, `DyadicMetricalAudioAnalyzer.py`, `comb_kernels.py`, `StructuralNoveltyDetector.py`, `RhythmConfig.py`, `MusicalContextEngine.py`, `Listener.py`) may exist as shims in `core/`.
+3. None of the 10 music modules that were moved out of `core/` (`AudioIngestion.py`, `BaseAudioAnalyzer.py`, `AudioAnalyzer.py`, `MultiBandOnsetAudioAnalyzer.py`, `DyadicMetricalAudioAnalyzer.py`, `comb_kernels.py`, `StructuralNoveltyDetector.py`, `RhythmConfig.py`, `MusicalContextEngine.py`, `Listener.py`) may exist as shims in `core/`. `music/` now holds 12 modules besides `api.py`: the two newer ones, `MusicSignals.py` and `BandKickSignals.py`, were written there and are not in the list this test checks.
 4. Every public attribute on `Listener` and `listener.context` (`MusicalContextEngine`) is documented in §2 and §3 below (`TestDocsParity.test_music_contract_parity`). **This file is the only place that states our trust (🟢 HIGH / 🟡 MEDIUM / 🟠 LOW) in each of these signals.** Trust is engineering guidance for people and agents writing or reviewing consumers; it is not encoded in Python and not enforced by a test. To change a signal's trust, edit its table row here and nowhere else.
 5. The truth-mirrored signal record `listener.signals` (§6) has exactly the slots listed in [`config/music_signals.json`](../../config/music_signals.json), each documented in §6 and each tied to a value of the source of truth in `research/truth/` (`tests/governance/test_music_signals_contract.py`, `research/tests/test_truth_contract_parity.py`).
 
@@ -23,7 +23,7 @@ Sibling of [`mood_contract.md`](mood_contract.md) and [`transition_contract.md`]
 | 4 | Runtime Gain & Latency | in/out | ⚙️ CONFIG / 🟢 HIGH | `listener.luminosite`, `listener.sensi`, `listener.dynamic_audio_latency` | Live UI brightness/sensitivity sliders and PortAudio latency calibration setter. |
 | 5 | `Listener` Signals | out | 🟢 / 🟡 / 🟠 / ⚙️ | `ListenerProtocol` (42 `@property` attributes) | Speaker-aligned ($T_{\text{speaker}}$) and lookahead ($T_{\text{lookahead}}$) signals (§2). |
 | 6 | `MusicalContextEngine` | out | 🟢 / 🟡 / 🟠 | `listener.context` (`MusicalContextProtocol`, 31 `@property` attributes) | Unified 3-tier kinetics, macro scenes, and micro badges (§3). |
-| 7 | Truth-Mirrored Signal Record | out | ⚪ unrated | `listener.signals` (`MusicSignals`, 36 slots) | One slot per value of the source of truth, at $T_{\text{speaker}}$; empty slots are `None` (§6). Not part of `ListenerProtocol`: modes do not read it yet. |
+| 7 | Truth-Mirrored Signal Record | out | ⚪ unrated | `listener.signals` (`MusicSignals`, 36 slots) | One slot per value of the source of truth, at $T_{\text{speaker}}$; empty slots are `None` (§6). Not part of `ListenerProtocol`. A mode may read it knowingly (§6.1 rule 6). |
 
 ### Exported Symbols in `music/api.py`
 
@@ -74,7 +74,7 @@ Enforced by `tests/test_listener_display_hold.py`.
 
 ---
 
-## 2. `Listener` Public Contract (42 Properties + 6 Internal Attributes)
+## 2. `Listener` Public Contract (42 Properties + 8 Internal Attributes)
 
 ### 2.1 🟢 HIGH Trust (10 Physical / Spectral Signals)
 
@@ -99,7 +99,7 @@ Probabilistic estimates from the Anticipation Flywheel. **Guidance:** Consumers 
 
 | Signal | Type | Range / Values | Time Horizon | Description |
 | :--- | :--- | :--- | :-: | :--- |
-| `bpm` | `float` | $[60.0, \sim 260.0]$ | $T_{\text{speaker}}$ | Effective metrical tempo in BPM (`effective_bpm` when sub-pulses are active, else nominal tactus). |
+| `bpm` | `float` | $[60.0, \sim 260.0]$ | $T_{\text{speaker}}$ | Effective metrical tempo in BPM (`effective_bpm` when sub-pulses are active, else nominal tactus). Only `DyadicMetricalAudioAnalyzer` has sub-pulses; the main analyzer (`MultiBandOnsetAudioAnalyzer`) reports the tactus, 60 to 200. |
 | `beat_phase` | `float` | $[0.0, 1.0)$ | $T_{\text{speaker}}$ | Continuous sawtooth metrical beat phase ($0.0$ = beat strike). |
 | `beat_count` | `int` | $\ge 0$ | $T_{\text{speaker}}$ | Cumulative metrical beat counter since startup/reset. |
 | `is_beat` | `bool` | `True` / `False` | $T_{\text{speaker}}$ | 1-frame impulse true on the frame `beat_phase` wraps across `0.0`. |
@@ -155,9 +155,9 @@ Orchestrator lifecycle methods and internal component references (not visual sig
 | `analyzer` | `BaseAudioAnalyzer` | Active rhythm analyzer instance (used by simulator HUD and tests). |
 | `context` | `MusicalContextEngine` | Unified 3-tier musical context engine (§3). |
 | `ingestion` | `AudioIngestion` | Vectorized DSP front-end instance. |
-| `signals` | `MusicSignals` | Truth-mirrored signal record (§6); the same object as `analyzer.signals`. |
+| `signals` | `MusicSignals` | Truth-mirrored signal record (§6): the same object as `analyzer.signals` until the display loop has called `begin_display_frame()` once, then the copy held for the display frame (§1.1). |
 | `reset` | Method (`reset()`) | Resets ingestion, analyzer, ring buffers, and `context` on track change. |
-| `update` | Method (`update()`) | Advances one 1/60 s tick of ingestion, analyzer, ring buffer, and `context`. Called by the audio connector (or by the display loop when no audio device clocks the listener). |
+| `update` | Method (`update()`) | Advances one 1/60 s tick of ingestion, analyzer, ring buffer, and `context`. Called by the audio connector, for an audio file and for live sound alike; the connector then sets `listener.is_externally_clocked = True` (an attribute the connector puts on the listener, not one `Listener` defines) so that the display loop does not call it too. The display loop calls it only when no audio connector clocks the listener. |
 | `begin_display_frame` | Method (`begin_display_frame()`) | Called by the display loop once per frame: shows the one-frame signals that fired since the previous frame (§1.1). |
 | `process_raw_audio` | Method (`process_raw_audio(audio_data)`) | Feeds a raw PCM audio chunk into `AudioIngestion`. |
 
@@ -270,9 +270,9 @@ The source of truth (`research/truth/`, one file per track, built offline) says 
 1. **Speaker time.** Every slot describes what is being heard right now ($T_{\text{speaker}}$). The analyzer hears the music `lookahead_seconds` earlier and may use that future to decide.
 2. **Empty is `None`.** A slot that nothing produces holds `None`, which is falsy: a reader sees "no hit", "not present", "nothing". `None` never means "false"; it means "the analyzer does not know".
 3. **Three kinds.** An *event* is true (or a strength above 0) on the single frame where the thing happens. A *state* holds for as long as the thing lasts. A *value* changes continuously.
-4. **Who fills a slot.** `Listener` fills the 8 🔗 BRIDGED slots from signals the sector already produces (`MusicSignals.BRIDGED`). The main analyzer (`MultiBandOnsetAudioAnalyzer`, and `DyadicMetricalAudioAnalyzer` which is built on it) writes the 6 🟢 PRODUCED slots itself, through [`music/BandKickSignals.py`](../../music/BandKickSignals.py) (`MusicSignals.PRODUCED`: `no_beat`, `kick`, `kick_present`, `band_bass`, `band_mid`, `band_high`; promoted from the music lab on 2026-11-27 with the owner's approval). They stay `None` until the first audio has reached the speakers (`lookahead_seconds` after the start or a reset), and the legacy `AudioAnalyzer` leaves them empty. Any other slot is filled by a rhythm analyzer writing `self.signals.<name>` once per tick, with the value at speaker time. `BaseAudioAnalyzer` creates the record, so a model only writes the slots it works on, and `Listener` shares the same object. A research model that wants to replace a 🔗 BRIDGED slot names it in its class attribute `claimed_slots`; `Listener` then leaves that slot to the model. No production model claims a slot.
+4. **Who fills a slot.** `Listener` fills the 8 🔗 BRIDGED slots from signals the sector already produces (`MusicSignals.BRIDGED`). The main analyzer (`MultiBandOnsetAudioAnalyzer`, and `DyadicMetricalAudioAnalyzer` which is built on it) writes the 6 🟢 PRODUCED slots itself, through [`music/BandKickSignals.py`](../../music/BandKickSignals.py) (`MusicSignals.PRODUCED`: `no_beat`, `kick`, `kick_present`, `band_bass`, `band_mid`, `band_high`; promoted from the music lab on 2026-11-27 with the owner's approval). They stay `None` until the first audio has reached the speakers (`lookahead_seconds` after the start or a reset), and the legacy `AudioAnalyzer` leaves them empty. Any other slot is filled by a rhythm analyzer writing `self.signals.<name>` once per tick, with the value at speaker time. `BaseAudioAnalyzer` creates the record, so a model only writes the slots it works on, and `Listener` shares the same object (once the display loop runs, `listener.signals` returns the copy held for the display frame, §1.1). A research model that wants to replace a 🔗 BRIDGED slot names it in its class attribute `claimed_slots`; `Listener` then leaves that slot to the model. No production model claims a slot.
 5. **No allocation.** Writing a slot stores a reference (AXIOM-02). `as_dict()` allocates and is for studios, telemetry and the benchmark only.
-6. **Not rated, not for modes yet.** No slot has a trust level. A 🔗 BRIDGED slot is only as good as the signal it copies (see its row in §2 or §3), and that quality has not been measured against the truth. `listener.signals` is not part of `ListenerProtocol`; a mode reads a slot only after the owner has rated it in this section.
+6. **Not rated: a mode may read a slot, knowingly.** No slot has a trust level yet. A 🔗 BRIDGED slot is only as good as the signal it copies (see its row in §2 or §3); every filled slot is graded against the truth in `research/scoreboard/SCOREBOARD.md`, but a score is not a rating. By the owner's decision of 2026-11-28 a mode may read a slot the owner has not rated, on three conditions: (a) it gives a fallback for every slot it reads, because a slot can be `None`; (b) its file header names the slots it reads and says they are not rated by the owner (enforced by `tests/governance/test_music_signals_contract.py` for `modes/` and `research/choreography/candidates/`); (c) nothing is claimed about how the mode looks because of a score. `listener.signals` stays outside `ListenerProtocol`. When the owner rates a slot, the rating is written in this section and the header line may drop that slot.
 7. **One list, four places.** The slots of `MusicSignals`, the entries of `config/music_signals.json`, the rows below, and the values of the truth files are kept identical by `tests/governance/test_music_signals_contract.py` and `research/tests/test_truth_contract_parity.py`. To add a signal, add it to the truth first.
 
 ### 6.2 Pulse

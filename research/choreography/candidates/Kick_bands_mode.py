@@ -15,6 +15,7 @@ One idea: the installation is a picture of the sound, sorted by height, and the 
 - A drop lights everything once.
 
 Signals read from listener.signals (the truth-mirrored record), each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
 
     kick, snare            fallback: a beat whose dominant drum is tagged kick / snare by the production analyzer
     band_bass / mid / high fallback: the 16-band spectrum, grouped in three
