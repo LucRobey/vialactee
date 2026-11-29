@@ -5,7 +5,7 @@
 > **Agent / Model:** Claude Sonnet 5.5  
 > **Primary Goal:** Promote the proposal of run `2026-11-29_brightness_bands` (work list M02) after the owner's approval.  
 > **Status:** COMPLETED  
-> **Commits:** none (not asked yet)  
+> **Commits:** `92a5715` (pushed: yes), at the owner's request  
 > **Skills Used:** `vialactee-research-manager` (section 5, read and followed)  
 > **Skill Friction:** `vialactee-research-manager`: section 5 names four places for the list; five other documents and two skills also state how many slots are copied or produced, and had to be edited too.
 
@@ -68,7 +68,6 @@
 
 ## 6. Open Items & Next Steps
 
-* [ ] Commit, when the owner asks.
 * [ ] Cost on the Raspberry Pi: not measured.
 * [ ] Not seen driving a light. It moves with every drum hit, so a mode that wants a slow colour must smooth it.
 * [ ] Owner's question on the 17 ms the scoreboard reads fast curves late ([`OWNER_QUESTIONS.md`](../research/OWNER_QUESTIONS.md)).
