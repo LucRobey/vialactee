@@ -1,0 +1,40 @@
+{
+ "run": "2026-11-29_brightness_bands",
+ "started": "2026-11-29",
+ "signals": [
+  "brightness"
+ ],
+ "idea": "M02",
+ "candidate": "BandBrightnessAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "proposed",
+ "grades": [
+  {
+   "date": "2026-11-29",
+   "candidate": "BandBrightnessAudioAnalyzer",
+   "open": {
+    "brightness": 0.9061999999999999
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-11-29",
+  "candidate": "BandBrightnessAudioAnalyzer",
+  "signals": {
+   "brightness": {
+    "production": 0.17326000000000003,
+    "candidate": 0.9122600000000001,
+    "open": 0.9061999999999999
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-11-29",
+  "verdict": "propose",
+  "summary": "Brightness measured from the 32 sound bands instead of the old copied value: follows the truth far better (91 against 17 on tracks nobody tuned on), nothing else changes."
+ },
+ "decision": null
+}
