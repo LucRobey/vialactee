@@ -4,11 +4,17 @@ Classic audio VU peak meter designed for vertical or linear segments.
 Scales peak gravity with fps_ratio and mood_pace. Drives height continuously with
 ctx.energy and self.beat_pulse(), tinting the gradient with ctx.spectral_tilt and mood_accent.
 Zero runtime heap allocations.
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. The beat part of the height is the punch of the heard kick, softer while the kick
+is away, gone without a beat.
+While `kick` is empty the mode behaves as it did without them.
 """
 from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
+from utils.heard import Heard
 
 
 class Power_bar_mode(Mode.Mode):
@@ -21,6 +27,7 @@ class Power_bar_mode(Mode.Mode):
 
     def __init__(self, name: str, segment_name: str, listener: Any, leds: Any, indexes: List[int], rgb_list: np.ndarray, infos: Dict[str, Any]):
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
+        self.heard = Heard(self)
 
         self.power_height: float = 0.0
         self.white_dot_height: float = 0.0
@@ -36,6 +43,7 @@ class Power_bar_mode(Mode.Mode):
     def run(self) -> None:
         if self.nb_of_leds <= 0:
             return
+        self.heard.update()
 
         ctx = getattr(self.listener, "context", None)
         fps_ratio = self.fps_ratio
@@ -50,7 +58,7 @@ class Power_bar_mode(Mode.Mode):
             drive = 0.0
         else:
             flutter = (1.0 - self.rhythm_lock) * 0.08 * math.sin(self.flutter_phase)
-            drive = float(np.clip((0.60 * energy + 0.40 * self.beat_pulse() + 0.20 * self.drop_decay + flutter) * self.mood_pace, 0.0, 1.0))
+            drive = float(np.clip((0.60 * energy + 0.40 * self.heard.pulse(self.beat_pulse()) + 0.20 * self.drop_decay + flutter) * self.mood_pace, 0.0, 1.0))
         target_height = drive * float(self.nb_of_leds - 1) * self.transition_scale
         self.power_height = 0.5 * (self.power_height + target_height)
         self.power_height = float(np.clip(self.power_height, 0.0, self.nb_of_leds - 1))

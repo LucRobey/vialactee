@@ -3,6 +3,10 @@ modes/Negative_space_mode.py
 Cast global mode: the whole chandelier is lit solid and the hits cut structural groups to black.
 Lead: transient
 Secondary: level
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. Read by Cast_mode_base only, for its shared clock; this mode takes no steps from that
+clock, so they do not change its picture.
 """
 
 from typing import Any, Dict, List

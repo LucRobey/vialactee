@@ -27,6 +27,26 @@ This catalog provides the canonical visual description, orientation support, lea
 | 12 | **Power Bar** | [`Power_bar_mode`](../../modes/Power_bar_mode.py) | Vertical | `level` | `beat` | Classic audio VU peak meter. Solid colored column rises vertically with instantaneous power. Persistent peak-hold white dot floats at maximum crest and descends under gravity. |
 | 13 | **Extending Waves** | [`Extending_waves_mode`](../../modes/Extending_waves_mode.py) | Horizontal | `spectrum` | `transient` | Continuous center-outward scrolling wavelength wave stream: colors match the dominant playing frequency band (`0.00` Red for bass/drums -> `0.82` Violet for treble) balanced by rolling-mean deviation, onset flux boosting, and anti-stagnation fatigue so drum hits regularly inject vivid Red peaks that extend outward at a steady pace. |
 
+
+### 1.1 The heard kick (added 2026-11-29)
+
+The table above, and section 5, say what a mode does while `listener.signals.kick` is empty. The modes below also read `kick`, `kick_present` and `no_beat` through [`utils/heard.py`](../../utils/heard.py), and do the following while the analyzer fills them. The owner has not rated these three slots and has not yet watched these changes.
+
+| Mode | While the analyzer fills the three slots |
+|:---|:---|
+| **Middle Bar** | The bar is pumped by the heard kick (nothing between two kicks), softly while the kick is away, and holds a steady share of the loudness without a beat. |
+| **Power Bar** | The beat part of the column height follows the same pump as Middle Bar. |
+| **Hyper Strobe** | Strobes on the heard kick or a drop, no longer on predicted beats; half-strength flashes on sound onsets while the kick is away; flashes at least 0.34 s apart. |
+| **Chromatic Chaser** | Runners still ride `beat_phase`; their brightness and the centre burst follow the heard kick; no burst on a predicted beat without a beat. |
+| **Metronome** | Ticks are softer while the kick is away; without a beat it breathes with the loudness. |
+| **Impact Shockwave** | One ring per heard kick or drop; only soft ghost rings (setting Ghost Ripples) while the kick is away. |
+| **Extending Waves** | The red drum crest starts on the heard kick instead of a guess from the bass. |
+| **Horizon Scanning Blade** | The tip flare and the pump follow the heard kick; without a beat the sweep follows the loudness. |
+| **Tableaux, Bar Clock, Construction, Flip-Flop, Mosaic** | Through `Cast_mode_base`: while there is no beat to follow, the clock leaves the beat tracker for a slow timer. Negative Space reads the same base class but takes no steps from the clock, so it looks as before. |
+
+* **Hyper Strobe settings:** while `kick` is filled, Trigger Threshold and Trigger Band only act on the flashes made while the kick is away.
+* **Mutes:** the kick punch is muted with the `transient` driver ([`utils/driver_mute.py`](../../utils/driver_mute.py)), also in a mode whose declared lead is `beat` or `level`. The declared lead and secondary describe the mode while `kick` is empty. `kick_present` and `no_beat` are states and are never muted.
+
 ---
 
 ## 2. Live Web UI Configurable Settings (`get_settings_schema()`)

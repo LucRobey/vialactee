@@ -5,11 +5,17 @@ Bar length follows self.beat_pulse() alone (which already blends the rhythm-lock
 energy when beat_trust is low, so the mode stays alive without the flywheel). The outer caps are lit
 by bass energy (spectrum), while color, trail and tension modulate as macro. No ctx.scene branching.
 Zero runtime heap allocations.
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. The bar is pumped by the heard kick, softly while the kick is away, not at all
+without a beat.
+While `kick` is empty the mode behaves as it did without them.
 """
 from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
+from utils.heard import Heard
 
 
 class Middle_bar_mode(Mode.Mode):
@@ -22,6 +28,7 @@ class Middle_bar_mode(Mode.Mode):
 
     def __init__(self, name: str, segment_name: str, listener: Any, leds: Any, indexes: List[int], rgb_list: np.ndarray, infos: Dict[str, Any]):
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
+        self.heard = Heard(self)
 
         mid = self.nb_of_leds // 2
         if self.nb_of_leds % 2 == 0:
@@ -40,6 +47,7 @@ class Middle_bar_mode(Mode.Mode):
     def run(self) -> None:
         if self.nb_of_leds <= 0:
             return
+        self.heard.update()
 
         ctx = getattr(self.listener, "context", None)
         tension = float(ctx.tension if ctx is not None else 0.0)
@@ -52,7 +60,7 @@ class Middle_bar_mode(Mode.Mode):
         if is_silent:
             drive = 0.0
         else:
-            pulse = self.beat_pulse()
+            pulse = self.heard.pulse(self.beat_pulse())
             breath_nudge = (1.0 - self.rhythm_lock) * 0.12 * (0.5 + 0.5 * math.sin(self.breath_phase))
             drive = (0.20 + 0.80 * pulse * (1.0 + 0.25 * tension) + breath_nudge) * self.mood_pace
 

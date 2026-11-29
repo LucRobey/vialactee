@@ -138,7 +138,7 @@ Signal trust ratings are defined in [`docs/contracts/music_analyzer_contract.md`
 - 🟡 **MEDIUM Trust:** Gate or blend smoothly with `self.rhythm_lock` or `self.beat_pulse()`. Never branch conditionally on `beat_trust == 0.0` or allow an unverified phase wrap to trigger full-strip flashes.
 - 🟠 **LOW Trust:** Never branch directly on raw scene flags (`ctx.scene == "DROP_IMPACT"`). Use continuous modifiers (`self.mood_*`) and sanctioned helpers (`self.drop_hit`, `self.drop_decay`).
 
-A Global Mode may also read `self.listener.signals`, the truth-mirrored record, whose slots the owner has not rated: with a fallback for every slot, and a file header that names the slots and says they are not rated (owner's decision of 2026-11-28; [`docs/contracts/music_analyzer_contract.md`](./music_analyzer_contract.md) §6.1 rule 6). `Beat_blast_kick_mode`, `Ripple_kick_mode`, `Band_vu_mode` and `Avalanche_bands_mode` do.
+A Global Mode may also read `self.listener.signals`, the truth-mirrored record, whose slots the owner has not rated: with a fallback for every slot, and a file header that names the slots and says they are not rated (owner's decision of 2026-11-28; [`docs/contracts/music_analyzer_contract.md`](./music_analyzer_contract.md) §6.1 rule 6). `Beat_blast_kick_mode`, `Ripple_kick_mode`, `Band_vu_mode` and `Avalanche_bands_mode` do, and so do `Horizon_scanning_blade_mode` and the cast modes (through `Cast_mode_base`), by way of [`utils/heard.py`](../../utils/heard.py).
 
 ---
 
@@ -254,7 +254,7 @@ From `config/segments_full.json`:
 | `h20` | `crown` | 2 | — | 10 |
 
 - **Fixtures (`build_fixtures`):** a canonical segment renders 1 fixture (itself). A small-profile strip (`s1` canopy, `s2` pillars, `s3` rungs) or tag-only strip renders its group, split into one sub-fixture per member. A composite studio/test strip renders a miniature 11-fixture chandelier (pillars bottom third, rungs middle, canopy top).
-- **`CastClock`:** counts `step`, `bar = step // 4`, `phrase = step // 16`. Locked (`rhythm_lock` $\ge 0.45$, exit $< 0.30$): one step per `beat_count` increment. Unlocked: one step per bass `band_flux` onset (0.25 s refractory) or, failing that, an energy-scaled timer (1.25 s → 0.55 s). `music/` exposes no downbeat, so bar alignment is arbitrary; spectators perceive the 4-cycle.
+- **`CastClock`:** counts `step`, `bar = step // 4`, `phrase = step // 16`. Locked (`rhythm_lock` $\ge 0.45$, exit $< 0.30$): one step per `beat_count` increment. Unlocked: one step per bass `band_flux` onset (0.25 s refractory) or, failing that, an energy-scaled timer (1.25 s → 0.55 s). `music/` exposes no downbeat, so bar alignment is arbitrary; spectators perceive the 4-cycle. While `listener.signals.no_beat` is true (and `kick` is filled), `Cast_mode_base` gives the clock neither lock nor onsets: it steps on that timer alone, at 0.6 of the mood's pace.
 - **Fixture looks (`render_fixture`, the `look` list setting):** `snap` (white strike frame, then solid), `neon` (deterministic strike flicker seeded by `Mode.segment_phase_offset`, release flutter), `rise` (pillars fill from the floor, other fixtures from the centre, over ≈ ¼ beat), `flash` (white strike then exponential decay scaled by `mood_trail`), `steady` (plain on/off colour, no strike crest).
 
 ---
@@ -814,7 +814,7 @@ class Compliant_global_template_mode(Mode):
 
 ## Cast Family Template
 
-A cast mode implements only its rule; [`modes/Cast_mode_base.py`](../../modes/Cast_mode_base.py) owns the clock, fixtures, looks, silence protocol and the `look` setting. Hooks: `on_step(clock)` (once per musical step and on the first frame), `on_frame(ctx)` (optional per-frame events), `segment_slot(seg_id)` (colour slot or `OFF`), `on_reset()`, `cast_settings()`, and `request_restrike()` (re-strike every lit fixture, e.g. on `drop_hit`). Reference: [`modes/Construction_mode.py`](../../modes/Construction_mode.py).
+A cast mode implements only its rule; [`modes/Cast_mode_base.py`](../../modes/Cast_mode_base.py) owns the clock, fixtures, looks, silence protocol, the heard no-beat state ([`utils/heard.py`](../../utils/heard.py)) and the `look` setting. Hooks: `on_step(clock)` (once per musical step and on the first frame), `on_frame(ctx)` (optional per-frame events), `segment_slot(seg_id)` (colour slot or `OFF`), `on_reset()`, `cast_settings()`, and `request_restrike()` (re-strike every lit fixture, e.g. on `drop_hit`). Reference: [`modes/Construction_mode.py`](../../modes/Construction_mode.py).
 
 ```python
 """

@@ -5,10 +5,16 @@ Beat phase (0 -> 1) drives runner position from the outer edges to the center co
 modulates runner/collision brightness (LEAD="beat"), while ctx.energy scales the leading spark halo and
 center collision burst size (SECONDARY=("level",)). Stays alive when unlocked via continuous phase fallback.
 Zero runtime heap allocations.
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. The runners still ride the beat phase; their brightness and the burst at the
+centre are punched by the heard kick, and without a beat there is no burst on the predicted one.
+While `kick` is empty the mode behaves as it did without them.
 """
 from typing import List, Dict, Any
 import numpy as np
 import modes.Mode as Mode
+from utils.heard import Heard
 
 
 class Chromatic_chaser_mode(Mode.Mode):
@@ -55,6 +61,7 @@ class Chromatic_chaser_mode(Mode.Mode):
 
     def __init__(self, name: str, segment_name: str, listener: Any, leds: Any, indexes: List[int], rgb_list: np.ndarray, infos: Dict[str, Any]):
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
+        self.heard = Heard(self)
         self.speed: float = float(infos.get("chaser_speed", 2.0))
         self.fade_ratio: float = float(infos.get("chaser_fade_ratio", 0.05))
         self.bounce_enabled: bool = bool(infos.get("chaser_bounce_enabled", True))
@@ -78,6 +85,7 @@ class Chromatic_chaser_mode(Mode.Mode):
         n = self.nb_of_leds
         if n <= 0:
             return
+        self.heard.update()
 
         ctx = getattr(self.listener, "context", None)
         effective_fade = float(np.clip((self.fade_ratio * 2.2) / max(0.5, self.mood_trail), 0.02, 0.65))
@@ -89,7 +97,7 @@ class Chromatic_chaser_mode(Mode.Mode):
         tension = float(ctx.tension if ctx is not None else 0.0)
         v_center = float(ctx.vertical_center if ctx is not None else 0.5)
         energy = float(ctx.energy if ctx is not None else getattr(self.listener, "asserved_total_power", 0.0))
-        pulse = self.beat_pulse()
+        pulse = self.heard.pulse(self.beat_pulse())
         lock = self.rhythm_lock
         mood = self.mood_colors
 
@@ -174,8 +182,9 @@ class Chromatic_chaser_mode(Mode.Mode):
                 self.smooth_segment_vectorized(0.75, idx_r, lead_r, self.spark_color)
 
             # Center collision spark burst when runners meet on the beat
-            if wrapped or travel >= 0.82:
-                burst = max(1, halo + 1)
+            on_beat = (wrapped or travel >= 0.82) and self.heard.beat > 0.5
+            if on_beat or self.heard.env > 0.5:
+                burst = max(1, halo + 1) + int(round(halo * self.heard.env))
                 c_start = max(0, self.mid_left - burst)
                 c_end = min(n - 1, self.mid_right + burst)
                 self.smooth_segment_vectorized(0.85, c_start, c_end, self.spark_color)

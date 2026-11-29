@@ -3,11 +3,19 @@ Metronome Mode
 Rhythm visualization lock-stepped to the Anticipation Flywheel beat tracker when confident,
 and smoothly crossfading into continuous acoustic breathing when beat tracking is lost.
 Never branches on ctx.scene. Fades to black in silence. Zero runtime heap allocations.
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. Without a beat the metronome stops ticking and breathes with the loudness; while the
+kick is away its ticks are softer.
+While `kick` is empty the mode behaves as it did without them.
 """
 from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
+from utils.heard import Heard
+
+BREAK_TICK: float = 0.45    # strength of a tick while the kick is away, against normal
 
 
 class Metronome_mode(Mode.Mode):
@@ -57,6 +65,7 @@ class Metronome_mode(Mode.Mode):
 
     def __init__(self, name: str, segment_name: str, listener: Any, leds: Any, indexes: List[int], rgb_list: np.ndarray, infos: Dict[str, Any]):
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
+        self.heard = Heard(self)
         self.brightness_multiplier = float(infos.get("metronome_brightness", 1.0))
         self.alternate_sub_beats = bool(infos.get("metronome_alternate_sub_beats", True))
         self.accent_color = str(infos.get("metronome_accent_color", "blue"))
@@ -75,6 +84,7 @@ class Metronome_mode(Mode.Mode):
     def run(self) -> None:
         if self.nb_of_leds <= 0:
             return
+        self.heard.update()
 
         ctx = getattr(self.listener, "context", None)
         phase = float(getattr(self.listener, "beat_phase", 0.0))
@@ -86,7 +96,7 @@ class Metronome_mode(Mode.Mode):
                 self.fade_to_black_segment_vectorized(0.20, 0, self.nb_of_leds - 1)
                 return
 
-            lock = self.rhythm_lock
+            lock = self.rhythm_lock * self.heard.beat
             energy = float(ctx.energy)
 
             # Continuous blend between punchy metronome envelope and smooth acoustic breathing
@@ -95,7 +105,8 @@ class Metronome_mode(Mode.Mode):
             flash_env = (max(0.0, 1.0 - (phase * 2.0))) ** sharpness
             sine_breath = 0.5 * (1.0 + math.sin(self.breath_phase))
             acoustic_env = energy * (0.45 + 0.55 * sine_breath)
-            effective_val = max(0.0, min(1.0, lock * flash_env + (1.0 - lock) * acoustic_env))
+            tick = flash_env * (BREAK_TICK + (1.0 - BREAK_TICK) * self.heard.here)
+            effective_val = max(0.0, min(1.0, lock * tick + (1.0 - lock) * acoustic_env))
 
             if count % 2 == 0 or not self.alternate_sub_beats:
                 self.base_color[:] = self.highlight_color

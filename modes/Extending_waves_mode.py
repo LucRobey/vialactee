@@ -5,11 +5,16 @@ Colors match the dominant playing wavelength (Band 0 bass/drums = Red -> Mids = 
 rebalanced via per-band rolling-mean deviation, onset flux boosting, and anti-stagnation fatigue so colors evolve
 constantly while drum hits regularly inject vivid Red peaks that extend outward at a steady, regular pace.
 Adheres strictly to docs/contracts/mode_contract.md with zero runtime heap allocations.
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. The red drum crest comes from the heard kick instead of a guess from the bass.
+While `kick` is empty the mode behaves as it did without them.
 """
 from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
+from utils.heard import Heard
 import utils.rgb_hsv as RGB_HSV
 import utils.colors as colors
 
@@ -25,6 +30,7 @@ class Extending_waves_mode(Mode.Mode):
 
     def __init__(self, name: str, segment_name: str, listener: Any, leds: Any, indexes: List[int], rgb_list: np.ndarray, infos: Dict[str, Any]):
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
+        self.heard = Heard(self)
 
         self.middle_idx: int = self.nb_of_leds // 2
         self.half_len: int = self.middle_idx + 1
@@ -139,6 +145,7 @@ class Extending_waves_mode(Mode.Mode):
         else:
             self._silent_frames = 0
 
+        self.heard.update()
         dt = self.dt
         fps_ratio = self.fps_ratio
         bpm = max(60.0, min(200.0, float(getattr(self.listener, "bpm", 120.0))))
@@ -251,7 +258,8 @@ class Extending_waves_mode(Mode.Mode):
             + (0.35 if (is_real or drop_hit) and self._spec_activity > 0.05 else 0.0)
         )
 
-        if self._drum_cooldown <= 0.0 and bass_attack > 0.30 and self._spec_activity > 0.05:
+        kicked = self.heard.hit if self.heard.knows else (bass_attack > 0.30 and self._spec_activity > 0.05)
+        if self._drum_cooldown <= 0.0 and kicked:
             self._drum_hold_frames = 4
             self._drum_cooldown = max(0.24, 0.42 * (60.0 / bpm))
             self._band_fatigue[0] *= 0.25

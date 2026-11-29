@@ -3,6 +3,10 @@ modes/Flip_flop_mode.py
 Cast global mode: every mirror pair shows one side; the sides flip on every beat (checkerboard).
 Lead: beat
 Secondary: transient
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. Through Cast_mode_base: a slow timer while there is no beat to follow.
+While `kick` is empty the mode behaves as it did without them.
 """
 
 from typing import Any, Dict, List

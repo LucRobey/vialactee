@@ -182,7 +182,7 @@ A mode's `LEAD` (and optional `SECONDARY`) is one of four audio drivers (`"beat"
 | `beat` | meso | Continuous rhythmic envelope: `beat_phase`, `beat_pulse()`, `beat_count` | `beat_trust` stays **high** (mode stays on its rhythmic branch); `beat_phase` and `beat_count` are frozen |
 | `level` | meso (slow) | `ctx.energy`, total power | Energy frozen at its running mean |
 | `spectrum` | micro | Band energies, proportions, tilt, centroid | Bands, proportions, tilt, centroid frozen at their running means |
-| `transient` | micro (event) | Discrete 1-frame events: `is_beat` / `is_real_beat`, `drop_hit`, `band_flux` onsets | No events: `is_beat` / `is_real_beat` false, flux zero, no `drop_hit` |
+| `transient` | micro (event) | Discrete 1-frame events: `is_beat` / `is_real_beat`, `drop_hit`, `band_flux` onsets | No events: `is_beat` / `is_real_beat` false, flux zero, no `drop_hit`, no hit in the event slots of `listener.signals` (`kick`, ...) |
 | *(mute channel)* `macro` | macro | Mood modifiers and palette | Modifiers frozen at neutral `(1, 1, 1, 0)` |
 
 #### One Visual Dimension, One Timescale

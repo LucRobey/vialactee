@@ -167,7 +167,8 @@ class TestMusicSignalsContract(unittest.TestCase):
         import ast
         import glob
 
-        reads = re.compile(r'listener\.signals|["\']signals["\']')
+        # directly, through utils/heard.py, or by building on the cast base, which reads it for its subclasses
+        reads = re.compile(r'listener\.signals|["\']signals["\']|utils\.heard|import Cast_mode_base')
         paths = glob.glob(os.path.join(REPO_ROOT, "modes", "*.py")) + \
             glob.glob(os.path.join(REPO_ROOT, "research", "choreography", "candidates", "*.py"))
         readers = []

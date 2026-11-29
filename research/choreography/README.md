@@ -97,8 +97,10 @@ limits are named constants at the top of `check_mode.py`.
   a show that travels in space at a constant total light is not called frozen.
 - Rule 4 answers "not applicable" (neither pass nor fail) when it has nothing to count: the mode does not
   flash, the passage has too few hits, or the mode draws exactly the same frames on the truth and on the
-  control (it does not read the hits the lab feeds: every registered mode of `modes/` is in this case, except
-  the four that came from this lab on 2026-11-27 and read `listener.signals`).
+  control (it does not read the hits the lab feeds: most registered modes of `modes/` are in this case. The
+  exceptions are the four that came from this lab on 2026-11-27 and those adapted on 2026-11-29 to punch on the
+  heard kick, section 1.1 of [`docs/reference/modes_catalog.md`](../../docs/reference/modes_catalog.md); of
+  these, `Extending_waves_mode` and the cast modes still give the rule nothing to count).
 - Rule 5 is only an indication. The installation draws 30 frames a second on a Raspberry Pi, which is several
   times slower than a PC. Above 5 ms the report asks for a timing on the Pi.
 - Everything else the profile measures is listed in `GATE.md` as "reported, not judged".

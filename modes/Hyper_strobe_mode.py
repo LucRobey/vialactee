@@ -4,11 +4,19 @@ Kinetic strobe and pulse effect gated on verified acoustic beats when rhythm-loc
 with smooth fallback to spectral flux peaks and continuous breathing glow when the beat tracker is lost.
 Never branches on ctx.scene (eliminating the 1.5s DROP_IMPACT whiteout and fake BUILDUP auto-strobe).
 Zero runtime heap allocations.
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. It strobes on the heard kick and no longer on predicted beats; while the kick is
+away, sound onsets give half-strength flashes over a breathing glow. Heard-kick flashes are at least 0.34 s apart.
+While `kick` is empty the mode behaves as it did without them.
 """
 from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
+from utils.heard import PUNCH_GAP_S, Heard
+
+BREAK_FLASH: float = 0.5    # strength of a flash on a sound onset while the kick is away
 
 
 class Hyper_strobe_mode(Mode.Mode):
@@ -62,6 +70,8 @@ class Hyper_strobe_mode(Mode.Mode):
 
     def __init__(self, name: str, segment_name: str, listener: Any, leds: Any, indexes: List[int], rgb_list: np.ndarray, infos: Dict[str, Any]):
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
+        self.heard = Heard(self)
+        self._since_flash: float = 10.0
 
         self.flux_threshold = float(infos.get("strobe_flux_threshold", 0.7))
         self.decay_ratio = float(infos.get("strobe_decay_ratio", 0.3))
@@ -75,6 +85,9 @@ class Hyper_strobe_mode(Mode.Mode):
     def run(self) -> None:
         if self.nb_of_leds <= 0:
             return
+        self.heard.update()
+        heard = self.heard
+        self._since_flash += self.dt
 
         ctx = getattr(self.listener, "context", None)
         mood = self.mood_colors
@@ -100,11 +113,18 @@ class Hyper_strobe_mode(Mode.Mode):
             beat_trigger = (is_real and (trust > 0.35 or lock > 0.35)) or self.drop_hit
             flux_trigger = flux_val > (self.flux_threshold * (0.45 + 0.55 * lock))
             trigger = beat_trigger or flux_trigger
+            gain = 1.0
+            if heard.knows:
+                kicked = heard.hit or self.drop_hit
+                onset = heard.drumless and flux_trigger
+                trigger = (kicked or onset) and self._since_flash >= PUNCH_GAP_S
+                gain = 1.0 if kicked else BREAK_FLASH
 
             if trigger:
+                self._since_flash = 0.0
                 accent_blend = float(np.clip(0.6 * tension + self.mood_accent, 0.0, 1.0))
                 hi = self.highlight_color
-                beat_tag = str(getattr(self.listener, "beat_tag", "Bass/Kick"))
+                beat_tag = "Bass/Kick" if heard.hit else str(getattr(self.listener, "beat_tag", "Bass/Kick"))
                 if beat_tag == "Snare/Mid":
                     tag_col = mood[1]
                     tag_w = max(0.45, accent_blend)
@@ -115,13 +135,13 @@ class Hyper_strobe_mode(Mode.Mode):
                     tag_col = mood[2]
                     tag_w = accent_blend
                 for c in range(3):
-                    self.strobe_color[c] = (1.0 - tag_w) * float(hi[c]) + tag_w * float(tag_col[c])
+                    self.strobe_color[c] = gain * ((1.0 - tag_w) * float(hi[c]) + tag_w * float(tag_col[c]))
                 self.smooth_segment_vectorized(1.0, 0, self.nb_of_leds - 1, self.strobe_color)
-            elif lock < 0.45 and energy > 0.05:
+            elif (lock < 0.45 or heard.drumless) and energy > 0.05:
                 # 2. When the flywheel is lost, breathe smoothly with acoustic energy so the mode never dies
                 self.pulse_phase = (self.pulse_phase + self.dt * 3.0 * self.mood_pace) % (2.0 * math.pi)
                 breath = 0.5 + 0.5 * math.sin(self.pulse_phase)
-                glow_level = (1.0 - lock) * energy * (0.12 + 0.25 * breath)
+                glow_level = (1.0 - lock * heard.here) * energy * (0.12 + 0.25 * breath)
                 m0 = mood[0]
                 for c in range(3):
                     self.glow_color[c] = float(m0[c]) * glow_level

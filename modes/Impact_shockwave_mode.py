@@ -4,10 +4,18 @@ Center-outward expanding ripple waves coupled to rhythmic beats when locked and 
 acoustic energy when the beat tracker is lost. Never branches on ctx.scene (eliminating the 1.5s
 per-frame wave flood on DROP_IMPACT).
 Adheres strictly to docs/contracts/mode_contract.md with zero runtime heap allocations.
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. One ring per heard kick instead of one per predicted beat; while the kick is
+away, only soft ghost rings from the sound itself (setting Ghost Ripples), and the drop.
+While `kick` is empty the mode behaves as it did without them.
 """
 from typing import List, Dict, Any
 import numpy as np
 import modes.Mode as Mode
+from utils.heard import PUNCH_GAP_S, Heard
+
+GHOST_GAIN: float = 0.55    # strength of a ring while the kick is away, against a heard kick
 
 
 class Impact_shockwave_mode(Mode.Mode):
@@ -90,6 +98,7 @@ class Impact_shockwave_mode(Mode.Mode):
 
     def __init__(self, name: str, segment_name: str, listener: Any, leds: Any, indexes: List[int], rgb_list: np.ndarray, infos: Dict[str, Any]):
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
+        self.heard = Heard(self)
 
         # Configurable parameters
         self.color_mode = str(infos.get("shockwave_color_mode", "vibrant_cycle"))
@@ -134,6 +143,8 @@ class Impact_shockwave_mode(Mode.Mode):
         dt = self.dt
         fps_ratio = self.fps_ratio
         self.time_since_last_wave += dt
+        self.heard.update()
+        heard = self.heard
 
         # 1. Read rhythmic and acoustic metrics without branching on ctx.scene
         ctx = getattr(self.listener, "context", None)
@@ -175,10 +186,16 @@ class Impact_shockwave_mode(Mode.Mode):
         acoustic_pulse = (
             self.enable_ghost_ripples
             and (not is_silent)
-            and (lock < 0.35)
-            and (bass_flux_peak or (energy > 0.25 and self.time_since_last_wave >= beat_period))
+            and (heard.drumless if heard.knows else lock < 0.35)
+            and (bass_flux_peak or (energy > 0.25 and self.time_since_last_wave
+                                    >= beat_period * (2.0 if heard.drumless else 1.0)))
         )
-        verified_tick = drop_hit or (phase_wrapped and (is_locked or self.enable_ghost_ripples))
+        if heard.knows:
+            verified_tick = drop_hit or heard.hit
+            # a heard kick is already spaced by PUNCH_GAP_S; a ghost ring never comes sooner than that
+            min_wave_interval = 0.0 if heard.hit else max(min_wave_interval, PUNCH_GAP_S)
+        else:
+            verified_tick = drop_hit or (phase_wrapped and (is_locked or self.enable_ghost_ripples))
         should_trigger = (
             (not is_silent)
             and (verified_tick or acoustic_pulse)
@@ -190,7 +207,14 @@ class Impact_shockwave_mode(Mode.Mode):
             slot = self.next_wave_slot
             self.next_wave_slot = (self.next_wave_slot + 1) % self.MAX_WAVES
 
-            if drop_hit or is_real or is_locked or lock > 0.6:
+            if heard.knows:
+                if drop_hit:
+                    intensity = 1.0
+                elif heard.hit:
+                    intensity = 0.70 + 0.30 * heard.strength
+                else:
+                    intensity = GHOST_GAIN * (0.5 + 0.5 * min(1.0, energy))
+            elif drop_hit or is_real or is_locked or lock > 0.6:
                 intensity = 1.0
             else:
                 intensity = float(np.clip(0.55 + 0.45 * energy, 0.55, 0.95))
@@ -235,7 +259,7 @@ class Impact_shockwave_mode(Mode.Mode):
         if is_silent:
             self.ambient_glow.fill(0.0)
         else:
-            glow_drive = ((1.0 - lock) * energy * 0.22) + (self.beat_pulse() * 0.18 * self.mood_accent)
+            glow_drive = ((1.0 - lock) * energy * 0.22) + (self.heard.pulse(self.beat_pulse()) * 0.18 * self.mood_accent)
             np.multiply(glow_drive, self.center_falloff, out=self.ambient_glow)
 
         np.maximum(self.half_intensity, self.ambient_glow, out=self.half_intensity)

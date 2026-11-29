@@ -3,6 +3,11 @@ modes/Horizon_scanning_blade_mode.py
 360-degree radar/lighthouse blade sweep around architectural centroid.
 Lead: beat
 Secondary: transient
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. The blade flares and pumps on the heard kick; without a beat the sweep follows
+the loudness instead of the tracker.
+While `kick` is empty the mode behaves as it did without them.
 """
 
 import math
@@ -10,6 +15,7 @@ from typing import Any, Dict, List, Optional, Sequence
 import numpy as np
 
 from modes.Mode import Mode
+from utils.heard import Heard
 from utils.global_mode import SegmentSpatialProfile
 
 
@@ -38,6 +44,7 @@ class Horizon_scanning_blade_mode(Mode):
         infos: Dict[str, Any],
     ) -> None:
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
+        self.heard = Heard(self)
 
         self.spatial = SegmentSpatialProfile(
             segment_name=segment_name,
@@ -135,7 +142,8 @@ class Horizon_scanning_blade_mode(Mode):
         self.prev_phase = phase
 
         eff_lock = max(self.rhythm_lock, float(getattr(self.listener, "beat_trust", 0.0)) * 0.65)
-        lock_gate = min(1.0, eff_lock / 0.45)
+        self.heard.update()
+        lock_gate = min(1.0, eff_lock / 0.45) * self.heard.beat
         step_rhythmic = d_phase * 2.0 * math.pi * self.mood_pace * self.sweep_speed
         step_acoustic = self.dt * 3.2 * self.mood_pace * self.sweep_speed * (0.45 + 0.55 * energy)
         step = lock_gate * step_rhythmic + (1.0 - lock_gate) * step_acoustic
@@ -148,7 +156,7 @@ class Horizon_scanning_blade_mode(Mode):
         )
         if self.drop_hit:
             self.tip_flare = 0.85
-        elif is_real_beat:
+        elif (self.heard.hit if self.heard.knows else is_real_beat):
             self.tip_flare = 0.55
         else:
             self.tip_flare *= math.exp(-self.dt * 12.0)
@@ -172,7 +180,7 @@ class Horizon_scanning_blade_mode(Mode):
         np.exp(ang_diff, out=intensity)
 
         # Modulate blade with confidence-blended beat pulse and maintain short phosphor wake
-        pulse = self.beat_pulse(sharpness=2.2)
+        pulse = self.heard.pulse(self.beat_pulse(sharpness=2.2))
         gain = min(1.0, (0.35 + 0.65 * pulse + 0.20 * self.drop_decay) * self.transition_scale)
         np.multiply(intensity, gain, out=intensity)
 

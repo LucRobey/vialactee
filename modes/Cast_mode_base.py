@@ -9,6 +9,10 @@ Concrete cast modes implement only the cast rule:
   * ``segment_slot(id)`` - colour slot (0 pillar, 1 rung, 2 canopy) for a segment, or ``OFF``.
 The base class owns the shared clock, fixture resolution, look rendering, and the silence protocol.
 Not registered in config/modes.json (ABSTRACT = True).
+
+Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no_beat; none of them is
+rated by the owner yet. No pulse: the clock leaves the beat tracker and the onsets for a slow timer.
+While `kick` is empty the mode behaves as it did without them.
 """
 
 from typing import Any, Dict, List, Optional, Sequence
@@ -18,11 +22,14 @@ import numpy as np
 from modes.Mode import Mode
 from utils.cast import OFF, CastClock, build_fixtures, look_setting, render_fixture, LOOKS
 from utils.global_mode import SegmentSpatialProfile
+from utils.heard import Heard
 
 # Silence shorter than this is a gap between hits: fixtures hold instead of fading.
 SILENCE_FADE_S: float = 0.6
 # Seconds of sustained silence before the cast state (clock + held fixtures) is drained.
 SILENCE_RESET_S: float = 3.0
+# Pace of the slow timer while there is no pulse to follow, against the pace of the mood.
+NO_BEAT_PACE: float = 0.6
 
 
 class Cast_mode_base(Mode):
@@ -57,6 +64,7 @@ class Cast_mode_base(Mode):
         )
         self.look: str = str(infos.get("look", self.DEFAULT_LOOK))
         self.clock = CastClock()
+        self.heard = Heard(self)
         self.energy: float = 0.5
         self._needs_step: bool = True
         self._restrike: bool = False
@@ -117,6 +125,7 @@ class Cast_mode_base(Mode):
     # Lifecycle ----------------------------------------------------------------------------
     def _reset_cast_state(self) -> None:
         self.clock.reset()
+        self.heard.reset()
         for fx in self.fixtures:
             fx.reset()
         self._needs_step = True
@@ -131,6 +140,7 @@ class Cast_mode_base(Mode):
         if self.nb_of_leds <= 0:
             return
         ctx = getattr(self.listener, "context", None)
+        self.heard.update()
 
         dt = self.dt
         # Law 1.5 Silence Protocol, debounced for held states: in sparse passages the silence
@@ -154,7 +164,10 @@ class Cast_mode_base(Mode):
         bass = float(flux[0] + flux[1]) if flux is not None and len(flux) >= 2 else 0.0
         beat_count = int(getattr(self.listener, "beat_count", 0))
         pace = self.mood_pace
-        self.clock.update(beat_count, self.rhythm_lock, bass, self.energy, dt, pace)
+        lock, clock_pace = self.rhythm_lock, pace
+        if self.heard.no_beat:   # nothing to follow: the slow timer, neither the tracker nor the onsets
+            lock, bass, clock_pace = 0.0, 0.0, pace * NO_BEAT_PACE
+        self.clock.update(beat_count, lock, bass, self.energy, dt, clock_pace)
         if self.clock.stepped or self._needs_step:
             self._needs_step = False
             self.on_step(self.clock)
