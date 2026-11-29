@@ -3,7 +3,7 @@
 Only a mode whose latest gate passed (check_mode.py) on its current code can be nominated. Nominating builds one
 clip per standard passage and appends one entry per clip to queue.json (committed, small, no audio):
 
-    without --against    the feeds of the mode side by side (truth, candidate analyzer, today's analyzer)
+    without --against    the feeds of the mode side by side (truth, today's analyzer)
     with --against B     the mode against mode B, both hearing the same feed (default: today's analyzer)
 
 An entry is "waiting" exactly when no line of verdicts.jsonl names its clip. Every nomination gets fresh clip ids
@@ -129,6 +129,9 @@ def main() -> int:
         entries = nominate(args.mode, args.against, args.feed, args.note)
     except Refused as why:
         print(f"Refused: {why}.")
+        return 1
+    except ValueError as why:                    # for instance --feed candidate with no recording of a candidate analyzer
+        print(f"Could not build the clips: {why}.")
         return 1
     print(f"{len(entries)} clip(s) added to the owner's queue: " + ", ".join(e["clip"] for e in entries))
     from research import inbox                   # the owner's one page (research/INBOX.md)

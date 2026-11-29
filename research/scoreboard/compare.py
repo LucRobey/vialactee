@@ -114,7 +114,7 @@ def write_comparison(result: dict, baseline: str, candidate: str, out_path: Path
                      f"{'checked' if r['checked'] else 'one tool only'} | {'kept' if r['passed'] else '**worse**'} | "
                      f"{', '.join(r['track_drops']) or 'none'} |")
     lines += ["", "## 2. New signals", "",
-              "Open tracks (odd numbers) could be used for tuning. Check tracks (even numbers) were not looked at: "
+              "Open tracks (listed in split.json) could be used for tuning. Check tracks were not looked at: "
               "a score that holds there is not an accident of the tuning.", "",
               "| Signal | Open tracks | Check tracks | All | Truth | Weakest tracks |", "|---|---|---|---|---|---|"]
     for r in new:

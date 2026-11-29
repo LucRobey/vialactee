@@ -1,5 +1,7 @@
 # 🏆 Vialactée Music Analyzer Leaderboard
 
+> **Note, 2026-11-28.** This table is the record of the older beat benchmark (`research/benchmarks/run_benchmark.py`). Its scores were measured on a bench that did not match the installation and, for the `neural-core` rows, with some wrong references (corrected on 2026-11-22). They are kept as history and for the synthetic regression check of AXIOM-08; they do not rank the analyzers as the installation runs them. The current measure is [`research/scoreboard/SCOREBOARD.md`](../scoreboard/SCOREBOARD.md), and the main analyzer of the installation is `MultiBandOnsetAudioAnalyzer` since 2026-11-27 (`DyadicMetricalAudioAnalyzer` until then).
+
 | Date | Run ID | Suite | Model Name | Commit | F1@50ms | CMLt | AMLt | Upbeat Gap | Avg Jitter | CPU/frame |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 2026-09-05 | `RUN_20260905_161342_AudioAnalyzer_oracle_baseline` | `synthetic` | **AudioAnalyzer** | `8f4c1cb` | **86.0%** | 85.6% | 85.6% | 0.00 | 25.9ms | 3.33ms |
@@ -49,3 +51,4 @@
 | 2026-10-05 | `RUN_20261005_222723_DyadicWaveletAudioAnalyzer_cycle013_synth_canonical` | `synthetic` | **DyadicWaveletAudioAnalyzer** | `8ad5fc5` | **96.0%** | 95.8% | 95.8% | 0.00 | 9.9ms | 0.83ms |
 | 2026-10-05 | `RUN_20261005_223000_DyadicWaveletAudioAnalyzer_cycle013_candidate` | `neural-core` | **DyadicWaveletAudioAnalyzer** | `8ad5fc5` | **79.2%** | 72.4% | 72.4% | 0.00 | 34.2ms | 0.65ms |
 | 2026-11-27 | `RUN_20261127_005526_BandKickSlotsAudioAnalyzer_pilot_bands_kick_synth` | `synthetic` | **BandKickSlotsAudioAnalyzer** | `5d0af94` | **96.2%** | 95.4% | 95.4% | 0.00 | 12.3ms | 0.22ms |
+| 2026-11-28 | `RUN_20261128_145456_MultiBandOnsetAudioAnalyzer_main_analyzer_since_20261127_synth` | `synthetic` | **MultiBandOnsetAudioAnalyzer** | `290db5b` | **96.2%** | 95.4% | 95.4% | 0.00 | 12.3ms | 0.14ms |

@@ -69,10 +69,10 @@ def load_model_class(model_name: str, repo_root: str) -> Type[BaseAudioAnalyzer]
     """
     if model_name == "AudioAnalyzer":
         return AudioAnalyzer
-    if model_name == "MultiBandOnsetAudioAnalyzer":
+    if model_name in ("MultiBandOnsetAudioAnalyzer", "production"):      # the main analyzer since 2026-11-27
         from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
         return MultiBandOnsetAudioAnalyzer
-    if model_name in ("DyadicMetricalAudioAnalyzer", "production"):
+    if model_name == "DyadicMetricalAudioAnalyzer":
         from music.DyadicMetricalAudioAnalyzer import DyadicMetricalAudioAnalyzer
         return DyadicMetricalAudioAnalyzer
 

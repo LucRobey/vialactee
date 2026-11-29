@@ -2,7 +2,8 @@
 
 Two kinds of clip:
 
-    feeds   one mode, drawn once per feed (truth, candidate analyzer, today's analyzer, and a hidden control)
+    feeds   one mode, drawn once per feed (truth, today's analyzer, a hidden control, and a candidate analyzer
+            when --candidate names one that was recorded)
     modes   two modes, both hearing the same feed: mode against mode
 
 A clip is a folder in research/choreography/output/clips/ holding the passage's audio, one file of frames per
