@@ -25,6 +25,7 @@ Whenever an agent performs work on this repository:
    - List any unfinished tasks under *Open Items & Next Steps*.
 4. **Update Master Index:** Add your new entry to the chronological table below.
 5. **Commit & Push:** Commit the code **and** the session log together, push, then record the commit hash(es) in the log's `Commits` field. See the *Commit & Push Protocol* in [`vialactee-project/SKILL.md`](../.agents/skills/vialactee-project/SKILL.md).
+   - Exception: an agent running one cycle of a research lab ([`vialactee-researcher`](../.agents/skills/vialactee-researcher/SKILL.md), [`vialactee-choreographer`](../.agents/skills/vialactee-choreographer/SKILL.md)) does not commit or push. It writes its log and its index row, with `Commits: none (the supervisor commits)`; the supervisor commits and fills in the hashes.
 
 ---
 
@@ -32,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-11-28** | [`2026-11-28_documentation_audit_after_the_lab_and_analyzer_changes.md`](2026-11-28_documentation_audit_after_the_lab_and_analyzer_changes.md) | Claude Fable 5.2 | Every document of the project checked against the code after the changes of 2026-11-27 and 28 (who steps the analyzer, one-frame signals, the six signals, the new main analyzer, sound output and Bluetooth, four new modes, the two labs): 55 documents corrected, history left alone; places where rules and code disagree listed for the owner; the AXIOM-08 synthetic check of the new main analyzer run and logged (96.2%, no regression) | **COMPLETED** |
 | **2026-11-27** | [`2026-11-27_best_beat_follower_with_the_six_signals.md`](2026-11-27_best_beat_follower_with_the_six_signals.md) | Claude Fable 5.2 | Candidate `MultiBandSixSignalsAudioAnalyzer`: the best beat and tempo follower plus the six signals (beat 78 to 81, tempo 67 to 75 on 20 tracks, all from three songs where the sub-pulse's half-beats stop); every analyzer ranked on the real path for the first time; then, on the owner's decision, the six signals added to `MultiBandOnsetAudioAnalyzer` itself and that model made the main analyzer | **COMPLETED** |
 | **2026-11-27** | [`2026-11-27_global_modes_promoted_from_the_lab.md`](2026-11-27_global_modes_promoted_from_the_lab.md) | Claude Opus 5.5 | Owner's request: the four lab copies of Global Modes (Beat Blast Kick, Ripple Kick, Band VU, Avalanche Bands) added to `modes/` and `config/modes.json` next to their originals; the mute proxy now mutes `listener.signals` with its driver; global mode tests cover them. 829 tests pass. | COMPLETED |
 | **2026-11-27** | [`2026-11-27_choreography_lab_cycle_avalanche_bands.md`](2026-11-27_choreography_lab_cycle_avalanche_bands.md) | Claude Opus 5.5 | Choreography lab cycle C12 (second half): lab copy `Avalanche_bands_mode` of Spectral Avalanche (the original fails flash safety at up to 19.5 flashes a second), a calm waterfall lit by the three bands, flaring on a heard kick. Gate passed; nominated against the original. | COMPLETED |
