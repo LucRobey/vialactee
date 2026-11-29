@@ -12,7 +12,7 @@ work; nothing the analyzer already computes is changed.
     no_beat                          there is no pulse to follow right now (free intro, break without drums, ending).
                                      Promoted on 2026-11-27 (research/scoreboard/runs/2026-11-27_no_beat/PROPOSAL.md)
 
-These are the slots listed in MusicSignals.PRODUCED.
+These are slots listed in MusicSignals.PRODUCED (`brightness`, the other one, is music/BrightnessSignal.py).
 
 How:
 - Levels: the spectrum bands of the audio front end are summed in three ranges (under 250 Hz, 250 Hz to

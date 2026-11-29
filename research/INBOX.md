@@ -2,13 +2,11 @@
 
 Built 2026-11-29 by `python -m research.inbox`. Do not edit by hand.
 
-**1 proposal(s) to answer, 12 clip(s) to watch.**
+**0 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-- **brightness** (run `2026-11-29_brightness_bands`, 2026-11-29): Brightness measured from the 32 sound bands instead of the old copied value: follows the truth far better (91 against 17 on tracks nobody tuned on), nothing else changes.
-  - On the tracks nobody tuned on: brightness 91 (today 17).
-  - Read [`PROPOSAL.md`](scoreboard/runs/2026-11-29_brightness_bands/PROPOSAL.md), then answer yes or no.
+Nothing is waiting.
 
 ## Choreography lab: clips waiting for your choice
 
@@ -35,7 +33,7 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 - **Snare and hi-hat.** Same problem: one tool only. A second tool, or your ear on a few passages, is needed before the labs can propose them.
 - **The gate limits of the choreography lab** (flash limit 3 per second, "follows the music" by 20 points, and the others in `choreography/check_mode.py`) are proposals. Say if one is wrong.
 - **Papers P2, P3 and P4** (`analyzer_trials/papers/`) are still drafts you have not answered. The labs were built on their proposals.
-- **Cost on the Raspberry Pi** of the six signals promoted on 2026-11-27 (`kick`, `kick_present`, `band_bass`, `band_mid`, `band_high`, then `no_beat`) is not measured.
+- **Cost on the Raspberry Pi** of the six signals promoted on 2026-11-27 (`kick`, `kick_present`, `band_bass`, `band_mid`, `band_high`, then `no_beat`), and of `brightness`, promoted on 2026-11-29, is not measured.
 - **`no_beat`: two things in the grading that look wrong to me** (run `2026-11-27_no_beat`; not changed, the grading tools are locked). A track that has no no-beat stretch is not graded for this signal at all, so a candidate that says "no beat" by mistake on it loses nothing (4 of the 10 open tracks at that run; 2 of the 10, and 6 of all 20, since the owner's corrections of 2026-11-27). And the silence at the very end of a song counts as "there is a beat" unless the truth marks it (Plastic People, 429 s to 431 s), so answering "no beat" in silence is counted as a mistake there. The lab's tables also print "checked" for `no_beat` when a single graded track is.
 - **`Kick_bands_safe_mode`: is a full flash at most every 0.46 s the right price for safety?** (work list C01) To stay within three flashes a second on any music, the mode gives a full flash at most every 0.46 s; a kick or a snare that comes sooner only gets a thin line or a sparkle. A steady kick keeps its full flash on every beat up to 130 beats a minute; faster than that, every other kick is soft. With 0.40 s (every kick up to 150) the mode also passes the gate, but on made-up fast hits it reached 3.5 flashes in a second in 4 of 170 trials. Is 130 enough for the music you play?
 - **The flash rule of the choreography gate is tried on three passages only** (none faster than about 128 beats a minute, none with fast irregular hits). The first version of `Kick_bands_safe_mode` passed it and could still go over the limit on made-up fast hits. A fast or irregular passage among the standard ones would close that hole. Not changed: the gate is locked for a lab agent.
@@ -47,6 +45,7 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 ## Recently closed
 
+- `2026-11-29_brightness_bands` (brightness): approved by you on 2026-11-29
 - `2026-11-27_no_beat` (no_beat): approved by you on 2026-11-27
 - `2026-11-27_best_beat` (beat, bpm): approved by you on 2026-11-27
 - `2026-11-27_bands_kick` (kick, kick_present, band_bass, band_mid, band_high): approved by you on 2026-11-27

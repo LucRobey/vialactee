@@ -46,12 +46,12 @@ FIELDS: Tuple[str, ...] = (
 
 # Slots that `Listener` fills from a signal the sector already produces.
 BRIDGED: Tuple[str, ...] = (
-    "beat", "bpm", "drop", "section_change", "buildup", "silence", "loudness", "brightness",
+    "beat", "bpm", "drop", "section_change", "buildup", "silence", "loudness",
 )
 
-# Slots that the production analyzer writes itself (music/BandKickSignals.py, called by
+# Slots that the production analyzer writes itself (music/BandKickSignals.py and music/BrightnessSignal.py, called by
 # MultiBandOnsetAudioAnalyzer and every model built on it). They stay None until the first audio has reached the speakers.
-PRODUCED: Tuple[str, ...] = ("no_beat", "kick", "kick_present", "band_bass", "band_mid", "band_high")
+PRODUCED: Tuple[str, ...] = ("no_beat", "kick", "kick_present", "band_bass", "band_mid", "band_high", "brightness")
 
 
 # Event slots: true (or a strength above 0) on one tick only. Same list as kind == "event" in the signal list.

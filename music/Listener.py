@@ -271,7 +271,6 @@ class Listener:
         s.silence = ctx.is_silent
         s.drop = ctx._is_drop_impact
         s.buildup = ctx.is_buildup
-        s.brightness = ctx.vertical_center
         for i in range(len(claimed)):
             setattr(s, claimed[i], kept[i])
 

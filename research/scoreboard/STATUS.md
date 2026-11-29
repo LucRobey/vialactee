@@ -39,7 +39,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `band_bass` | produced | 83 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
 | `band_mid` | produced | 89 | checked | 1 | 88 (`2026-11-27_bands_kick`) |
 | `band_high` | produced | 93 | checked | 1 | 94 (`2026-11-27_bands_kick`) |
-| `brightness` | bridged | 20 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
+| `brightness` | produced | 20 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
 | `fullness` | empty | - | - | - | - |
 | `chord` | empty | - | - | - | - |
 
@@ -47,7 +47,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
-| `2026-11-29_brightness_bands` | brightness | BandBrightnessAudioAnalyzer | brightness 91 | brightness 91 | **waiting for the owner** | Brightness measured from the 32 sound bands instead of the old copied value: follows the truth far better (91 against 17 on tracks nobody tuned on), nothing else changes. |
+| `2026-11-29_brightness_bands` | brightness | BandBrightnessAudioAnalyzer | brightness 91 | brightness 91 | decided | approved by the owner 2026-11-29. Owner: 'yes', to putting the new brightness into the main analyzer. Promoted the same day into music/BrightnessSignal.py. |
 | `2026-11-27_no_beat` | no_beat | NoBeatSlotAudioAnalyzer | no_beat 89 | no_beat 87 | decided | approved by the owner 2026-11-27. Owner: 'yes, we need that'. Promoted the same day into music/BandKickSignals.py. |
 | `2026-11-27_best_beat` | beat, bpm | MultiBandSixSignalsAudioAnalyzer | beat 76, bpm 71 | beat 85, bpm 78 | decided | approved by the owner 2026-11-27. Owner: 'add the six signals to MultiBandOnsetAudioAnalyzer and put it as the main'. Done the same day: the signals are in that model itself and it is the default. |
 | `2026-11-27_bands_kick` | kick, kick_present, band_bass, band_mid, band_high | BandKickSlotsAudioAnalyzer | kick 75, kick_present 81, band_bass 82, band_mid 89, band_high 93 | kick 85, kick_present 89, band_bass 84, band_mid 88, band_high 94 | decided | approved by the owner 2026-11-27. Promoted the same day to music/BandKickSignals.py. |

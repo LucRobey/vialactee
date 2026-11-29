@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-11-27 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-11-29 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -32,7 +32,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | band_bass | 83 | 20 | 83 | 20 | 0 ms early |
 | band_mid | 89 | 20 | 89 | 20 | 0 ms early |
 | band_high | 93 | 20 | 93 | 20 | 0 ms early |
-| brightness | 20 | 20 | 20 | 20 | 100 ms early |
+| brightness | 91 | 20 | 91 | 20 | 50 ms late |
 
 ### The 22 empty slots
 
@@ -77,7 +77,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | band_bass | 83 | 20 | 83 | 20 | 0 ms early |
 | band_mid | 89 | 20 | 89 | 20 | 0 ms early |
 | band_high | 93 | 20 | 93 | 20 | 0 ms early |
-| brightness | 20 | 20 | 20 | 20 | 100 ms early |
+| brightness | 91 | 20 | 91 | 20 | 50 ms late |
 
 ### The 22 empty slots
 

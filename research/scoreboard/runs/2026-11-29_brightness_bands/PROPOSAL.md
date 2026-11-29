@@ -1,5 +1,9 @@
 # Proposal to the owner: `brightness` (run `2026-11-29_brightness_bands`, 2026-11-29)
 
+> **Decision: approved by the owner on 2026-11-29** ("yes") and promoted the same day into
+> `music/BrightnessSignal.py`. The text below is the proposal as it was made; `candidate_as_graded.py` is the code
+> that was graded.
+
 ## What is proposed
 Today the `brightness` signal does not say whether the sound is dark or bright: it is a copy of another number, and it
 barely moves with the music's real brightness. The proposal measures it: on each tick, where the weight of the sound

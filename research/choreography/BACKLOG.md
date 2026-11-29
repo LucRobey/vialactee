@@ -22,9 +22,9 @@ be compared). When you take a line, change its state to `taken (<Mode_name>)`; a
 
 ## What the installation can hear today
 
-`kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high`, `beat`, `bpm`, `silence`, `loudness` are
+`kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high`, `brightness`, `beat`, `bpm`, `silence`, `loudness` are
 produced by the installation's analyzer (the main analyzer is `MultiBandOnsetAudioAnalyzer` since 2026-11-27; see
-`research/scoreboard/STATUS.md` for how good each one is). `drop`, `section_change`, `buildup` and `brightness`
+`research/scoreboard/STATUS.md` for how good each one is). `drop`, `section_change` and `buildup`
 are filled too, copied from older signals, but they are weak or not graded (same page).
 Every other signal of the contract is empty there: a mode that reads one must name a fallback, and cannot be
 promoted until the signal exists.
