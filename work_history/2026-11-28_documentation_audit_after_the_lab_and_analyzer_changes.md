@@ -5,7 +5,7 @@
 > **Agent / Model:** Claude Fable 5.2 (three helper agents read and corrected the documents, one per area)  
 > **Primary Goal:** The owner: "Make sure that our documentation is still good everywhere in the project with all the modifications we've made, including the Bluetooth, even though it was made in another conversation."  
 > **Status:** COMPLETED (documents corrected against the code; several places where rules and code disagree are reported, not decided)  
-> **Commits:** none yet (pushed: no)  
+> **Commits:** `17a2a02` (the owner's three decisions), `84f0c69` (tool faults, synthetic check), `de1699e` (the documentation corrections), `3fe5635` (logs) (pushed: yes)  
 > **Skills Used:** none  
 > **Skill Friction:** none
 
