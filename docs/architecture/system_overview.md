@@ -98,7 +98,7 @@ graph TD
 2. **The 60.0 Hz Audio Onset Sampling:**
    - Audio feature extraction in `music/MultiBandOnsetAudioAnalyzer.py` samples at 60 Hz to ensure precise onset detection.
    - The analyzer is stepped by the audio connector, one step per 735 samples of audio (`connectors/Local_AudioFile.py` for a file, `connectors/Local_Microphone.py` for live sound), not by the visual loop. `Mode_master.update()` steps it only when no audio connector does, and calls `listener.begin_display_frame()` once per frame so that a signal lasting one step (a beat, a drop landing) is seen for exactly one frame (see [`docs/architecture/audio_pipeline.md`](./audio_pipeline.md) §1.1).
-   - Once per step the same analyzer writes seven slots of `listener.signals` at speaker time: `kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high` through `music/BandKickSignals.py`, and `brightness` through `music/BrightnessSignal.py` (see [`docs/contracts/music_analyzer_contract.md`](../contracts/music_analyzer_contract.md) §6).
+   - Once per step the same analyzer writes eight slots of `listener.signals` at speaker time: `kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high` through `music/BandKickSignals.py`, `brightness` through `music/BrightnessSignal.py`, and `loudness` through `music/LoudnessSignal.py` (see [`docs/contracts/music_analyzer_contract.md`](../contracts/music_analyzer_contract.md) §6).
    - Lookahead buffer maintains a continuous 5.0-second delay queue, back-projecting beat phase to speaker time $T_{\text{speaker}}$ (AXIOM-05).
 3. **Decoupled Telemetry:**
    - `Connector.on_frame_tick()` executes in 0.0 ms when no clients are connected.

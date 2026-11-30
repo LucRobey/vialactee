@@ -26,6 +26,7 @@ import numpy as np
 from music.BaseAudioAnalyzer import BaseAudioAnalyzer
 from music.BandKickSignals import BandKickSignals
 from music.BrightnessSignal import BrightnessSignal
+from music.LoudnessSignal import LoudnessSignal
 from music.RhythmConfig import RhythmConfig
 from music.StructuralNoveltyDetector import StructuralNoveltyDetector
 from music.comb_kernels import build_dense_phase_bank
@@ -106,6 +107,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self.rolling_flux_baseline: float = 0.0
         self._band_kick: BandKickSignals = BandKickSignals(self.nb_bands, self.lookahead_seconds)   # MusicSignals.PRODUCED
         self._brightness: BrightnessSignal = BrightnessSignal(self.ingestion, self.lookahead_seconds)
+        self._loudness: LoudnessSignal = LoudnessSignal(self.ingestion, self.lookahead_seconds)
 
         # Causal exponential decay curve (applied ONCE to lookahead buffer)
         m_idx = np.arange(self.M, dtype=np.float64)
@@ -190,7 +192,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         for buf in (self.prev_fft_band_values, self.diff_buffer, self.dE, self.band_flux, self.smoothed_flux, self.peak_times, self.band_flux_history, self.odf_buffer, self.kick_odf_buffer, self.band_flux_buffer, self._drum_flux_history, self._real_beat_history):
             buf.fill(0.0)
         self.peak_sensitivity.fill(1.8)
-        self._band_kick.reset(); self._brightness.reset()
+        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset()
         self.dynamic_squelch.fill(1.0)
         self.h_idx = self.h_count = self.band_flux_write_idx = self._drum_flux_idx = self._real_beat_idx = self._frames_processed = 0
         self.rolling_flux_baseline = self._live_rhythm_salience = self.phi_drum = 0.0
@@ -223,13 +225,8 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
             timbre = np.zeros(self.novelty_detector.nb_fft_bands)
         power = float(getattr(self.ingestion, 'smoothed_total_power', 0.0))
 
-        self.novelty_detector.update(
-            current_timbre=timbre,
-            current_power=power,
-            current_time=current_time,
-            dt=dt,
-            fps_ratio=fps_ratio
-        )
+        self.novelty_detector.update(current_timbre=timbre, current_power=power, current_time=current_time,
+                                     dt=dt, fps_ratio=fps_ratio)
         if self.novelty_detector.is_song_change:
             self.beat_count = 0
             self.speaker_phase = 0.0
@@ -253,7 +250,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         # 4. Real-time Rhythmic Salience Computation
         self._compute_rhythm_salience(fps_ratio)
         self._band_kick.update_from(self, current_time, dt)      # band levels, kick, kick_present, no_beat at speaker time
-        self._brightness.update(current_time, dt, self.signals)
+        self._brightness.update(current_time, dt, self.signals); self._loudness.update(current_time, dt, self.signals)
 
     def update(self, current_time: float, dt: float, fps_ratio: float) -> None:
         """Primary per-frame 60 FPS processing step with zero dynamic heap allocations."""

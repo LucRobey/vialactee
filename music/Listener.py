@@ -267,7 +267,6 @@ class Listener:
         s.beat = self._tick('is_beat')              # the tick's own value: the display's held view is built from this record
         s.bpm = self.bpm
         s.section_change = self._delayed_is_verse_chorus_change
-        s.loudness = self._delayed_asserved_total_power
         s.silence = ctx.is_silent
         s.drop = ctx._is_drop_impact
         s.buildup = ctx.is_buildup

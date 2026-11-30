@@ -1,0 +1,44 @@
+{
+ "run": "2026-11-30_loudness_bands",
+ "started": "2026-11-30",
+ "signals": [
+  "loudness"
+ ],
+ "idea": "M03",
+ "candidate": "BandLoudnessAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-11-30",
+   "candidate": "BandLoudnessAudioAnalyzer",
+   "open": {
+    "loudness": 0.93965
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-11-30",
+  "candidate": "BandLoudnessAudioAnalyzer",
+  "signals": {
+   "loudness": {
+    "production": 0.69773,
+    "candidate": 0.96516,
+    "open": 0.93965
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-11-30",
+  "verdict": "propose",
+  "summary": "Loudness measured in dB from the 32 bands, on a fixed scale: 94 on the tuning tracks and 96.5 on the untouched tracks (production 65 and 70)."
+ },
+ "decision": {
+  "date": "2026-11-30",
+  "decision": "approved",
+  "note": "Owner: 'Promote it and we don't care if it changes how the mode will react. We will keep the mode as they are and what they read is a little bit better.' Said after being told that Avalanche_bands, Beat_blast_kick and Ripple_kick read loudness (the first proposal said no mode did)."
+ }
+}

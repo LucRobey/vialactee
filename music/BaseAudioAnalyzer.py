@@ -51,7 +51,7 @@ class BaseAudioAnalyzer(ABC):
         #    model writes self.signals.<name> (value at speaker time) in its update().
         self.signals: MusicSignals = MusicSignals()
         # Bridged slots (MusicSignals.BRIDGED) this model writes itself instead of letting Listener copy the
-        # existing signal. Empty in production; a research candidate sets it to replace e.g. `loudness`.
+        # existing signal. Empty in production; a research candidate sets it to replace e.g. `silence`.
         self.claimed_slots: tuple = getattr(self, 'claimed_slots', ())
 
         # 1. Rhythmic & Metronome State Defaults

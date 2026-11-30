@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-11-29 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-11-30 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -28,11 +28,11 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | section_change | - | 0 | 0 | 20 | it never fires on these tracks |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
-| loudness | 66 | 20 | 66 | 20 | 25 ms early |
-| band_bass | 83 | 20 | 83 | 20 | 0 ms early |
-| band_mid | 89 | 20 | 89 | 20 | 0 ms early |
-| band_high | 93 | 20 | 93 | 20 | 0 ms early |
-| brightness | 91 | 20 | 91 | 20 | 50 ms late |
+| loudness | 95 | 20 | 95 | 20 | 50 ms early |
+| band_bass | 80 | 20 | 80 | 20 | 0 ms early |
+| band_mid | 86 | 20 | 86 | 20 | 0 ms early |
+| band_high | 90 | 20 | 90 | 20 | 50 ms early |
+| brightness | 95 | 20 | 95 | 20 | 0 ms early |
 
 ### The 22 empty slots
 
@@ -51,10 +51,10 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | section_change <- the 'song change' flag | - | 0 | 28 | 20 | finds 25% of them; 36% of what it reports is real; typically 803 ms late |
 | no_beat <- not locked | 71 | 14 | 71 | 14 | right 70% of the time while it is on, 70% while it is off; edges 2.5 s late |
 | no_beat <- beat trust under 0.35 | 71 | 14 | 71 | 14 | right 55% of the time while it is on, 86% while it is off; edges 1.5 s late |
-| band_bass <- 1 of the 16 bands | 84 | 20 | 84 | 20 | 8 ms late |
-| band_mid <- 8 of the 16 bands | 85 | 20 | 85 | 20 | 15 ms late |
-| band_high <- 7 of the 16 bands | 74 | 20 | 74 | 20 | 50 ms early |
-| kick_level <- lowest band | - | 0 | 63 | 20 | 58 ms late |
+| band_bass <- 1 of the 16 bands | 84 | 20 | 84 | 20 | 50 ms late |
+| band_mid <- 8 of the 16 bands | 85 | 20 | 85 | 20 | 50 ms late |
+| band_high <- 7 of the 16 bands | 75 | 20 | 75 | 20 | 50 ms late |
+| kick_level <- lowest band | - | 0 | 62 | 20 | 102 ms late |
 
 ## DyadicMetricalAudioAnalyzer
 
@@ -73,11 +73,11 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | section_change | - | 0 | 0 | 20 | it never fires on these tracks |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
-| loudness | 66 | 20 | 66 | 20 | 25 ms early |
-| band_bass | 83 | 20 | 83 | 20 | 0 ms early |
-| band_mid | 89 | 20 | 89 | 20 | 0 ms early |
-| band_high | 93 | 20 | 93 | 20 | 0 ms early |
-| brightness | 91 | 20 | 91 | 20 | 50 ms late |
+| loudness | 95 | 20 | 95 | 20 | 50 ms early |
+| band_bass | 80 | 20 | 80 | 20 | 0 ms early |
+| band_mid | 86 | 20 | 86 | 20 | 0 ms early |
+| band_high | 90 | 20 | 90 | 20 | 50 ms early |
+| brightness | 95 | 20 | 95 | 20 | 0 ms early |
 
 ### The 22 empty slots
 
@@ -96,10 +96,10 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | section_change <- the 'song change' flag | - | 0 | 28 | 20 | finds 25% of them; 36% of what it reports is real; typically 803 ms late |
 | no_beat <- not locked | 71 | 14 | 71 | 14 | right 70% of the time while it is on, 70% while it is off; edges 2.5 s late |
 | no_beat <- beat trust under 0.35 | 71 | 14 | 71 | 14 | right 55% of the time while it is on, 86% while it is off; edges 1.5 s late |
-| band_bass <- 1 of the 16 bands | 84 | 20 | 84 | 20 | 8 ms late |
-| band_mid <- 8 of the 16 bands | 85 | 20 | 85 | 20 | 15 ms late |
-| band_high <- 7 of the 16 bands | 74 | 20 | 74 | 20 | 50 ms early |
-| kick_level <- lowest band | - | 0 | 63 | 20 | 58 ms late |
+| band_bass <- 1 of the 16 bands | 84 | 20 | 84 | 20 | 50 ms late |
+| band_mid <- 8 of the 16 bands | 85 | 20 | 85 | 20 | 50 ms late |
+| band_high <- 7 of the 16 bands | 75 | 20 | 75 | 20 | 50 ms late |
+| kick_level <- lowest band | - | 0 | 62 | 20 | 102 ms late |
 
 ## Song by song: beats and tempo (on checked truth)
 

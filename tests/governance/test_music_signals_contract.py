@@ -19,6 +19,7 @@ import unittest
 from music.api import ANALYZER_REGISTRY, Listener, MusicalContextEngine, MusicSignals
 from music.BandKickSignals import BandKickSignals
 from music.BrightnessSignal import BrightnessSignal
+from music.LoudnessSignal import LoudnessSignal
 from music.MusicSignals import BRIDGED, FIELDS, PRODUCED
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -28,7 +29,7 @@ KINDS = {"event", "state", "value"}
 TYPES = {"bool", "int", "float", "str"}
 STATUS_MARK = {"bridged": "BRIDGED", "produced": "PRODUCED", "empty": "EMPTY"}
 OWNERS = {"Listener": Listener, "MusicalContextEngine": MusicalContextEngine, "BandKickSignals": BandKickSignals,
-          "BrightnessSignal": BrightnessSignal}
+          "BrightnessSignal": BrightnessSignal, "LoudnessSignal": LoudnessSignal}
 PRODUCING_MODEL = "MultiBandOnsetAudioAnalyzer"                                   # the main analyzer
 PRODUCING_MODELS = ("MultiBandOnsetAudioAnalyzer", "DyadicMetricalAudioAnalyzer")  # and the model built on it
 
@@ -134,7 +135,7 @@ class TestMusicSignalsContract(unittest.TestCase):
                         self.assertIsNone(values[name], f"slot '{name}' should be empty: nothing produces it yet")
                 if model in PRODUCING_MODELS:
                     self.assertIsInstance(values["kick_present"], bool)
-                    for name in ("kick", "band_bass", "band_mid", "band_high", "brightness"):
+                    for name in ("kick", "band_bass", "band_mid", "band_high", "brightness", "loudness"):
                         self.assertTrue(0.0 <= values[name] <= 1.0, name)
                 listener.reset()
                 self.assertTrue(all(v is None for v in listener.signals.as_dict().values()))
@@ -152,17 +153,17 @@ class TestMusicSignalsContract(unittest.TestCase):
         self.assertEqual(Listener({"useMicrophone": False}).analyzer.claimed_slots, (), "no production model claims a slot")
 
         class Claims(base):
-            claimed_slots = ("loudness", "kick")             # kick is not bridged: naming it changes nothing
+            claimed_slots = ("silence", "kick")              # kick is not bridged: naming it changes nothing
 
             def detect_band_peaks(self, current_time, dt, fps_ratio):
                 super().detect_band_peaks(current_time, dt, fps_ratio)
-                self.signals.loudness = 0.123
+                self.signals.silence = 0.123
 
         listener = Listener({"useMicrophone": False}, analyzer_class=Claims)
         for _ in range(4):
             listener.update(1.0 / 60.0)
-        self.assertEqual(listener.signals.loudness, 0.123)               # the model's value, not the copied one
-        self.assertIsNotNone(listener.signals.silence)                   # the other bridged slots are still copied
+        self.assertEqual(listener.signals.silence, 0.123)                # the model's value, not the copied one
+        self.assertIsNotNone(listener.signals.bpm)                       # the other bridged slots are still copied
 
     def test_a_mode_that_reads_the_record_says_the_signals_are_not_rated(self):
         """Owner's decision of 2026-11-28 (contract section 6.1, rule 6): a mode may read unrated slots, knowingly."""

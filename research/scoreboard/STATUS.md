@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-11-27 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-11-30 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -34,12 +34,12 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `vocal_level` | empty | - | - | - | - |
 | `other_level` | empty | - | - | - | - |
 | `layers` | empty | - | - | - | - |
-| `loudness` | bridged | 66 | checked | - | - |
+| `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
 | `band_sub` | empty | - | - | - | - |
-| `band_bass` | produced | 83 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
-| `band_mid` | produced | 89 | checked | 1 | 88 (`2026-11-27_bands_kick`) |
-| `band_high` | produced | 93 | checked | 1 | 94 (`2026-11-27_bands_kick`) |
-| `brightness` | produced | 20 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
+| `band_bass` | produced | 80 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
+| `band_mid` | produced | 86 | checked | 1 | 88 (`2026-11-27_bands_kick`) |
+| `band_high` | produced | 90 | checked | 1 | 94 (`2026-11-27_bands_kick`) |
+| `brightness` | produced | 95 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
 | `fullness` | empty | - | - | - | - |
 | `chord` | empty | - | - | - | - |
 
@@ -47,6 +47,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-11-30_loudness_bands` | loudness | BandLoudnessAudioAnalyzer | loudness 94 | loudness 97 | decided | approved by the owner 2026-11-30. Owner: 'Promote it and we don't care if it changes how the mode will react. We will keep the mode as they are and what they read is a little bit better.' Said after being told that Avalanche_bands, Beat_blast_kick and Ripple_kick read loudness (the first proposal said no mode did). |
 | `2026-11-29_brightness_bands` | brightness | BandBrightnessAudioAnalyzer | brightness 91 | brightness 91 | decided | approved by the owner 2026-11-29. Owner: 'yes', to putting the new brightness into the main analyzer. Promoted the same day into music/BrightnessSignal.py. |
 | `2026-11-27_no_beat` | no_beat | NoBeatSlotAudioAnalyzer | no_beat 89 | no_beat 87 | decided | approved by the owner 2026-11-27. Owner: 'yes, we need that'. Promoted the same day into music/BandKickSignals.py. |
 | `2026-11-27_best_beat` | beat, bpm | MultiBandSixSignalsAudioAnalyzer | beat 76, bpm 71 | beat 85, bpm 78 | decided | approved by the owner 2026-11-27. Owner: 'add the six signals to MultiBandOnsetAudioAnalyzer and put it as the main'. Done the same day: the signals are in that model itself and it is the default. |

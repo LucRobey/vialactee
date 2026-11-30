@@ -130,9 +130,9 @@
      "status": "empty", "source": null},
 
     {"name": "loudness", "group": "sound", "kind": "value", "type": "float", "range": "0 to 1",
-     "meaning": "How loud the whole music is.",
+     "meaning": "How loud the whole music is: its level on a fixed scale from -50 dB below full scale (0) to -5 dB (1), with no automatic gain.",
      "truth": "curves.loud_db", "graded": "follows the truth curve (correlation) and its delay",
-     "status": "bridged", "source": "Listener.asserved_total_power"},
+     "status": "produced", "source": "LoudnessSignal.update"},
     {"name": "band_sub", "group": "sound", "kind": "value", "type": "float", "range": "0 to 1",
      "meaning": "Level of the deepest sounds, under 60 Hz.",
      "truth": "curves.sub_db", "graded": "follows the truth curve (correlation) and its delay",

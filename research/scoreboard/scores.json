@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29",
+ "built": "2026-11-30",
  "lookahead_s": 5.0,
  "models": {
   "MultiBandOnsetAudioAnalyzer": {
@@ -230,11 +230,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6055,
-      "all": 0.6055,
+      "checked": 0.9522,
+      "all": 0.9522,
       "detail": {
-       "corr": 0.6055,
-       "lag_ms": 50.0
+       "corr": 0.9522,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -245,37 +245,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.7091,
-      "all": 0.7091,
+      "checked": 0.6768,
+      "all": 0.6768,
       "detail": {
-       "corr": 0.7091,
+       "corr": 0.6768,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.7871,
-      "all": 0.7871,
+      "checked": 0.768,
+      "all": 0.768,
       "detail": {
-       "corr": 0.7871,
+       "corr": 0.768,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.8665,
-      "all": 0.8665,
+      "checked": 0.8528,
+      "all": 0.8528,
       "detail": {
-       "corr": 0.8665,
+       "corr": 0.8528,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8857,
-      "all": 0.8857,
+      "checked": 0.9492,
+      "all": 0.9492,
       "detail": {
-       "corr": 0.8857,
+       "corr": 0.9492,
        "lag_ms": 0.0
       }
      },
@@ -381,42 +381,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9299,
-      "all": 0.9299,
+      "checked": 0.9285,
+      "all": 0.9285,
       "detail": {
-       "corr": 0.9299,
-       "lag_ms": 0.0
+       "corr": 0.9285,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8267,
-      "all": 0.8267,
+      "checked": 0.8176,
+      "all": 0.8176,
       "detail": {
-       "corr": 0.8267,
-       "lag_ms": 0.0
+       "corr": 0.8176,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7738,
-      "all": 0.7738,
+      "checked": 0.7672,
+      "all": 0.7672,
       "detail": {
-       "corr": 0.7738,
-       "lag_ms": 0.0
+       "corr": 0.7672,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.8451,
+      "all": 0.8427,
       "detail": {
-       "corr": 0.8451,
-       "lag_ms": 0.0
+       "corr": 0.8427,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.2372
+    "frame_ms": 1.1528
    },
    "02": {
     "signals": {
@@ -645,10 +645,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7032,
-      "all": 0.7032,
+      "checked": 0.9852,
+      "all": 0.9852,
       "detail": {
-       "corr": 0.7032,
+       "corr": 0.9852,
        "lag_ms": 0.0
       }
      },
@@ -660,37 +660,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.8196,
-      "all": 0.8196,
+      "checked": 0.7981,
+      "all": 0.7981,
       "detail": {
-       "corr": 0.8196,
+       "corr": 0.7981,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.7176,
-      "all": 0.7176,
+      "checked": 0.7087,
+      "all": 0.7087,
       "detail": {
-       "corr": 0.7176,
+       "corr": 0.7087,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.8178,
-      "all": 0.8178,
+      "checked": 0.7921,
+      "all": 0.7921,
       "detail": {
-       "corr": 0.8178,
+       "corr": 0.7921,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9262,
-      "all": 0.9262,
+      "checked": 0.9587,
+      "all": 0.9587,
       "detail": {
-       "corr": 0.9262,
+       "corr": 0.9587,
        "lag_ms": 0.0
       }
      },
@@ -796,42 +796,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8581,
-      "all": 0.8581,
+      "checked": 0.8611,
+      "all": 0.8611,
       "detail": {
-       "corr": 0.8581,
-       "lag_ms": 0.0
+       "corr": 0.8611,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.9345,
-      "all": 0.9345,
+      "checked": 0.9302,
+      "all": 0.9302,
       "detail": {
-       "corr": 0.9345,
-       "lag_ms": 0.0
+       "corr": 0.9302,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7633,
-      "all": 0.7633,
+      "checked": 0.7619,
+      "all": 0.7619,
       "detail": {
-       "corr": 0.7633,
-       "lag_ms": 0.0
+       "corr": 0.7619,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.7044,
+      "all": 0.6973,
       "detail": {
-       "corr": 0.7044,
-       "lag_ms": 0.0
+       "corr": 0.6973,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.2552
+    "frame_ms": 1.1791
    },
    "03": {
     "signals": {
@@ -1060,10 +1060,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6619,
-      "all": 0.6619,
+      "checked": 0.9691,
+      "all": 0.9691,
       "detail": {
-       "corr": 0.6619,
+       "corr": 0.9691,
        "lag_ms": 0.0
       }
      },
@@ -1075,37 +1075,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9461,
-      "all": 0.9461,
+      "checked": 0.9313,
+      "all": 0.9313,
       "detail": {
-       "corr": 0.9461,
+       "corr": 0.9313,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.917,
-      "all": 0.917,
+      "checked": 0.8955,
+      "all": 0.8955,
       "detail": {
-       "corr": 0.917,
+       "corr": 0.8955,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.964,
-      "all": 0.964,
+      "checked": 0.9399,
+      "all": 0.9399,
       "detail": {
-       "corr": 0.964,
+       "corr": 0.9399,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8895,
-      "all": 0.8895,
+      "checked": 0.9269,
+      "all": 0.9269,
       "detail": {
-       "corr": 0.8895,
+       "corr": 0.9269,
        "lag_ms": 0.0
       }
      },
@@ -1211,42 +1211,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8974,
-      "all": 0.8974,
+      "checked": 0.8893,
+      "all": 0.8893,
       "detail": {
-       "corr": 0.8974,
-       "lag_ms": 0.0
+       "corr": 0.8893,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8857,
-      "all": 0.8857,
+      "checked": 0.8812,
+      "all": 0.8812,
       "detail": {
-       "corr": 0.8857,
-       "lag_ms": 0.0
+       "corr": 0.8812,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7953,
-      "all": 0.7953,
+      "checked": 0.8099,
+      "all": 0.8099,
       "detail": {
-       "corr": 0.7953,
-       "lag_ms": 0.0
+       "corr": 0.8099,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.4508,
+      "all": 0.4369,
       "detail": {
-       "corr": 0.4508,
+       "corr": 0.4369,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 1.2285
+    "frame_ms": 1.1075
    },
    "04": {
     "signals": {
@@ -1475,11 +1475,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6541,
-      "all": 0.6541,
+      "checked": 0.9884,
+      "all": 0.9884,
       "detail": {
-       "corr": 0.6541,
-       "lag_ms": 50.0
+       "corr": 0.9884,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -1490,37 +1490,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.799,
-      "all": 0.799,
+      "checked": 0.7892,
+      "all": 0.7892,
       "detail": {
-       "corr": 0.799,
+       "corr": 0.7892,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8779,
-      "all": 0.8779,
+      "checked": 0.873,
+      "all": 0.873,
       "detail": {
-       "corr": 0.8779,
+       "corr": 0.873,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9256,
-      "all": 0.9256,
+      "checked": 0.9079,
+      "all": 0.9079,
       "detail": {
-       "corr": 0.9256,
+       "corr": 0.9079,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.93,
-      "all": 0.93,
+      "checked": 0.9675,
+      "all": 0.9675,
       "detail": {
-       "corr": 0.93,
+       "corr": 0.9675,
        "lag_ms": 0.0
       }
      },
@@ -1626,42 +1626,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8538,
-      "all": 0.8538,
+      "checked": 0.8539,
+      "all": 0.8539,
       "detail": {
-       "corr": 0.8538,
-       "lag_ms": 0.0
+       "corr": 0.8539,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.9171,
-      "all": 0.9171,
+      "checked": 0.9152,
+      "all": 0.9152,
       "detail": {
-       "corr": 0.9171,
-       "lag_ms": 0.0
+       "corr": 0.9152,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7037,
-      "all": 0.7037,
+      "checked": 0.7091,
+      "all": 0.7091,
       "detail": {
-       "corr": 0.7037,
-       "lag_ms": 0.0
+       "corr": 0.7091,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6574,
+      "all": 0.6585,
       "detail": {
-       "corr": 0.6574,
-       "lag_ms": 0.0
+       "corr": 0.6585,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.2644
+    "frame_ms": 1.1316
    },
    "05": {
     "signals": {
@@ -1890,10 +1890,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7478,
-      "all": 0.7478,
+      "checked": 0.9788,
+      "all": 0.9788,
       "detail": {
-       "corr": 0.7478,
+       "corr": 0.9788,
        "lag_ms": 0.0
       }
      },
@@ -1905,37 +1905,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9144,
-      "all": 0.9144,
+      "checked": 0.8718,
+      "all": 0.8718,
       "detail": {
-       "corr": 0.9144,
+       "corr": 0.8718,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8748,
-      "all": 0.8748,
+      "checked": 0.8593,
+      "all": 0.8593,
       "detail": {
-       "corr": 0.8748,
+       "corr": 0.8593,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9443,
-      "all": 0.9443,
+      "checked": 0.9017,
+      "all": 0.9017,
       "detail": {
-       "corr": 0.9443,
+       "corr": 0.9017,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8791,
-      "all": 0.8791,
+      "checked": 0.9442,
+      "all": 0.9442,
       "detail": {
-       "corr": 0.8791,
+       "corr": 0.9442,
        "lag_ms": 0.0
       }
      },
@@ -2041,42 +2041,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8488,
-      "all": 0.8488,
+      "checked": 0.857,
+      "all": 0.857,
       "detail": {
-       "corr": 0.8488,
-       "lag_ms": 0.0
+       "corr": 0.857,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.9051,
-      "all": 0.9051,
+      "checked": 0.9071,
+      "all": 0.9071,
       "detail": {
-       "corr": 0.9051,
-       "lag_ms": 0.0
+       "corr": 0.9071,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.8153,
-      "all": 0.8153,
+      "checked": 0.79,
+      "all": 0.79,
       "detail": {
-       "corr": 0.8153,
-       "lag_ms": 0.0
+       "corr": 0.79,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6289,
+      "all": 0.5759,
       "detail": {
-       "corr": 0.6289,
+       "corr": 0.5759,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 1.2304
+    "frame_ms": 1.0993
    },
    "06": {
     "signals": {
@@ -2305,11 +2305,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7583,
-      "all": 0.7583,
+      "checked": 0.9889,
+      "all": 0.9889,
       "detail": {
-       "corr": 0.7583,
-       "lag_ms": 50.0
+       "corr": 0.9889,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -2320,37 +2320,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.7869,
-      "all": 0.7869,
+      "checked": 0.7817,
+      "all": 0.7817,
       "detail": {
-       "corr": 0.7869,
+       "corr": 0.7817,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8781,
-      "all": 0.8781,
+      "checked": 0.8709,
+      "all": 0.8709,
       "detail": {
-       "corr": 0.8781,
+       "corr": 0.8709,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9033,
-      "all": 0.9033,
+      "checked": 0.8991,
+      "all": 0.8991,
       "detail": {
-       "corr": 0.9033,
+       "corr": 0.8991,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9519,
-      "all": 0.9519,
+      "checked": 0.9729,
+      "all": 0.9729,
       "detail": {
-       "corr": 0.9519,
+       "corr": 0.9729,
        "lag_ms": 0.0
       }
      },
@@ -2456,42 +2456,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9518,
-      "all": 0.9518,
+      "checked": 0.9502,
+      "all": 0.9502,
       "detail": {
-       "corr": 0.9518,
-       "lag_ms": 0.0
+       "corr": 0.9502,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.9303,
-      "all": 0.9303,
+      "checked": 0.9301,
+      "all": 0.9301,
       "detail": {
-       "corr": 0.9303,
-       "lag_ms": 0.0
+       "corr": 0.9301,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.8039,
-      "all": 0.8039,
+      "checked": 0.8015,
+      "all": 0.8015,
       "detail": {
-       "corr": 0.8039,
-       "lag_ms": 0.0
+       "corr": 0.8015,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.8109,
+      "all": 0.8088,
       "detail": {
-       "corr": 0.8109,
-       "lag_ms": 0.0
+       "corr": 0.8088,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.2192
+    "frame_ms": 1.2738
    },
    "07": {
     "signals": {
@@ -2720,11 +2720,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6238,
-      "all": 0.6238,
+      "checked": 0.9726,
+      "all": 0.9726,
       "detail": {
-       "corr": 0.6238,
-       "lag_ms": 50.0
+       "corr": 0.9726,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -2735,37 +2735,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.8791,
-      "all": 0.8791,
+      "checked": 0.8495,
+      "all": 0.8495,
       "detail": {
-       "corr": 0.8791,
+       "corr": 0.8495,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8592,
-      "all": 0.8592,
+      "checked": 0.8449,
+      "all": 0.8449,
       "detail": {
-       "corr": 0.8592,
+       "corr": 0.8449,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.8776,
-      "all": 0.8776,
+      "checked": 0.8617,
+      "all": 0.8617,
       "detail": {
-       "corr": 0.8776,
+       "corr": 0.8617,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9364,
-      "all": 0.9364,
+      "checked": 0.9696,
+      "all": 0.9696,
       "detail": {
-       "corr": 0.9364,
+       "corr": 0.9696,
        "lag_ms": 0.0
       }
      },
@@ -2871,42 +2871,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8459,
-      "all": 0.8459,
+      "checked": 0.8535,
+      "all": 0.8535,
       "detail": {
-       "corr": 0.8459,
-       "lag_ms": 0.0
+       "corr": 0.8535,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8809,
-      "all": 0.8809,
+      "checked": 0.8941,
+      "all": 0.8941,
       "detail": {
-       "corr": 0.8809,
-       "lag_ms": 0.0
+       "corr": 0.8941,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.8166,
-      "all": 0.8166,
+      "checked": 0.8101,
+      "all": 0.8101,
       "detail": {
-       "corr": 0.8166,
-       "lag_ms": 0.0
+       "corr": 0.8101,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6647,
+      "all": 0.6487,
       "detail": {
-       "corr": 0.6647,
-       "lag_ms": 0.0
+       "corr": 0.6487,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.2075
+    "frame_ms": 1.0959
    },
    "08": {
     "signals": {
@@ -3135,10 +3135,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7589,
-      "all": 0.7589,
+      "checked": 0.9814,
+      "all": 0.9814,
       "detail": {
-       "corr": 0.7589,
+       "corr": 0.9814,
        "lag_ms": 0.0
       }
      },
@@ -3150,37 +3150,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9709,
-      "all": 0.9709,
+      "checked": 0.9364,
+      "all": 0.9364,
       "detail": {
-       "corr": 0.9709,
+       "corr": 0.9364,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.921,
-      "all": 0.921,
+      "checked": 0.8992,
+      "all": 0.8992,
       "detail": {
-       "corr": 0.921,
+       "corr": 0.8992,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9702,
-      "all": 0.9702,
+      "checked": 0.9421,
+      "all": 0.9421,
       "detail": {
-       "corr": 0.9702,
+       "corr": 0.9421,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9372,
-      "all": 0.9372,
+      "checked": 0.9764,
+      "all": 0.9764,
       "detail": {
-       "corr": 0.9372,
+       "corr": 0.9764,
        "lag_ms": 0.0
       }
      },
@@ -3286,42 +3286,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8393,
-      "all": 0.8393,
+      "checked": 0.8469,
+      "all": 0.8469,
       "detail": {
-       "corr": 0.8393,
-       "lag_ms": 0.0
+       "corr": 0.8469,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8725,
-      "all": 0.8725,
+      "checked": 0.8806,
+      "all": 0.8806,
       "detail": {
-       "corr": 0.8725,
-       "lag_ms": 0.0
+       "corr": 0.8806,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7314,
-      "all": 0.7314,
+      "checked": 0.7317,
+      "all": 0.7317,
       "detail": {
-       "corr": 0.7314,
-       "lag_ms": 0.0
+       "corr": 0.7317,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.7563,
+      "all": 0.7483,
       "detail": {
-       "corr": 0.7563,
-       "lag_ms": 0.0
+       "corr": 0.7483,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.2031
+    "frame_ms": 1.0963
    },
    "09": {
     "signals": {
@@ -3550,10 +3550,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6807,
-      "all": 0.6807,
+      "checked": 0.9632,
+      "all": 0.9632,
       "detail": {
-       "corr": 0.6807,
+       "corr": 0.9632,
        "lag_ms": 0.0
       }
      },
@@ -3565,37 +3565,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9537,
-      "all": 0.9537,
+      "checked": 0.9277,
+      "all": 0.9277,
       "detail": {
-       "corr": 0.9537,
+       "corr": 0.9277,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9419,
-      "all": 0.9419,
+      "checked": 0.9207,
+      "all": 0.9207,
       "detail": {
-       "corr": 0.9419,
+       "corr": 0.9207,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9364,
-      "all": 0.9364,
+      "checked": 0.876,
+      "all": 0.876,
       "detail": {
-       "corr": 0.9364,
+       "corr": 0.876,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9123,
-      "all": 0.9123,
+      "checked": 0.9536,
+      "all": 0.9536,
       "detail": {
-       "corr": 0.9123,
+       "corr": 0.9536,
        "lag_ms": 0.0
       }
      },
@@ -3701,42 +3701,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8495,
-      "all": 0.8495,
+      "checked": 0.8219,
+      "all": 0.8219,
       "detail": {
-       "corr": 0.8495,
-       "lag_ms": 0.0
+       "corr": 0.8219,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8679,
-      "all": 0.8679,
+      "checked": 0.868,
+      "all": 0.868,
       "detail": {
-       "corr": 0.8679,
-       "lag_ms": 0.0
+       "corr": 0.868,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7792,
-      "all": 0.7792,
+      "checked": 0.7962,
+      "all": 0.7962,
       "detail": {
-       "corr": 0.7792,
-       "lag_ms": 0.0
+       "corr": 0.7962,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.5796,
+      "all": 0.5639,
       "detail": {
-       "corr": 0.5796,
+       "corr": 0.5639,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 1.1648
+    "frame_ms": 1.3964
    },
    "10": {
     "signals": {
@@ -3965,10 +3965,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.5189,
-      "all": 0.5189,
+      "checked": 0.893,
+      "all": 0.893,
       "detail": {
-       "corr": 0.5189,
+       "corr": 0.893,
        "lag_ms": 0.0
       }
      },
@@ -3980,37 +3980,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.8616,
-      "all": 0.8616,
+      "checked": 0.848,
+      "all": 0.848,
       "detail": {
-       "corr": 0.8616,
+       "corr": 0.848,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.7859,
-      "all": 0.7859,
+      "checked": 0.7359,
+      "all": 0.7359,
       "detail": {
-       "corr": 0.7859,
+       "corr": 0.7359,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9547,
-      "all": 0.9547,
+      "checked": 0.9295,
+      "all": 0.9295,
       "detail": {
-       "corr": 0.9547,
+       "corr": 0.9295,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9106,
-      "all": 0.9106,
+      "checked": 0.9465,
+      "all": 0.9465,
       "detail": {
-       "corr": 0.9106,
+       "corr": 0.9465,
        "lag_ms": 0.0
       }
      },
@@ -4116,42 +4116,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9048,
-      "all": 0.9048,
+      "checked": 0.9098,
+      "all": 0.9098,
       "detail": {
-       "corr": 0.9048,
+       "corr": 0.9098,
        "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.7629,
-      "all": 0.7629,
+      "checked": 0.7715,
+      "all": 0.7715,
       "detail": {
-       "corr": 0.7629,
+       "corr": 0.7715,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7687,
-      "all": 0.7687,
+      "checked": 0.7742,
+      "all": 0.7742,
       "detail": {
-       "corr": 0.7687,
-       "lag_ms": 0.0
+       "corr": 0.7742,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6754,
+      "all": 0.6776,
       "detail": {
-       "corr": 0.6754,
+       "corr": 0.6776,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 1.1664
+    "frame_ms": 1.4433
    },
    "11": {
     "signals": {
@@ -4380,10 +4380,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7076,
-      "all": 0.7076,
+      "checked": 0.9738,
+      "all": 0.9738,
       "detail": {
-       "corr": 0.7076,
+       "corr": 0.9738,
        "lag_ms": 0.0
       }
      },
@@ -4395,37 +4395,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.6066,
-      "all": 0.6066,
+      "checked": 0.5876,
+      "all": 0.5876,
       "detail": {
-       "corr": 0.6066,
+       "corr": 0.5876,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8689,
-      "all": 0.8689,
+      "checked": 0.8417,
+      "all": 0.8417,
       "detail": {
-       "corr": 0.8689,
+       "corr": 0.8417,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9306,
-      "all": 0.9306,
+      "checked": 0.8894,
+      "all": 0.8894,
       "detail": {
-       "corr": 0.9306,
+       "corr": 0.8894,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9246,
-      "all": 0.9246,
+      "checked": 0.9745,
+      "all": 0.9745,
       "detail": {
-       "corr": 0.9246,
+       "corr": 0.9745,
        "lag_ms": 0.0
       }
      },
@@ -4531,42 +4531,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9265,
-      "all": 0.9265,
+      "checked": 0.9165,
+      "all": 0.9165,
       "detail": {
-       "corr": 0.9265,
-       "lag_ms": 0.0
+       "corr": 0.9165,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.829,
-      "all": 0.829,
+      "checked": 0.8311,
+      "all": 0.8311,
       "detail": {
-       "corr": 0.829,
-       "lag_ms": 0.0
+       "corr": 0.8311,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7021,
-      "all": 0.7021,
+      "checked": 0.7012,
+      "all": 0.7012,
       "detail": {
-       "corr": 0.7021,
-       "lag_ms": 0.0
+       "corr": 0.7012,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.657,
+      "all": 0.6684,
       "detail": {
-       "corr": 0.657,
-       "lag_ms": 0.0
+       "corr": 0.6684,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.127
+    "frame_ms": 2.0707
    },
    "12": {
     "signals": {
@@ -4795,10 +4795,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7485,
-      "all": 0.7485,
+      "checked": 0.9807,
+      "all": 0.9807,
       "detail": {
-       "corr": 0.7485,
+       "corr": 0.9807,
        "lag_ms": 0.0
       }
      },
@@ -4810,37 +4810,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9744,
-      "all": 0.9744,
+      "checked": 0.9299,
+      "all": 0.9299,
       "detail": {
-       "corr": 0.9744,
+       "corr": 0.9299,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9136,
-      "all": 0.9136,
+      "checked": 0.8939,
+      "all": 0.8939,
       "detail": {
-       "corr": 0.9136,
+       "corr": 0.8939,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9718,
-      "all": 0.9718,
+      "checked": 0.8891,
+      "all": 0.8891,
       "detail": {
-       "corr": 0.9718,
+       "corr": 0.8891,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9176,
-      "all": 0.9176,
+      "checked": 0.9714,
+      "all": 0.9714,
       "detail": {
-       "corr": 0.9176,
+       "corr": 0.9714,
        "lag_ms": 0.0
       }
      },
@@ -4946,42 +4946,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.7611,
-      "all": 0.7611,
+      "checked": 0.7681,
+      "all": 0.7681,
       "detail": {
-       "corr": 0.7611,
-       "lag_ms": 0.0
+       "corr": 0.7681,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8909,
-      "all": 0.8909,
+      "checked": 0.8769,
+      "all": 0.8769,
       "detail": {
-       "corr": 0.8909,
-       "lag_ms": 0.0
+       "corr": 0.8769,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7778,
-      "all": 0.7778,
+      "checked": 0.8225,
+      "all": 0.8225,
       "detail": {
-       "corr": 0.7778,
-       "lag_ms": 0.0
+       "corr": 0.8225,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6884,
+      "all": 0.6842,
       "detail": {
-       "corr": 0.6884,
+       "corr": 0.6842,
        "lag_ms": 600.0
       }
      }
     },
-    "frame_ms": 1.12
+    "frame_ms": 1.8921
    },
    "13": {
     "signals": {
@@ -5210,10 +5210,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.819,
-      "all": 0.819,
+      "checked": 0.9911,
+      "all": 0.9911,
       "detail": {
-       "corr": 0.819,
+       "corr": 0.9911,
        "lag_ms": 0.0
       }
      },
@@ -5225,37 +5225,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9866,
-      "all": 0.9866,
+      "checked": 0.9514,
+      "all": 0.9514,
       "detail": {
-       "corr": 0.9866,
+       "corr": 0.9514,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9817,
-      "all": 0.9817,
+      "checked": 0.9566,
+      "all": 0.9566,
       "detail": {
-       "corr": 0.9817,
+       "corr": 0.9566,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9675,
-      "all": 0.9675,
+      "checked": 0.9219,
+      "all": 0.9219,
       "detail": {
-       "corr": 0.9675,
+       "corr": 0.9219,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9265,
-      "all": 0.9265,
+      "checked": 0.9721,
+      "all": 0.9721,
       "detail": {
-       "corr": 0.9265,
+       "corr": 0.9721,
        "lag_ms": 0.0
       }
      },
@@ -5361,42 +5361,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8489,
-      "all": 0.8489,
+      "checked": 0.8669,
+      "all": 0.8669,
       "detail": {
-       "corr": 0.8489,
-       "lag_ms": 0.0
+       "corr": 0.8669,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8639,
-      "all": 0.8639,
+      "checked": 0.875,
+      "all": 0.875,
       "detail": {
-       "corr": 0.8639,
-       "lag_ms": 0.0
+       "corr": 0.875,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.6121,
-      "all": 0.6121,
+      "checked": 0.6204,
+      "all": 0.6204,
       "detail": {
-       "corr": 0.6121,
-       "lag_ms": 0.0
+       "corr": 0.6204,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.5047,
+      "all": 0.468,
       "detail": {
-       "corr": 0.5047,
+       "corr": 0.468,
        "lag_ms": 550.0
       }
      }
     },
-    "frame_ms": 1.1503
+    "frame_ms": 1.7499
    },
    "14": {
     "signals": {
@@ -5625,10 +5625,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6241,
-      "all": 0.6241,
+      "checked": 0.9604,
+      "all": 0.9604,
       "detail": {
-       "corr": 0.6241,
+       "corr": 0.9604,
        "lag_ms": 0.0
       }
      },
@@ -5640,37 +5640,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.357,
-      "all": 0.357,
+      "checked": 0.3269,
+      "all": 0.3269,
       "detail": {
-       "corr": 0.357,
+       "corr": 0.3269,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9062,
-      "all": 0.9062,
+      "checked": 0.8714,
+      "all": 0.8714,
       "detail": {
-       "corr": 0.9062,
+       "corr": 0.8714,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9616,
-      "all": 0.9616,
+      "checked": 0.9341,
+      "all": 0.9341,
       "detail": {
-       "corr": 0.9616,
+       "corr": 0.9341,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8893,
-      "all": 0.8893,
+      "checked": 0.9227,
+      "all": 0.9227,
       "detail": {
-       "corr": 0.8893,
+       "corr": 0.9227,
        "lag_ms": 0.0
       }
      },
@@ -5776,42 +5776,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9405,
-      "all": 0.9405,
+      "checked": 0.9473,
+      "all": 0.9473,
       "detail": {
-       "corr": 0.9405,
-       "lag_ms": 0.0
+       "corr": 0.9473,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8669,
-      "all": 0.8669,
+      "checked": 0.8663,
+      "all": 0.8663,
       "detail": {
-       "corr": 0.8669,
+       "corr": 0.8663,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7753,
-      "all": 0.7753,
+      "checked": 0.7883,
+      "all": 0.7883,
       "detail": {
-       "corr": 0.7753,
-       "lag_ms": 0.0
+       "corr": 0.7883,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6586,
+      "all": 0.6464,
       "detail": {
-       "corr": 0.6586,
+       "corr": 0.6464,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 1.129
+    "frame_ms": 1.5769
    },
    "15": {
     "signals": {
@@ -6040,11 +6040,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.4296,
-      "all": 0.4296,
+      "checked": 0.8957,
+      "all": 0.8957,
       "detail": {
-       "corr": 0.4296,
-       "lag_ms": -700.0
+       "corr": 0.8957,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -6055,37 +6055,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.4819,
-      "all": 0.4819,
+      "checked": 0.4647,
+      "all": 0.4647,
       "detail": {
-       "corr": 0.4819,
+       "corr": 0.4647,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8134,
-      "all": 0.8134,
+      "checked": 0.8023,
+      "all": 0.8023,
       "detail": {
-       "corr": 0.8134,
+       "corr": 0.8023,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.8839,
-      "all": 0.8839,
+      "checked": 0.8779,
+      "all": 0.8779,
       "detail": {
-       "corr": 0.8839,
+       "corr": 0.8779,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8814,
-      "all": 0.8814,
+      "checked": 0.9029,
+      "all": 0.9029,
       "detail": {
-       "corr": 0.8814,
+       "corr": 0.9029,
        "lag_ms": 0.0
       }
      },
@@ -6191,42 +6191,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8899,
-      "all": 0.8899,
+      "checked": 0.899,
+      "all": 0.899,
       "detail": {
-       "corr": 0.8899,
+       "corr": 0.899,
        "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.892,
-      "all": 0.892,
+      "checked": 0.902,
+      "all": 0.902,
       "detail": {
-       "corr": 0.892,
+       "corr": 0.902,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.8088,
-      "all": 0.8088,
+      "checked": 0.8051,
+      "all": 0.8051,
       "detail": {
-       "corr": 0.8088,
-       "lag_ms": 0.0
+       "corr": 0.8051,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.631,
+      "all": 0.6343,
       "detail": {
-       "corr": 0.631,
+       "corr": 0.6343,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 1.1546
+    "frame_ms": 1.6677
    },
    "16": {
     "signals": {
@@ -6455,10 +6455,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7333,
-      "all": 0.7333,
+      "checked": 0.9513,
+      "all": 0.9513,
       "detail": {
-       "corr": 0.7333,
+       "corr": 0.9513,
        "lag_ms": 0.0
       }
      },
@@ -6470,37 +6470,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9601,
-      "all": 0.9601,
+      "checked": 0.9443,
+      "all": 0.9443,
       "detail": {
-       "corr": 0.9601,
+       "corr": 0.9443,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9202,
-      "all": 0.9202,
+      "checked": 0.8699,
+      "all": 0.8699,
       "detail": {
-       "corr": 0.9202,
+       "corr": 0.8699,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9632,
-      "all": 0.9632,
+      "checked": 0.9382,
+      "all": 0.9382,
       "detail": {
-       "corr": 0.9632,
+       "corr": 0.9382,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8918,
-      "all": 0.8918,
+      "checked": 0.9541,
+      "all": 0.9541,
       "detail": {
-       "corr": 0.8918,
+       "corr": 0.9541,
        "lag_ms": 0.0
       }
      },
@@ -6606,42 +6606,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.7743,
-      "all": 0.7743,
+      "checked": 0.7798,
+      "all": 0.7798,
       "detail": {
-       "corr": 0.7743,
-       "lag_ms": 0.0
+       "corr": 0.7798,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.7982,
-      "all": 0.7982,
+      "checked": 0.8017,
+      "all": 0.8017,
       "detail": {
-       "corr": 0.7982,
+       "corr": 0.8017,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7408,
-      "all": 0.7408,
+      "checked": 0.7504,
+      "all": 0.7504,
       "detail": {
-       "corr": 0.7408,
-       "lag_ms": 0.0
+       "corr": 0.7504,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6323,
+      "all": 0.6259,
       "detail": {
-       "corr": 0.6323,
+       "corr": 0.6259,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 1.0454
+    "frame_ms": 1.1303
    },
    "17": {
     "signals": {
@@ -6870,10 +6870,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.4495,
-      "all": 0.4495,
+      "checked": 0.9285,
+      "all": 0.9285,
       "detail": {
-       "corr": 0.4495,
+       "corr": 0.9285,
        "lag_ms": 0.0
       }
      },
@@ -6885,37 +6885,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9288,
-      "all": 0.9288,
+      "checked": 0.8839,
+      "all": 0.8839,
       "detail": {
-       "corr": 0.9288,
+       "corr": 0.8839,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9023,
-      "all": 0.9023,
+      "checked": 0.8411,
+      "all": 0.8411,
       "detail": {
-       "corr": 0.9023,
+       "corr": 0.8411,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9313,
-      "all": 0.9313,
+      "checked": 0.907,
+      "all": 0.907,
       "detail": {
-       "corr": 0.9313,
+       "corr": 0.907,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9258,
-      "all": 0.9258,
+      "checked": 0.9705,
+      "all": 0.9705,
       "detail": {
-       "corr": 0.9258,
+       "corr": 0.9705,
        "lag_ms": 0.0
       }
      },
@@ -7021,42 +7021,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.7271,
-      "all": 0.7271,
+      "checked": 0.7419,
+      "all": 0.7419,
       "detail": {
-       "corr": 0.7271,
-       "lag_ms": 0.0
+       "corr": 0.7419,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.6614,
-      "all": 0.6614,
+      "checked": 0.6891,
+      "all": 0.6891,
       "detail": {
-       "corr": 0.6614,
+       "corr": 0.6891,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7275,
-      "all": 0.7275,
+      "checked": 0.7344,
+      "all": 0.7344,
       "detail": {
-       "corr": 0.7275,
-       "lag_ms": 0.0
+       "corr": 0.7344,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.4427,
+      "all": 0.4216,
       "detail": {
-       "corr": 0.4427,
+       "corr": 0.4216,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.9612
+    "frame_ms": 1.0981
    },
    "18": {
     "signals": {
@@ -7285,10 +7285,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.8379,
-      "all": 0.8379,
+      "checked": 0.9734,
+      "all": 0.9734,
       "detail": {
-       "corr": 0.8379,
+       "corr": 0.9734,
        "lag_ms": 0.0
       }
      },
@@ -7300,38 +7300,38 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.958,
-      "all": 0.958,
+      "checked": 0.9207,
+      "all": 0.9207,
       "detail": {
-       "corr": 0.958,
+       "corr": 0.9207,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9682,
-      "all": 0.9682,
+      "checked": 0.913,
+      "all": 0.913,
       "detail": {
-       "corr": 0.9682,
+       "corr": 0.913,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9818,
-      "all": 0.9818,
+      "checked": 0.9071,
+      "all": 0.9071,
       "detail": {
-       "corr": 0.9818,
-       "lag_ms": 0.0
+       "corr": 0.9071,
+       "lag_ms": -1000.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8978,
-      "all": 0.8978,
+      "checked": 0.9699,
+      "all": 0.9699,
       "detail": {
-       "corr": 0.8978,
-       "lag_ms": 1000.0
+       "corr": 0.9699,
+       "lag_ms": 0.0
       }
      },
      "fullness": {
@@ -7436,42 +7436,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8646,
-      "all": 0.8646,
+      "checked": 0.8337,
+      "all": 0.8337,
       "detail": {
-       "corr": 0.8646,
-       "lag_ms": 0.0
+       "corr": 0.8337,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8174,
-      "all": 0.8174,
+      "checked": 0.8425,
+      "all": 0.8425,
       "detail": {
-       "corr": 0.8174,
-       "lag_ms": 0.0
+       "corr": 0.8425,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7408,
-      "all": 0.7408,
+      "checked": 0.6823,
+      "all": 0.6823,
       "detail": {
-       "corr": 0.7408,
-       "lag_ms": -1000.0
+       "corr": 0.6823,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.535,
+      "all": 0.5002,
       "detail": {
-       "corr": 0.535,
-       "lag_ms": 0.0
+       "corr": 0.5002,
+       "lag_ms": 550.0
       }
      }
     },
-    "frame_ms": 0.9251
+    "frame_ms": 0.9283
    },
    "19": {
     "signals": {
@@ -7700,11 +7700,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.5996,
-      "all": 0.5996,
+      "checked": 0.7715,
+      "all": 0.7715,
       "detail": {
-       "corr": 0.5996,
-       "lag_ms": 0.0
+       "corr": 0.7715,
+       "lag_ms": -1000.0
       }
      },
      "band_sub": {
@@ -7715,37 +7715,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.7799,
-      "all": 0.7799,
+      "checked": 0.7037,
+      "all": 0.7037,
       "detail": {
-       "corr": 0.7799,
+       "corr": 0.7037,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.953,
-      "all": 0.953,
+      "checked": 0.9072,
+      "all": 0.9072,
       "detail": {
-       "corr": 0.953,
+       "corr": 0.9072,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9562,
-      "all": 0.9562,
+      "checked": 0.9078,
+      "all": 0.9078,
       "detail": {
-       "corr": 0.9562,
+       "corr": 0.9078,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9007,
-      "all": 0.9007,
+      "checked": 0.9488,
+      "all": 0.9488,
       "detail": {
-       "corr": 0.9007,
+       "corr": 0.9488,
        "lag_ms": 0.0
       }
      },
@@ -7851,29 +7851,29 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.5823,
-      "all": 0.5823,
+      "checked": 0.5818,
+      "all": 0.5818,
       "detail": {
-       "corr": 0.5823,
+       "corr": 0.5818,
        "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.7517,
-      "all": 0.7517,
+      "checked": 0.7694,
+      "all": 0.7694,
       "detail": {
-       "corr": 0.7517,
+       "corr": 0.7694,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.5585,
-      "all": 0.5585,
+      "checked": 0.5588,
+      "all": 0.5588,
       "detail": {
-       "corr": 0.5585,
-       "lag_ms": 0.0
+       "corr": 0.5588,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
@@ -7886,7 +7886,7 @@
       }
      }
     },
-    "frame_ms": 0.8855
+    "frame_ms": 0.8614
    },
    "20": {
     "signals": {
@@ -8115,10 +8115,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6231,
-      "all": 0.6231,
+      "checked": 0.9489,
+      "all": 0.9489,
       "detail": {
-       "corr": 0.6231,
+       "corr": 0.9489,
        "lag_ms": 0.0
       }
      },
@@ -8130,37 +8130,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.893,
-      "all": 0.893,
+      "checked": 0.8724,
+      "all": 0.8724,
       "detail": {
-       "corr": 0.893,
+       "corr": 0.8724,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9353,
-      "all": 0.9353,
+      "checked": 0.8919,
+      "all": 0.8919,
       "detail": {
-       "corr": 0.9353,
+       "corr": 0.8919,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.975,
-      "all": 0.975,
+      "checked": 0.9472,
+      "all": 0.9472,
       "detail": {
-       "corr": 0.975,
+       "corr": 0.9472,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8702,
-      "all": 0.8702,
+      "checked": 0.9262,
+      "all": 0.9262,
       "detail": {
-       "corr": 0.8702,
+       "corr": 0.9262,
        "lag_ms": 0.0
       }
      },
@@ -8266,42 +8266,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.6714,
-      "all": 0.6714,
+      "checked": 0.6533,
+      "all": 0.6533,
       "detail": {
-       "corr": 0.6714,
-       "lag_ms": 0.0
+       "corr": 0.6533,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.7775,
-      "all": 0.7775,
+      "checked": 0.7845,
+      "all": 0.7845,
       "detail": {
-       "corr": 0.7775,
-       "lag_ms": 0.0
+       "corr": 0.7845,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.6906,
-      "all": 0.6906,
+      "checked": 0.7012,
+      "all": 0.7012,
       "detail": {
-       "corr": 0.6906,
-       "lag_ms": 0.0
+       "corr": 0.7012,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.4916,
+      "all": 0.4849,
       "detail": {
-       "corr": 0.4916,
+       "corr": 0.4849,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.9097
+    "frame_ms": 0.9213
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8532,11 +8532,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6055,
-      "all": 0.6055,
+      "checked": 0.9522,
+      "all": 0.9522,
       "detail": {
-       "corr": 0.6055,
-       "lag_ms": 50.0
+       "corr": 0.9522,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -8547,37 +8547,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.7091,
-      "all": 0.7091,
+      "checked": 0.6768,
+      "all": 0.6768,
       "detail": {
-       "corr": 0.7091,
+       "corr": 0.6768,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.7871,
-      "all": 0.7871,
+      "checked": 0.768,
+      "all": 0.768,
       "detail": {
-       "corr": 0.7871,
+       "corr": 0.768,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.8665,
-      "all": 0.8665,
+      "checked": 0.8528,
+      "all": 0.8528,
       "detail": {
-       "corr": 0.8665,
+       "corr": 0.8528,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8857,
-      "all": 0.8857,
+      "checked": 0.9492,
+      "all": 0.9492,
       "detail": {
-       "corr": 0.8857,
+       "corr": 0.9492,
        "lag_ms": 0.0
       }
      },
@@ -8683,42 +8683,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9299,
-      "all": 0.9299,
+      "checked": 0.9285,
+      "all": 0.9285,
       "detail": {
-       "corr": 0.9299,
-       "lag_ms": 0.0
+       "corr": 0.9285,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8267,
-      "all": 0.8267,
+      "checked": 0.8176,
+      "all": 0.8176,
       "detail": {
-       "corr": 0.8267,
-       "lag_ms": 0.0
+       "corr": 0.8176,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7738,
-      "all": 0.7738,
+      "checked": 0.7672,
+      "all": 0.7672,
       "detail": {
-       "corr": 0.7738,
-       "lag_ms": 0.0
+       "corr": 0.7672,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.8451,
+      "all": 0.8427,
       "detail": {
-       "corr": 0.8451,
-       "lag_ms": 0.0
+       "corr": 0.8427,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.0324
+    "frame_ms": 0.7865
    },
    "02": {
     "signals": {
@@ -8947,10 +8947,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7032,
-      "all": 0.7032,
+      "checked": 0.9852,
+      "all": 0.9852,
       "detail": {
-       "corr": 0.7032,
+       "corr": 0.9852,
        "lag_ms": 0.0
       }
      },
@@ -8962,37 +8962,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.8196,
-      "all": 0.8196,
+      "checked": 0.7981,
+      "all": 0.7981,
       "detail": {
-       "corr": 0.8196,
+       "corr": 0.7981,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.7176,
-      "all": 0.7176,
+      "checked": 0.7087,
+      "all": 0.7087,
       "detail": {
-       "corr": 0.7176,
+       "corr": 0.7087,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.8178,
-      "all": 0.8178,
+      "checked": 0.7921,
+      "all": 0.7921,
       "detail": {
-       "corr": 0.8178,
+       "corr": 0.7921,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9262,
-      "all": 0.9262,
+      "checked": 0.9587,
+      "all": 0.9587,
       "detail": {
-       "corr": 0.9262,
+       "corr": 0.9587,
        "lag_ms": 0.0
       }
      },
@@ -9098,42 +9098,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8581,
-      "all": 0.8581,
+      "checked": 0.8611,
+      "all": 0.8611,
       "detail": {
-       "corr": 0.8581,
-       "lag_ms": 0.0
+       "corr": 0.8611,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.9345,
-      "all": 0.9345,
+      "checked": 0.9302,
+      "all": 0.9302,
       "detail": {
-       "corr": 0.9345,
-       "lag_ms": 0.0
+       "corr": 0.9302,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7633,
-      "all": 0.7633,
+      "checked": 0.7619,
+      "all": 0.7619,
       "detail": {
-       "corr": 0.7633,
-       "lag_ms": 0.0
+       "corr": 0.7619,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.7044,
+      "all": 0.6973,
       "detail": {
-       "corr": 0.7044,
-       "lag_ms": 0.0
+       "corr": 0.6973,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.0027
+    "frame_ms": 0.7788
    },
    "03": {
     "signals": {
@@ -9362,10 +9362,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6619,
-      "all": 0.6619,
+      "checked": 0.9691,
+      "all": 0.9691,
       "detail": {
-       "corr": 0.6619,
+       "corr": 0.9691,
        "lag_ms": 0.0
       }
      },
@@ -9377,37 +9377,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9461,
-      "all": 0.9461,
+      "checked": 0.9313,
+      "all": 0.9313,
       "detail": {
-       "corr": 0.9461,
+       "corr": 0.9313,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.917,
-      "all": 0.917,
+      "checked": 0.8955,
+      "all": 0.8955,
       "detail": {
-       "corr": 0.917,
+       "corr": 0.8955,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.964,
-      "all": 0.964,
+      "checked": 0.9399,
+      "all": 0.9399,
       "detail": {
-       "corr": 0.964,
+       "corr": 0.9399,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8895,
-      "all": 0.8895,
+      "checked": 0.9269,
+      "all": 0.9269,
       "detail": {
-       "corr": 0.8895,
+       "corr": 0.9269,
        "lag_ms": 0.0
       }
      },
@@ -9513,42 +9513,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8974,
-      "all": 0.8974,
+      "checked": 0.8893,
+      "all": 0.8893,
       "detail": {
-       "corr": 0.8974,
-       "lag_ms": 0.0
+       "corr": 0.8893,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8857,
-      "all": 0.8857,
+      "checked": 0.8812,
+      "all": 0.8812,
       "detail": {
-       "corr": 0.8857,
-       "lag_ms": 0.0
+       "corr": 0.8812,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7953,
-      "all": 0.7953,
+      "checked": 0.8099,
+      "all": 0.8099,
       "detail": {
-       "corr": 0.7953,
-       "lag_ms": 0.0
+       "corr": 0.8099,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.4508,
+      "all": 0.4369,
       "detail": {
-       "corr": 0.4508,
+       "corr": 0.4369,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 1.0493
+    "frame_ms": 0.7757
    },
    "04": {
     "signals": {
@@ -9777,11 +9777,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6541,
-      "all": 0.6541,
+      "checked": 0.9884,
+      "all": 0.9884,
       "detail": {
-       "corr": 0.6541,
-       "lag_ms": 50.0
+       "corr": 0.9884,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -9792,37 +9792,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.799,
-      "all": 0.799,
+      "checked": 0.7892,
+      "all": 0.7892,
       "detail": {
-       "corr": 0.799,
+       "corr": 0.7892,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8779,
-      "all": 0.8779,
+      "checked": 0.873,
+      "all": 0.873,
       "detail": {
-       "corr": 0.8779,
+       "corr": 0.873,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9256,
-      "all": 0.9256,
+      "checked": 0.9079,
+      "all": 0.9079,
       "detail": {
-       "corr": 0.9256,
+       "corr": 0.9079,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.93,
-      "all": 0.93,
+      "checked": 0.9675,
+      "all": 0.9675,
       "detail": {
-       "corr": 0.93,
+       "corr": 0.9675,
        "lag_ms": 0.0
       }
      },
@@ -9928,42 +9928,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8538,
-      "all": 0.8538,
+      "checked": 0.8539,
+      "all": 0.8539,
       "detail": {
-       "corr": 0.8538,
-       "lag_ms": 0.0
+       "corr": 0.8539,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.9171,
-      "all": 0.9171,
+      "checked": 0.9152,
+      "all": 0.9152,
       "detail": {
-       "corr": 0.9171,
-       "lag_ms": 0.0
+       "corr": 0.9152,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7037,
-      "all": 0.7037,
+      "checked": 0.7091,
+      "all": 0.7091,
       "detail": {
-       "corr": 0.7037,
-       "lag_ms": 0.0
+       "corr": 0.7091,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6574,
+      "all": 0.6585,
       "detail": {
-       "corr": 0.6574,
-       "lag_ms": 0.0
+       "corr": 0.6585,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 1.047
+    "frame_ms": 0.7609
    },
    "05": {
     "signals": {
@@ -10192,10 +10192,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7478,
-      "all": 0.7478,
+      "checked": 0.9788,
+      "all": 0.9788,
       "detail": {
-       "corr": 0.7478,
+       "corr": 0.9788,
        "lag_ms": 0.0
       }
      },
@@ -10207,37 +10207,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9144,
-      "all": 0.9144,
+      "checked": 0.8718,
+      "all": 0.8718,
       "detail": {
-       "corr": 0.9144,
+       "corr": 0.8718,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8748,
-      "all": 0.8748,
+      "checked": 0.8593,
+      "all": 0.8593,
       "detail": {
-       "corr": 0.8748,
+       "corr": 0.8593,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9443,
-      "all": 0.9443,
+      "checked": 0.9017,
+      "all": 0.9017,
       "detail": {
-       "corr": 0.9443,
+       "corr": 0.9017,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8791,
-      "all": 0.8791,
+      "checked": 0.9442,
+      "all": 0.9442,
       "detail": {
-       "corr": 0.8791,
+       "corr": 0.9442,
        "lag_ms": 0.0
       }
      },
@@ -10343,42 +10343,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8488,
-      "all": 0.8488,
+      "checked": 0.857,
+      "all": 0.857,
       "detail": {
-       "corr": 0.8488,
-       "lag_ms": 0.0
+       "corr": 0.857,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.9051,
-      "all": 0.9051,
+      "checked": 0.9071,
+      "all": 0.9071,
       "detail": {
-       "corr": 0.9051,
-       "lag_ms": 0.0
+       "corr": 0.9071,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.8153,
-      "all": 0.8153,
+      "checked": 0.79,
+      "all": 0.79,
       "detail": {
-       "corr": 0.8153,
-       "lag_ms": 0.0
+       "corr": 0.79,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6289,
+      "all": 0.5759,
       "detail": {
-       "corr": 0.6289,
+       "corr": 0.5759,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.929
+    "frame_ms": 0.7139
    },
    "06": {
     "signals": {
@@ -10607,11 +10607,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7583,
-      "all": 0.7583,
+      "checked": 0.9889,
+      "all": 0.9889,
       "detail": {
-       "corr": 0.7583,
-       "lag_ms": 50.0
+       "corr": 0.9889,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -10622,37 +10622,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.7869,
-      "all": 0.7869,
+      "checked": 0.7817,
+      "all": 0.7817,
       "detail": {
-       "corr": 0.7869,
+       "corr": 0.7817,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8781,
-      "all": 0.8781,
+      "checked": 0.8709,
+      "all": 0.8709,
       "detail": {
-       "corr": 0.8781,
+       "corr": 0.8709,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9033,
-      "all": 0.9033,
+      "checked": 0.8991,
+      "all": 0.8991,
       "detail": {
-       "corr": 0.9033,
+       "corr": 0.8991,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9519,
-      "all": 0.9519,
+      "checked": 0.9729,
+      "all": 0.9729,
       "detail": {
-       "corr": 0.9519,
+       "corr": 0.9729,
        "lag_ms": 0.0
       }
      },
@@ -10758,42 +10758,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9518,
-      "all": 0.9518,
+      "checked": 0.9502,
+      "all": 0.9502,
       "detail": {
-       "corr": 0.9518,
-       "lag_ms": 0.0
+       "corr": 0.9502,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.9303,
-      "all": 0.9303,
+      "checked": 0.9301,
+      "all": 0.9301,
       "detail": {
-       "corr": 0.9303,
-       "lag_ms": 0.0
+       "corr": 0.9301,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.8039,
-      "all": 0.8039,
+      "checked": 0.8015,
+      "all": 0.8015,
       "detail": {
-       "corr": 0.8039,
-       "lag_ms": 0.0
+       "corr": 0.8015,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.8109,
+      "all": 0.8088,
       "detail": {
-       "corr": 0.8109,
-       "lag_ms": 0.0
+       "corr": 0.8088,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 0.9088
+    "frame_ms": 0.6902
    },
    "07": {
     "signals": {
@@ -11022,11 +11022,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6238,
-      "all": 0.6238,
+      "checked": 0.9726,
+      "all": 0.9726,
       "detail": {
-       "corr": 0.6238,
-       "lag_ms": 50.0
+       "corr": 0.9726,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -11037,37 +11037,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.8791,
-      "all": 0.8791,
+      "checked": 0.8495,
+      "all": 0.8495,
       "detail": {
-       "corr": 0.8791,
+       "corr": 0.8495,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8592,
-      "all": 0.8592,
+      "checked": 0.8449,
+      "all": 0.8449,
       "detail": {
-       "corr": 0.8592,
+       "corr": 0.8449,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.8776,
-      "all": 0.8776,
+      "checked": 0.8617,
+      "all": 0.8617,
       "detail": {
-       "corr": 0.8776,
+       "corr": 0.8617,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9364,
-      "all": 0.9364,
+      "checked": 0.9696,
+      "all": 0.9696,
       "detail": {
-       "corr": 0.9364,
+       "corr": 0.9696,
        "lag_ms": 0.0
       }
      },
@@ -11173,42 +11173,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8459,
-      "all": 0.8459,
+      "checked": 0.8535,
+      "all": 0.8535,
       "detail": {
-       "corr": 0.8459,
-       "lag_ms": 0.0
+       "corr": 0.8535,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8809,
-      "all": 0.8809,
+      "checked": 0.8941,
+      "all": 0.8941,
       "detail": {
-       "corr": 0.8809,
-       "lag_ms": 0.0
+       "corr": 0.8941,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.8166,
-      "all": 0.8166,
+      "checked": 0.8101,
+      "all": 0.8101,
       "detail": {
-       "corr": 0.8166,
-       "lag_ms": 0.0
+       "corr": 0.8101,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6647,
+      "all": 0.6487,
       "detail": {
-       "corr": 0.6647,
-       "lag_ms": 0.0
+       "corr": 0.6487,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 0.8888
+    "frame_ms": 0.7032
    },
    "08": {
     "signals": {
@@ -11437,10 +11437,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7589,
-      "all": 0.7589,
+      "checked": 0.9814,
+      "all": 0.9814,
       "detail": {
-       "corr": 0.7589,
+       "corr": 0.9814,
        "lag_ms": 0.0
       }
      },
@@ -11452,37 +11452,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9709,
-      "all": 0.9709,
+      "checked": 0.9364,
+      "all": 0.9364,
       "detail": {
-       "corr": 0.9709,
+       "corr": 0.9364,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.921,
-      "all": 0.921,
+      "checked": 0.8992,
+      "all": 0.8992,
       "detail": {
-       "corr": 0.921,
+       "corr": 0.8992,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9702,
-      "all": 0.9702,
+      "checked": 0.9421,
+      "all": 0.9421,
       "detail": {
-       "corr": 0.9702,
+       "corr": 0.9421,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9372,
-      "all": 0.9372,
+      "checked": 0.9764,
+      "all": 0.9764,
       "detail": {
-       "corr": 0.9372,
+       "corr": 0.9764,
        "lag_ms": 0.0
       }
      },
@@ -11588,42 +11588,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8393,
-      "all": 0.8393,
+      "checked": 0.8469,
+      "all": 0.8469,
       "detail": {
-       "corr": 0.8393,
-       "lag_ms": 0.0
+       "corr": 0.8469,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8725,
-      "all": 0.8725,
+      "checked": 0.8806,
+      "all": 0.8806,
       "detail": {
-       "corr": 0.8725,
-       "lag_ms": 0.0
+       "corr": 0.8806,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7314,
-      "all": 0.7314,
+      "checked": 0.7317,
+      "all": 0.7317,
       "detail": {
-       "corr": 0.7314,
-       "lag_ms": 0.0
+       "corr": 0.7317,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.7563,
+      "all": 0.7483,
       "detail": {
-       "corr": 0.7563,
-       "lag_ms": 0.0
+       "corr": 0.7483,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 0.9343
+    "frame_ms": 0.7011
    },
    "09": {
     "signals": {
@@ -11852,10 +11852,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6807,
-      "all": 0.6807,
+      "checked": 0.9632,
+      "all": 0.9632,
       "detail": {
-       "corr": 0.6807,
+       "corr": 0.9632,
        "lag_ms": 0.0
       }
      },
@@ -11867,37 +11867,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9537,
-      "all": 0.9537,
+      "checked": 0.9277,
+      "all": 0.9277,
       "detail": {
-       "corr": 0.9537,
+       "corr": 0.9277,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9419,
-      "all": 0.9419,
+      "checked": 0.9207,
+      "all": 0.9207,
       "detail": {
-       "corr": 0.9419,
+       "corr": 0.9207,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9364,
-      "all": 0.9364,
+      "checked": 0.876,
+      "all": 0.876,
       "detail": {
-       "corr": 0.9364,
+       "corr": 0.876,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9123,
-      "all": 0.9123,
+      "checked": 0.9536,
+      "all": 0.9536,
       "detail": {
-       "corr": 0.9123,
+       "corr": 0.9536,
        "lag_ms": 0.0
       }
      },
@@ -12003,42 +12003,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8495,
-      "all": 0.8495,
+      "checked": 0.8219,
+      "all": 0.8219,
       "detail": {
-       "corr": 0.8495,
-       "lag_ms": 0.0
+       "corr": 0.8219,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8679,
-      "all": 0.8679,
+      "checked": 0.868,
+      "all": 0.868,
       "detail": {
-       "corr": 0.8679,
-       "lag_ms": 0.0
+       "corr": 0.868,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7792,
-      "all": 0.7792,
+      "checked": 0.7962,
+      "all": 0.7962,
       "detail": {
-       "corr": 0.7792,
-       "lag_ms": 0.0
+       "corr": 0.7962,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.5796,
+      "all": 0.5639,
       "detail": {
-       "corr": 0.5796,
+       "corr": 0.5639,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.9603
+    "frame_ms": 0.6875
    },
    "10": {
     "signals": {
@@ -12267,10 +12267,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.5189,
-      "all": 0.5189,
+      "checked": 0.893,
+      "all": 0.893,
       "detail": {
-       "corr": 0.5189,
+       "corr": 0.893,
        "lag_ms": 0.0
       }
      },
@@ -12282,37 +12282,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.8616,
-      "all": 0.8616,
+      "checked": 0.848,
+      "all": 0.848,
       "detail": {
-       "corr": 0.8616,
+       "corr": 0.848,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.7859,
-      "all": 0.7859,
+      "checked": 0.7359,
+      "all": 0.7359,
       "detail": {
-       "corr": 0.7859,
+       "corr": 0.7359,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9547,
-      "all": 0.9547,
+      "checked": 0.9295,
+      "all": 0.9295,
       "detail": {
-       "corr": 0.9547,
+       "corr": 0.9295,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9106,
-      "all": 0.9106,
+      "checked": 0.9465,
+      "all": 0.9465,
       "detail": {
-       "corr": 0.9106,
+       "corr": 0.9465,
        "lag_ms": 0.0
       }
      },
@@ -12418,42 +12418,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9048,
-      "all": 0.9048,
+      "checked": 0.9098,
+      "all": 0.9098,
       "detail": {
-       "corr": 0.9048,
+       "corr": 0.9098,
        "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.7629,
-      "all": 0.7629,
+      "checked": 0.7715,
+      "all": 0.7715,
       "detail": {
-       "corr": 0.7629,
+       "corr": 0.7715,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7687,
-      "all": 0.7687,
+      "checked": 0.7742,
+      "all": 0.7742,
       "detail": {
-       "corr": 0.7687,
-       "lag_ms": 0.0
+       "corr": 0.7742,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6754,
+      "all": 0.6776,
       "detail": {
-       "corr": 0.6754,
+       "corr": 0.6776,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.9101
+    "frame_ms": 0.6894
    },
    "11": {
     "signals": {
@@ -12682,10 +12682,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7076,
-      "all": 0.7076,
+      "checked": 0.9738,
+      "all": 0.9738,
       "detail": {
-       "corr": 0.7076,
+       "corr": 0.9738,
        "lag_ms": 0.0
       }
      },
@@ -12697,37 +12697,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.6066,
-      "all": 0.6066,
+      "checked": 0.5876,
+      "all": 0.5876,
       "detail": {
-       "corr": 0.6066,
+       "corr": 0.5876,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8689,
-      "all": 0.8689,
+      "checked": 0.8417,
+      "all": 0.8417,
       "detail": {
-       "corr": 0.8689,
+       "corr": 0.8417,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9306,
-      "all": 0.9306,
+      "checked": 0.8894,
+      "all": 0.8894,
       "detail": {
-       "corr": 0.9306,
+       "corr": 0.8894,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9246,
-      "all": 0.9246,
+      "checked": 0.9745,
+      "all": 0.9745,
       "detail": {
-       "corr": 0.9246,
+       "corr": 0.9745,
        "lag_ms": 0.0
       }
      },
@@ -12833,42 +12833,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9265,
-      "all": 0.9265,
+      "checked": 0.9165,
+      "all": 0.9165,
       "detail": {
-       "corr": 0.9265,
-       "lag_ms": 0.0
+       "corr": 0.9165,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.829,
-      "all": 0.829,
+      "checked": 0.8311,
+      "all": 0.8311,
       "detail": {
-       "corr": 0.829,
-       "lag_ms": 0.0
+       "corr": 0.8311,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7021,
-      "all": 0.7021,
+      "checked": 0.7012,
+      "all": 0.7012,
       "detail": {
-       "corr": 0.7021,
-       "lag_ms": 0.0
+       "corr": 0.7012,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.657,
+      "all": 0.6684,
       "detail": {
-       "corr": 0.657,
-       "lag_ms": 0.0
+       "corr": 0.6684,
+       "lag_ms": 50.0
       }
      }
     },
-    "frame_ms": 0.8517
+    "frame_ms": 0.6845
    },
    "12": {
     "signals": {
@@ -13097,10 +13097,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7485,
-      "all": 0.7485,
+      "checked": 0.9807,
+      "all": 0.9807,
       "detail": {
-       "corr": 0.7485,
+       "corr": 0.9807,
        "lag_ms": 0.0
       }
      },
@@ -13112,37 +13112,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9744,
-      "all": 0.9744,
+      "checked": 0.9299,
+      "all": 0.9299,
       "detail": {
-       "corr": 0.9744,
+       "corr": 0.9299,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9136,
-      "all": 0.9136,
+      "checked": 0.8939,
+      "all": 0.8939,
       "detail": {
-       "corr": 0.9136,
+       "corr": 0.8939,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9718,
-      "all": 0.9718,
+      "checked": 0.8891,
+      "all": 0.8891,
       "detail": {
-       "corr": 0.9718,
+       "corr": 0.8891,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9176,
-      "all": 0.9176,
+      "checked": 0.9714,
+      "all": 0.9714,
       "detail": {
-       "corr": 0.9176,
+       "corr": 0.9714,
        "lag_ms": 0.0
       }
      },
@@ -13248,42 +13248,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.7611,
-      "all": 0.7611,
+      "checked": 0.7681,
+      "all": 0.7681,
       "detail": {
-       "corr": 0.7611,
-       "lag_ms": 0.0
+       "corr": 0.7681,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8909,
-      "all": 0.8909,
+      "checked": 0.8769,
+      "all": 0.8769,
       "detail": {
-       "corr": 0.8909,
-       "lag_ms": 0.0
+       "corr": 0.8769,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7778,
-      "all": 0.7778,
+      "checked": 0.8225,
+      "all": 0.8225,
       "detail": {
-       "corr": 0.7778,
-       "lag_ms": 0.0
+       "corr": 0.8225,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6884,
+      "all": 0.6842,
       "detail": {
-       "corr": 0.6884,
+       "corr": 0.6842,
        "lag_ms": 600.0
       }
      }
     },
-    "frame_ms": 0.8722
+    "frame_ms": 0.6754
    },
    "13": {
     "signals": {
@@ -13512,10 +13512,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.819,
-      "all": 0.819,
+      "checked": 0.9911,
+      "all": 0.9911,
       "detail": {
-       "corr": 0.819,
+       "corr": 0.9911,
        "lag_ms": 0.0
       }
      },
@@ -13527,37 +13527,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9866,
-      "all": 0.9866,
+      "checked": 0.9514,
+      "all": 0.9514,
       "detail": {
-       "corr": 0.9866,
+       "corr": 0.9514,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9817,
-      "all": 0.9817,
+      "checked": 0.9566,
+      "all": 0.9566,
       "detail": {
-       "corr": 0.9817,
+       "corr": 0.9566,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9675,
-      "all": 0.9675,
+      "checked": 0.9219,
+      "all": 0.9219,
       "detail": {
-       "corr": 0.9675,
+       "corr": 0.9219,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9265,
-      "all": 0.9265,
+      "checked": 0.9721,
+      "all": 0.9721,
       "detail": {
-       "corr": 0.9265,
+       "corr": 0.9721,
        "lag_ms": 0.0
       }
      },
@@ -13663,42 +13663,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8489,
-      "all": 0.8489,
+      "checked": 0.8669,
+      "all": 0.8669,
       "detail": {
-       "corr": 0.8489,
-       "lag_ms": 0.0
+       "corr": 0.8669,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8639,
-      "all": 0.8639,
+      "checked": 0.875,
+      "all": 0.875,
       "detail": {
-       "corr": 0.8639,
-       "lag_ms": 0.0
+       "corr": 0.875,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.6121,
-      "all": 0.6121,
+      "checked": 0.6204,
+      "all": 0.6204,
       "detail": {
-       "corr": 0.6121,
-       "lag_ms": 0.0
+       "corr": 0.6204,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.5047,
+      "all": 0.468,
       "detail": {
-       "corr": 0.5047,
+       "corr": 0.468,
        "lag_ms": 550.0
       }
      }
     },
-    "frame_ms": 0.8799
+    "frame_ms": 0.6887
    },
    "14": {
     "signals": {
@@ -13927,10 +13927,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6241,
-      "all": 0.6241,
+      "checked": 0.9604,
+      "all": 0.9604,
       "detail": {
-       "corr": 0.6241,
+       "corr": 0.9604,
        "lag_ms": 0.0
       }
      },
@@ -13942,37 +13942,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.357,
-      "all": 0.357,
+      "checked": 0.3269,
+      "all": 0.3269,
       "detail": {
-       "corr": 0.357,
+       "corr": 0.3269,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9062,
-      "all": 0.9062,
+      "checked": 0.8714,
+      "all": 0.8714,
       "detail": {
-       "corr": 0.9062,
+       "corr": 0.8714,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9616,
-      "all": 0.9616,
+      "checked": 0.9341,
+      "all": 0.9341,
       "detail": {
-       "corr": 0.9616,
+       "corr": 0.9341,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8893,
-      "all": 0.8893,
+      "checked": 0.9227,
+      "all": 0.9227,
       "detail": {
-       "corr": 0.8893,
+       "corr": 0.9227,
        "lag_ms": 0.0
       }
      },
@@ -14078,42 +14078,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.9405,
-      "all": 0.9405,
+      "checked": 0.9473,
+      "all": 0.9473,
       "detail": {
-       "corr": 0.9405,
-       "lag_ms": 0.0
+       "corr": 0.9473,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8669,
-      "all": 0.8669,
+      "checked": 0.8663,
+      "all": 0.8663,
       "detail": {
-       "corr": 0.8669,
+       "corr": 0.8663,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7753,
-      "all": 0.7753,
+      "checked": 0.7883,
+      "all": 0.7883,
       "detail": {
-       "corr": 0.7753,
-       "lag_ms": 0.0
+       "corr": 0.7883,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6586,
+      "all": 0.6464,
       "detail": {
-       "corr": 0.6586,
+       "corr": 0.6464,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.8786
+    "frame_ms": 0.6631
    },
    "15": {
     "signals": {
@@ -14342,11 +14342,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.4296,
-      "all": 0.4296,
+      "checked": 0.8957,
+      "all": 0.8957,
       "detail": {
-       "corr": 0.4296,
-       "lag_ms": -700.0
+       "corr": 0.8957,
+       "lag_ms": 0.0
       }
      },
      "band_sub": {
@@ -14357,37 +14357,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.4819,
-      "all": 0.4819,
+      "checked": 0.4647,
+      "all": 0.4647,
       "detail": {
-       "corr": 0.4819,
+       "corr": 0.4647,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.8134,
-      "all": 0.8134,
+      "checked": 0.8023,
+      "all": 0.8023,
       "detail": {
-       "corr": 0.8134,
+       "corr": 0.8023,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.8839,
-      "all": 0.8839,
+      "checked": 0.8779,
+      "all": 0.8779,
       "detail": {
-       "corr": 0.8839,
+       "corr": 0.8779,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8814,
-      "all": 0.8814,
+      "checked": 0.9029,
+      "all": 0.9029,
       "detail": {
-       "corr": 0.8814,
+       "corr": 0.9029,
        "lag_ms": 0.0
       }
      },
@@ -14493,42 +14493,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8899,
-      "all": 0.8899,
+      "checked": 0.899,
+      "all": 0.899,
       "detail": {
-       "corr": 0.8899,
+       "corr": 0.899,
        "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.892,
-      "all": 0.892,
+      "checked": 0.902,
+      "all": 0.902,
       "detail": {
-       "corr": 0.892,
+       "corr": 0.902,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.8088,
-      "all": 0.8088,
+      "checked": 0.8051,
+      "all": 0.8051,
       "detail": {
-       "corr": 0.8088,
-       "lag_ms": 0.0
+       "corr": 0.8051,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.631,
+      "all": 0.6343,
       "detail": {
-       "corr": 0.631,
+       "corr": 0.6343,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.8873
+    "frame_ms": 0.6747
    },
    "16": {
     "signals": {
@@ -14757,10 +14757,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.7333,
-      "all": 0.7333,
+      "checked": 0.9513,
+      "all": 0.9513,
       "detail": {
-       "corr": 0.7333,
+       "corr": 0.9513,
        "lag_ms": 0.0
       }
      },
@@ -14772,37 +14772,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9601,
-      "all": 0.9601,
+      "checked": 0.9443,
+      "all": 0.9443,
       "detail": {
-       "corr": 0.9601,
+       "corr": 0.9443,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9202,
-      "all": 0.9202,
+      "checked": 0.8699,
+      "all": 0.8699,
       "detail": {
-       "corr": 0.9202,
+       "corr": 0.8699,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9632,
-      "all": 0.9632,
+      "checked": 0.9382,
+      "all": 0.9382,
       "detail": {
-       "corr": 0.9632,
+       "corr": 0.9382,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8918,
-      "all": 0.8918,
+      "checked": 0.9541,
+      "all": 0.9541,
       "detail": {
-       "corr": 0.8918,
+       "corr": 0.9541,
        "lag_ms": 0.0
       }
      },
@@ -14908,42 +14908,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.7743,
-      "all": 0.7743,
+      "checked": 0.7798,
+      "all": 0.7798,
       "detail": {
-       "corr": 0.7743,
-       "lag_ms": 0.0
+       "corr": 0.7798,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.7982,
-      "all": 0.7982,
+      "checked": 0.8017,
+      "all": 0.8017,
       "detail": {
-       "corr": 0.7982,
+       "corr": 0.8017,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7408,
-      "all": 0.7408,
+      "checked": 0.7504,
+      "all": 0.7504,
       "detail": {
-       "corr": 0.7408,
-       "lag_ms": 0.0
+       "corr": 0.7504,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.6323,
+      "all": 0.6259,
       "detail": {
-       "corr": 0.6323,
+       "corr": 0.6259,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.8858
+    "frame_ms": 0.689
    },
    "17": {
     "signals": {
@@ -15172,10 +15172,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.4495,
-      "all": 0.4495,
+      "checked": 0.9285,
+      "all": 0.9285,
       "detail": {
-       "corr": 0.4495,
+       "corr": 0.9285,
        "lag_ms": 0.0
       }
      },
@@ -15187,37 +15187,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.9288,
-      "all": 0.9288,
+      "checked": 0.8839,
+      "all": 0.8839,
       "detail": {
-       "corr": 0.9288,
+       "corr": 0.8839,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9023,
-      "all": 0.9023,
+      "checked": 0.8411,
+      "all": 0.8411,
       "detail": {
-       "corr": 0.9023,
+       "corr": 0.8411,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9313,
-      "all": 0.9313,
+      "checked": 0.907,
+      "all": 0.907,
       "detail": {
-       "corr": 0.9313,
+       "corr": 0.907,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9258,
-      "all": 0.9258,
+      "checked": 0.9705,
+      "all": 0.9705,
       "detail": {
-       "corr": 0.9258,
+       "corr": 0.9705,
        "lag_ms": 0.0
       }
      },
@@ -15323,42 +15323,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.7271,
-      "all": 0.7271,
+      "checked": 0.7419,
+      "all": 0.7419,
       "detail": {
-       "corr": 0.7271,
-       "lag_ms": 0.0
+       "corr": 0.7419,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.6614,
-      "all": 0.6614,
+      "checked": 0.6891,
+      "all": 0.6891,
       "detail": {
-       "corr": 0.6614,
+       "corr": 0.6891,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7275,
-      "all": 0.7275,
+      "checked": 0.7344,
+      "all": 0.7344,
       "detail": {
-       "corr": 0.7275,
-       "lag_ms": 0.0
+       "corr": 0.7344,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.4427,
+      "all": 0.4216,
       "detail": {
-       "corr": 0.4427,
+       "corr": 0.4216,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.8465
+    "frame_ms": 0.7026
    },
    "18": {
     "signals": {
@@ -15587,10 +15587,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.8379,
-      "all": 0.8379,
+      "checked": 0.9734,
+      "all": 0.9734,
       "detail": {
-       "corr": 0.8379,
+       "corr": 0.9734,
        "lag_ms": 0.0
       }
      },
@@ -15602,38 +15602,38 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.958,
-      "all": 0.958,
+      "checked": 0.9207,
+      "all": 0.9207,
       "detail": {
-       "corr": 0.958,
+       "corr": 0.9207,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9682,
-      "all": 0.9682,
+      "checked": 0.913,
+      "all": 0.913,
       "detail": {
-       "corr": 0.9682,
+       "corr": 0.913,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9818,
-      "all": 0.9818,
+      "checked": 0.9071,
+      "all": 0.9071,
       "detail": {
-       "corr": 0.9818,
-       "lag_ms": 0.0
+       "corr": 0.9071,
+       "lag_ms": -1000.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8978,
-      "all": 0.8978,
+      "checked": 0.9699,
+      "all": 0.9699,
       "detail": {
-       "corr": 0.8978,
-       "lag_ms": 1000.0
+       "corr": 0.9699,
+       "lag_ms": 0.0
       }
      },
      "fullness": {
@@ -15738,42 +15738,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.8646,
-      "all": 0.8646,
+      "checked": 0.8337,
+      "all": 0.8337,
       "detail": {
-       "corr": 0.8646,
-       "lag_ms": 0.0
+       "corr": 0.8337,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.8174,
-      "all": 0.8174,
+      "checked": 0.8425,
+      "all": 0.8425,
       "detail": {
-       "corr": 0.8174,
-       "lag_ms": 0.0
+       "corr": 0.8425,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.7408,
-      "all": 0.7408,
+      "checked": 0.6823,
+      "all": 0.6823,
       "detail": {
-       "corr": 0.7408,
-       "lag_ms": -1000.0
+       "corr": 0.6823,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.535,
+      "all": 0.5002,
       "detail": {
-       "corr": 0.535,
-       "lag_ms": 0.0
+       "corr": 0.5002,
+       "lag_ms": 550.0
       }
      }
     },
-    "frame_ms": 0.6774
+    "frame_ms": 0.6629
    },
    "19": {
     "signals": {
@@ -16002,11 +16002,11 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.5996,
-      "all": 0.5996,
+      "checked": 0.7715,
+      "all": 0.7715,
       "detail": {
-       "corr": 0.5996,
-       "lag_ms": 0.0
+       "corr": 0.7715,
+       "lag_ms": -1000.0
       }
      },
      "band_sub": {
@@ -16017,37 +16017,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.7799,
-      "all": 0.7799,
+      "checked": 0.7037,
+      "all": 0.7037,
       "detail": {
-       "corr": 0.7799,
+       "corr": 0.7037,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.953,
-      "all": 0.953,
+      "checked": 0.9072,
+      "all": 0.9072,
       "detail": {
-       "corr": 0.953,
+       "corr": 0.9072,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.9562,
-      "all": 0.9562,
+      "checked": 0.9078,
+      "all": 0.9078,
       "detail": {
-       "corr": 0.9562,
+       "corr": 0.9078,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.9007,
-      "all": 0.9007,
+      "checked": 0.9488,
+      "all": 0.9488,
       "detail": {
-       "corr": 0.9007,
+       "corr": 0.9488,
        "lag_ms": 0.0
       }
      },
@@ -16153,29 +16153,29 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.5823,
-      "all": 0.5823,
+      "checked": 0.5818,
+      "all": 0.5818,
       "detail": {
-       "corr": 0.5823,
+       "corr": 0.5818,
        "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.7517,
-      "all": 0.7517,
+      "checked": 0.7694,
+      "all": 0.7694,
       "detail": {
-       "corr": 0.7517,
+       "corr": 0.7694,
        "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.5585,
-      "all": 0.5585,
+      "checked": 0.5588,
+      "all": 0.5588,
       "detail": {
-       "corr": 0.5585,
-       "lag_ms": 0.0
+       "corr": 0.5588,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
@@ -16188,7 +16188,7 @@
       }
      }
     },
-    "frame_ms": 0.5782
+    "frame_ms": 0.6128
    },
    "20": {
     "signals": {
@@ -16417,10 +16417,10 @@
      },
      "loudness": {
       "produced": true,
-      "checked": 0.6231,
-      "all": 0.6231,
+      "checked": 0.9489,
+      "all": 0.9489,
       "detail": {
-       "corr": 0.6231,
+       "corr": 0.9489,
        "lag_ms": 0.0
       }
      },
@@ -16432,37 +16432,37 @@
      },
      "band_bass": {
       "produced": true,
-      "checked": 0.893,
-      "all": 0.893,
+      "checked": 0.8724,
+      "all": 0.8724,
       "detail": {
-       "corr": 0.893,
+       "corr": 0.8724,
        "lag_ms": 0.0
       }
      },
      "band_mid": {
       "produced": true,
-      "checked": 0.9353,
-      "all": 0.9353,
+      "checked": 0.8919,
+      "all": 0.8919,
       "detail": {
-       "corr": 0.9353,
+       "corr": 0.8919,
        "lag_ms": 0.0
       }
      },
      "band_high": {
       "produced": true,
-      "checked": 0.975,
-      "all": 0.975,
+      "checked": 0.9472,
+      "all": 0.9472,
       "detail": {
-       "corr": 0.975,
+       "corr": 0.9472,
        "lag_ms": 0.0
       }
      },
      "brightness": {
       "produced": true,
-      "checked": 0.8702,
-      "all": 0.8702,
+      "checked": 0.9262,
+      "all": 0.9262,
       "detail": {
-       "corr": 0.8702,
+       "corr": 0.9262,
        "lag_ms": 0.0
       }
      },
@@ -16568,42 +16568,42 @@
      },
      "band_bass <- 1 of the 16 bands": {
       "produced": true,
-      "checked": 0.6714,
-      "all": 0.6714,
+      "checked": 0.6533,
+      "all": 0.6533,
       "detail": {
-       "corr": 0.6714,
-       "lag_ms": 0.0
+       "corr": 0.6533,
+       "lag_ms": 50.0
       }
      },
      "band_mid <- 8 of the 16 bands": {
       "produced": true,
-      "checked": 0.7775,
-      "all": 0.7775,
+      "checked": 0.7845,
+      "all": 0.7845,
       "detail": {
-       "corr": 0.7775,
-       "lag_ms": 0.0
+       "corr": 0.7845,
+       "lag_ms": 50.0
       }
      },
      "band_high <- 7 of the 16 bands": {
       "produced": true,
-      "checked": 0.6906,
-      "all": 0.6906,
+      "checked": 0.7012,
+      "all": 0.7012,
       "detail": {
-       "corr": 0.6906,
-       "lag_ms": 0.0
+       "corr": 0.7012,
+       "lag_ms": 50.0
       }
      },
      "kick_level <- lowest band": {
       "produced": true,
       "checked": null,
-      "all": 0.4916,
+      "all": 0.4849,
       "detail": {
-       "corr": 0.4916,
+       "corr": 0.4849,
        "lag_ms": 0.0
       }
      }
     },
-    "frame_ms": 0.7397
+    "frame_ms": 0.6492
    }
   }
  },
