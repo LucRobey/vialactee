@@ -5,7 +5,7 @@
 > **Agent / Model:** Claude Sonnet 5.5  
 > **Primary Goal:** Fix the 17 ms offset in the grading of level signals, with the owner's approval ("Yes, fix it").  
 > **Status:** COMPLETED  
-> **Commits:** `bbdc689` (pushed: no), at the owner's request; rebuilt scores and index row in `91c7b06`  
+> **Commits:** `bbdc689` (pushed: yes), at the owner's request; rebuilt scores and index row in `91c7b06`  
 > **Skills Used:** none (`vialactee-research-manager` section 5 was followed earlier in the session; the grading tools are the owner's to change)  
 > **Skill Friction:** none
 

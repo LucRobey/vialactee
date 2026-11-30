@@ -5,7 +5,7 @@
 > **Agent / Model:** Claude Sonnet 5.5  
 > **Primary Goal:** Promote the proposal of run `2026-11-30_loudness_bands` (work list M03) after the owner's approval.  
 > **Status:** COMPLETED  
-> **Commits:** `91c7b06` (pushed: no), at the owner's request  
+> **Commits:** `91c7b06` (pushed: yes), at the owner's request  
 > **Skills Used:** `vialactee-research-manager` (section 5, read and followed)  
 > **Skill Friction:** `vialactee-research-manager`: section 5 names four places for the list; five other documents and three skills also state which slots are copied or produced, and had to be edited too.
 
