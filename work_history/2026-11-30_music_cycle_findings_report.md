@@ -5,7 +5,7 @@
 > **Agent / Model:** Claude Sonnet 5.5  
 > **Primary Goal:** Change `/music-cycle` so the owner sees what the agent found, the mathematics behind it, the results and the proposal.  
 > **Status:** COMPLETED  
-> **Commits:** none yet  
+> **Commits:** `11121cb` (pushed: no), at the owner's request  
 > **Skills Used:** none  
 > **Skill Friction:** none
 
@@ -53,4 +53,4 @@
 ## 6. Open Items & Next Steps
 
 * [ ] The choreography lab (`/light-cycle`) is unchanged.
-* [ ] Commit, when the owner asks.
+* [x] Committed (see Commits).
