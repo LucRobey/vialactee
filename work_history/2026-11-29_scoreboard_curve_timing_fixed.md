@@ -5,7 +5,7 @@
 > **Agent / Model:** Claude Sonnet 5.5  
 > **Primary Goal:** Fix the 17 ms offset in the grading of level signals, with the owner's approval ("Yes, fix it").  
 > **Status:** COMPLETED  
-> **Commits:** none (not asked yet)  
+> **Commits:** `bbdc689` (pushed: no), at the owner's request; rebuilt scores and index row in `91c7b06`  
 > **Skills Used:** none (`vialactee-research-manager` section 5 was followed earlier in the session; the grading tools are the owner's to change)  
 > **Skill Friction:** none
 
@@ -65,6 +65,6 @@
 
 ## 6. Open Items & Next Steps
 
-* [ ] Commit, when the owner asks.
+* [x] Committed on 2026-11-30 (see Commits).
 * [ ] Owner's answer on the band levels; the effect on the `kick` scores is not measured.
 * [ ] Next cycle: M03 `loudness`.
