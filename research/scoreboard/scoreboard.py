@@ -135,7 +135,7 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
         if name == "layers":
             step = int(round(fps / 20))
             m = min(n // step, len(curve))
-            out.update(all=grade.equal_score(np.round(np.nanmean(est[: m * step].reshape(m, step), axis=1)), curve[:m]))
+            out.update(all=grade.equal_score(np.round(np.nanmean(grade.centred_ticks(est, step, m), axis=1)), curve[:m]))
         else:
             res = grade.follow_score(est, fps, curve, 20.0, audible)
             out.update(checked=res["corr"] if name in EXACT_CURVES else NAN, all=res["corr"], detail=res)

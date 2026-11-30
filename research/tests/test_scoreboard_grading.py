@@ -74,6 +74,21 @@ class TestLevelsAndTempo(unittest.TestCase):
         rng = np.random.default_rng(0)
         self.assertLess(abs(grade.follow_score(rng.standard_normal(len(t60)), FPS, truth_db, 20.0)["corr"]), 0.2)
 
+    def test_each_truth_value_is_compared_with_the_ticks_around_its_instant(self):
+        np.testing.assert_array_equal(grade.centred_ticks(np.arange(9), 3, 3), [[0, 0, 1], [2, 3, 4], [5, 6, 7]])
+        np.testing.assert_array_equal(grade.centred_ticks(np.arange(3), 1, 3), [[0], [1], [2]])
+
+    def test_a_signal_on_time_scores_higher_than_one_a_tick_early_or_late(self):
+        def curve(t):
+            return np.sin(2 * np.pi * 3.1 * t) + np.sin(2 * np.pi * 4.3 * t)      # fast: one tick matters
+
+        truth = curve(np.arange(0, 60, 1 / 20.0))
+        t60 = np.arange(0, 60, 1 / FPS)
+        corr = {ticks: grade.follow_score(curve(t60 - ticks / FPS), FPS, truth, 20.0)["corr"] for ticks in (-1, 0, 1)}
+        self.assertGreater(corr[0], corr[1] + 0.02, corr)
+        self.assertGreater(corr[0], corr[-1] + 0.02, corr)
+        self.assertAlmostEqual(corr[-1], corr[1], delta=0.01)
+
     def test_tempo_levels(self):
         beats = np.arange(1.0, 30.0, 0.5)
         ref = np.full(len(beats), 120.0)

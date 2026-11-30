@@ -97,17 +97,29 @@ def state_score(est: np.ndarray, ref: np.ndarray, fps: float, valid: Optional[np
             "edge_delay_s": float(np.median(delays)) if delays else float("nan"), "edges_found": len(delays)}
 
 
+def centred_ticks(values: np.ndarray, step: int, m: int) -> np.ndarray:
+    """The recorded ticks that stand for each of m truth values, one row each: `step` ticks around the truth instant.
+
+    Truth value j describes the instant of tick j * step, so with 3 ticks per truth value its row is the tick before,
+    the tick itself and the tick after. The first row repeats the first tick in place of the one before the song.
+    Until 2026-11-29 a row started at its instant, which compared a signal that was 17 ms late best.
+    """
+    before = (step - 1) // 2
+    return np.concatenate((np.repeat(values[:1], before), values[: m * step - before])).reshape(m, step)
+
+
 def follow_score(est: np.ndarray, est_fps: float, ref: np.ndarray, ref_hz: float, valid: Optional[np.ndarray] = None,
                  max_lag: float = 1.0) -> Dict[str, float]:
     """How well a level follows the truth curve: best correlation within +-max_lag, and the lag that gives it.
 
     A positive lag means the signal is late. Units do not matter (dB against 0..1), only the shape does.
+    Tick i of `est` and value j of `ref` describe the instants i / est_fps and j / ref_hz.
     """
     step = int(round(est_fps / ref_hz))
     m = min(len(est) // step, len(ref))
     if m < 20:
         return {"corr": float("nan"), "lag_ms": float("nan")}
-    e = np.nan_to_num(est[: m * step].astype(float)).reshape(m, step).mean(axis=1)
+    e = centred_ticks(np.nan_to_num(est.astype(float)), step, m).mean(axis=1)
     r = np.nan_to_num(ref[:m].astype(float))
     ok = np.ones(m, dtype=bool) if valid is None else valid[:m]
     best, best_lag = -2.0, 0

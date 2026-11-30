@@ -74,7 +74,12 @@ that holds two models.
 - A stretch signal is summarised by its balanced score: the average of "right while on" and "right while off",
   so a signal stuck on one answer gets 50.
 - Levels are compared on shape only (correlation at the best lag within 1 s), because the truth is in dB and
-  the live values are between 0 and 1.
+  the live values are between 0 and 1. The lag is tried in steps of 50 ms, so a delay of 50 ms or more costs little
+  or nothing in the score: read the delay column too.
+- A truth curve has 20 values a second and a run 60: each truth value is compared with the mean of the three frames
+  around its instant (the one before, the one at it, the one after). Until 2026-11-29 it was the frame at the instant
+  and the two after it, which favoured a signal 17 ms late; level scores in the records of earlier runs were made that
+  way and are not comparable with today's.
 - Tolerances (50 ms for a hit, 0.5 s for a drop, 2 s for a section change, 4% for tempo) are proposals, not
   owner decisions.
 
