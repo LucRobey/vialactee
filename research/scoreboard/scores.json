@@ -280,10 +280,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9512,
+      "all": 0.9512,
+      "detail": {
+       "corr": 0.9512,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -416,7 +419,7 @@
       }
      }
     },
-    "frame_ms": 1.1528
+    "frame_ms": 0.9545
    },
    "02": {
     "signals": {
@@ -695,10 +698,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.769,
+      "all": 0.769,
+      "detail": {
+       "corr": 0.769,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -831,7 +837,7 @@
       }
      }
     },
-    "frame_ms": 1.1791
+    "frame_ms": 0.964
    },
    "03": {
     "signals": {
@@ -1110,10 +1116,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9443,
+      "all": 0.9443,
+      "detail": {
+       "corr": 0.9443,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -1246,7 +1255,7 @@
       }
      }
     },
-    "frame_ms": 1.1075
+    "frame_ms": 0.9203
    },
    "04": {
     "signals": {
@@ -1525,10 +1534,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8309,
+      "all": 0.8309,
+      "detail": {
+       "corr": 0.8309,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -1661,7 +1673,7 @@
       }
      }
     },
-    "frame_ms": 1.1316
+    "frame_ms": 0.9734
    },
    "05": {
     "signals": {
@@ -1940,10 +1952,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9603,
+      "all": 0.9603,
+      "detail": {
+       "corr": 0.9603,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -2076,7 +2091,7 @@
       }
      }
     },
-    "frame_ms": 1.0993
+    "frame_ms": 0.9434
    },
    "06": {
     "signals": {
@@ -2355,10 +2370,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9308,
+      "all": 0.9308,
+      "detail": {
+       "corr": 0.9308,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -2491,7 +2509,7 @@
       }
      }
     },
-    "frame_ms": 1.2738
+    "frame_ms": 0.9248
    },
    "07": {
     "signals": {
@@ -2770,10 +2788,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8762,
+      "all": 0.8762,
+      "detail": {
+       "corr": 0.8762,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -2906,7 +2927,7 @@
       }
      }
     },
-    "frame_ms": 1.0959
+    "frame_ms": 0.9016
    },
    "08": {
     "signals": {
@@ -3185,10 +3206,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8818,
+      "all": 0.8818,
+      "detail": {
+       "corr": 0.8818,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -3321,7 +3345,7 @@
       }
      }
     },
-    "frame_ms": 1.0963
+    "frame_ms": 0.9203
    },
    "09": {
     "signals": {
@@ -3600,10 +3624,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9357,
+      "all": 0.9357,
+      "detail": {
+       "corr": 0.9357,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -3736,7 +3763,7 @@
       }
      }
     },
-    "frame_ms": 1.3964
+    "frame_ms": 0.9075
    },
    "10": {
     "signals": {
@@ -4015,10 +4042,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9235,
+      "all": 0.9235,
+      "detail": {
+       "corr": 0.9235,
+       "lag_ms": -50.0
+      }
      },
      "chord": {
       "produced": false,
@@ -4151,7 +4181,7 @@
       }
      }
     },
-    "frame_ms": 1.4433
+    "frame_ms": 0.8764
    },
    "11": {
     "signals": {
@@ -4430,10 +4460,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8682,
+      "all": 0.8682,
+      "detail": {
+       "corr": 0.8682,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -4566,7 +4599,7 @@
       }
      }
     },
-    "frame_ms": 2.0707
+    "frame_ms": 0.8462
    },
    "12": {
     "signals": {
@@ -4845,10 +4878,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.871,
+      "all": 0.871,
+      "detail": {
+       "corr": 0.871,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -4981,7 +5017,7 @@
       }
      }
     },
-    "frame_ms": 1.8921
+    "frame_ms": 0.8719
    },
    "13": {
     "signals": {
@@ -5260,10 +5296,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9583,
+      "all": 0.9583,
+      "detail": {
+       "corr": 0.9583,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -5396,7 +5435,7 @@
       }
      }
     },
-    "frame_ms": 1.7499
+    "frame_ms": 0.8995
    },
    "14": {
     "signals": {
@@ -5675,10 +5714,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9574,
+      "all": 0.9574,
+      "detail": {
+       "corr": 0.9574,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -5811,7 +5853,7 @@
       }
      }
     },
-    "frame_ms": 1.5769
+    "frame_ms": 0.9122
    },
    "15": {
     "signals": {
@@ -6090,10 +6132,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9698,
+      "all": 0.9698,
+      "detail": {
+       "corr": 0.9698,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -6226,7 +6271,7 @@
       }
      }
     },
-    "frame_ms": 1.6677
+    "frame_ms": 0.9002
    },
    "16": {
     "signals": {
@@ -6505,10 +6550,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9635,
+      "all": 0.9635,
+      "detail": {
+       "corr": 0.9635,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -6641,7 +6689,7 @@
       }
      }
     },
-    "frame_ms": 1.1303
+    "frame_ms": 0.8358
    },
    "17": {
     "signals": {
@@ -6920,10 +6968,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9197,
+      "all": 0.9197,
+      "detail": {
+       "corr": 0.9197,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -7056,7 +7107,7 @@
       }
      }
     },
-    "frame_ms": 1.0981
+    "frame_ms": 0.8823
    },
    "18": {
     "signals": {
@@ -7335,10 +7386,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6962,
+      "all": 0.6962,
+      "detail": {
+       "corr": 0.6962,
+       "lag_ms": -650.0
+      }
      },
      "chord": {
       "produced": false,
@@ -7471,7 +7525,7 @@
       }
      }
     },
-    "frame_ms": 0.9283
+    "frame_ms": 0.8902
    },
    "19": {
     "signals": {
@@ -7750,10 +7804,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.93,
+      "all": 0.93,
+      "detail": {
+       "corr": 0.93,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -7886,7 +7943,7 @@
       }
      }
     },
-    "frame_ms": 0.8614
+    "frame_ms": 0.8911
    },
    "20": {
     "signals": {
@@ -8165,10 +8222,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.943,
+      "all": 0.943,
+      "detail": {
+       "corr": 0.943,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -8301,7 +8361,7 @@
       }
      }
     },
-    "frame_ms": 0.9213
+    "frame_ms": 0.9101
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8582,10 +8642,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9512,
+      "all": 0.9512,
+      "detail": {
+       "corr": 0.9512,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -8718,7 +8781,7 @@
       }
      }
     },
-    "frame_ms": 0.7865
+    "frame_ms": 0.8792
    },
    "02": {
     "signals": {
@@ -8997,10 +9060,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.769,
+      "all": 0.769,
+      "detail": {
+       "corr": 0.769,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -9133,7 +9199,7 @@
       }
      }
     },
-    "frame_ms": 0.7788
+    "frame_ms": 0.9435
    },
    "03": {
     "signals": {
@@ -9412,10 +9478,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9443,
+      "all": 0.9443,
+      "detail": {
+       "corr": 0.9443,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -9548,7 +9617,7 @@
       }
      }
     },
-    "frame_ms": 0.7757
+    "frame_ms": 0.9304
    },
    "04": {
     "signals": {
@@ -9827,10 +9896,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8309,
+      "all": 0.8309,
+      "detail": {
+       "corr": 0.8309,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -9963,7 +10035,7 @@
       }
      }
     },
-    "frame_ms": 0.7609
+    "frame_ms": 0.9618
    },
    "05": {
     "signals": {
@@ -10242,10 +10314,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9603,
+      "all": 0.9603,
+      "detail": {
+       "corr": 0.9603,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -10378,7 +10453,7 @@
       }
      }
     },
-    "frame_ms": 0.7139
+    "frame_ms": 0.9075
    },
    "06": {
     "signals": {
@@ -10657,10 +10732,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9308,
+      "all": 0.9308,
+      "detail": {
+       "corr": 0.9308,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -10793,7 +10871,7 @@
       }
      }
     },
-    "frame_ms": 0.6902
+    "frame_ms": 0.8894
    },
    "07": {
     "signals": {
@@ -11072,10 +11150,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8762,
+      "all": 0.8762,
+      "detail": {
+       "corr": 0.8762,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -11208,7 +11289,7 @@
       }
      }
     },
-    "frame_ms": 0.7032
+    "frame_ms": 0.9081
    },
    "08": {
     "signals": {
@@ -11487,10 +11568,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8818,
+      "all": 0.8818,
+      "detail": {
+       "corr": 0.8818,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -11623,7 +11707,7 @@
       }
      }
     },
-    "frame_ms": 0.7011
+    "frame_ms": 0.9247
    },
    "09": {
     "signals": {
@@ -11902,10 +11986,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9357,
+      "all": 0.9357,
+      "detail": {
+       "corr": 0.9357,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -12038,7 +12125,7 @@
       }
      }
     },
-    "frame_ms": 0.6875
+    "frame_ms": 0.9547
    },
    "10": {
     "signals": {
@@ -12317,10 +12404,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9235,
+      "all": 0.9235,
+      "detail": {
+       "corr": 0.9235,
+       "lag_ms": -50.0
+      }
      },
      "chord": {
       "produced": false,
@@ -12453,7 +12543,7 @@
       }
      }
     },
-    "frame_ms": 0.6894
+    "frame_ms": 0.9954
    },
    "11": {
     "signals": {
@@ -12732,10 +12822,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8682,
+      "all": 0.8682,
+      "detail": {
+       "corr": 0.8682,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -12868,7 +12961,7 @@
       }
      }
     },
-    "frame_ms": 0.6845
+    "frame_ms": 0.9657
    },
    "12": {
     "signals": {
@@ -13147,10 +13240,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.871,
+      "all": 0.871,
+      "detail": {
+       "corr": 0.871,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -13283,7 +13379,7 @@
       }
      }
     },
-    "frame_ms": 0.6754
+    "frame_ms": 1.0271
    },
    "13": {
     "signals": {
@@ -13562,10 +13658,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9583,
+      "all": 0.9583,
+      "detail": {
+       "corr": 0.9583,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -13698,7 +13797,7 @@
       }
      }
     },
-    "frame_ms": 0.6887
+    "frame_ms": 1.0328
    },
    "14": {
     "signals": {
@@ -13977,10 +14076,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9574,
+      "all": 0.9574,
+      "detail": {
+       "corr": 0.9574,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -14113,7 +14215,7 @@
       }
      }
     },
-    "frame_ms": 0.6631
+    "frame_ms": 0.9537
    },
    "15": {
     "signals": {
@@ -14392,10 +14494,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9698,
+      "all": 0.9698,
+      "detail": {
+       "corr": 0.9698,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -14528,7 +14633,7 @@
       }
      }
     },
-    "frame_ms": 0.6747
+    "frame_ms": 0.9623
    },
    "16": {
     "signals": {
@@ -14807,10 +14912,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9635,
+      "all": 0.9635,
+      "detail": {
+       "corr": 0.9635,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -14943,7 +15051,7 @@
       }
      }
     },
-    "frame_ms": 0.689
+    "frame_ms": 0.9051
    },
    "17": {
     "signals": {
@@ -15222,10 +15330,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9197,
+      "all": 0.9197,
+      "detail": {
+       "corr": 0.9197,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -15358,7 +15469,7 @@
       }
      }
     },
-    "frame_ms": 0.7026
+    "frame_ms": 0.9675
    },
    "18": {
     "signals": {
@@ -15637,10 +15748,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6962,
+      "all": 0.6962,
+      "detail": {
+       "corr": 0.6962,
+       "lag_ms": -650.0
+      }
      },
      "chord": {
       "produced": false,
@@ -15773,7 +15887,7 @@
       }
      }
     },
-    "frame_ms": 0.6629
+    "frame_ms": 0.8201
    },
    "19": {
     "signals": {
@@ -16052,10 +16166,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.93,
+      "all": 0.93,
+      "detail": {
+       "corr": 0.93,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -16188,7 +16305,7 @@
       }
      }
     },
-    "frame_ms": 0.6128
+    "frame_ms": 0.7589
    },
    "20": {
     "signals": {
@@ -16467,10 +16584,13 @@
       }
      },
      "fullness": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.943,
+      "all": 0.943,
+      "detail": {
+       "corr": 0.943,
+       "lag_ms": 0.0
+      }
      },
      "chord": {
       "produced": false,
@@ -16603,7 +16723,7 @@
       }
      }
     },
-    "frame_ms": 0.6492
+    "frame_ms": 0.8117
    }
   }
  },

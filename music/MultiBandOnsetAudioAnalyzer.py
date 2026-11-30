@@ -26,6 +26,7 @@ import numpy as np
 from music.BaseAudioAnalyzer import BaseAudioAnalyzer
 from music.BandKickSignals import BandKickSignals
 from music.BrightnessSignal import BrightnessSignal
+from music.FullnessSignal import FullnessSignal
 from music.LoudnessSignal import LoudnessSignal
 from music.RhythmConfig import RhythmConfig
 from music.StructuralNoveltyDetector import StructuralNoveltyDetector
@@ -108,6 +109,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self._band_kick: BandKickSignals = BandKickSignals(self.nb_bands, self.lookahead_seconds)   # MusicSignals.PRODUCED
         self._brightness: BrightnessSignal = BrightnessSignal(self.ingestion, self.lookahead_seconds)
         self._loudness: LoudnessSignal = LoudnessSignal(self.ingestion, self.lookahead_seconds)
+        self._fullness: FullnessSignal = FullnessSignal(self.ingestion, self.lookahead_seconds)
 
         # Causal exponential decay curve (applied ONCE to lookahead buffer)
         m_idx = np.arange(self.M, dtype=np.float64)
@@ -192,7 +194,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         for buf in (self.prev_fft_band_values, self.diff_buffer, self.dE, self.band_flux, self.smoothed_flux, self.peak_times, self.band_flux_history, self.odf_buffer, self.kick_odf_buffer, self.band_flux_buffer, self._drum_flux_history, self._real_beat_history):
             buf.fill(0.0)
         self.peak_sensitivity.fill(1.8)
-        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset()
+        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset(); self._fullness.reset()
         self.dynamic_squelch.fill(1.0)
         self.h_idx = self.h_count = self.band_flux_write_idx = self._drum_flux_idx = self._real_beat_idx = self._frames_processed = 0
         self.rolling_flux_baseline = self._live_rhythm_salience = self.phi_drum = 0.0
@@ -213,10 +215,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self.current_beat_tag = "Bass/Kick"
 
         detector_bands = len(self.ingestion.band_proportion) if hasattr(self.ingestion, 'band_proportion') and len(self.ingestion.band_proportion) > 0 else self.nb_bands
-        self.novelty_detector = StructuralNoveltyDetector(
-            nb_fft_bands=detector_bands,
-            config=self.config
-        )
+        self.novelty_detector = StructuralNoveltyDetector(nb_fft_bands=detector_bands, config=self.config)
 
     def update_structural_novelty(self, current_time: float, dt: float, fps_ratio: float) -> None:
         """Evaluates structural drops, crossfades, and song transitions."""
@@ -251,6 +250,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self._compute_rhythm_salience(fps_ratio)
         self._band_kick.update_from(self, current_time, dt)      # band levels, kick, kick_present, no_beat at speaker time
         self._brightness.update(current_time, dt, self.signals); self._loudness.update(current_time, dt, self.signals)
+        self._fullness.update(current_time, dt, self.signals)
 
     def update(self, current_time: float, dt: float, fps_ratio: float) -> None:
         """Primary per-frame 60 FPS processing step with zero dynamic heap allocations."""

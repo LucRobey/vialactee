@@ -156,7 +156,7 @@
     {"name": "fullness", "group": "sound", "kind": "value", "type": "float", "range": "0 to 1",
      "meaning": "How much of the frequency range is busy: low when the music is sparse, high when everything plays.",
      "truth": "curves.fullness", "graded": "follows the truth curve (correlation) and its delay",
-     "status": "empty", "source": null},
+     "status": "produced", "source": "FullnessSignal.update"},
 
     {"name": "chord", "group": "harmony", "kind": "state", "type": "str", "range": "a chord name such as G#:min, or N for no chord",
      "meaning": "The chord being played.",

@@ -15,7 +15,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 14 signals it produces today
+### The 15 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -33,10 +33,11 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | band_mid | 86 | 20 | 86 | 20 | 0 ms early |
 | band_high | 90 | 20 | 90 | 20 | 50 ms early |
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
+| fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 22 empty slots
+### The 21 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `kick_level`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `fullness`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `kick_level`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -60,7 +61,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 14 signals it produces today
+### The 15 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -78,10 +79,11 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | band_mid | 86 | 20 | 86 | 20 | 0 ms early |
 | band_high | 90 | 20 | 90 | 20 | 50 ms early |
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
+| fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 22 empty slots
+### The 21 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `kick_level`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `fullness`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `kick_level`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
