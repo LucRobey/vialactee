@@ -3,7 +3,7 @@
     start   NAME --signal S [--signal S2] [--idea M03]    open a run folder with a plan to fill in
     grade   RUN --candidate C                             score the candidate on the OPEN tracks (as often as needed)
     check   RUN --candidate C                             score it once on the CHECK tracks: one number per signal
-    close   RUN --verdict propose|archive --summary "..."  end the run; a proposal goes to the owner's inbox
+    close   RUN --verdict propose|archive --summary "..."  end the run, once FINDINGS.md (and a PROPOSAL.md) is written
     decide  RUN --decision approved|refused --note "..."   the owner's answer (only on the owner's word)
 
 RUN is the folder name under research/scoreboard/runs/. Run from the repository root with the trial environment:
@@ -71,6 +71,32 @@ PROPOSAL = """# Proposal to the owner: {signals} (run `{run}`, {date})
 
 ## What this result does not tell you
 {todo}: weak truth, weak tracks, cost on the Raspberry Pi not measured, anything not verified.
+"""
+
+FINDINGS = """# Findings of run `{run}`: {signals} ({date})
+
+For the owner, who wants to follow the reasoning and the mathematics. Written for every run, proposed or dropped.
+Explain every symbol. Only numbers that were measured; mark a made-up example as made up, and an explanation that
+was not tested as a guess.
+
+## What I found
+{todo}: three to six findings, the most important first, each with the number that shows it. Say what surprised you.
+
+## The mathematics
+{todo}: how the signal is computed, step by step from the analyzer's inputs to the value written: each formula in a
+code block, every symbol and constant explained, units given, and why this step is there. Then the formula of the
+truth it is compared with, and where the two differ.
+
+## One moment, worked through
+{todo}: a few input numbers taken through the formulas to the final value.
+
+## What was tried
+{todo}: one table row per family of variants (the formula that changes, its score, kept or dropped and why),
+failures included. Say which numbers come from a grade, from the check or from an offline replay, and which script
+gives them. Say which constants were fitted and how flat the score is around them.
+
+## What is still open
+{todo}: what you cannot explain, where the method fails, and the next idea with the formula it would change.
 """
 
 
@@ -275,21 +301,33 @@ def cmd_close(args: argparse.Namespace) -> None:
     state = load(d)
     if state["state"] in ("proposed", "archived", "decided"):
         sys.exit(f"run {args.run} is already '{state['state']}'")
+    chk = state["check"]
+    if args.verdict == "propose" and (not chk or not chk["gate_passed"] or not chk["target_ok"]):
+        sys.exit("a proposal needs a check that passed (cycle check). Archive the run, or start a new one.")
+    written: List[Path] = []
+    findings = d / "FINDINGS.md"
+    if not findings.exists():
+        findings.write_text(FINDINGS.format(run=args.run, signals=", ".join(f"`{s}`" for s in state["signals"]),
+                                            date=_today(), todo=TODO), encoding="utf-8")
+        written.append(findings)
+    needed = [findings]
     if args.verdict == "propose":
-        chk = state["check"]
-        if not chk or not chk["gate_passed"] or not chk["target_ok"]:
-            sys.exit("a proposal needs a check that passed (cycle check). Archive the run, or start a new one.")
         prop = d / "PROPOSAL.md"
+        needed.append(prop)
         if not prop.exists():
             table = ["| Signal | Production, tracks not looked at | Candidate, tracks tuned on | Candidate, tracks not looked at |", "|---|---|---|---|"]
             table += [f"| `{s}` | {_p(v['production'])} | {_p(v['open'])} | {_p(v['candidate'])} |" for s, v in chk["signals"].items()]
             prop.write_text(PROPOSAL.format(signals=", ".join(f"`{s}`" for s in state["signals"]), run=args.run, date=_today(), todo=TODO,
                                             table="\n".join(table),
                                             gate_line="Gate: no other signal got worse, on the open tracks and on the check tracks."), encoding="utf-8")
-            print(f"wrote the skeleton of {prop}. Replace every {TODO} in plain words, then run close again.")
-            return
-        if TODO in prop.read_text(encoding="utf-8"):
-            sys.exit(f"{prop} still contains {TODO}")
+            written.append(prop)
+    if written:
+        print(f"wrote the skeleton of {' and '.join(str(p) for p in written)}. Replace every {TODO}, then run close again.")
+        return
+    for p in needed:
+        if TODO in p.read_text(encoding="utf-8"):
+            sys.exit(f"{p} still contains {TODO}")
+    state["findings"] = True
     state["verdict"] = {"date": _today(), "verdict": args.verdict, "summary": args.summary}
     state["state"] = "proposed" if args.verdict == "propose" else "archived"
     save(d, state)

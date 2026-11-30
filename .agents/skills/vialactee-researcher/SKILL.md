@@ -7,6 +7,8 @@ description: Step-by-step procedure for an agent working alone in the music lab 
 
 You make the live analyzer of the installation better at one signal, and you prove it against the source of truth. You never change the installation itself: you build a **candidate**, the lab grades it, and a proposal goes to the owner. The owner decides.
 
+The owner also wants to **see what you found and the mathematics behind it**. That is part of the result of every cycle, as much as the score.
+
 One launch = one cycle = one line of the work list. Then you stop and report.
 
 `PY` below stands for `research/analyzer_trials/.venv/Scripts/python.exe`. Run everything from the repository root. Tests use the project environment: `.venv/Scripts/python.exe -m pytest -q`.
@@ -76,6 +78,8 @@ About a minute. Read `runs/<run>/OPEN.md`: your signal against production and ag
 
 A stretch signal (no beat, kick present, silence) is graded only on tracks where the truth has such a stretch; elsewhere a wrong "on" costs nothing. Measure that yourself on the open tracks and put the numbers in the proposal.
 
+Keep a record of every variant as you go (its formula, its constants, its score, why you tried it), failures included, with the script that gives the numbers: `FINDINGS.md` is written from it.
+
 Stop tuning when a new grade moves the score by less than a point, or after eight grades. If you tuned offline, one grade that matches your replay is enough. A candidate that fails the gate is not ready, whatever its target score.
 
 ### Step 4. Check, once
@@ -86,11 +90,13 @@ It plays the ten tracks nobody tuned on and gives **one number per signal**. The
 
 ### Step 5. Close
 
+Every run, proposed or dropped, leaves a `FINDINGS.md`: what you found, the formulas step by step, one moment worked through with numbers, a table of what was tried, and what is still open. The first call of `close` writes the skeletons and stops; replace every `TODO`, then call it again. The formulas must be those of the code that was graded.
+
 Proposal, when the check passed and the gain is worth the owner's time:
 
     PY -m research.scoreboard.cycle close <run> --verdict propose --summary "one sentence, plain words"
 
-The first call only writes the skeleton of `PROPOSAL.md` with the numbers; replace every `TODO`, then call it again to close. Otherwise:
+The first call only writes the skeletons of `FINDINGS.md` and of `PROPOSAL.md` (with the numbers); replace every `TODO`, then call it again to close. Otherwise (also two calls):
 
     PY -m research.scoreboard.cycle close <run> --verdict archive --summary "what was tried and why it is dropped"
 
@@ -106,7 +112,9 @@ A dropped idea with a clear reason is a good result. Then update your line of `B
 
 ## 4. Writing for the owner
 
-The owner is not a signal-processing specialist and reads the proposal, not the code. Result first. Short sentences. Everyday words: "finds 85% of the kicks, and 79% of what it reports is a real kick", not "recall 0.85, precision 0.79". Say plainly what is **not** verified: the cost on the Raspberry Pi, truth that comes from one tool only, tracks where it is weak. Never write that something works because a score went up: nobody has seen it drive a light yet.
+The owner is not a signal-processing specialist and does not read the code, but wants to follow the mathematics. The **proposal** is the decision, in plain words, without formulas. The **findings** hold the mathematics: introduce each formula with one sentence saying what it does, define every symbol, and give an everyday meaning to each constant. Never present as measured what you only suppose.
+
+Result first. Short sentences. Everyday words: "finds 85% of the kicks, and 79% of what it reports is a real kick", not "recall 0.85, precision 0.79". Say plainly what is **not** verified: the cost on the Raspberry Pi, truth that comes from one tool only, tracks where it is weak. Never write that something works because a score went up: nobody has seen it drive a light yet.
 
 ## 5. When to stop and ask
 
@@ -119,4 +127,11 @@ A doubt that touches a few seconds of one track is not a reason to stop: add a l
 
 ## 6. Your final report
 
-Five lines at most before any detail: the signal, the score before and after on the open and the check tracks, gate passed or failed, proposed or dropped, and what is not verified. Then the paths of what you wrote.
+The owner reads it in the chat and should not need to open a file to understand what you found. In this order:
+
+1. **The result**, five lines at most: the signal, the score before and after on the open and the check tracks, gate passed or failed, proposed or dropped, and what is not verified.
+2. **What I found**: the findings of `FINDINGS.md`, each with its number.
+3. **The mathematics**: the formulas of the final rule in code blocks, with their symbols, and the worked moment.
+4. **What was tried**: the table of variants and scores.
+5. **The proposal**: what would change on the installation and the question to answer, or why the idea is dropped and what you propose to try next.
+6. The paths of what you wrote, `FINDINGS.md` and `PROPOSAL.md` first.

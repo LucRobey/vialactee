@@ -44,6 +44,8 @@ alone is `.agents/skills/vialactee-researcher/SKILL.md`.
   a new idea is a new run. The track detail of a check is kept in `output/check/` (not committed).
 - **The gate**: no signal production already has may lose more than 1 point on average (`compare.GATE_MARGIN`,
   a proposal). It is applied on the open tracks at every grade and on the check tracks at the check.
+- **Findings**: every run closes with a `FINDINGS.md` for the owner (what was found, the mathematics, a worked
+  moment, what was tried, what is open); `close` writes its skeleton and refuses to close while a `TODO` is left.
 - **A proposal** needs a passed check; `close` writes the skeleton of `PROPOSAL.md` with the numbers and refuses
   to close while a `TODO` is left. A proposed run appears in `research/INBOX.md` until `decide`.
 - Production recordings are reused between grades while `music/` and the grading tools are unchanged.

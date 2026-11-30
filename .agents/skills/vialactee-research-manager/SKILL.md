@@ -45,7 +45,7 @@ Do not take the report as proof. Check, then commit.
 
 1. `python -m research.guard check music` (or `choreography`): every change inside what the lab allows.
 2. `.venv/Scripts/python.exe -m pytest -q`: everything passes.
-3. Music: read `runs/<run>/OPEN.md` and `CHECK.md`. The score on the check tracks should be close to the open tracks; the gate must have passed; the run should have been checked once. Read `PROPOSAL.md` as the owner would: plain words, and what is not verified is said.
+3. Music: read `runs/<run>/OPEN.md` and `CHECK.md`. The score on the check tracks should be close to the open tracks; the gate must have passed; the run should have been checked once. Read `PROPOSAL.md` as the owner would: plain words, and what is not verified is said. Read `FINDINGS.md`: its formulas are those of the graded code, its numbers can be found in the run folder, and guesses are marked. Show the owner its findings and mathematics, not only the score.
 4. Choreography: read `output/gates/<Mode>/GATE.md` and one `PROFILE.md` with its pictures. Does the mode do what its first sentence says?
 5. Commit the lab's files with a conventional message (`feat(research): ...`), one commit per cycle. Never `git add -A`; leave the owner's own changes out. Push only when the owner asks.
 6. Tell the owner in a few lines what is new in the inbox.

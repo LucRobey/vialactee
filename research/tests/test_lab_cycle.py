@@ -74,6 +74,10 @@ class TestCycle(unittest.TestCase):
     def _close(self, verdict):
         cycle.cmd_close(Namespace(run=self.run_name, verdict=verdict, summary="made up"))
 
+    def _fill(self, name):
+        path = self.dir / name
+        path.write_text(path.read_text(encoding="utf-8").replace(cycle.TODO, "done"), encoding="utf-8")
+
     def test_start_opens_a_run_with_a_plan_to_fill_in(self):
         self._start()
         state = cycle.load(self.dir)
@@ -138,7 +142,10 @@ class TestCycle(unittest.TestCase):
         self.assertIn("88", prop.read_text(encoding="utf-8"))
         with self.assertRaises(SystemExit):
             self._close("propose")                           # still TODO
-        prop.write_text(prop.read_text(encoding="utf-8").replace(cycle.TODO, "done"), encoding="utf-8")
+        self._fill("PROPOSAL.md")
+        with self.assertRaises(SystemExit):
+            self._close("propose")                           # the findings are still to be written
+        self._fill("FINDINGS.md")
         self._close("propose")
         self.assertEqual(cycle.load(self.dir)["state"], "proposed")
         cycle.cmd_decide(Namespace(run=self.run_name, decision="approved", note="yes"))
@@ -153,6 +160,13 @@ class TestCycle(unittest.TestCase):
         self._check()
         with self.assertRaises(SystemExit):
             self._close("propose")
+        self._close("archive")                               # a dropped idea owes its findings too
+        self.assertEqual(cycle.load(self.dir)["state"], "checked")
+        self.assertIn("## The mathematics", (self.dir / "FINDINGS.md").read_text(encoding="utf-8"))
+        self.assertFalse((self.dir / "PROPOSAL.md").exists())
+        with self.assertRaises(SystemExit):
+            self._close("archive")
+        self._fill("FINDINGS.md")
         self._close("archive")
         self.assertEqual(cycle.load(self.dir)["state"], "archived")
         with self.assertRaises(SystemExit):
@@ -193,6 +207,9 @@ class TestStatusAndInbox(unittest.TestCase):
         text = inbox.build([self.RUN, closed], waiting, "- **A question?** Details.", "2026-01-02")
         self.assertIn("**1 proposal(s) to answer, 1 clip(s) to watch.**", text)
         self.assertIn("scoreboard/runs/2026-01-01_trial/PROPOSAL.md", text)
+        self.assertNotIn("FINDINGS.md", text)                # a run closed before findings existed has none
+        self.assertIn("scoreboard/runs/2026-01-01_trial/FINDINGS.md",
+                      inbox.build([dict(self.RUN, findings=True)], [], "", "2026-01-02"))
         self.assertIn("`New_mode` against `Old_mode`", text)
         self.assertIn("A question?", text)
         self.assertIn("`2025-12-01_old` (no_beat): refused by you", text)

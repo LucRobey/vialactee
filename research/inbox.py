@@ -58,6 +58,8 @@ def build(runs: List[dict], clips: List[dict], questions: str, today: str) -> st
         lines += [f"- **{', '.join(r['signals'])}** (run `{r['run']}`, {r['verdict']['date']}): {r['verdict']['summary']}",
                   f"  - On the tracks nobody tuned on: {scores}.",
                   f"  - Read [`PROPOSAL.md`](scoreboard/runs/{r['run']}/PROPOSAL.md), then answer yes or no."]
+        if r.get("findings"):
+            lines.append(f"  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/{r['run']}/FINDINGS.md).")
     lines += ["", "## Choreography lab: clips waiting for your choice", ""]
     if not clips:
         lines.append("Nothing is waiting.")
