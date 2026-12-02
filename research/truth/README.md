@@ -72,7 +72,7 @@ the analyzer. M1 is shown by the scoreboard as indicative only ("all truth"); W 
 | `regions.riser` | brightness rising for seconds | W |
 | `sections` | section changes from `sections.py`, each with a strength and what changed | M1 |
 | `chords`, `sections_old_rule` | BTC chords; the first novelty boundaries, kept for comparison | M1; W |
-| `curves` | 20 values per second: loudness, four bands, brightness, fullness, layers, level of each stem, kick band | X for the mix, M1 for stems |
+| `curves` | 20 values per second: loudness, four bands, brightness, fullness, layers, level of each stem, kick band (`kick_db`, Demucs drum stem); since 2026-12-01 also `kick_db_2` (the same band on the Open-Unmix drum stem, `analyzer_trials/run_openunmix.py`) and `kick_agree` (1 where the two are within 6 dB of their usual gap) | X for the mix, M1 for stems; `kick_db` M2 where `kick_agree` is 1 |
 
 The owner's first timings (2026-11-22) live in `research/analyzer_trials/hand_labels.json`; everything corrected
 since lives in `labels/`. The pipeline never overwrites either: where the owner has spoken, the machine's

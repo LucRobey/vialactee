@@ -22,6 +22,8 @@ NOT_MIRRORED = {
     "beats.drums": "copy of drums.pieces on each beat",
     "regions.beat_confirmed": "the owner's note that a doubted stretch has a beat",
     "regions.vocal_present_old_rule": "first vocal rule, kept for comparison",
+    "curves.kick_db_2": "second separation model's kick level, the check of curves.kick_db (level of evidence)",
+    "curves.kick_agree": "where the two kick levels agree: level of evidence for curves.kick_db, not music",
 }
 
 

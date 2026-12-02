@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-11-30 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-02 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -8,17 +8,17 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 |---|---|---|---|---|---|
 | `beat` | bridged | 81 | checked | 1 | 85 (`2026-11-27_best_beat`) |
 | `bpm` | bridged | 75 | checked | 1 | 78 (`2026-11-27_best_beat`) |
-| `no_beat` | produced | 86 | checked | 1 | 87 (`2026-11-27_no_beat`) |
+| `no_beat` | produced | 87 | checked | 1 | 87 (`2026-11-27_no_beat`) |
 | `bar_position` | empty | - | - | - | - |
 | `beats_per_bar` | empty | - | - | - | - |
 | `beat_strength` | empty | - | - | - | - |
-| `kick` | produced | 80 | checked | 1 | 85 (`2026-11-27_bands_kick`) |
+| `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
 | `snare` | empty | - | - | - | - |
 | `hat` | empty | - | - | - | - |
 | `tom` | empty | - | - | - | - |
 | `cymbal` | empty | - | - | - | - |
-| `kick_present` | produced | 85 | checked | 1 | 89 (`2026-11-27_bands_kick`) |
-| `kick_level` | empty | - | - | - | - |
+| `kick_present` | produced | 92 | checked | 4 | 90 (`2026-12-01_kick_present_hold_new_kicks`) |
+| `kick_level` | produced | 68 | checked | 1 | 68 (`2026-12-02_kick_level_envelope`) |
 | `drop` | bridged | 5 | one tool only | - | - |
 | `section_change` | bridged | 0 | one tool only | - | - |
 | `breakdown` | empty | - | - | - | - |
@@ -47,6 +47,11 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-02_kick_level_envelope` | kick_level | KickLevelAudioAnalyzer | kick_level 68 | kick_level 68 | decided | approved by the owner 2026-12-02. approved by the owner 2026-12-02: 'Yes, promote it'. |
+| `2026-12-01_kick_present_strict` | kick_present | KickPresentStrictAudioAnalyzer | kick_present 87 | kick_present 90 | dropped | 3 kicks in the 3 s on each side: 87 on the open tracks (production 81) but only 89.6 against 89.1 on the check tracks, bought by losing 9 points of 'right while on' and switching 0.6 s earlier at the edges; dropped, a hysteresis variant is the next try |
+| `2026-12-01_kick_present_hold_new_kicks` | kick_present | KickPresentHold2AudioAnalyzer | kick_present 94 | kick_present 90 | dropped | the hold rule on the new kicks: 94.3 on the open tracks (production 91.9) but 89.9 against 91.6 on the check tracks; dropped, production's kick_present is the best since the kick decay test |
+| `2026-12-01_kick_present_hold` | kick_present | KickPresentHoldAudioAnalyzer | kick_present 89 | kick_present 90 | dropped | production's kick stretches kept only once their kicks get dense (5 in 4 s on each side): 89 on the open tracks (production 81) but 89.6 against 89.1 on the check tracks, the same as the previous run; dropped, the check tracks hold almost none of the false-kick passages this fixes |
+| `2026-12-01_kick_false_alarms` | kick | KickDecayAudioAnalyzer | kick 82 | kick 87 | decided | approved by the owner 2026-12-01. approved by the owner 2026-12-01. Owner: 'If the results are better than our current model, let's just use the better one.' |
 | `2026-11-30_loudness_bands` | loudness | BandLoudnessAudioAnalyzer | loudness 94 | loudness 97 | decided | approved by the owner 2026-11-30. Owner: 'Promote it and we don't care if it changes how the mode will react. We will keep the mode as they are and what they read is a little bit better.' Said after being told that Avalanche_bands, Beat_blast_kick and Ripple_kick read loudness (the first proposal said no mode did). |
 | `2026-11-30_fullness_bands` | fullness | BandFullnessAudioAnalyzer | fullness 93 | fullness 88 | decided | approved by the owner 2026-11-30. Owner: 'Yes, add it', to adding the new fullness signal to the main analyzer. Promoted the same day into music/FullnessSignal.py. |
 | `2026-11-29_brightness_bands` | brightness | BandBrightnessAudioAnalyzer | brightness 91 | brightness 91 | decided | approved by the owner 2026-11-29. Owner: 'yes', to putting the new brightness into the main analyzer. Promoted the same day into music/BrightnessSignal.py. |

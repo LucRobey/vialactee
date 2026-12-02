@@ -78,6 +78,10 @@ that holds two models.
 - Levels are compared on shape only (correlation at the best lag within 1 s), because the truth is in dB and
   the live values are between 0 and 1. The lag is tried in steps of 50 ms, so a delay of 50 ms or more costs little
   or nothing in the score: read the delay column too.
+- A level measured on a separated stem is one tool's opinion (M1). Since 2026-12-01 the kick level (`curves.kick_db`)
+  is measured by two separation models; it is graded as checked only on the moments where they agree
+  (`curves.kick_agree`), and only on a track where they agree on at least a quarter of the audible time
+  (`scoreboard.AGREED_CURVES`, `AGREED_MIN_SHARE`). 18 of the 20 tracks pass; Sugar and Sucker for Pain do not.
 - A truth curve has 20 values a second and a run 60: each truth value is compared with the mean of the three frames
   around its instant (the one before, the one at it, the one after). Until 2026-11-29 it was the frame at the instant
   and the two after it, which favoured a signal 17 ms late; level scores in the records of earlier runs were made that

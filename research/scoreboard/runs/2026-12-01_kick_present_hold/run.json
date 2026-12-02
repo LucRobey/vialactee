@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-01_kick_present_hold",
+ "started": "2026-12-01",
+ "signals": [
+  "kick_present"
+ ],
+ "idea": "M13",
+ "candidate": "KickPresentHoldAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [
+  {
+   "date": "2026-12-01",
+   "candidate": "KickPresentHoldAudioAnalyzer",
+   "open": {
+    "kick_present": 0.8920199999999999
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-01",
+  "candidate": "KickPresentHoldAudioAnalyzer",
+  "signals": {
+   "kick_present": {
+    "production": 0.89075,
+    "candidate": 0.89551,
+    "open": 0.8920199999999999
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-01",
+  "verdict": "archive",
+  "summary": "production's kick stretches kept only once their kicks get dense (5 in 4 s on each side): 89 on the open tracks (production 81) but 89.6 against 89.1 on the check tracks, the same as the previous run; dropped, the check tracks hold almost none of the false-kick passages this fixes"
+ },
+ "decision": null,
+ "findings": true
+}

@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-11-30 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-12-02 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -15,15 +15,16 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 15 signals it produces today
+### The 16 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
 | beat | 81 | 20 | 81 | 20 | finds 87% of them; 77% of what it reports is real; typically 17 ms early |
 | bpm | 75 | 20 | 75 | 20 | double tempo 18% of the time, half tempo 0% |
-| no_beat | 86 | 14 | 86 | 14 | right 78% of the time while it is on, 93% while it is off; edges 0.3 s late |
-| kick | 80 | 20 | 81 | 20 | finds 85% of them; 79% of what it reports is real; typically 21 ms late |
-| kick_present | 85 | 19 | 85 | 20 | right 99% of the time while it is on, 71% while it is off; edges 0.2 s early |
+| no_beat | 87 | 14 | 87 | 14 | right 82% of the time while it is on, 91% while it is off; edges 0.1 s late |
+| kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
+| kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
+| kick_level | 68 | 18 | 60 | 20 | 32 ms late |
 | drop | - | 0 | 5 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
 | section_change | - | 0 | 0 | 20 | it never fires on these tracks |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
@@ -35,9 +36,9 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 21 empty slots
+### The 20 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `kick_level`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -55,21 +56,22 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | band_bass <- 1 of the 16 bands | 84 | 20 | 84 | 20 | 50 ms late |
 | band_mid <- 8 of the 16 bands | 85 | 20 | 85 | 20 | 50 ms late |
 | band_high <- 7 of the 16 bands | 75 | 20 | 75 | 20 | 50 ms late |
-| kick_level <- lowest band | - | 0 | 62 | 20 | 102 ms late |
+| kick_level <- lowest band | 61 | 18 | 62 | 20 | 102 ms late |
 
 ## DyadicMetricalAudioAnalyzer
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 15 signals it produces today
+### The 16 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
 | beat | 78 | 20 | 78 | 20 | finds 87% of them; 73% of what it reports is real; typically 17 ms early |
 | bpm | 67 | 20 | 67 | 20 | double tempo 26% of the time, half tempo 0% |
-| no_beat | 86 | 14 | 86 | 14 | right 78% of the time while it is on, 93% while it is off; edges 0.3 s late |
-| kick | 80 | 20 | 81 | 20 | finds 85% of them; 79% of what it reports is real; typically 21 ms late |
-| kick_present | 85 | 19 | 85 | 20 | right 99% of the time while it is on, 71% while it is off; edges 0.2 s early |
+| no_beat | 87 | 14 | 87 | 14 | right 82% of the time while it is on, 91% while it is off; edges 0.1 s late |
+| kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
+| kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
+| kick_level | 68 | 18 | 60 | 20 | 32 ms late |
 | drop | - | 0 | 5 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
 | section_change | - | 0 | 0 | 20 | it never fires on these tracks |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
@@ -81,9 +83,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 21 empty slots
+### The 20 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `kick_level`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -101,7 +103,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | band_bass <- 1 of the 16 bands | 84 | 20 | 84 | 20 | 50 ms late |
 | band_mid <- 8 of the 16 bands | 85 | 20 | 85 | 20 | 50 ms late |
 | band_high <- 7 of the 16 bands | 75 | 20 | 75 | 20 | 50 ms late |
-| kick_level <- lowest band | - | 0 | 62 | 20 | 102 ms late |
+| kick_level <- lowest band | 61 | 18 | 62 | 20 | 102 ms late |
 
 ## Song by song: beats and tempo (on checked truth)
 

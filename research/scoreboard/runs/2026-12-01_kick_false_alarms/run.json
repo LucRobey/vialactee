@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-01_kick_false_alarms",
+ "started": "2026-12-01",
+ "signals": [
+  "kick"
+ ],
+ "idea": "M10",
+ "candidate": "KickDecayAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-01",
+   "candidate": "KickDecayAudioAnalyzer",
+   "open": {
+    "kick": 0.8152200000000001
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-01",
+  "candidate": "KickDecayAudioAnalyzer",
+  "signals": {
+   "kick": {
+    "production": 0.8468,
+    "candidate": 0.8720100000000001,
+    "open": 0.8152200000000001
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-01",
+  "verdict": "propose",
+  "summary": "a kick must die away: 150 ms after it the bass has to fall to 70% or less, which removes most bass notes taken for kicks; kick 75 to 81.5 on the open tracks and 84.7 to 87.2 on the check tracks, and kick_present and no_beat improve with it"
+ },
+ "decision": {
+  "date": "2026-12-01",
+  "decision": "approved",
+  "note": "approved by the owner 2026-12-01. Owner: 'If the results are better than our current model, let's just use the better one.'"
+ },
+ "findings": true
+}

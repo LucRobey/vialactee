@@ -22,16 +22,30 @@ NB_BANDS = 32
 no_beat = []          # the no_beat slot on every tick of the latest _run
 
 
-def _run(seconds, kick_ticks, low_share=1.0, bands=None, bk=None, sig=None, confidence=1.0):
-    """Feed `seconds` of ticks; a kick of the stream is one tick at 1.0. Returns the slots seen on every tick."""
+QUIET = np.full(NB_BANDS, 10.0)
+THUMP = QUIET.copy()
+THUMP[:3] = 100.0       # the three lowest bands during a kick: loud for three ticks, then back down (it dies away)
+
+
+def _run(seconds, kick_ticks, low_share=1.0, bands=None, bk=None, sig=None, confidence=1.0, held=False):
+    """Feed `seconds` of ticks; a kick of the stream is one tick at 1.0. Returns the slots seen on every tick.
+
+    Without `bands`, the lowest bands thump for three ticks at each kick and fall back (a kick drum); with held=True
+    they stay up after the first kick (a bass note that keeps sounding)."""
     bk = bk or BandKickSignals(NB_BANDS, LOOKAHEAD)
     sig = sig or MusicSignals()
-    bands = np.full(NB_BANDS, 10.0) if bands is None else bands
     seen = []
     no_beat.clear()
+    first = min(kick_ticks) if kick_ticks else 10 ** 9
     for k in range(int(seconds * FPS)):
         y = 1.0 if k in kick_ticks else 0.0
-        bk.update(k / FPS, 1.0 / FPS, bands, y, low_share * y, sig, confidence(k / FPS) if callable(confidence) else confidence)
+        if bands is not None:
+            b = bands
+        elif held:
+            b = THUMP if k >= first else QUIET
+        else:
+            b = THUMP if any(k - j in (0, 1, 2) for j in kick_ticks) else QUIET
+        bk.update(k / FPS, 1.0 / FPS, b, y, low_share * y, sig, confidence(k / FPS) if callable(confidence) else confidence)
         seen.append((sig.kick, sig.kick_present, sig.band_bass, sig.band_mid, sig.band_high))
         no_beat.append(sig.no_beat)
     return bk, sig, seen
@@ -41,7 +55,7 @@ class TestBandKickSignals(unittest.TestCase):
     def test_it_writes_exactly_the_produced_slots(self):
         _, sig, _ = _run(3.0, {30, 60, 90})
         filled = tuple(name for name, value in sig.as_dict().items() if value is not None)
-        self.assertEqual(filled, tuple(n for n in MusicSignals.__slots__ if n in PRODUCED and n not in ("brightness", "loudness", "fullness")))      # those have their own files
+        self.assertEqual(filled, tuple(n for n in MusicSignals.__slots__ if n in PRODUCED and n not in ("brightness", "loudness", "fullness", "kick_level")))      # those have their own files
 
     def test_slots_wait_until_the_music_reaches_the_speakers(self):
         _, _, seen = _run(3.0, {30})
@@ -86,6 +100,17 @@ class TestBandKickSignals(unittest.TestCase):
         _, _, seen = _run(5.0, set(range(60, 240, 30)), low_share=0.05)
         self.assertEqual(sum(1 for s in seen if s[0]), 0)
 
+    def test_a_peak_whose_low_end_keeps_sounding_is_not_a_kick(self):
+        _, _, seen = _run(6.0, set(range(60, 240, 30)), held=True)      # a bass note held under every peak
+        self.assertEqual(sum(1 for s in seen if s[0]), 0)
+
+    def test_a_kick_whose_low_end_dies_away_is_kept_with_its_time(self):
+        kicks = set(range(60, 240, 30))
+        _, _, seen = _run(6.0, kicks)
+        out = [k for k, s in enumerate(seen) if s[0]]
+        self.assertEqual(len(out), len(kicks))
+        self.assertTrue(all(abs(o - (h + LEAD)) <= 1 for o, h in zip(out, sorted(kicks))))
+
     def test_levels_stay_between_zero_and_one_and_fall_when_the_music_gets_quieter(self):
         bk, sig, loud = _run(3.0, set(), bands=np.full(NB_BANDS, 1000.0))
         _, _, quiet = _run(3.0, set(), bands=np.full(NB_BANDS, 1.0), bk=bk, sig=sig)
@@ -105,12 +130,11 @@ class TestBandKickSignals(unittest.TestCase):
 
     def test_axiom_02_a_tick_allocates_nothing(self):
         bk, sig, _ = _run(4.0, set(range(60, 240, 30)))                  # steady state: the delay line is full
-        bands = np.full(NB_BANDS, 10.0)
         tracemalloc.start()
         before = tracemalloc.take_snapshot()
         for k in range(240, 540):
             y = 1.0 if k % 30 == 0 else 0.0
-            bk.update(k / FPS, 1.0 / FPS, bands, y, y, sig)
+            bk.update(k / FPS, 1.0 / FPS, THUMP if k % 30 in (0, 1, 2) else QUIET, y, y, sig)   # kicks confirmed too
         after = tracemalloc.take_snapshot()
         tracemalloc.stop()
         stats = [s for s in after.compare_to(before, "lineno") if "BandKickSignals.py" in s.traceback[0].filename]

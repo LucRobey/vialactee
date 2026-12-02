@@ -52,6 +52,15 @@ class TestMeasures(unittest.TestCase):
         self.assertEqual([m["kind"] for m in moments], ["kick_out", "kick_return"])
         self.assertGreater(moments[1]["loudness_jump_db"], 3.0)
 
+    def test_two_kick_curves_agree_apart_from_their_usual_gap(self):
+        a = np.array([-20.0, -30.0, -20.0, -30.0, -20.0, -90.0, -20.0, -30.0])
+        b = a - 4.0                                     # the second model reads 4 dB lower everywhere...
+        b[3] = -10.0                                    # ...except one moment where it sees a loud kick the first does not
+        mix = np.array([-10.0] * 5 + [-80.0] + [-10.0] * 2)       # tick 5 is silence
+        agree, gap = measures.kick_agreement(a, b, mix)
+        self.assertAlmostEqual(gap, -4.0)
+        self.assertEqual(agree.tolist(), [1, 1, 1, 0, 1, 0, 1, 1])
+
     def test_silence_and_riser(self):
         rng = np.random.default_rng(1)
         n = 20 * SR

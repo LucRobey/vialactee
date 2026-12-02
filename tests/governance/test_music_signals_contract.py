@@ -20,6 +20,7 @@ from music.api import ANALYZER_REGISTRY, Listener, MusicalContextEngine, MusicSi
 from music.BandKickSignals import BandKickSignals
 from music.BrightnessSignal import BrightnessSignal
 from music.FullnessSignal import FullnessSignal
+from music.KickLevelSignal import KickLevelSignal
 from music.LoudnessSignal import LoudnessSignal
 from music.MusicSignals import BRIDGED, FIELDS, PRODUCED
 
@@ -31,7 +32,7 @@ TYPES = {"bool", "int", "float", "str"}
 STATUS_MARK = {"bridged": "BRIDGED", "produced": "PRODUCED", "empty": "EMPTY"}
 OWNERS = {"Listener": Listener, "MusicalContextEngine": MusicalContextEngine, "BandKickSignals": BandKickSignals,
           "BrightnessSignal": BrightnessSignal, "LoudnessSignal": LoudnessSignal,
-          "FullnessSignal": FullnessSignal}
+          "FullnessSignal": FullnessSignal, "KickLevelSignal": KickLevelSignal}
 PRODUCING_MODEL = "MultiBandOnsetAudioAnalyzer"                                   # the main analyzer
 PRODUCING_MODELS = ("MultiBandOnsetAudioAnalyzer", "DyadicMetricalAudioAnalyzer")  # and the model built on it
 
@@ -137,7 +138,7 @@ class TestMusicSignalsContract(unittest.TestCase):
                         self.assertIsNone(values[name], f"slot '{name}' should be empty: nothing produces it yet")
                 if model in PRODUCING_MODELS:
                     self.assertIsInstance(values["kick_present"], bool)
-                    for name in ("kick", "band_bass", "band_mid", "band_high", "brightness", "loudness", "fullness"):
+                    for name in ("kick", "kick_level", "band_bass", "band_mid", "band_high", "brightness", "loudness", "fullness"):
                         self.assertTrue(0.0 <= values[name] <= 1.0, name)
                 listener.reset()
                 self.assertTrue(all(v is None for v in listener.signals.as_dict().values()))

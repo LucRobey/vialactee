@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-01_kick_present_strict",
+ "started": "2026-12-01",
+ "signals": [
+  "kick_present"
+ ],
+ "idea": "M05",
+ "candidate": "KickPresentStrictAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [
+  {
+   "date": "2026-12-01",
+   "candidate": "KickPresentStrictAudioAnalyzer",
+   "open": {
+    "kick_present": 0.869
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-01",
+  "candidate": "KickPresentStrictAudioAnalyzer",
+  "signals": {
+   "kick_present": {
+    "production": 0.89075,
+    "candidate": 0.89584,
+    "open": 0.869
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-01",
+  "verdict": "archive",
+  "summary": "3 kicks in the 3 s on each side: 87 on the open tracks (production 81) but only 89.6 against 89.1 on the check tracks, bought by losing 9 points of 'right while on' and switching 0.6 s earlier at the edges; dropped, a hysteresis variant is the next try"
+ },
+ "decision": null,
+ "findings": true
+}

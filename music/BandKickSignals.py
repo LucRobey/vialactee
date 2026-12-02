@@ -13,14 +13,19 @@ work; nothing the analyzer already computes is changed.
                                      Promoted on 2026-11-27 (research/scoreboard/runs/2026-11-27_no_beat/PROPOSAL.md)
 
 These are slots listed in MusicSignals.PRODUCED (the others: `brightness`, music/BrightnessSignal.py,
-`loudness`, music/LoudnessSignal.py, and `fullness`, music/FullnessSignal.py).
+`loudness`, music/LoudnessSignal.py, `fullness`, music/FullnessSignal.py, and `kick_level`, music/KickLevelSignal.py,
+which reads the confirmed kicks through `kick_count` and `kick_time`).
 
 How:
 - Levels: the spectrum bands of the audio front end are summed in three ranges (under 250 Hz, 250 Hz to
   4 kHz, above 4 kHz), turned to dB and placed between a slowly falling ceiling and LEVEL_RANGE_DB under it.
 - Kick: the analyzer already builds a kick stream (rise of the three lowest bands). A kick is a local peak of
   that stream that stands above its recent average, reaches a share of its recent loud peaks, and comes in
-  good part from the lowest band.
+  good part from the lowest band. Since 2026-12-01 it must also die away: KICK_DECAY_AFTER_S after the peak, the
+  level of the three lowest bands has fallen to at most KICK_DECAY_MAX of its level at the peak (a bass note keeps
+  sounding, a kick drum does not). Promoted from the music lab with the owner's approval
+  (research/scoreboard/runs/2026-12-01_kick_false_alarms/PROPOSAL.md). The kick keeps its time; only its
+  confirmation waits, inside the look-ahead.
 - Speaker time: all of this is measured when the audio arrives, look-ahead seconds before the speakers play
   it. Each value goes through a delay line and is written to its slot when the speakers reach it. Because the
   kicks of the next seconds are already known, kick_present can look both ways. Until the first audio reaches
@@ -53,6 +58,11 @@ KICK_AVERAGE_S: float = 1.0
 KICK_PEAK_FALL_S: float = 4.0       # the "recent loud peak" halves in this many seconds without a louder one
 KICK_REFRACTORY_S: float = 0.09     # two kicks are at least this far apart
 KICK_GAP_S: float = 2.0             # kick_present: a kick within this long before and after
+# Chosen on the ten open tracks by research/scoreboard/runs/2026-12-01_kick_false_alarms/tune_kick_fa.py.
+KICK_DECAY_AFTER_S: float = 0.15    # a kick is confirmed this long after its peak (9 ticks at 60 a second)...
+KICK_DECAY_MAX: float = 0.7         # ...if the three lowest bands have fallen to at most this share of their peak level
+KICK_DECAY_BANDS: int = 3
+KICK_PENDING: int = 8               # kicks waiting for their decay test (2 at most fit in 150 ms)
 N_VALUES: int = 4                   # delay line columns: bass, mid, high, kick strength
 KICK_QUEUE: int = 512               # kick times waiting to reach the speakers
 # Settings chosen on the ten open tracks by research/scoreboard/runs/2026-11-27_no_beat/tune_no_beat.py.
@@ -85,6 +95,10 @@ class BandKickSignals:
         self._nb_half: float = 0.5 * self.lookahead_seconds
         self._nb_time: np.ndarray = np.zeros(self._cap, dtype=np.float64)        # tick time of each raw no-beat answer
         self._nb_raw: np.ndarray = np.zeros(self._cap, dtype=np.float64)         # 1.0 = "no beat"
+        self._p_t: np.ndarray = np.zeros(KICK_PENDING, dtype=np.float64)        # time of each kick waiting
+        self._p_row: np.ndarray = np.zeros(KICK_PENDING, dtype=np.int64)        # its row in the delay line
+        self._p_str: np.ndarray = np.zeros(KICK_PENDING, dtype=np.float64)      # its strength
+        self._p_low: np.ndarray = np.zeros(KICK_PENDING, dtype=np.float64)      # low level at its peak
         self.reset()
 
     def reset(self) -> None:
@@ -105,6 +119,18 @@ class BandKickSignals:
         self._nb_votes = 0.0                       # how many of the kept answers say "no beat"
         self._nb_next = 0                          # index of the first kick after the instant being decided
         self._nb_start = -1.0                      # time of the first tick, -1 before it
+        self._p_t.fill(0.0); self._p_row.fill(0); self._p_str.fill(0.0); self._p_low.fill(0.0)
+        self._p_r = self._p_n = 0                  # read index and count of the kicks waiting for their decay test
+        self._low_level_prev = 0.0                 # level of the lowest bands one tick ago
+
+    @property
+    def kick_count(self) -> int:
+        """Kicks confirmed so far (since the last reset). Kick i (0-based) is kept while i >= kick_count - KICK_QUEUE."""
+        return self._k_count
+
+    def kick_time(self, i: int) -> float:
+        """Arrival time of confirmed kick i (see kick_count). Read by music/KickLevelSignal.py."""
+        return float(self._k_times[i % KICK_QUEUE])
 
     def update(self, now: float, dt: float, bands: Sequence[float], kick_stream: float, low_rise: float, signals: Any,
                confidence: float = 1.0) -> None:
@@ -178,6 +204,9 @@ class BandKickSignals:
         v[w, 1] = self._level(1, self._n_bass, self._n_mid, dt, bands)
         v[w, 2] = self._level(2, self._n_mid, self.nb_bands, dt, bands)
         v[w, 3] = 0.0
+        low_level = 0.0
+        for b in range(min(KICK_DECAY_BANDS, len(bands))):
+            low_level += float(bands[b])
 
         # kick: was the previous tick a peak of the kick stream? (one tick late, absorbed by the look-ahead)
         prev, prev2 = self._k_prev, self._k_prev2
@@ -187,12 +216,29 @@ class BandKickSignals:
         if (prev > prev2 and prev >= y and prev > KICK_OVER_AVERAGE * self._k_avg
                 and prev > KICK_SHARE_OF_PEAK * self._k_peak and t_prev - self._k_last_time >= KICK_REFRACTORY_S
                 and KICK_LOW_WEIGHT * self._low_prev >= KICK_LOW_SHARE * prev and self._ring_n > 0):
-            v[(w - 1) % self._cap, 3] = min(1.0, prev / max(1e-9, self._k_peak))
-            self._k_times[self._k_count % KICK_QUEUE] = t_prev
-            self._k_count += 1
-            self._k_last_time = t_prev
+            if self._p_n == KICK_PENDING:          # cannot happen at 60 ticks a second; drop the oldest
+                self._p_r = (self._p_r + 1) % KICK_PENDING
+                self._p_n -= 1
+            i = (self._p_r + self._p_n) % KICK_PENDING
+            self._p_t[i] = t_prev
+            self._p_row[i] = (w - 1) % self._cap
+            self._p_str[i] = min(1.0, prev / max(1e-9, self._k_peak))
+            self._p_low[i] = max(self._low_level_prev, low_level)    # the band levels lag the rise by a tick
+            self._p_n += 1
+            self._k_last_time = t_prev             # the refractory time counts from the candidate
         self._k_prev2, self._k_prev = prev, y
         self._low_prev = low_rise
+
+        # decay test: a kick waiting long enough is kept only if the low end has died away
+        while self._p_n > 0 and now - self._p_t[self._p_r] >= KICK_DECAY_AFTER_S - 0.25 * dt:
+            r = self._p_r
+            if low_level <= KICK_DECAY_MAX * max(1e-9, self._p_low[r]):
+                v[self._p_row[r], 3] = self._p_str[r]
+                self._k_times[self._k_count % KICK_QUEUE] = self._p_t[r]
+                self._k_count += 1
+            self._p_r = (r + 1) % KICK_PENDING
+            self._p_n -= 1
+        self._low_level_prev = low_level
 
         self._ring_w = (w + 1) % self._cap
         if self._ring_n < self._cap:

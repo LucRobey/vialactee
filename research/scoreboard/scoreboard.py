@@ -38,6 +38,10 @@ DEFAULT_MODELS = ("MultiBandOnsetAudioAnalyzer", "DyadicMetricalAudioAnalyzer")
 EVENT_TOL = {"drops": 0.5, "sections.items": 2.0}      # seconds; every other event: 50 ms
 HIT_TOL = 0.05
 EXACT_CURVES = {"loud_db", "sub_db", "bass_db", "mid_db", "high_db", "bright_oct", "fullness"}
+# Stem curves measured by two separation models: graded as checked only where they agree (research/truth/measures.py,
+# kick_agreement), and only on a track where they agree on at least AGREED_MIN_SHARE of the audible time.
+AGREED_CURVES = {"kick_db": "kick_agree"}
+AGREED_MIN_SHARE = 0.25
 SILENT_DB = -50.0
 NAN = float("nan")
 
@@ -138,7 +142,13 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
             out.update(all=grade.equal_score(np.round(np.nanmean(grade.centred_ticks(est, step, m), axis=1)), curve[:m]))
         else:
             res = grade.follow_score(est, fps, curve, 20.0, audible)
-            out.update(checked=res["corr"] if name in EXACT_CURVES else NAN, all=res["corr"], detail=res)
+            checked = res["corr"] if name in EXACT_CURVES else NAN
+            agree = curves.get(AGREED_CURVES.get(name, ""))
+            if agree is not None:                   # a stem curve two models agree on: checked where they agree
+                ok = audible[: len(agree)] & (agree[: len(audible)] > 0.5)
+                if ok.sum() >= AGREED_MIN_SHARE * max(1, audible.sum()):
+                    checked = grade.follow_score(est, fps, curve, 20.0, ok)["corr"]
+            out.update(checked=checked, all=res["corr"], detail=res)
     elif ref == "chords.items" and chord is not None:
         want = np.full(n, "N", dtype=object)
         for a, b, label in truth["chords"]["items"]:

@@ -1,0 +1,53 @@
+{
+ "run": "2026-12-02_kick_level_envelope",
+ "started": "2026-12-02",
+ "signals": [
+  "kick_level"
+ ],
+ "idea": "M06",
+ "candidate": "KickLevelAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-02",
+   "candidate": "KickLevelAudioAnalyzer",
+   "open": {
+    "kick_level": 0.64696
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-02",
+   "candidate": "KickLevelAudioAnalyzer",
+   "open": {
+    "kick_level": 0.67928
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-02",
+  "candidate": "KickLevelAudioAnalyzer",
+  "signals": {
+   "kick_level": {
+    "production": null,
+    "candidate": 0.68101,
+    "open": 0.67928
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-02",
+  "verdict": "propose",
+  "summary": "a new kick_level: how far the low end stands above its bed plus a kick envelope that jumps at each kick and falls fast; 67.9 on the open tracks and 68.1 on the check tracks, against 59.7 and 63.4 for the best stand-in"
+ },
+ "decision": {
+  "date": "2026-12-02",
+  "decision": "approved",
+  "note": "approved by the owner 2026-12-02: 'Yes, promote it'."
+ },
+ "findings": true
+}

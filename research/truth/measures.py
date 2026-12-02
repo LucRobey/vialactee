@@ -25,6 +25,7 @@ KICK_DROP_DB: float = 12.0         # a kick is a low-band peak within this many 
 KICK_MIN_REF_DB: float = -50.0     # under this, the track has no kick to speak of
 KICK_GAP_S: float = 2.0            # kicks further apart than this are two separate stretches
 KICK_MIN_EVENTS: int = 4
+KICK_AGREE_DB: float = 6.0         # the two drum separations agree on the kick level within this (after their usual gap)
 BREAKDOWN_MIN_S: float = 6.0
 RISER_WINDOW_S: float = 4.0
 RISER_MIN_OCT: float = 0.7
@@ -208,8 +209,26 @@ def fullness(power: np.ndarray, freqs: np.ndarray) -> np.ndarray:
     return active / (len(edges) - 1)
 
 
-def measure_track(mix_path: str, stem_paths: Dict[str, str]) -> Tuple[Dict[str, np.ndarray], Dict[str, list], Dict]:
-    """All direct measurements for one track. Returns (curves, regions, info)."""
+def kick_agreement(kick_a: np.ndarray, kick_b: np.ndarray, mix_db: np.ndarray) -> Tuple[np.ndarray, float]:
+    """Where two kick-level curves (dB, same band, two separation models) agree: 1.0 where the music is audible and
+    they differ from their usual gap (the median difference on audible values) by at most KICK_AGREE_DB, else 0.0.
+    Returns (mask, usual gap in dB)."""
+    n = min(len(kick_a), len(kick_b), len(mix_db))
+    audible = mix_db[:n] > SILENCE_DB
+    d = kick_b[:n] - kick_a[:n]
+    gap = float(np.median(d[audible])) if audible.any() else 0.0
+    agree = audible & (np.abs(d - gap) <= KICK_AGREE_DB)
+    out = np.zeros(len(kick_a))
+    out[:n] = agree
+    return out, gap
+
+
+def measure_track(mix_path: str, stem_paths: Dict[str, str],
+                  second_drums: Optional[str] = None) -> Tuple[Dict[str, np.ndarray], Dict[str, list], Dict]:
+    """All direct measurements for one track. Returns (curves, regions, info).
+
+    second_drums: the drum stem of a second separation model (Open-Unmix, analyzer_trials/run_openunmix.py). With it,
+    `kick_db_2` is the same kick-band level on that stem and `kick_agree` marks where the two agree (kick_agreement)."""
     y, sr = load_mono(mix_path)
     power, freqs = spectra(y, sr)
     n = power.shape[0]
@@ -248,4 +267,16 @@ def measure_track(mix_path: str, stem_paths: Dict[str, str]) -> Tuple[Dict[str, 
         del ps
     curves["layers"] = layers
     regs["riser"] = riser_regions(curves["bright_oct"], mix_db)
+    if second_drums and "kick_db" in curves:
+        ys, srs = load_mono(second_drums)
+        ps, fs = spectra(ys, srs)
+        ps = ps[:n] if ps.shape[0] >= n else np.pad(ps, ((0, n - ps.shape[0]), (0, 0)))
+        curves["kick_db_2"] = band_db(ps, fs, *KICK_BAND)
+        curves["kick_agree"], gap = kick_agreement(curves["kick_db"], curves["kick_db_2"], mix_db)
+        audible = mix_db > SILENCE_DB
+        info["kick_level_agreement"] = {
+            "second_model": "Open-Unmix umxhq (drums)", "usual_gap_db": round(gap, 2),
+            "agreed_share": round(float(curves["kick_agree"][audible].mean()) if audible.any() else 0.0, 3),
+            "corr": round(float(np.corrcoef(curves["kick_db"][audible], curves["kick_db_2"][audible])[0, 1]), 3) if audible.sum() > 20 else None}
+        del ps
     return curves, regs, info

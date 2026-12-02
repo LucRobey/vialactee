@@ -63,9 +63,9 @@
      "truth": "regions.kick_present", "graded": "share of the time correct; delay at each edge",
      "status": "produced", "source": "BandKickSignals.update"},
     {"name": "kick_level", "group": "drums", "kind": "value", "type": "float", "range": "0 to 1",
-     "meaning": "Level of the low thump of the drums.",
-     "truth": "curves.kick_db", "graded": "follows the truth curve (correlation) and its delay",
-     "status": "empty", "source": null},
+     "meaning": "Level of the low thump of the drums: jumps at each kick, falls back within a fraction of a second; a held bass note reads low.",
+     "truth": "curves.kick_db", "graded": "follows the truth curve (correlation) and its delay, where two drum separations agree",
+     "status": "produced", "source": "KickLevelSignal.update"},
 
     {"name": "drop", "group": "moments", "kind": "event", "type": "bool", "range": "true / false",
      "meaning": "The music comes back at full power on this frame.",

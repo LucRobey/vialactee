@@ -1,5 +1,5 @@
 {
- "built": "2026-11-30",
+ "built": "2026-12-02",
  "lookahead_s": 5.0,
  "models": {
   "MultiBandOnsetAudioAnalyzer": {
@@ -28,12 +28,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.895,
-      "all": 0.895,
+      "checked": 0.8908,
+      "all": 0.8908,
       "detail": {
-       "balanced": 0.895,
+       "balanced": 0.8908,
        "when_on": 0.8241,
-       "when_off": 0.9659,
+       "when_off": 0.9575,
        "share_on_truth": 0.0524,
        "edge_delay_s": 3.2667,
        "edges_found": 1
@@ -59,14 +59,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9311,
-      "all": 0.9296,
+      "checked": 0.9325,
+      "all": 0.931,
       "detail": {
-       "found": 0.914,
-       "right": 0.9456,
+       "found": 0.9124,
+       "right": 0.9502,
        "offset_ms": 16.6667,
        "n_truth": 628,
-       "n_est": 607
+       "n_est": 603
       }
      },
      "snare": {
@@ -95,22 +95,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8076,
-      "all": 0.8076,
+      "checked": 0.8179,
+      "all": 0.8179,
       "detail": {
-       "balanced": 0.8076,
+       "balanced": 0.8179,
        "when_on": 0.999,
-       "when_off": 0.6162,
+       "when_off": 0.6368,
        "share_on_truth": 0.8813,
        "edge_delay_s": -0.1583,
        "edges_found": 2
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7944,
+      "all": 0.5526,
+      "detail": {
+       "corr": 0.5526,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -411,7 +414,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6896,
       "all": 0.8427,
       "detail": {
        "corr": 0.8427,
@@ -419,7 +422,7 @@
       }
      }
     },
-    "frame_ms": 0.9545
+    "frame_ms": 0.9789
    },
    "02": {
     "signals": {
@@ -451,7 +454,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.7966,
+       "when_off": 0.7955,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -477,14 +480,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.7885,
-      "all": 0.7504,
+      "checked": 0.8906,
+      "all": 0.8387,
       "detail": {
-       "found": 0.8281,
-       "right": 0.686,
+       "found": 0.8211,
+       "right": 0.8571,
        "offset_ms": 20.0,
        "n_truth": 285,
-       "n_est": 344
+       "n_est": 273
       }
      },
      "snare": {
@@ -513,22 +516,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8809,
-      "all": 0.8809,
+      "checked": 0.981,
+      "all": 0.981,
       "detail": {
-       "balanced": 0.8809,
-       "when_on": 0.9961,
-       "when_off": 0.7658,
+       "balanced": 0.981,
+       "when_on": 0.9806,
+       "when_off": 0.9814,
        "share_on_truth": 0.7729,
-       "edge_delay_s": -0.1417,
+       "edge_delay_s": -0.0083,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.655,
+      "all": 0.5672,
+      "detail": {
+       "corr": 0.5672,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -829,7 +835,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5904,
       "all": 0.6973,
       "detail": {
        "corr": 0.6973,
@@ -837,7 +843,7 @@
       }
      }
     },
-    "frame_ms": 0.964
+    "frame_ms": 0.9748
    },
    "03": {
     "signals": {
@@ -869,7 +875,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9689,
+       "when_off": 0.9684,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -895,14 +901,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6595,
-      "all": 0.6477,
+      "checked": 0.6592,
+      "all": 0.6276,
       "detail": {
-       "found": 0.7443,
-       "right": 0.5733,
+       "found": 0.608,
+       "right": 0.6485,
        "offset_ms": 20.0,
        "n_truth": 352,
-       "n_est": 457
+       "n_est": 330
       }
      },
      "snare": {
@@ -932,21 +938,24 @@
      "kick_present": {
       "produced": true,
       "checked": null,
-      "all": 0.8355,
+      "all": 0.8783,
       "detail": {
-       "balanced": 0.8355,
-       "when_on": 0.9958,
-       "when_off": 0.6752,
+       "balanced": 0.8783,
+       "when_on": 0.9575,
+       "when_off": 0.799,
        "share_on_truth": 0.9352,
        "edge_delay_s": -0.325,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.561,
+      "all": 0.5004,
+      "detail": {
+       "corr": 0.5004,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -1247,7 +1256,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.4406,
       "all": 0.4369,
       "detail": {
        "corr": 0.4369,
@@ -1255,7 +1264,7 @@
       }
      }
     },
-    "frame_ms": 0.9203
+    "frame_ms": 0.9757
    },
    "04": {
     "signals": {
@@ -1313,14 +1322,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9479,
-      "all": 0.9479,
+      "checked": 0.9581,
+      "all": 0.9581,
       "detail": {
-       "found": 1.0,
-       "right": 0.901,
+       "found": 0.9962,
+       "right": 0.9228,
        "offset_ms": 13.3333,
        "n_truth": 264,
-       "n_est": 293
+       "n_est": 285
       }
      },
      "snare": {
@@ -1349,22 +1358,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8546,
-      "all": 0.8546,
+      "checked": 0.8694,
+      "all": 0.8694,
       "detail": {
-       "balanced": 0.8546,
+       "balanced": 0.8694,
        "when_on": 0.9937,
-       "when_off": 0.7155,
+       "when_off": 0.7451,
        "share_on_truth": 0.8146,
        "edge_delay_s": -0.2833,
        "edges_found": 7
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8678,
+      "all": 0.6133,
+      "detail": {
+       "corr": 0.6133,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -1665,7 +1677,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.7013,
       "all": 0.6585,
       "detail": {
        "corr": 0.6585,
@@ -1673,7 +1685,7 @@
       }
      }
     },
-    "frame_ms": 0.9734
+    "frame_ms": 0.9677
    },
    "05": {
     "signals": {
@@ -1731,14 +1743,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9512,
-      "all": 0.9526,
+      "checked": 0.951,
+      "all": 0.9524,
       "detail": {
-       "found": 0.9273,
-       "right": 0.9793,
+       "found": 0.9231,
+       "right": 0.9836,
        "offset_ms": 16.6667,
        "n_truth": 715,
-       "n_est": 677
+       "n_est": 671
       }
      },
      "snare": {
@@ -1767,22 +1779,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.6374,
-      "all": 0.6374,
+      "checked": 0.9994,
+      "all": 0.9994,
       "detail": {
-       "balanced": 0.6374,
-       "when_on": 1.0,
-       "when_off": 0.2748,
-       "share_on_truth": 0.9428,
-       "edge_delay_s": 0.0,
-       "edges_found": 1
+       "balanced": 0.9994,
+       "when_on": 0.9988,
+       "when_off": 1.0,
+       "share_on_truth": 0.9854,
+       "edge_delay_s": -0.1667,
+       "edges_found": 2
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8014,
+      "all": 0.7915,
+      "detail": {
+       "corr": 0.7915,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -2083,7 +2098,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5975,
       "all": 0.5759,
       "detail": {
        "corr": 0.5759,
@@ -2091,7 +2106,7 @@
       }
      }
     },
-    "frame_ms": 0.9434
+    "frame_ms": 0.9832
    },
    "06": {
     "signals": {
@@ -2118,14 +2133,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.7699,
-      "all": 0.7699,
+      "checked": 0.7361,
+      "all": 0.7361,
       "detail": {
-       "balanced": 0.7699,
-       "when_on": 0.8149,
-       "when_off": 0.7248,
+       "balanced": 0.7361,
+       "when_on": 0.8183,
+       "when_off": 0.6538,
        "share_on_truth": 0.2196,
-       "edge_delay_s": -0.8833,
+       "edge_delay_s": -3.8833,
        "edges_found": 3
       }
      },
@@ -2149,14 +2164,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6923,
-      "all": 0.7075,
+      "checked": 0.6303,
+      "all": 0.6286,
       "detail": {
-       "found": 0.8254,
-       "right": 0.619,
+       "found": 0.5675,
+       "right": 0.7044,
        "offset_ms": 16.6667,
        "n_truth": 252,
-       "n_est": 336
+       "n_est": 203
       }
      },
      "snare": {
@@ -2185,22 +2200,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9191,
-      "all": 0.9191,
+      "checked": 0.8746,
+      "all": 0.8746,
       "detail": {
-       "balanced": 0.9191,
-       "when_on": 0.9813,
-       "when_off": 0.8568,
+       "balanced": 0.8746,
+       "when_on": 0.7856,
+       "when_off": 0.9636,
        "share_on_truth": 0.523,
-       "edge_delay_s": -0.3667,
-       "edges_found": 11
+       "edge_delay_s": -0.5083,
+       "edges_found": 12
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.4485,
+      "all": 0.3855,
+      "detail": {
+       "corr": 0.3855,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -2501,7 +2519,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5229,
       "all": 0.8088,
       "detail": {
        "corr": 0.8088,
@@ -2509,7 +2527,7 @@
       }
      }
     },
-    "frame_ms": 0.9248
+    "frame_ms": 0.9963
    },
    "07": {
     "signals": {
@@ -2536,12 +2554,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9792,
-      "all": 0.9792,
+      "checked": 0.9576,
+      "all": 0.9576,
       "detail": {
-       "balanced": 0.9792,
+       "balanced": 0.9576,
        "when_on": 1.0,
-       "when_off": 0.9584,
+       "when_off": 0.9152,
        "share_on_truth": 0.0555,
        "edge_delay_s": -0.45,
        "edges_found": 1
@@ -2567,14 +2585,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6289,
-      "all": 0.5898,
+      "checked": 0.6193,
+      "all": 0.5792,
       "detail": {
-       "found": 0.45,
-       "right": 0.8555,
+       "found": 0.424,
+       "right": 0.9138,
        "offset_ms": 16.6667,
        "n_truth": 500,
-       "n_est": 263
+       "n_est": 232
       }
      },
      "snare": {
@@ -2603,22 +2621,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.7247,
-      "all": 0.7247,
+      "checked": 0.8682,
+      "all": 0.8682,
       "detail": {
-       "balanced": 0.7247,
-       "when_on": 0.8702,
-       "when_off": 0.5791,
+       "balanced": 0.8682,
+       "when_on": 0.8525,
+       "when_off": 0.884,
        "share_on_truth": 0.8718,
-       "edge_delay_s": -0.2833,
-       "edges_found": 9
+       "edge_delay_s": -0.1417,
+       "edges_found": 10
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.5351,
+      "all": 0.5144,
+      "detail": {
+       "corr": 0.5144,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -2919,7 +2940,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.7302,
       "all": 0.6487,
       "detail": {
        "corr": 0.6487,
@@ -2927,7 +2948,7 @@
       }
      }
     },
-    "frame_ms": 0.9016
+    "frame_ms": 0.9974
    },
    "08": {
     "signals": {
@@ -2959,7 +2980,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9878,
+       "when_off": 0.9674,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -2985,14 +3006,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6587,
-      "all": 0.7184,
+      "checked": 0.5856,
+      "all": 0.6036,
       "detail": {
-       "found": 0.6942,
-       "right": 0.7443,
+       "found": 0.4846,
+       "right": 0.8,
        "offset_ms": 26.6667,
        "n_truth": 520,
-       "n_est": 485
+       "n_est": 315
       }
      },
      "snare": {
@@ -3021,22 +3042,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.6317,
-      "all": 0.6317,
+      "checked": 0.6497,
+      "all": 0.6497,
       "detail": {
-       "balanced": 0.6317,
-       "when_on": 0.9957,
-       "when_off": 0.2676,
+       "balanced": 0.6497,
+       "when_on": 0.9548,
+       "when_off": 0.3446,
        "share_on_truth": 0.9259,
-       "edge_delay_s": -0.325,
+       "edge_delay_s": -0.1667,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.4746,
+      "all": 0.3111,
+      "detail": {
+       "corr": 0.3111,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -3337,7 +3361,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6213,
       "all": 0.7483,
       "detail": {
        "corr": 0.7483,
@@ -3345,7 +3369,7 @@
       }
      }
     },
-    "frame_ms": 0.9203
+    "frame_ms": 1.0158
    },
    "09": {
     "signals": {
@@ -3377,7 +3401,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9379,
+       "when_off": 0.9304,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -3403,14 +3427,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.7645,
-      "all": 0.7539,
+      "checked": 0.8328,
+      "all": 0.7893,
       "detail": {
-       "found": 0.7424,
-       "right": 0.7658,
+       "found": 0.7118,
+       "right": 0.8859,
        "offset_ms": 23.3333,
        "n_truth": 458,
-       "n_est": 444
+       "n_est": 368
       }
      },
      "snare": {
@@ -3439,22 +3463,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9268,
-      "all": 0.9268,
+      "checked": 0.9297,
+      "all": 0.9297,
       "detail": {
-       "balanced": 0.9268,
-       "when_on": 0.9971,
-       "when_off": 0.8566,
+       "balanced": 0.9297,
+       "when_on": 0.9916,
+       "when_off": 0.8678,
        "share_on_truth": 0.9303,
        "edge_delay_s": -0.3167,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6555,
+      "all": 0.5671,
+      "detail": {
+       "corr": 0.5671,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -3755,7 +3782,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5362,
       "all": 0.5639,
       "detail": {
        "corr": 0.5639,
@@ -3763,7 +3790,7 @@
       }
      }
     },
-    "frame_ms": 0.9075
+    "frame_ms": 1.0113
    },
    "10": {
     "signals": {
@@ -3795,7 +3822,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.7012,
+       "when_off": 0.6572,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -3821,14 +3848,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6219,
-      "all": 0.7009,
+      "checked": 0.8302,
+      "all": 0.7894,
       "detail": {
-       "found": 0.6972,
-       "right": 0.7046,
+       "found": 0.6796,
+       "right": 0.9415,
        "offset_ms": 30.0,
        "n_truth": 284,
-       "n_est": 281
+       "n_est": 205
       }
      },
      "snare": {
@@ -3857,22 +3884,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.917,
-      "all": 0.917,
+      "checked": 0.9665,
+      "all": 0.9665,
       "detail": {
-       "balanced": 0.917,
-       "when_on": 0.9951,
-       "when_off": 0.839,
+       "balanced": 0.9665,
+       "when_on": 0.9901,
+       "when_off": 0.9428,
        "share_on_truth": 0.6352,
-       "edge_delay_s": -0.0083,
-       "edges_found": 10
+       "edge_delay_s": -0.025,
+       "edges_found": 12
       }
      },
      "kick_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.6152,
+      "detail": {
+       "corr": 0.6152,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -4181,7 +4211,7 @@
       }
      }
     },
-    "frame_ms": 0.8764
+    "frame_ms": 0.9962
    },
    "11": {
     "signals": {
@@ -4208,12 +4238,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.5244,
-      "all": 0.5244,
+      "checked": 0.5169,
+      "all": 0.5169,
       "detail": {
-       "balanced": 0.5244,
+       "balanced": 0.5169,
        "when_on": 0.1389,
-       "when_off": 0.9099,
+       "when_off": 0.8949,
        "share_on_truth": 0.0971,
        "edge_delay_s": 0.4,
        "edges_found": 1
@@ -4239,14 +4269,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.7824,
-      "all": 0.7896,
+      "checked": 0.8313,
+      "all": 0.8329,
       "detail": {
        "found": 0.9441,
-       "right": 0.6786,
+       "right": 0.7451,
        "offset_ms": 23.3333,
        "n_truth": 161,
-       "n_est": 224
+       "n_est": 204
       }
      },
      "snare": {
@@ -4275,22 +4305,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.7568,
-      "all": 0.7568,
+      "checked": 0.8106,
+      "all": 0.8106,
       "detail": {
-       "balanced": 0.7568,
+       "balanced": 0.8106,
        "when_on": 0.9884,
-       "when_off": 0.5253,
+       "when_off": 0.6327,
        "share_on_truth": 0.584,
        "edge_delay_s": -0.3333,
-       "edges_found": 9
+       "edges_found": 10
       }
      },
      "kick_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.6855,
+      "detail": {
+       "corr": 0.6855,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -4599,7 +4632,7 @@
       }
      }
     },
-    "frame_ms": 0.8462
+    "frame_ms": 0.9557
    },
    "12": {
     "signals": {
@@ -4705,10 +4738,13 @@
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.729,
+      "all": 0.8903,
+      "detail": {
+       "corr": 0.8903,
+       "lag_ms": 600.0
+      }
      },
      "drop": {
       "produced": true,
@@ -5009,7 +5045,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6052,
       "all": 0.6842,
       "detail": {
        "corr": 0.6842,
@@ -5017,7 +5053,7 @@
       }
      }
     },
-    "frame_ms": 0.8719
+    "frame_ms": 0.9337
    },
    "13": {
     "signals": {
@@ -5044,12 +5080,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9447,
-      "all": 0.9447,
+      "checked": 0.9436,
+      "all": 0.9436,
       "detail": {
-       "balanced": 0.9447,
+       "balanced": 0.9436,
        "when_on": 0.8969,
-       "when_off": 0.9925,
+       "when_off": 0.9903,
        "share_on_truth": 0.0633,
        "edge_delay_s": -0.2667,
        "edges_found": 3
@@ -5075,14 +5111,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.7744,
-      "all": 0.787,
+      "checked": 0.8473,
+      "all": 0.8528,
       "detail": {
-       "found": 0.9054,
-       "right": 0.696,
+       "found": 0.8797,
+       "right": 0.8275,
        "offset_ms": 20.0,
        "n_truth": 349,
-       "n_est": 454
+       "n_est": 371
       }
      },
      "snare": {
@@ -5111,22 +5147,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9647,
-      "all": 0.9647,
+      "checked": 0.9847,
+      "all": 0.9847,
       "detail": {
-       "balanced": 0.9647,
-       "when_on": 0.9935,
-       "when_off": 0.9358,
+       "balanced": 0.9847,
+       "when_on": 0.9934,
+       "when_off": 0.9761,
        "share_on_truth": 0.9383,
-       "edge_delay_s": -0.575,
+       "edge_delay_s": -0.4667,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7421,
+      "all": 0.6856,
+      "detail": {
+       "corr": 0.6856,
+       "lag_ms": 550.0
+      }
      },
      "drop": {
       "produced": true,
@@ -5427,7 +5466,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6531,
       "all": 0.468,
       "detail": {
        "corr": 0.468,
@@ -5435,7 +5474,7 @@
       }
      }
     },
-    "frame_ms": 0.8995
+    "frame_ms": 0.9505
    },
    "14": {
     "signals": {
@@ -5541,10 +5580,13 @@
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8336,
+      "all": 0.6505,
+      "detail": {
+       "corr": 0.6505,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -5845,7 +5887,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6927,
       "all": 0.6464,
       "detail": {
        "corr": 0.6464,
@@ -5853,7 +5895,7 @@
       }
      }
     },
-    "frame_ms": 0.9122
+    "frame_ms": 0.9441
    },
    "15": {
     "signals": {
@@ -5880,12 +5922,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.8374,
-      "all": 0.8374,
+      "checked": 0.9259,
+      "all": 0.9259,
       "detail": {
-       "balanced": 0.8374,
-       "when_on": 0.7152,
-       "when_off": 0.9596,
+       "balanced": 0.9259,
+       "when_on": 0.993,
+       "when_off": 0.8588,
        "share_on_truth": 0.3375,
        "edge_delay_s": -1.2167,
        "edges_found": 3
@@ -5911,14 +5953,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6012,
-      "all": 0.7938,
+      "checked": 0.8667,
+      "all": 0.9162,
       "detail": {
-       "found": 0.9333,
-       "right": 0.6906,
+       "found": 0.9273,
+       "right": 0.9053,
        "offset_ms": 26.6667,
        "n_truth": 165,
-       "n_est": 223
+       "n_est": 169
       }
      },
      "snare": {
@@ -5947,22 +5989,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.7825,
-      "all": 0.7825,
+      "checked": 0.9838,
+      "all": 0.9838,
       "detail": {
-       "balanced": 0.7825,
+       "balanced": 0.9838,
        "when_on": 0.9944,
-       "when_off": 0.5705,
+       "when_off": 0.9731,
        "share_on_truth": 0.5688,
-       "edge_delay_s": -0.3583,
-       "edges_found": 2
+       "edge_delay_s": -0.3,
+       "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.784,
+      "all": 0.6236,
+      "detail": {
+       "corr": 0.6236,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -6263,7 +6308,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6116,
       "all": 0.6343,
       "detail": {
        "corr": 0.6343,
@@ -6271,7 +6316,7 @@
       }
      }
     },
-    "frame_ms": 0.9002
+    "frame_ms": 0.9418
    },
    "16": {
     "signals": {
@@ -6298,12 +6343,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9444,
-      "all": 0.9444,
+      "checked": 0.9433,
+      "all": 0.9433,
       "detail": {
-       "balanced": 0.9444,
+       "balanced": 0.9433,
        "when_on": 1.0,
-       "when_off": 0.8887,
+       "when_off": 0.8867,
        "share_on_truth": 0.0473,
        "edge_delay_s": -2.55,
        "edges_found": 1
@@ -6329,14 +6374,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9098,
-      "all": 0.9105,
+      "checked": 0.9133,
+      "all": 0.9139,
       "detail": {
        "found": 0.9401,
-       "right": 0.8826,
+       "right": 0.8892,
        "offset_ms": 23.3333,
        "n_truth": 384,
-       "n_est": 409
+       "n_est": 406
       }
      },
      "snare": {
@@ -6365,22 +6410,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9025,
-      "all": 0.9025,
+      "checked": 0.9073,
+      "all": 0.9073,
       "detail": {
-       "balanced": 0.9025,
+       "balanced": 0.9073,
        "when_on": 0.9918,
-       "when_off": 0.8132,
+       "when_off": 0.8228,
        "share_on_truth": 0.7985,
        "edge_delay_s": -0.3083,
        "edges_found": 8
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6619,
+      "all": 0.6419,
+      "detail": {
+       "corr": 0.6419,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -6681,7 +6729,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6594,
       "all": 0.6259,
       "detail": {
        "corr": 0.6259,
@@ -6689,7 +6737,7 @@
       }
      }
     },
-    "frame_ms": 0.8358
+    "frame_ms": 0.993
    },
    "17": {
     "signals": {
@@ -6716,14 +6764,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.8361,
-      "all": 0.8361,
+      "checked": 0.9131,
+      "all": 0.9131,
       "detail": {
-       "balanced": 0.8361,
-       "when_on": 0.7777,
-       "when_off": 0.8945,
+       "balanced": 0.9131,
+       "when_on": 0.9997,
+       "when_off": 0.8265,
        "share_on_truth": 0.2189,
-       "edge_delay_s": 0.0167,
+       "edge_delay_s": 0.15,
        "edges_found": 3
       }
      },
@@ -6747,14 +6795,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.4928,
-      "all": 0.5263,
+      "checked": 0.6517,
+      "all": 0.66,
       "detail": {
-       "found": 0.7821,
-       "right": 0.3966,
+       "found": 0.7374,
+       "right": 0.5973,
        "offset_ms": 20.0,
        "n_truth": 179,
-       "n_est": 353
+       "n_est": 221
       }
      },
      "snare": {
@@ -6783,22 +6831,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8026,
-      "all": 0.8026,
+      "checked": 0.9306,
+      "all": 0.9306,
       "detail": {
-       "balanced": 0.8026,
-       "when_on": 0.9831,
-       "when_off": 0.6221,
+       "balanced": 0.9306,
+       "when_on": 0.9313,
+       "when_off": 0.9299,
        "share_on_truth": 0.7025,
        "edge_delay_s": -0.1917,
        "edges_found": 6
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.5358,
+      "all": 0.4728,
+      "detail": {
+       "corr": 0.4728,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -7099,7 +7150,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.4849,
       "all": 0.4216,
       "detail": {
        "corr": 0.4216,
@@ -7107,7 +7158,7 @@
       }
      }
     },
-    "frame_ms": 0.8823
+    "frame_ms": 1.0161
    },
    "18": {
     "signals": {
@@ -7165,14 +7216,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9993,
-      "all": 0.9924,
+      "checked": 1.0,
+      "all": 0.9931,
       "detail": {
        "found": 0.9862,
-       "right": 0.9986,
+       "right": 1.0,
        "offset_ms": 23.3333,
        "n_truth": 726,
-       "n_est": 717
+       "n_est": 716
       }
      },
      "snare": {
@@ -7201,22 +7252,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9931,
-      "all": 0.9931,
+      "checked": 0.9988,
+      "all": 0.9988,
       "detail": {
-       "balanced": 0.9931,
+       "balanced": 0.9988,
        "when_on": 0.9991,
-       "when_off": 0.987,
+       "when_off": 0.9984,
        "share_on_truth": 0.9725,
-       "edge_delay_s": -0.225,
+       "edge_delay_s": -0.1667,
        "edges_found": 2
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8321,
+      "all": 0.871,
+      "detail": {
+       "corr": 0.871,
+       "lag_ms": -500.0
+      }
      },
      "drop": {
       "produced": true,
@@ -7517,7 +7571,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.7634,
       "all": 0.5002,
       "detail": {
        "corr": 0.5002,
@@ -7525,7 +7579,7 @@
       }
      }
     },
-    "frame_ms": 0.8902
+    "frame_ms": 0.9499
    },
    "19": {
     "signals": {
@@ -7552,15 +7606,15 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.7678,
-      "all": 0.7678,
+      "checked": 0.8048,
+      "all": 0.8048,
       "detail": {
-       "balanced": 0.7678,
-       "when_on": 0.572,
-       "when_off": 0.9637,
+       "balanced": 0.8048,
+       "when_on": 0.6554,
+       "when_off": 0.9543,
        "share_on_truth": 0.1446,
-       "edge_delay_s": 0.25,
-       "edges_found": 3
+       "edge_delay_s": 0.1667,
+       "edges_found": 4
       }
      },
      "bar_position": {
@@ -7583,14 +7637,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9334,
-      "all": 0.8952,
+      "checked": 0.9604,
+      "all": 0.9152,
       "detail": {
-       "found": 0.8598,
-       "right": 0.9335,
+       "found": 0.8457,
+       "right": 0.9972,
        "offset_ms": 16.6667,
        "n_truth": 849,
-       "n_est": 782
+       "n_est": 720
       }
      },
      "snare": {
@@ -7619,22 +7673,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8595,
-      "all": 0.8595,
+      "checked": 0.9896,
+      "all": 0.9896,
       "detail": {
-       "balanced": 0.8595,
-       "when_on": 0.9894,
-       "when_off": 0.7297,
+       "balanced": 0.9896,
+       "when_on": 0.9823,
+       "when_off": 0.9968,
        "share_on_truth": 0.8317,
-       "edge_delay_s": -0.425,
+       "edge_delay_s": -0.0333,
        "edges_found": 8
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.698,
+      "all": 0.6145,
+      "detail": {
+       "corr": 0.6145,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -7935,7 +7992,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.559,
       "all": 0.5598,
       "detail": {
        "corr": 0.5598,
@@ -7943,7 +8000,7 @@
       }
      }
     },
-    "frame_ms": 0.8911
+    "frame_ms": 0.9677
    },
    "20": {
     "signals": {
@@ -7970,12 +8027,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.7753,
-      "all": 0.7753,
+      "checked": 0.8187,
+      "all": 0.8187,
       "detail": {
-       "balanced": 0.7753,
-       "when_on": 0.5806,
-       "when_off": 0.97,
+       "balanced": 0.8187,
+       "when_on": 0.692,
+       "when_off": 0.9454,
        "share_on_truth": 0.1604,
        "edge_delay_s": -0.1333,
        "edges_found": 2
@@ -8001,14 +8058,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.8952,
-      "all": 0.9083,
+      "checked": 0.9576,
+      "all": 0.95,
       "detail": {
-       "found": 0.9458,
-       "right": 0.8736,
+       "found": 0.941,
+       "right": 0.9591,
        "offset_ms": 23.3333,
        "n_truth": 424,
-       "n_est": 459
+       "n_est": 416
       }
      },
      "snare": {
@@ -8037,22 +8094,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8396,
-      "all": 0.8396,
+      "checked": 0.9445,
+      "all": 0.9445,
       "detail": {
-       "balanced": 0.8396,
+       "balanced": 0.9445,
        "when_on": 0.9953,
-       "when_off": 0.6839,
+       "when_off": 0.8936,
        "share_on_truth": 0.7873,
        "edge_delay_s": -0.0167,
-       "edges_found": 9
+       "edges_found": 10
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6924,
+      "all": 0.5417,
+      "detail": {
+       "corr": 0.5417,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -8353,7 +8413,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5626,
       "all": 0.4849,
       "detail": {
        "corr": 0.4849,
@@ -8361,7 +8421,7 @@
       }
      }
     },
-    "frame_ms": 0.9101
+    "frame_ms": 0.9437
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8390,12 +8450,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.895,
-      "all": 0.895,
+      "checked": 0.8908,
+      "all": 0.8908,
       "detail": {
-       "balanced": 0.895,
+       "balanced": 0.8908,
        "when_on": 0.8241,
-       "when_off": 0.9659,
+       "when_off": 0.9575,
        "share_on_truth": 0.0524,
        "edge_delay_s": 3.2667,
        "edges_found": 1
@@ -8421,14 +8481,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9311,
-      "all": 0.9296,
+      "checked": 0.9325,
+      "all": 0.931,
       "detail": {
-       "found": 0.914,
-       "right": 0.9456,
+       "found": 0.9124,
+       "right": 0.9502,
        "offset_ms": 16.6667,
        "n_truth": 628,
-       "n_est": 607
+       "n_est": 603
       }
      },
      "snare": {
@@ -8457,22 +8517,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8076,
-      "all": 0.8076,
+      "checked": 0.8179,
+      "all": 0.8179,
       "detail": {
-       "balanced": 0.8076,
+       "balanced": 0.8179,
        "when_on": 0.999,
-       "when_off": 0.6162,
+       "when_off": 0.6368,
        "share_on_truth": 0.8813,
        "edge_delay_s": -0.1583,
        "edges_found": 2
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7944,
+      "all": 0.5526,
+      "detail": {
+       "corr": 0.5526,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -8773,7 +8836,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6896,
       "all": 0.8427,
       "detail": {
        "corr": 0.8427,
@@ -8781,7 +8844,7 @@
       }
      }
     },
-    "frame_ms": 0.8792
+    "frame_ms": 0.9766
    },
    "02": {
     "signals": {
@@ -8813,7 +8876,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.7966,
+       "when_off": 0.7955,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -8839,14 +8902,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.7885,
-      "all": 0.7504,
+      "checked": 0.8906,
+      "all": 0.8387,
       "detail": {
-       "found": 0.8281,
-       "right": 0.686,
+       "found": 0.8211,
+       "right": 0.8571,
        "offset_ms": 20.0,
        "n_truth": 285,
-       "n_est": 344
+       "n_est": 273
       }
      },
      "snare": {
@@ -8875,22 +8938,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8809,
-      "all": 0.8809,
+      "checked": 0.981,
+      "all": 0.981,
       "detail": {
-       "balanced": 0.8809,
-       "when_on": 0.9961,
-       "when_off": 0.7658,
+       "balanced": 0.981,
+       "when_on": 0.9806,
+       "when_off": 0.9814,
        "share_on_truth": 0.7729,
-       "edge_delay_s": -0.1417,
+       "edge_delay_s": -0.0083,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.655,
+      "all": 0.5672,
+      "detail": {
+       "corr": 0.5672,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -9191,7 +9257,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5904,
       "all": 0.6973,
       "detail": {
        "corr": 0.6973,
@@ -9199,7 +9265,7 @@
       }
      }
     },
-    "frame_ms": 0.9435
+    "frame_ms": 0.9791
    },
    "03": {
     "signals": {
@@ -9231,7 +9297,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9689,
+       "when_off": 0.9684,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -9257,14 +9323,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6595,
-      "all": 0.6477,
+      "checked": 0.6592,
+      "all": 0.6276,
       "detail": {
-       "found": 0.7443,
-       "right": 0.5733,
+       "found": 0.608,
+       "right": 0.6485,
        "offset_ms": 20.0,
        "n_truth": 352,
-       "n_est": 457
+       "n_est": 330
       }
      },
      "snare": {
@@ -9294,21 +9360,24 @@
      "kick_present": {
       "produced": true,
       "checked": null,
-      "all": 0.8355,
+      "all": 0.8783,
       "detail": {
-       "balanced": 0.8355,
-       "when_on": 0.9958,
-       "when_off": 0.6752,
+       "balanced": 0.8783,
+       "when_on": 0.9575,
+       "when_off": 0.799,
        "share_on_truth": 0.9352,
        "edge_delay_s": -0.325,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.561,
+      "all": 0.5004,
+      "detail": {
+       "corr": 0.5004,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -9609,7 +9678,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.4406,
       "all": 0.4369,
       "detail": {
        "corr": 0.4369,
@@ -9617,7 +9686,7 @@
       }
      }
     },
-    "frame_ms": 0.9304
+    "frame_ms": 1.0056
    },
    "04": {
     "signals": {
@@ -9675,14 +9744,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9479,
-      "all": 0.9479,
+      "checked": 0.9581,
+      "all": 0.9581,
       "detail": {
-       "found": 1.0,
-       "right": 0.901,
+       "found": 0.9962,
+       "right": 0.9228,
        "offset_ms": 13.3333,
        "n_truth": 264,
-       "n_est": 293
+       "n_est": 285
       }
      },
      "snare": {
@@ -9711,22 +9780,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8546,
-      "all": 0.8546,
+      "checked": 0.8694,
+      "all": 0.8694,
       "detail": {
-       "balanced": 0.8546,
+       "balanced": 0.8694,
        "when_on": 0.9937,
-       "when_off": 0.7155,
+       "when_off": 0.7451,
        "share_on_truth": 0.8146,
        "edge_delay_s": -0.2833,
        "edges_found": 7
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8678,
+      "all": 0.6133,
+      "detail": {
+       "corr": 0.6133,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -10027,7 +10099,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.7013,
       "all": 0.6585,
       "detail": {
        "corr": 0.6585,
@@ -10035,7 +10107,7 @@
       }
      }
     },
-    "frame_ms": 0.9618
+    "frame_ms": 1.0019
    },
    "05": {
     "signals": {
@@ -10093,14 +10165,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9512,
-      "all": 0.9526,
+      "checked": 0.951,
+      "all": 0.9524,
       "detail": {
-       "found": 0.9273,
-       "right": 0.9793,
+       "found": 0.9231,
+       "right": 0.9836,
        "offset_ms": 16.6667,
        "n_truth": 715,
-       "n_est": 677
+       "n_est": 671
       }
      },
      "snare": {
@@ -10129,22 +10201,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.6374,
-      "all": 0.6374,
+      "checked": 0.9994,
+      "all": 0.9994,
       "detail": {
-       "balanced": 0.6374,
-       "when_on": 1.0,
-       "when_off": 0.2748,
-       "share_on_truth": 0.9428,
-       "edge_delay_s": 0.0,
-       "edges_found": 1
+       "balanced": 0.9994,
+       "when_on": 0.9988,
+       "when_off": 1.0,
+       "share_on_truth": 0.9854,
+       "edge_delay_s": -0.1667,
+       "edges_found": 2
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8014,
+      "all": 0.7915,
+      "detail": {
+       "corr": 0.7915,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -10445,7 +10520,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5975,
       "all": 0.5759,
       "detail": {
        "corr": 0.5759,
@@ -10453,7 +10528,7 @@
       }
      }
     },
-    "frame_ms": 0.9075
+    "frame_ms": 0.9965
    },
    "06": {
     "signals": {
@@ -10480,14 +10555,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.7699,
-      "all": 0.7699,
+      "checked": 0.7361,
+      "all": 0.7361,
       "detail": {
-       "balanced": 0.7699,
-       "when_on": 0.8149,
-       "when_off": 0.7248,
+       "balanced": 0.7361,
+       "when_on": 0.8183,
+       "when_off": 0.6538,
        "share_on_truth": 0.2196,
-       "edge_delay_s": -0.8833,
+       "edge_delay_s": -3.8833,
        "edges_found": 3
       }
      },
@@ -10511,14 +10586,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6923,
-      "all": 0.7075,
+      "checked": 0.6303,
+      "all": 0.6286,
       "detail": {
-       "found": 0.8254,
-       "right": 0.619,
+       "found": 0.5675,
+       "right": 0.7044,
        "offset_ms": 16.6667,
        "n_truth": 252,
-       "n_est": 336
+       "n_est": 203
       }
      },
      "snare": {
@@ -10547,22 +10622,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9191,
-      "all": 0.9191,
+      "checked": 0.8746,
+      "all": 0.8746,
       "detail": {
-       "balanced": 0.9191,
-       "when_on": 0.9813,
-       "when_off": 0.8568,
+       "balanced": 0.8746,
+       "when_on": 0.7856,
+       "when_off": 0.9636,
        "share_on_truth": 0.523,
-       "edge_delay_s": -0.3667,
-       "edges_found": 11
+       "edge_delay_s": -0.5083,
+       "edges_found": 12
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.4485,
+      "all": 0.3855,
+      "detail": {
+       "corr": 0.3855,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -10863,7 +10941,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5229,
       "all": 0.8088,
       "detail": {
        "corr": 0.8088,
@@ -10871,7 +10949,7 @@
       }
      }
     },
-    "frame_ms": 0.8894
+    "frame_ms": 0.9766
    },
    "07": {
     "signals": {
@@ -10898,12 +10976,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9792,
-      "all": 0.9792,
+      "checked": 0.9576,
+      "all": 0.9576,
       "detail": {
-       "balanced": 0.9792,
+       "balanced": 0.9576,
        "when_on": 1.0,
-       "when_off": 0.9584,
+       "when_off": 0.9152,
        "share_on_truth": 0.0555,
        "edge_delay_s": -0.45,
        "edges_found": 1
@@ -10929,14 +11007,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6289,
-      "all": 0.5898,
+      "checked": 0.6193,
+      "all": 0.5792,
       "detail": {
-       "found": 0.45,
-       "right": 0.8555,
+       "found": 0.424,
+       "right": 0.9138,
        "offset_ms": 16.6667,
        "n_truth": 500,
-       "n_est": 263
+       "n_est": 232
       }
      },
      "snare": {
@@ -10965,22 +11043,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.7247,
-      "all": 0.7247,
+      "checked": 0.8682,
+      "all": 0.8682,
       "detail": {
-       "balanced": 0.7247,
-       "when_on": 0.8702,
-       "when_off": 0.5791,
+       "balanced": 0.8682,
+       "when_on": 0.8525,
+       "when_off": 0.884,
        "share_on_truth": 0.8718,
-       "edge_delay_s": -0.2833,
-       "edges_found": 9
+       "edge_delay_s": -0.1417,
+       "edges_found": 10
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.5351,
+      "all": 0.5144,
+      "detail": {
+       "corr": 0.5144,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -11281,7 +11362,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.7302,
       "all": 0.6487,
       "detail": {
        "corr": 0.6487,
@@ -11289,7 +11370,7 @@
       }
      }
     },
-    "frame_ms": 0.9081
+    "frame_ms": 0.9799
    },
    "08": {
     "signals": {
@@ -11321,7 +11402,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9878,
+       "when_off": 0.9674,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -11347,14 +11428,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6587,
-      "all": 0.7184,
+      "checked": 0.5856,
+      "all": 0.6036,
       "detail": {
-       "found": 0.6942,
-       "right": 0.7443,
+       "found": 0.4846,
+       "right": 0.8,
        "offset_ms": 26.6667,
        "n_truth": 520,
-       "n_est": 485
+       "n_est": 315
       }
      },
      "snare": {
@@ -11383,22 +11464,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.6317,
-      "all": 0.6317,
+      "checked": 0.6497,
+      "all": 0.6497,
       "detail": {
-       "balanced": 0.6317,
-       "when_on": 0.9957,
-       "when_off": 0.2676,
+       "balanced": 0.6497,
+       "when_on": 0.9548,
+       "when_off": 0.3446,
        "share_on_truth": 0.9259,
-       "edge_delay_s": -0.325,
+       "edge_delay_s": -0.1667,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.4746,
+      "all": 0.3111,
+      "detail": {
+       "corr": 0.3111,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -11699,7 +11783,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6213,
       "all": 0.7483,
       "detail": {
        "corr": 0.7483,
@@ -11707,7 +11791,7 @@
       }
      }
     },
-    "frame_ms": 0.9247
+    "frame_ms": 0.9896
    },
    "09": {
     "signals": {
@@ -11739,7 +11823,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9379,
+       "when_off": 0.9304,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -11765,14 +11849,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.7645,
-      "all": 0.7539,
+      "checked": 0.8328,
+      "all": 0.7893,
       "detail": {
-       "found": 0.7424,
-       "right": 0.7658,
+       "found": 0.7118,
+       "right": 0.8859,
        "offset_ms": 23.3333,
        "n_truth": 458,
-       "n_est": 444
+       "n_est": 368
       }
      },
      "snare": {
@@ -11801,22 +11885,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9268,
-      "all": 0.9268,
+      "checked": 0.9297,
+      "all": 0.9297,
       "detail": {
-       "balanced": 0.9268,
-       "when_on": 0.9971,
-       "when_off": 0.8566,
+       "balanced": 0.9297,
+       "when_on": 0.9916,
+       "when_off": 0.8678,
        "share_on_truth": 0.9303,
        "edge_delay_s": -0.3167,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6555,
+      "all": 0.5671,
+      "detail": {
+       "corr": 0.5671,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -12117,7 +12204,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5362,
       "all": 0.5639,
       "detail": {
        "corr": 0.5639,
@@ -12125,7 +12212,7 @@
       }
      }
     },
-    "frame_ms": 0.9547
+    "frame_ms": 0.9968
    },
    "10": {
     "signals": {
@@ -12157,7 +12244,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.7012,
+       "when_off": 0.6572,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -12183,14 +12270,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6219,
-      "all": 0.7009,
+      "checked": 0.8302,
+      "all": 0.7894,
       "detail": {
-       "found": 0.6972,
-       "right": 0.7046,
+       "found": 0.6796,
+       "right": 0.9415,
        "offset_ms": 30.0,
        "n_truth": 284,
-       "n_est": 281
+       "n_est": 205
       }
      },
      "snare": {
@@ -12219,22 +12306,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.917,
-      "all": 0.917,
+      "checked": 0.9665,
+      "all": 0.9665,
       "detail": {
-       "balanced": 0.917,
-       "when_on": 0.9951,
-       "when_off": 0.839,
+       "balanced": 0.9665,
+       "when_on": 0.9901,
+       "when_off": 0.9428,
        "share_on_truth": 0.6352,
-       "edge_delay_s": -0.0083,
-       "edges_found": 10
+       "edge_delay_s": -0.025,
+       "edges_found": 12
       }
      },
      "kick_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.6152,
+      "detail": {
+       "corr": 0.6152,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -12543,7 +12633,7 @@
       }
      }
     },
-    "frame_ms": 0.9954
+    "frame_ms": 0.9912
    },
    "11": {
     "signals": {
@@ -12570,12 +12660,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.5244,
-      "all": 0.5244,
+      "checked": 0.5169,
+      "all": 0.5169,
       "detail": {
-       "balanced": 0.5244,
+       "balanced": 0.5169,
        "when_on": 0.1389,
-       "when_off": 0.9099,
+       "when_off": 0.8949,
        "share_on_truth": 0.0971,
        "edge_delay_s": 0.4,
        "edges_found": 1
@@ -12601,14 +12691,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.7824,
-      "all": 0.7896,
+      "checked": 0.8313,
+      "all": 0.8329,
       "detail": {
        "found": 0.9441,
-       "right": 0.6786,
+       "right": 0.7451,
        "offset_ms": 23.3333,
        "n_truth": 161,
-       "n_est": 224
+       "n_est": 204
       }
      },
      "snare": {
@@ -12637,22 +12727,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.7568,
-      "all": 0.7568,
+      "checked": 0.8106,
+      "all": 0.8106,
       "detail": {
-       "balanced": 0.7568,
+       "balanced": 0.8106,
        "when_on": 0.9884,
-       "when_off": 0.5253,
+       "when_off": 0.6327,
        "share_on_truth": 0.584,
        "edge_delay_s": -0.3333,
-       "edges_found": 9
+       "edges_found": 10
       }
      },
      "kick_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.6855,
+      "detail": {
+       "corr": 0.6855,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -12961,7 +13054,7 @@
       }
      }
     },
-    "frame_ms": 0.9657
+    "frame_ms": 1.1303
    },
    "12": {
     "signals": {
@@ -13067,10 +13160,13 @@
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.729,
+      "all": 0.8903,
+      "detail": {
+       "corr": 0.8903,
+       "lag_ms": 600.0
+      }
      },
      "drop": {
       "produced": true,
@@ -13371,7 +13467,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6052,
       "all": 0.6842,
       "detail": {
        "corr": 0.6842,
@@ -13379,7 +13475,7 @@
       }
      }
     },
-    "frame_ms": 1.0271
+    "frame_ms": 1.1054
    },
    "13": {
     "signals": {
@@ -13406,12 +13502,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9447,
-      "all": 0.9447,
+      "checked": 0.9436,
+      "all": 0.9436,
       "detail": {
-       "balanced": 0.9447,
+       "balanced": 0.9436,
        "when_on": 0.8969,
-       "when_off": 0.9925,
+       "when_off": 0.9903,
        "share_on_truth": 0.0633,
        "edge_delay_s": -0.2667,
        "edges_found": 3
@@ -13437,14 +13533,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.7744,
-      "all": 0.787,
+      "checked": 0.8473,
+      "all": 0.8528,
       "detail": {
-       "found": 0.9054,
-       "right": 0.696,
+       "found": 0.8797,
+       "right": 0.8275,
        "offset_ms": 20.0,
        "n_truth": 349,
-       "n_est": 454
+       "n_est": 371
       }
      },
      "snare": {
@@ -13473,22 +13569,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9647,
-      "all": 0.9647,
+      "checked": 0.9847,
+      "all": 0.9847,
       "detail": {
-       "balanced": 0.9647,
-       "when_on": 0.9935,
-       "when_off": 0.9358,
+       "balanced": 0.9847,
+       "when_on": 0.9934,
+       "when_off": 0.9761,
        "share_on_truth": 0.9383,
-       "edge_delay_s": -0.575,
+       "edge_delay_s": -0.4667,
        "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7421,
+      "all": 0.6856,
+      "detail": {
+       "corr": 0.6856,
+       "lag_ms": 550.0
+      }
      },
      "drop": {
       "produced": true,
@@ -13789,7 +13888,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6531,
       "all": 0.468,
       "detail": {
        "corr": 0.468,
@@ -13797,7 +13896,7 @@
       }
      }
     },
-    "frame_ms": 1.0328
+    "frame_ms": 1.168
    },
    "14": {
     "signals": {
@@ -13903,10 +14002,13 @@
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8336,
+      "all": 0.6505,
+      "detail": {
+       "corr": 0.6505,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -14207,7 +14309,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6927,
       "all": 0.6464,
       "detail": {
        "corr": 0.6464,
@@ -14215,7 +14317,7 @@
       }
      }
     },
-    "frame_ms": 0.9537
+    "frame_ms": 1.1116
    },
    "15": {
     "signals": {
@@ -14242,12 +14344,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.8374,
-      "all": 0.8374,
+      "checked": 0.9259,
+      "all": 0.9259,
       "detail": {
-       "balanced": 0.8374,
-       "when_on": 0.7152,
-       "when_off": 0.9596,
+       "balanced": 0.9259,
+       "when_on": 0.993,
+       "when_off": 0.8588,
        "share_on_truth": 0.3375,
        "edge_delay_s": -1.2167,
        "edges_found": 3
@@ -14273,14 +14375,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.6012,
-      "all": 0.7938,
+      "checked": 0.8667,
+      "all": 0.9162,
       "detail": {
-       "found": 0.9333,
-       "right": 0.6906,
+       "found": 0.9273,
+       "right": 0.9053,
        "offset_ms": 26.6667,
        "n_truth": 165,
-       "n_est": 223
+       "n_est": 169
       }
      },
      "snare": {
@@ -14309,22 +14411,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.7825,
-      "all": 0.7825,
+      "checked": 0.9838,
+      "all": 0.9838,
       "detail": {
-       "balanced": 0.7825,
+       "balanced": 0.9838,
        "when_on": 0.9944,
-       "when_off": 0.5705,
+       "when_off": 0.9731,
        "share_on_truth": 0.5688,
-       "edge_delay_s": -0.3583,
-       "edges_found": 2
+       "edge_delay_s": -0.3,
+       "edges_found": 4
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.784,
+      "all": 0.6236,
+      "detail": {
+       "corr": 0.6236,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -14625,7 +14730,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6116,
       "all": 0.6343,
       "detail": {
        "corr": 0.6343,
@@ -14633,7 +14738,7 @@
       }
      }
     },
-    "frame_ms": 0.9623
+    "frame_ms": 1.0909
    },
    "16": {
     "signals": {
@@ -14660,12 +14765,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9444,
-      "all": 0.9444,
+      "checked": 0.9433,
+      "all": 0.9433,
       "detail": {
-       "balanced": 0.9444,
+       "balanced": 0.9433,
        "when_on": 1.0,
-       "when_off": 0.8887,
+       "when_off": 0.8867,
        "share_on_truth": 0.0473,
        "edge_delay_s": -2.55,
        "edges_found": 1
@@ -14691,14 +14796,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9098,
-      "all": 0.9105,
+      "checked": 0.9133,
+      "all": 0.9139,
       "detail": {
        "found": 0.9401,
-       "right": 0.8826,
+       "right": 0.8892,
        "offset_ms": 23.3333,
        "n_truth": 384,
-       "n_est": 409
+       "n_est": 406
       }
      },
      "snare": {
@@ -14727,22 +14832,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9025,
-      "all": 0.9025,
+      "checked": 0.9073,
+      "all": 0.9073,
       "detail": {
-       "balanced": 0.9025,
+       "balanced": 0.9073,
        "when_on": 0.9918,
-       "when_off": 0.8132,
+       "when_off": 0.8228,
        "share_on_truth": 0.7985,
        "edge_delay_s": -0.3083,
        "edges_found": 8
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6619,
+      "all": 0.6419,
+      "detail": {
+       "corr": 0.6419,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -15043,7 +15151,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.6594,
       "all": 0.6259,
       "detail": {
        "corr": 0.6259,
@@ -15051,7 +15159,7 @@
       }
      }
     },
-    "frame_ms": 0.9051
+    "frame_ms": 0.9262
    },
    "17": {
     "signals": {
@@ -15078,14 +15186,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.8361,
-      "all": 0.8361,
+      "checked": 0.9131,
+      "all": 0.9131,
       "detail": {
-       "balanced": 0.8361,
-       "when_on": 0.7777,
-       "when_off": 0.8945,
+       "balanced": 0.9131,
+       "when_on": 0.9997,
+       "when_off": 0.8265,
        "share_on_truth": 0.2189,
-       "edge_delay_s": 0.0167,
+       "edge_delay_s": 0.15,
        "edges_found": 3
       }
      },
@@ -15109,14 +15217,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.4928,
-      "all": 0.5263,
+      "checked": 0.6517,
+      "all": 0.66,
       "detail": {
-       "found": 0.7821,
-       "right": 0.3966,
+       "found": 0.7374,
+       "right": 0.5973,
        "offset_ms": 20.0,
        "n_truth": 179,
-       "n_est": 353
+       "n_est": 221
       }
      },
      "snare": {
@@ -15145,22 +15253,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8026,
-      "all": 0.8026,
+      "checked": 0.9306,
+      "all": 0.9306,
       "detail": {
-       "balanced": 0.8026,
-       "when_on": 0.9831,
-       "when_off": 0.6221,
+       "balanced": 0.9306,
+       "when_on": 0.9313,
+       "when_off": 0.9299,
        "share_on_truth": 0.7025,
        "edge_delay_s": -0.1917,
        "edges_found": 6
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.5358,
+      "all": 0.4728,
+      "detail": {
+       "corr": 0.4728,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -15461,7 +15572,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.4849,
       "all": 0.4216,
       "detail": {
        "corr": 0.4216,
@@ -15469,7 +15580,7 @@
       }
      }
     },
-    "frame_ms": 0.9675
+    "frame_ms": 0.9179
    },
    "18": {
     "signals": {
@@ -15527,14 +15638,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9993,
-      "all": 0.9924,
+      "checked": 1.0,
+      "all": 0.9931,
       "detail": {
        "found": 0.9862,
-       "right": 0.9986,
+       "right": 1.0,
        "offset_ms": 23.3333,
        "n_truth": 726,
-       "n_est": 717
+       "n_est": 716
       }
      },
      "snare": {
@@ -15563,22 +15674,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.9931,
-      "all": 0.9931,
+      "checked": 0.9988,
+      "all": 0.9988,
       "detail": {
-       "balanced": 0.9931,
+       "balanced": 0.9988,
        "when_on": 0.9991,
-       "when_off": 0.987,
+       "when_off": 0.9984,
        "share_on_truth": 0.9725,
-       "edge_delay_s": -0.225,
+       "edge_delay_s": -0.1667,
        "edges_found": 2
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8321,
+      "all": 0.871,
+      "detail": {
+       "corr": 0.871,
+       "lag_ms": -500.0
+      }
      },
      "drop": {
       "produced": true,
@@ -15879,7 +15993,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.7634,
       "all": 0.5002,
       "detail": {
        "corr": 0.5002,
@@ -15887,7 +16001,7 @@
       }
      }
     },
-    "frame_ms": 0.8201
+    "frame_ms": 0.9062
    },
    "19": {
     "signals": {
@@ -15914,15 +16028,15 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.7678,
-      "all": 0.7678,
+      "checked": 0.8048,
+      "all": 0.8048,
       "detail": {
-       "balanced": 0.7678,
-       "when_on": 0.572,
-       "when_off": 0.9637,
+       "balanced": 0.8048,
+       "when_on": 0.6554,
+       "when_off": 0.9543,
        "share_on_truth": 0.1446,
-       "edge_delay_s": 0.25,
-       "edges_found": 3
+       "edge_delay_s": 0.1667,
+       "edges_found": 4
       }
      },
      "bar_position": {
@@ -15945,14 +16059,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.9334,
-      "all": 0.8952,
+      "checked": 0.9604,
+      "all": 0.9152,
       "detail": {
-       "found": 0.8598,
-       "right": 0.9335,
+       "found": 0.8457,
+       "right": 0.9972,
        "offset_ms": 16.6667,
        "n_truth": 849,
-       "n_est": 782
+       "n_est": 720
       }
      },
      "snare": {
@@ -15981,22 +16095,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8595,
-      "all": 0.8595,
+      "checked": 0.9896,
+      "all": 0.9896,
       "detail": {
-       "balanced": 0.8595,
-       "when_on": 0.9894,
-       "when_off": 0.7297,
+       "balanced": 0.9896,
+       "when_on": 0.9823,
+       "when_off": 0.9968,
        "share_on_truth": 0.8317,
-       "edge_delay_s": -0.425,
+       "edge_delay_s": -0.0333,
        "edges_found": 8
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.698,
+      "all": 0.6145,
+      "detail": {
+       "corr": 0.6145,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -16297,7 +16414,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.559,
       "all": 0.5598,
       "detail": {
        "corr": 0.5598,
@@ -16305,7 +16422,7 @@
       }
      }
     },
-    "frame_ms": 0.7589
+    "frame_ms": 0.8651
    },
    "20": {
     "signals": {
@@ -16332,12 +16449,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.7753,
-      "all": 0.7753,
+      "checked": 0.8187,
+      "all": 0.8187,
       "detail": {
-       "balanced": 0.7753,
-       "when_on": 0.5806,
-       "when_off": 0.97,
+       "balanced": 0.8187,
+       "when_on": 0.692,
+       "when_off": 0.9454,
        "share_on_truth": 0.1604,
        "edge_delay_s": -0.1333,
        "edges_found": 2
@@ -16363,14 +16480,14 @@
      },
      "kick": {
       "produced": true,
-      "checked": 0.8952,
-      "all": 0.9083,
+      "checked": 0.9576,
+      "all": 0.95,
       "detail": {
-       "found": 0.9458,
-       "right": 0.8736,
+       "found": 0.941,
+       "right": 0.9591,
        "offset_ms": 23.3333,
        "n_truth": 424,
-       "n_est": 459
+       "n_est": 416
       }
      },
      "snare": {
@@ -16399,22 +16516,25 @@
      },
      "kick_present": {
       "produced": true,
-      "checked": 0.8396,
-      "all": 0.8396,
+      "checked": 0.9445,
+      "all": 0.9445,
       "detail": {
-       "balanced": 0.8396,
+       "balanced": 0.9445,
        "when_on": 0.9953,
-       "when_off": 0.6839,
+       "when_off": 0.8936,
        "share_on_truth": 0.7873,
        "edge_delay_s": -0.0167,
-       "edges_found": 9
+       "edges_found": 10
       }
      },
      "kick_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6924,
+      "all": 0.5417,
+      "detail": {
+       "corr": 0.5417,
+       "lag_ms": 0.0
+      }
      },
      "drop": {
       "produced": true,
@@ -16715,7 +16835,7 @@
      },
      "kick_level <- lowest band": {
       "produced": true,
-      "checked": null,
+      "checked": 0.5626,
       "all": 0.4849,
       "detail": {
        "corr": 0.4849,
@@ -16723,7 +16843,7 @@
       }
      }
     },
-    "frame_ms": 0.8117
+    "frame_ms": 0.9257
    }
   }
  },

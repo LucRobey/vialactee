@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-01_kick_present_hold_new_kicks",
+ "started": "2026-12-01",
+ "signals": [
+  "kick_present"
+ ],
+ "idea": "M13",
+ "candidate": "KickPresentHold2AudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [
+  {
+   "date": "2026-12-01",
+   "candidate": "KickPresentHold2AudioAnalyzer",
+   "open": {
+    "kick_present": 0.9431
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-01",
+  "candidate": "KickPresentHold2AudioAnalyzer",
+  "signals": {
+   "kick_present": {
+    "production": 0.91608,
+    "candidate": 0.89904,
+    "open": 0.9431
+   }
+  },
+  "gate_passed": true,
+  "target_ok": false
+ },
+ "verdict": {
+  "date": "2026-12-01",
+  "verdict": "archive",
+  "summary": "the hold rule on the new kicks: 94.3 on the open tracks (production 91.9) but 89.9 against 91.6 on the check tracks; dropped, production's kick_present is the best since the kick decay test"
+ },
+ "decision": null,
+ "findings": true
+}

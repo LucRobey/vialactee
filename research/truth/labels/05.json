@@ -1,1 +1,29 @@
-{"track":"05","file":"Message In A Bottle - Remastered 2003.mp3","saved":"2026-11-27T11:51:48","about":"Corrections made by ear in the review tool. An item with by='owner' was placed or moved by the owner; a layer with reviewed=true was checked whole.","layers":{"no_beat":{"items":[{"start":286.69,"end":290.283,"by":"owner"}],"reviewed":true}}}
+{
+ "track": "05",
+ "file": "Message In A Bottle - Remastered 2003.mp3",
+ "saved": "2026-11-27T11:51:48",
+ "about": "Corrections made by ear in the review tool. An item with by='owner' was placed or moved by the owner; a layer with reviewed=true was checked whole.",
+ "layers": {
+  "no_beat": {
+   "items": [
+    {
+     "start": 286.69,
+     "end": 290.283,
+     "by": "owner"
+    }
+   ],
+   "reviewed": true
+  },
+  "kick_present": {
+   "reviewed": false,
+   "note": "Owner, 2026-12-01: in the fade-out the drums can still be heard, they are basically all that is left. The stretch ends where the owners no-beat lane starts (286.69 s), just after the last kick of the drum model (286.33 s). The start (0.65 s) is the machines, two methods agreeing.",
+   "items": [
+    {
+     "start": 0.65,
+     "end": 286.69,
+     "lvl": "A"
+    }
+   ]
+  }
+ }
+}
