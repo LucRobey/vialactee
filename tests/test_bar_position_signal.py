@@ -1,0 +1,99 @@
+"""
+tests/test_bar_position_signal.py
+music/BarPositionSignal.py: the `bar_position` slot (docs/contracts/music_analyzer_contract.md section 6).
+
+Driven with scripted band rises, band levels and flywheel beats, so the rule is checked without any audio: a beat
+every 30 ticks, a kick on beats 1 and 3, a snare on 2 and 4, and a new chord on every beat 1. The slot waits for the
+speakers, then gives the music's own position at speaker time, stays a whole number from 0 to 4, forgets everything
+on reset, and a tick allocates nothing (AXIOM-02).
+"""
+import tracemalloc
+import unittest
+
+import numpy as np
+
+from music.BarPositionSignal import BarPositionSignal
+from music.MusicSignals import MusicSignals
+
+FPS = 60
+LOOKAHEAD = 1.0
+LEAD = int(LOOKAHEAD * FPS)
+EVERY = 30                                   # 120 BPM
+CHORDS = np.random.default_rng(7).uniform(0.05, 1.0, size=(4, 32))
+
+
+def _inputs(m: int):
+    """Band rises and levels of the music at entry m (arrival time)."""
+    rises = np.zeros(32)
+    beat, on = divmod(m, EVERY)
+    pos = beat % 4                                       # 0 = beat 1
+    if on == 0:
+        if pos in (0, 2):
+            rises[0:4] = 50.0                            # kick
+        else:
+            rises[8:20] = 20.0                           # snare
+            rises[20:32] = 10.0
+    levels = CHORDS[(beat // 4) % 4].copy()              # the chord changes with each bar
+    return rises, levels
+
+
+def _run(seconds, bp=None, sig=None, start=0):
+    bp = bp or BarPositionSignal(LOOKAHEAD)
+    sig = sig or MusicSignals()
+    seen = []
+    for k in range(start, start + int(seconds * FPS)):
+        rises, levels = _inputs(k)
+        phase = (k % EVERY) / EVERY
+        bp.update(k / FPS, 1.0 / FPS, rises, levels, k % EVERY == 0, phase, 120.0, sig)
+        seen.append(sig.bar_position)
+    return seen, bp, sig
+
+
+class TestBarPositionSignal(unittest.TestCase):
+    def test_slot_waits_until_the_music_reaches_the_speakers(self):
+        seen, _, _ = _run(2.0)
+        self.assertTrue(all(v is None for v in seen[:LEAD - 1]))
+        self.assertIsNotNone(seen[LEAD + 1])
+
+    def test_gives_the_position_of_the_music_at_speaker_time(self):
+        seen, _, _ = _run(30.0)
+        right = total = 0
+        for k in range(15 * FPS, 30 * FPS, EVERY):          # each beat, once the count is found
+            music_beat = (k - LEAD) // EVERY
+            total += 1
+            right += seen[k] == music_beat % 4 + 1
+        self.assertGreater(right / total, 0.9)
+
+    def test_switches_just_before_the_beat(self):
+        seen, _, _ = _run(20.0)
+        k = 18 * FPS                                        # a beat tick
+        self.assertEqual(seen[k - 2], seen[k])              # already the new position 2 ticks before
+        self.assertNotEqual(seen[k - 5], seen[k])
+
+    def test_values_are_whole_positions_from_zero_to_four(self):
+        seen, _, _ = _run(10.0)
+        self.assertTrue(set(v for v in seen if v is not None) <= {0, 1, 2, 3, 4})
+
+    def test_reset_forgets_everything(self):
+        _, bp, sig = _run(5.0)
+        bp.reset()
+        sig.clear()
+        seen, _, _ = _run(0.5, bp=bp, sig=sig, start=300)
+        self.assertTrue(all(v is None for v in seen))
+
+    def test_axiom_02_a_tick_allocates_nothing(self):
+        _, bp, sig = _run(6.0)                              # steady state: the ring is full
+        tracemalloc.start()
+        before = tracemalloc.take_snapshot()
+        for k in range(360, 960):
+            rises, levels = _inputs(k)
+            bp.update(k / FPS, 1.0 / FPS, rises, levels, k % EVERY == 0, (k % EVERY) / EVERY, 120.0, sig)
+        after = tracemalloc.take_snapshot()
+        tracemalloc.stop()
+        stats = [s for s in after.compare_to(before, "lineno") if "BarPositionSignal.py" in s.traceback[0].filename]
+        grown = sum(s.size_diff for s in stats if s.size_diff > 0)
+        self.assertLess(grown, 512, "\n".join(str(s) for s in stats))
+
+
+if __name__ == "__main__":
+    unittest.main()

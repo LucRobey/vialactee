@@ -9,8 +9,8 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `beat` | bridged | 81 | checked | 1 | 85 (`2026-11-27_best_beat`) |
 | `bpm` | bridged | 84 | checked | 2 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 87 | checked | 1 | 87 (`2026-11-27_no_beat`) |
-| `bar_position` | empty | - | - | - | - |
-| `beats_per_bar` | empty | - | - | - | - |
+| `bar_position` | produced | 58 | checked | 1 | 66 (`2026-12-04_bar_position`) |
+| `beats_per_bar` | empty | - | - | 1 | - |
 | `beat_strength` | produced | 78 | one tool only | 1 | 79 (`2026-12-04_beat_strength`) |
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
 | `snare` | empty | - | - | - | - |
@@ -49,6 +49,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 |---|---|---|---|---|---|---|
 | `2026-12-04_octave_backbeat` | bpm | OctaveJudgeAudioAnalyzer | bpm 77 | bpm 90 | decided | approved by the owner 2026-12-04. Owner: I like your idea, so let's do it. The most important thing is to have the beats, not to know the BPM. Prefers the lowest tempo. |
 | `2026-12-04_beat_strength` | beat_strength | BeatStrengthAudioAnalyzer | beat_strength 77 | beat_strength 79 | decided | approved by the owner 2026-12-04. Owner: '(b) Accept one model', answering whether to accept the one separation model for the strength truth; promoted under the owner's rule of 2026-12-01: 'If the results are better than our current model, let's just use the better one.' |
+| `2026-12-04_bar_position` | bar_position, beats_per_bar | BarPositionAudioAnalyzer | bar_position 50, beats_per_bar - | bar_position 66, beats_per_bar - | decided | approved by the owner 2026-12-04. Owner: 'we'll keep our results here; add it to our analyzer since we don't have anything yet, we might as well have that.' Promoted into music/BarPositionSignal.py; beats_per_bar stays empty. |
 | `2026-12-02_kick_level_envelope` | kick_level | KickLevelAudioAnalyzer | kick_level 68 | kick_level 68 | decided | approved by the owner 2026-12-02. approved by the owner 2026-12-02: 'Yes, promote it'. |
 | `2026-12-01_kick_present_strict` | kick_present | KickPresentStrictAudioAnalyzer | kick_present 87 | kick_present 90 | dropped | 3 kicks in the 3 s on each side: 87 on the open tracks (production 81) but only 89.6 against 89.1 on the check tracks, bought by losing 9 points of 'right while on' and switching 0.6 s earlier at the edges; dropped, a hysteresis variant is the next try |
 | `2026-12-01_kick_present_hold_new_kicks` | kick_present | KickPresentHold2AudioAnalyzer | kick_present 94 | kick_present 90 | dropped | the hold rule on the new kicks: 94.3 on the open tracks (production 91.9) but 89.9 against 91.6 on the check tracks; dropped, production's kick_present is the best since the kick decay test |

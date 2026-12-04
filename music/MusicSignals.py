@@ -50,9 +50,9 @@ BRIDGED: Tuple[str, ...] = (
 )
 
 # Slots that the production analyzer writes itself (music/BandKickSignals.py, BrightnessSignal.py, LoudnessSignal.py,
-# FullnessSignal.py, KickLevelSignal.py and BeatStrengthSignal.py, called by MultiBandOnsetAudioAnalyzer and every model built on it). They stay None until the first audio has reached the speakers.
-PRODUCED: Tuple[str, ...] = ("no_beat", "beat_strength", "kick", "kick_present", "kick_level", "loudness", "band_bass",
-                             "band_mid", "band_high", "brightness", "fullness")
+# FullnessSignal.py, KickLevelSignal.py, BeatStrengthSignal.py and BarPositionSignal.py, called by MultiBandOnsetAudioAnalyzer and every model built on it). They stay None until the first audio has reached the speakers.
+PRODUCED: Tuple[str, ...] = ("no_beat", "bar_position", "beat_strength", "kick", "kick_present", "kick_level", "loudness",
+                             "band_bass", "band_mid", "band_high", "brightness", "fullness")
 
 
 # Event slots: true (or a strength above 0) on one tick only. Same list as kind == "event" in the signal list.

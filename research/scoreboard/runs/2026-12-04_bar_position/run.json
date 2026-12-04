@@ -1,0 +1,66 @@
+{
+ "run": "2026-12-04_bar_position",
+ "started": "2026-12-04",
+ "signals": [
+  "bar_position",
+  "beats_per_bar"
+ ],
+ "idea": "M09",
+ "candidate": "BarPositionAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-04",
+   "candidate": "BarPositionAudioAnalyzer",
+   "open": {
+    "bar_position": 0.49837,
+    "beats_per_bar": null
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-04",
+   "candidate": "BarPositionAudioAnalyzer",
+   "open": {
+    "bar_position": 0.49837,
+    "beats_per_bar": null
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-04",
+  "candidate": "BarPositionAudioAnalyzer",
+  "signals": {
+   "bar_position": {
+    "production": null,
+    "candidate": 0.65861,
+    "open": 0.49837
+   },
+   "beats_per_bar": {
+    "production": null,
+    "candidate": null,
+    "open": null
+   }
+  },
+  "gate_passed": true,
+  "target_ok": false
+ },
+ "verdict": {
+  "date": "2026-12-04",
+  "verdict": "propose",
+  "summary": "bar_position filled for the first time: production's beats counted in fours, beat 1 found from the snare on 2 and 4 and the change of chord on 1; right on 49.8% of the beats of the open tracks and 65.9% of the check tracks (chance 25%), near 100% on steady songs, near chance where the beats run at double speed; beats_per_bar left empty"
+ },
+ "decision": {
+  "date": "2026-12-04",
+  "decision": "approved",
+  "note": "Owner: 'we'll keep our results here; add it to our analyzer since we don't have anything yet, we might as well have that.' Promoted into music/BarPositionSignal.py; beats_per_bar stays empty."
+ },
+ "findings": true,
+ "reopened": {
+  "date": "2026-12-04",
+  "from": "archived",
+  "why": "archived only because the run also named beats_per_bar, left empty on purpose; bar_position passed its check. The owner answered the question, so the checked candidate was turned into a proposal by hand (no new grade, no new check); the check record is kept as it was"
+ }
+}
