@@ -15,13 +15,14 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 16 signals it produces today
+### The 17 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
 | beat | 81 | 20 | 81 | 20 | finds 87% of them; 77% of what it reports is real; typically 17 ms early |
 | bpm | 84 | 20 | 83 | 20 | double tempo 4% of the time, half tempo 6% |
 | no_beat | 87 | 14 | 87 | 14 | right 82% of the time while it is on, 91% while it is off; edges 0.1 s late |
+| beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
@@ -36,9 +37,9 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 20 empty slots
+### The 19 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `snare`, `hat`, `tom`, `cymbal`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -62,13 +63,14 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 16 signals it produces today
+### The 17 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
 | beat | 78 | 20 | 78 | 20 | finds 87% of them; 73% of what it reports is real; typically 17 ms early |
 | bpm | 67 | 20 | 67 | 20 | double tempo 26% of the time, half tempo 0% |
 | no_beat | 87 | 14 | 87 | 14 | right 82% of the time while it is on, 91% while it is off; edges 0.1 s late |
+| beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
@@ -83,9 +85,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 20 empty slots
+### The 19 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `beat_strength`, `snare`, `hat`, `tom`, `cymbal`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `bar_position`, `beats_per_bar`, `snare`, `hat`, `tom`, `cymbal`, `breakdown`, `riser`, `bass_present`, `drums_present`, `vocal_present`, `other_present`, `bass_level`, `drums_level`, `vocal_level`, `other_level`, `layers`, `band_sub`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 

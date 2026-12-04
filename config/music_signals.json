@@ -34,9 +34,9 @@
      "truth": "meter.beats_per_bar", "graded": "share of the time equal to the truth",
      "status": "empty", "source": null},
     {"name": "beat_strength", "group": "pulse", "kind": "state", "type": "float", "range": "0 to 1",
-     "meaning": "How hard the drums mark the latest beat.",
-     "truth": "beats.strength", "graded": "follows the truth value beat by beat (correlation)",
-     "status": "empty", "source": null},
+     "meaning": "How hard the drums hit around now: read at a beat, how hard the drums mark that beat. Not held between beats.",
+     "truth": "beats.strength", "graded": "follows the truth value beat by beat (correlation); truth from one drum separation, accepted by the owner",
+     "status": "produced", "source": "BeatStrengthSignal.update"},
 
     {"name": "kick", "group": "drums", "kind": "event", "type": "float", "range": "0 to 1, 0 = no hit",
      "meaning": "A kick drum hit on this frame, with its strength.",

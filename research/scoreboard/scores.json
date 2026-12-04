@@ -52,9 +52,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7918,
       "detail": {}
      },
      "kick": {
@@ -422,7 +422,7 @@
       }
      }
     },
-    "frame_ms": 2.5915
+    "frame_ms": 2.1237
    },
    "02": {
     "signals": {
@@ -473,9 +473,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7785,
       "detail": {}
      },
      "kick": {
@@ -843,7 +843,7 @@
       }
      }
     },
-    "frame_ms": 2.5548
+    "frame_ms": 2.0853
    },
    "03": {
     "signals": {
@@ -894,9 +894,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7138,
       "detail": {}
      },
      "kick": {
@@ -1264,7 +1264,7 @@
       }
      }
     },
-    "frame_ms": 2.6896
+    "frame_ms": 2.3453
    },
    "04": {
     "signals": {
@@ -1315,9 +1315,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.8454,
       "detail": {}
      },
      "kick": {
@@ -1685,7 +1685,7 @@
       }
      }
     },
-    "frame_ms": 2.7693
+    "frame_ms": 2.3156
    },
    "05": {
     "signals": {
@@ -1736,9 +1736,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9474,
       "detail": {}
      },
      "kick": {
@@ -2106,7 +2106,7 @@
       }
      }
     },
-    "frame_ms": 2.7037
+    "frame_ms": 2.2578
    },
    "06": {
     "signals": {
@@ -2157,9 +2157,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.6636,
       "detail": {}
      },
      "kick": {
@@ -2527,7 +2527,7 @@
       }
      }
     },
-    "frame_ms": 1.8928
+    "frame_ms": 1.6562
    },
    "07": {
     "signals": {
@@ -2578,9 +2578,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.882,
       "detail": {}
      },
      "kick": {
@@ -2948,7 +2948,7 @@
       }
      }
     },
-    "frame_ms": 1.827
+    "frame_ms": 1.6735
    },
    "08": {
     "signals": {
@@ -2999,9 +2999,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.5319,
       "detail": {}
      },
      "kick": {
@@ -3369,7 +3369,7 @@
       }
      }
     },
-    "frame_ms": 1.8015
+    "frame_ms": 1.6931
    },
    "09": {
     "signals": {
@@ -3420,9 +3420,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.8149,
       "detail": {}
      },
      "kick": {
@@ -3790,7 +3790,7 @@
       }
      }
     },
-    "frame_ms": 1.7403
+    "frame_ms": 1.5727
    },
    "10": {
     "signals": {
@@ -3841,9 +3841,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7424,
       "detail": {}
      },
      "kick": {
@@ -4211,7 +4211,7 @@
       }
      }
     },
-    "frame_ms": 1.7862
+    "frame_ms": 1.5585
    },
    "11": {
     "signals": {
@@ -4262,9 +4262,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.5547,
       "detail": {}
      },
      "kick": {
@@ -4632,7 +4632,7 @@
       }
      }
     },
-    "frame_ms": 1.8102
+    "frame_ms": 1.5991
    },
    "12": {
     "signals": {
@@ -4683,9 +4683,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9897,
       "detail": {}
      },
      "kick": {
@@ -5053,7 +5053,7 @@
       }
      }
     },
-    "frame_ms": 1.7782
+    "frame_ms": 1.7071
    },
    "13": {
     "signals": {
@@ -5104,9 +5104,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.4441,
       "detail": {}
      },
      "kick": {
@@ -5474,7 +5474,7 @@
       }
      }
     },
-    "frame_ms": 1.7484
+    "frame_ms": 1.6909
    },
    "14": {
     "signals": {
@@ -5525,9 +5525,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9427,
       "detail": {}
      },
      "kick": {
@@ -5895,7 +5895,7 @@
       }
      }
     },
-    "frame_ms": 1.9176
+    "frame_ms": 2.3193
    },
    "15": {
     "signals": {
@@ -5946,9 +5946,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9535,
       "detail": {}
      },
      "kick": {
@@ -6316,7 +6316,7 @@
       }
      }
     },
-    "frame_ms": 1.8538
+    "frame_ms": 2.0689
    },
    "16": {
     "signals": {
@@ -6367,9 +6367,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7832,
       "detail": {}
      },
      "kick": {
@@ -6737,7 +6737,7 @@
       }
      }
     },
-    "frame_ms": 2.1866
+    "frame_ms": 3.8455
    },
    "17": {
     "signals": {
@@ -6788,9 +6788,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.702,
       "detail": {}
      },
      "kick": {
@@ -7158,7 +7158,7 @@
       }
      }
     },
-    "frame_ms": 2.1578
+    "frame_ms": 3.883
    },
    "18": {
     "signals": {
@@ -7209,9 +7209,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9527,
       "detail": {}
      },
      "kick": {
@@ -7579,7 +7579,7 @@
       }
      }
     },
-    "frame_ms": 1.8717
+    "frame_ms": 3.4155
    },
    "19": {
     "signals": {
@@ -7630,9 +7630,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.8916,
       "detail": {}
      },
      "kick": {
@@ -8000,7 +8000,7 @@
       }
      }
     },
-    "frame_ms": 1.811
+    "frame_ms": 3.2879
    },
    "20": {
     "signals": {
@@ -8051,9 +8051,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.6217,
       "detail": {}
      },
      "kick": {
@@ -8421,7 +8421,7 @@
       }
      }
     },
-    "frame_ms": 1.9252
+    "frame_ms": 3.4765
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8474,9 +8474,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7918,
       "detail": {}
      },
      "kick": {
@@ -8844,7 +8844,7 @@
       }
      }
     },
-    "frame_ms": 1.6552
+    "frame_ms": 2.774
    },
    "02": {
     "signals": {
@@ -8895,9 +8895,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7785,
       "detail": {}
      },
      "kick": {
@@ -9265,7 +9265,7 @@
       }
      }
     },
-    "frame_ms": 1.633
+    "frame_ms": 2.6616
    },
    "03": {
     "signals": {
@@ -9316,9 +9316,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7138,
       "detail": {}
      },
      "kick": {
@@ -9686,7 +9686,7 @@
       }
      }
     },
-    "frame_ms": 1.634
+    "frame_ms": 2.7588
    },
    "04": {
     "signals": {
@@ -9737,9 +9737,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.8454,
       "detail": {}
      },
      "kick": {
@@ -10107,7 +10107,7 @@
       }
      }
     },
-    "frame_ms": 1.6532
+    "frame_ms": 2.5986
    },
    "05": {
     "signals": {
@@ -10158,9 +10158,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9474,
       "detail": {}
      },
      "kick": {
@@ -10528,7 +10528,7 @@
       }
      }
     },
-    "frame_ms": 1.5788
+    "frame_ms": 2.4725
    },
    "06": {
     "signals": {
@@ -10579,9 +10579,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.6636,
       "detail": {}
      },
      "kick": {
@@ -10949,7 +10949,7 @@
       }
      }
     },
-    "frame_ms": 1.5067
+    "frame_ms": 2.5589
    },
    "07": {
     "signals": {
@@ -11000,9 +11000,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.882,
       "detail": {}
      },
      "kick": {
@@ -11370,7 +11370,7 @@
       }
      }
     },
-    "frame_ms": 1.5136
+    "frame_ms": 2.5559
    },
    "08": {
     "signals": {
@@ -11421,9 +11421,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.5319,
       "detail": {}
      },
      "kick": {
@@ -11791,7 +11791,7 @@
       }
      }
     },
-    "frame_ms": 1.5205
+    "frame_ms": 2.5894
    },
    "09": {
     "signals": {
@@ -11842,9 +11842,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.8149,
       "detail": {}
      },
      "kick": {
@@ -12212,7 +12212,7 @@
       }
      }
     },
-    "frame_ms": 1.5348
+    "frame_ms": 2.5566
    },
    "10": {
     "signals": {
@@ -12263,9 +12263,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7424,
       "detail": {}
      },
      "kick": {
@@ -12633,7 +12633,7 @@
       }
      }
     },
-    "frame_ms": 1.5176
+    "frame_ms": 2.595
    },
    "11": {
     "signals": {
@@ -12684,9 +12684,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.5547,
       "detail": {}
      },
      "kick": {
@@ -13054,7 +13054,7 @@
       }
      }
     },
-    "frame_ms": 1.4921
+    "frame_ms": 2.4327
    },
    "12": {
     "signals": {
@@ -13105,9 +13105,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9897,
       "detail": {}
      },
      "kick": {
@@ -13475,7 +13475,7 @@
       }
      }
     },
-    "frame_ms": 1.6119
+    "frame_ms": 2.3356
    },
    "13": {
     "signals": {
@@ -13526,9 +13526,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.4441,
       "detail": {}
      },
      "kick": {
@@ -13896,7 +13896,7 @@
       }
      }
     },
-    "frame_ms": 1.5734
+    "frame_ms": 2.3809
    },
    "14": {
     "signals": {
@@ -13947,9 +13947,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9427,
       "detail": {}
      },
      "kick": {
@@ -14317,7 +14317,7 @@
       }
      }
     },
-    "frame_ms": 1.6067
+    "frame_ms": 2.7386
    },
    "15": {
     "signals": {
@@ -14368,9 +14368,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9535,
       "detail": {}
      },
      "kick": {
@@ -14738,7 +14738,7 @@
       }
      }
     },
-    "frame_ms": 1.617
+    "frame_ms": 2.6098
    },
    "16": {
     "signals": {
@@ -14789,9 +14789,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.7832,
       "detail": {}
      },
      "kick": {
@@ -15159,7 +15159,7 @@
       }
      }
     },
-    "frame_ms": 1.5148
+    "frame_ms": 3.9771
    },
    "17": {
     "signals": {
@@ -15210,9 +15210,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.702,
       "detail": {}
      },
      "kick": {
@@ -15580,7 +15580,7 @@
       }
      }
     },
-    "frame_ms": 1.4026
+    "frame_ms": 4.1144
    },
    "18": {
     "signals": {
@@ -15631,9 +15631,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.9527,
       "detail": {}
      },
      "kick": {
@@ -16001,7 +16001,7 @@
       }
      }
     },
-    "frame_ms": 1.3319
+    "frame_ms": 3.6694
    },
    "19": {
     "signals": {
@@ -16052,9 +16052,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.8916,
       "detail": {}
      },
      "kick": {
@@ -16422,7 +16422,7 @@
       }
      }
     },
-    "frame_ms": 1.29
+    "frame_ms": 3.0663
    },
    "20": {
     "signals": {
@@ -16473,9 +16473,9 @@
       "detail": {}
      },
      "beat_strength": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 0.6217,
       "detail": {}
      },
      "kick": {
@@ -16843,7 +16843,7 @@
       }
      }
     },
-    "frame_ms": 1.3265
+    "frame_ms": 3.6561
    }
   }
  },

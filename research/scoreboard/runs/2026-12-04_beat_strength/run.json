@@ -1,0 +1,50 @@
+{
+ "run": "2026-12-04_beat_strength",
+ "started": "2026-12-04",
+ "signals": [
+  "beat_strength"
+ ],
+ "idea": "M07",
+ "candidate": "BeatStrengthAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "reopened": {
+  "date": "2026-12-04",
+  "from": "archived",
+  "why": "archived only because the strength truth comes from one separation model; the owner answered '(b) Accept one model', so the checked candidate was turned into a proposal by hand (no new grade, no new check)"
+ },
+ "grades": [
+  {
+   "date": "2026-12-04",
+   "candidate": "BeatStrengthAudioAnalyzer",
+   "open": {
+    "beat_strength": 0.76958
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-04",
+  "candidate": "BeatStrengthAudioAnalyzer",
+  "signals": {
+   "beat_strength": {
+    "production": null,
+    "candidate": 0.78518,
+    "open": 0.76958
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-04",
+  "verdict": "propose",
+  "summary": "how hard the drums hit around each beat, from the rise of the four lowest bands under a live reference of the song's loud hits: 77.0 on the open tracks and 78.5 on the check tracks (loudness read at the beats scores 68); truth from one drum separation, accepted by the owner"
+ },
+ "decision": {
+  "date": "2026-12-04",
+  "decision": "approved",
+  "note": "Owner: '(b) Accept one model', answering whether to accept the one separation model for the strength truth; promoted under the owner's rule of 2026-12-01: 'If the results are better than our current model, let's just use the better one.'"
+ },
+ "findings": true
+}
