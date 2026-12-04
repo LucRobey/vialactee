@@ -44,6 +44,8 @@ class DyadicMetricalAudioAnalyzer(MultiBandOnsetAudioAnalyzer):
     metrical sub-pulse arbiter evaluated at mid-cycle (phi = 0.5).
     """
 
+    PLANNED_BEATS: bool = False   # plays its flywheel's beats and half-beats, not the main analyzer's planned beats
+
     def __init__(
         self,
         ingestion: Any = None,

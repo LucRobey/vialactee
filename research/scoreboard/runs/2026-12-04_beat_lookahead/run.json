@@ -1,0 +1,66 @@
+{
+ "run": "2026-12-04_beat_lookahead",
+ "started": "2026-12-04",
+ "signals": [
+  "beat"
+ ],
+ "idea": "M18",
+ "candidate": "LookaheadBeatAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-04",
+   "candidate": "LookaheadBeatAudioAnalyzer",
+   "open": {
+    "beat": 0.79326
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-04",
+   "candidate": "LookaheadBeatAudioAnalyzer",
+   "open": {
+    "beat": 0.9027200000000001
+   },
+   "gate_passed": false
+  },
+  {
+   "date": "2026-12-04",
+   "candidate": "LookaheadBeatAudioAnalyzer",
+   "open": {
+    "beat": 0.90324
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-04",
+  "candidate": "LookaheadBeatAudioAnalyzer",
+  "signals": {
+   "beat": {
+    "production": 0.85024,
+    "candidate": 0.90723,
+    "open": 0.90324
+   }
+  },
+  "gate_passed": false,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-04",
+  "verdict": "propose",
+  "summary": "beats planned on the onsets: 76.4 -> 90.3 on the open tracks and 85.0 -> 90.7 on the check tracks, every song better or equal; bar_position 49.8 -> 57.7 open, 65.9 -> 62.0 check"
+ },
+ "decision": {
+  "date": "2026-12-04",
+  "decision": "approved",
+  "note": "Owner: 'first the most important thing is the beat. So if we have a better beat now, we promote it. We promote it, we commit, we push. Then we'll take care of bar position.' Promoted into music/BeatPlanner.py."
+ },
+ "findings": true,
+ "reopened": {
+  "date": "2026-12-04",
+  "from": "archived",
+  "why": "archived only because bar_position fell 65.9 -> 62.0 on the check tracks (gate); beat passed its check (90.7 against 85.0). The owner answered: promote it. The checked candidate was turned into a proposal by hand (no new grade, no new check); the check record is kept as it was"
+ }
+}

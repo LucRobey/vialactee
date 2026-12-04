@@ -254,9 +254,10 @@ class TestMultiBandOnsetAudioAnalyzerIntegration(unittest.TestCase):
             
         self.assertGreater(self.analyzer.confidence_score, 0.20)
         self.assertAlmostEqual(self.analyzer.bpm, 120.0, delta=5.0)
-        self.assertGreater(self.analyzer.beat_count, 5)
+        self.assertGreater(self.analyzer._fly_count, 5)   # the flywheel's beats (the planned ones start at speaker time)
 
     def test_beat_tag_speaker_time_synchronization(self):
+        self.analyzer._beats.enabled = False   # drives the flywheel's beat by hand: its speaker-time tag (BeatPlanner tags the same way)
         fps = 60.0
         dt = 1.0 / fps
         fps_ratio = 1.0
@@ -296,6 +297,7 @@ class TestMultiBandOnsetAudioAnalyzerIntegration(unittest.TestCase):
         self.assertTrue(np.all(self.analyzer.band_flux_buffer == 0.0))
 
     def test_beat_tag_speaker_time_snare_and_mid(self):
+        self.analyzer._beats.enabled = False   # drives the flywheel's beat by hand: its speaker-time tag (BeatPlanner tags the same way)
         fps = 60.0
         dt = 1.0 / fps
         fps_ratio = 1.0
@@ -323,6 +325,7 @@ class TestMultiBandOnsetAudioAnalyzerIntegration(unittest.TestCase):
         self.assertEqual(self.listener.beat_tag, "Snare/Mid")
 
     def test_beat_tag_speaker_time_hihat_with_jitter(self):
+        self.analyzer._beats.enabled = False   # drives the flywheel's beat by hand: its speaker-time tag (BeatPlanner tags the same way)
         fps = 60.0
         dt = 1.0 / fps
         fps_ratio = 1.0

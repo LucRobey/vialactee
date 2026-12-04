@@ -49,8 +49,8 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 - `2026-12-04_octave_backbeat` (bpm): approved by you on 2026-12-04
 - `2026-12-04_beat_strength` (beat_strength): approved by you on 2026-12-04
+- `2026-12-04_beat_lookahead` (beat): approved by you on 2026-12-04
 - `2026-12-04_bar_position` (bar_position, beats_per_bar): approved by you on 2026-12-04
 - `2026-12-02_kick_level_envelope` (kick_level): approved by you on 2026-12-02
-- `2026-12-01_kick_present_strict` (kick_present): dropped by the lab: 3 kicks in the 3 s on each side: 87 on the open tracks (production 81) but only 89.6 against 89.1 on the check tracks, bought by losing 9 points of 'right while on' and switching 0.6 s earlier at the edges; dropped, a hysteresis variant is the next try
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

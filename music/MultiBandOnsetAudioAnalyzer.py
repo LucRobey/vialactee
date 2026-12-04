@@ -14,10 +14,9 @@ Subclasses BaseAudioAnalyzer directly, featuring:
 5. Fast 100-Class Circular Tempo-Class Scout with S^1 Angular Neighborhood Inertia (+/- 0.05).
 6. Strictly Dyadic Octave Candidates {0.5x, 1.0x, 2.0x} (banning polyrhythmic fifth traps).
 7. Heavy Pearson Judge on Dyadic Octaves via Precomputed Triangular Pulse Bank with Negative Baseline (-1.0).
-8. Sub-Frame Parabolic Peak Refinement & Continuous Soft-Snap with Boundary Wrap Clamp.
+8. Sub-Frame Parabolic Peak Refinement & Continuous Soft-Snap (the flywheel; the beats played: music/BeatPlanner.py).
 9. Zero Dynamic NumPy Heap Allocation in per-frame update() (<= 0.50ms CPU latency).
 """
-
 from __future__ import annotations
 from typing import Dict, Any, Optional, Tuple, List
 import numpy as np
@@ -25,6 +24,7 @@ import numpy as np
 from music.BaseAudioAnalyzer import BaseAudioAnalyzer
 from music.BandKickSignals import BandKickSignals
 from music.BarPositionSignal import BarPositionSignal
+from music.BeatPlanner import BeatPlanner
 from music.BeatStrengthSignal import BeatStrengthSignal
 from music.BrightnessSignal import BrightnessSignal
 from music.FullnessSignal import FullnessSignal
@@ -46,7 +46,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
     Multi-Band Onset Derivative Beat Tracker subclassing BaseAudioAnalyzer directly.
     """
 
-    NB_AUDIO_BANDS: int = 32
+    NB_AUDIO_BANDS: int = 32; PLANNED_BEATS: bool = True   # play the beats of BeatPlanner (False: the flywheel's)
 
     def __init__(
         self,
@@ -113,7 +113,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self._brightness: BrightnessSignal = BrightnessSignal(self.ingestion, self.lookahead_seconds)
         self._loudness: LoudnessSignal = LoudnessSignal(self.ingestion, self.lookahead_seconds)
         self._fullness: FullnessSignal = FullnessSignal(self.ingestion, self.lookahead_seconds); self._kick_level = KickLevelSignal(self.lookahead_seconds); self._beat_strength = BeatStrengthSignal(self.lookahead_seconds); self._bar_position = BarPositionSignal(self.lookahead_seconds)
-        self._octave = TempoOctaveJudge()   # reports half of a fast tempo when half fits nearly as well (effective_bpm)
+        self._octave = TempoOctaveJudge(); self._beats = BeatPlanner(self.PLANNED_BEATS)   # half of a fast tempo (effective_bpm); the beats played
 
         # Causal exponential decay curve (applied ONCE to lookahead buffer)
         m_idx = np.arange(self.M, dtype=np.float64)
@@ -164,7 +164,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self.flywheel_status: str = "coasting"
         self.time_since_sweep: float = 0.0
 
-        self.beat_count: int = 0
+        self.beat_count: int = 0; self._fly_count: int = 0   # beats played; the flywheel's own beats (its lock test)
         self.last_beat_time: float = -100.0
         self._frames_processed: int = 0
 
@@ -196,7 +196,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         for buf in (self.prev_fft_band_values, self.diff_buffer, self.dE, self.band_flux, self.smoothed_flux, self.peak_times, self.band_flux_history, self.odf_buffer, self.kick_odf_buffer, self.band_flux_buffer, self._drum_flux_history, self._real_beat_history):
             buf.fill(0.0)
         self.peak_sensitivity.fill(1.8)
-        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset(); self._fullness.reset(); self._kick_level.reset(); self._beat_strength.reset(); self._bar_position.reset(); self._octave.reset()
+        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset(); self._fullness.reset(); self._kick_level.reset(); self._beat_strength.reset(); self._bar_position.reset(); self._octave.reset(); self._beats.reset()
         self.dynamic_squelch.fill(1.0)
         self.h_idx = self.h_count = self.band_flux_write_idx = self._drum_flux_idx = self._real_beat_idx = self._frames_processed = 0
         self.rolling_flux_baseline = self._live_rhythm_salience = self.phi_drum = 0.0
@@ -208,7 +208,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self.flywheel_status = "coasting"
         self.time_since_sweep = 0.0
 
-        self.beat_count = 0
+        self.beat_count = self._fly_count = 0
         self.last_beat_time = -100.0
 
         self.is_beat = self.is_real_beat = self.is_dropped_beat = False
@@ -227,7 +227,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self.novelty_detector.update(current_timbre=timbre, current_power=power, current_time=current_time,
                                      dt=dt, fps_ratio=fps_ratio)
         if self.novelty_detector.is_song_change:
-            self.beat_count = 0
+            self.beat_count = self._fly_count = 0
             self.speaker_phase = 0.0
 
     def detect_band_peaks(self, current_time: float, dt: float, fps_ratio: float) -> None:
@@ -244,7 +244,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self._run_tempo_and_phase_sweep(dt, is_strong_peak); self._octave.update_from(self)   # half or not, after each sweep
 
         # 3. Continuous Speaker Flywheel Advancement & Physical Beat Validation
-        self._advance_speaker_flywheel(current_time, dt)
+        count = self.beat_count; self._advance_speaker_flywheel(current_time, dt); self._beats.play(self, current_time, count)   # the planned beats replace the flywheel's
 
         # 4. Real-time Rhythmic Salience Computation
         self._compute_rhythm_salience(fps_ratio)
@@ -361,7 +361,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         np.subtract(self.y_lookahead_weighted, buf_mean, out=self.y_centered)
         buf_std = np.sqrt(np.sum(self.y_centered ** 2)) + 1e-6
 
-        is_locked = (self.beat_count >= 4 and self.confidence_score >= self.config.moderate_confidence_threshold)
+        is_locked = (self._fly_count >= 4 and self.confidence_score >= self.config.moderate_confidence_threshold)
 
         # 1. Fast Scout across S^1 Circular Ring
         best_scout_score = -float('inf')
@@ -493,7 +493,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
 
             min_beat_interval = max(0.18, 0.40 * (60.0 / max(1.0, self.bpm)))
             if (current_time - self.last_beat_time) >= min_beat_interval:
-                self.beat_count += 1
+                self.beat_count += 1; self._fly_count += 1
                 self.is_beat = True
                 self.last_beat_time = current_time
 
@@ -575,13 +575,13 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
     # ==========================================
 
     @property
-    def beat_phase(self) -> float: return float(self.speaker_phase)
+    def beat_phase(self) -> float: return float(self._beats.phase) if self._beats.playing else float(self.speaker_phase)
 
     @property
     def beat_confidence(self) -> float: return float(self.confidence_score)
 
     @property
-    def standalone_phase(self) -> float: return float(self.speaker_phase)
+    def standalone_phase(self) -> float: return self.beat_phase
 
     @property
     def effective_bpm(self) -> float: return self._octave.report(self.bpm)   # the tempo reported: bpm, or half of it

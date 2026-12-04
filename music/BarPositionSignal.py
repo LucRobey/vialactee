@@ -24,7 +24,8 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
   under 0.7 of the usual interval, by two after over 1.6), with a 1% chance of jumping anywhere; then S += e.
 - Looking ahead: the beats the flywheel predicts within the look-ahead already heard add half their evidence, each
   shifted by its distance in beats. Position = the best of S + look-ahead.
-- The position switches EARLY_TICKS ticks before the flywheel's beat, at the tick it will play.
+- The position switches EARLY_TICKS ticks before the beat, at the tick it will play. Since 2026-12-04 the beats
+  counted are the planned ones of music/BeatPlanner.py, with their phase and tempo (`BeatPlanner.phase_and_bpm`).
 
 Scores (run 2026-12-04_bar_position): the right number on 49.8% of the checked truth beats of the open tracks and
 65.9% of the check tracks (a random choice: 25%); near 100% on steady songs, near chance where the beats run at
@@ -263,6 +264,8 @@ class BarPositionSignal:
             signals.bar_position = self._pos
 
     def update_from(self, analyzer: Any, now: float, dt: float) -> None:
-        """One tick of the analyzer, after its flywheel and onset flux."""
+        """One tick of the analyzer, after its beats and onset flux: the phase and tempo of the beats it plays."""
+        beats = getattr(analyzer, "_beats", None)
+        phase, bpm = beats.phase_and_bpm(analyzer) if beats is not None else (analyzer.speaker_phase, analyzer.bpm)
         self.update(now, dt, analyzer.dE, analyzer.ingestion.multiband_fft_values, analyzer.is_beat,
-                    analyzer.speaker_phase, analyzer.bpm, analyzer.signals)
+                    phase, bpm, analyzer.signals)
