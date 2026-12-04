@@ -19,7 +19,7 @@ Standard unit and governance tests (`pytest -q`) run in a clean environment with
 
 When running `Main.py` on a PC (`"HARDWARE_MODE": "simulation"` or `"auto"`), the system spawns `hardware/Fake_ESP32.py`, which renders into `hardware/Fake_leds.py`.
 - **Dynamic Topology:** Automatically scales and renders all active chandelier segments according to `config/segments_*.json`.
-- **Audio HUD:** When `"show_music_analyser_panel": true`, overlays real-time FFT bands, spectral flux, instant volume, BPM estimates, and flywheel beat indicators on top of the chandelier display.
+- **Audio HUD:** When `"show_music_analyser_panel": true`, overlays real-time FFT bands, spectral flux, instant volume, BPM estimates (the analyzer's own tempo, before the halving of `music/TempoOctaveJudge.py`, so it can read double what modes get as `listener.bpm`), and flywheel beat indicators on top of the chandelier display.
 
 ---
 
@@ -58,7 +58,7 @@ python tools/mode_studio.py -m "chaser" --leds 120 --bands 8 --model DyadicMetri
   - **Left (`30%`):** Macro `scene` badge (`CHILL` / `GROOVE` / `BUILDUP` / `DROP_IMPACT`), `rhythm_salience`, `beat_trust`, and live `mood/` palette swatches (`mood_colors[0..3]` + `highlight_color`) with a clickable **Mood selector dropdown**.
   - **Center (`44%`):** **6-Second Dual Trace** of `energy` (green) and `tension` (amber) with event flags (`DROP!`, `DROP SOON`, `CUT`).
   - **Right (`26%`):** **Drop Detector / Override Tester** (`[B] Test Buildup (4s)`, `[D] Test Drop Now`, `[C] Reset CD`) and **12-Pitch Chromagram** (`C`..`B`).
-- **Card 4 — Rhythm & Tempo (`150 px`):** Live BPM readout, **Phase Dial** ($\phi \in [0, 1)$), `REAL` vs `COAST` beat flash indicators, **6-Second Beat & Onset Stream**, and **Tempo Comb Probability Curve (`60–200 BPM`)**.
+- **Card 4 — Rhythm & Tempo (`150 px`):** Live BPM readout (the analyzer's own tempo, before halving; modes get `listener.bpm`, which may be half of it), **Phase Dial** ($\phi \in [0, 1)$), `REAL` vs `COAST` beat flash indicators, **6-Second Beat & Onset Stream**, and **Tempo Comb Probability Curve (`60–200 BPM`)**.
 
 ### 2.3 Keyboard Shortcuts (`mode_studio.py`)
 
@@ -104,7 +104,7 @@ python tools/music_studio.py --song "assets/musics/mp3_files/Palladium.mp3" --mo
 1. **Header & Song Scrubber:** Active song, the analyzer model's name (set with `--model`; there is no selector), live `Sens`, `Sync` offset (`ms`), `[T] Tune Params` button, and interactive seek bar.
 2. **Panel 1 — 8-Band Mel Spectrum (`asserved_fft_band` & `band_flux`):** Normalized `0..1` band energy bars, peak-hold indicators, half-wave rectified spectral flux, and `GM` / `LM` / `Power` / `Flux` summary meters.
 3. **Panel 2 — 12-Pitch Chromagram (`smoothed_chroma_values`):** Real-time pitch-class energy across all 12 semitones (`C` through `B`), dominant pitch readout, and harmonic color swatch.
-4. **Panel 3 — Anticipation Flywheel & Phase Clock:** Polar phase radar ($\phi \in [0, 1)$), live BPM, `LOCKED` / `COASTING` status badge, `Confidence` & `Salience` bars, `REAL BEAT` / `COAST BEAT` / `VERSE/CHORUS` / `SONG CUT` lamps, and **Tempo Hypothesis Distribution (`60–200 BPM`)**.
+4. **Panel 3 — Anticipation Flywheel & Phase Clock:** Polar phase radar ($\phi \in [0, 1)$), live BPM (`listener.bpm`, the tempo modes get: possibly half of the analyzer's own), `LOCKED` / `COASTING` status badge, `Confidence` & `Salience` bars, `REAL BEAT` / `COAST BEAT` / `VERSE/CHORUS` / `SONG CUT` lamps, and **Tempo Hypothesis Distribution (`60–200 BPM`)**.
 5. **Panel 4 — 32-Band Log-Mel Filterbank (`mel32_bands` & `mel32_flux`):** High-resolution 32-band log-Mel spectrogram and onset flux streams feeding the 4-stream rhythm engine.
 6. **Panel 5 — 4-Stream Percussive Onsets (`8s` Scrolling History):** Scrolling oscilloscope for **Kick (`30–140 Hz`)**, **Snare (`140–1.2 kHz`)**, **Hi-Hat (`3–12 kHz`)**, **Mid/Harmonic**, and fused **Combined ODF** with vertical beat markers.
 7. **Panel 6 — Structural Novelty & Musical Context (`8s` Scrolling History):** Scrolling STM/LTM structural novelty trace (`asserved_novelty`), macro `scene` state, `energy` & `tension` curves, and `drop_countdown` telemetry.
