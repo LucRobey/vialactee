@@ -120,14 +120,14 @@ class ContextMuteProxy:
 class SignalsMuteProxy:
     """Wraps listener.signals (`MusicSignals`) so each signal of the contract is muted with its driver.
 
-    transient: the hits (kick, snare, hat, tom, cymbal, beat, drop, section_change) read as no hit.
+    transient: the hits (kick, snare, hat, tom, cymbal, beat, drop, section_change) and beat_strength read as no hit.
     spectrum:  the band levels and the brightness read as their mid value (0.5).
     level:     loudness and the instrument levels read as their mid value (0.5).
     States (kick_present, no_beat, silence...) and bpm pass through. A listener without `signals` gives None
     for every slot, so a mode falls back as it does on an empty slot.
     """
 
-    _TRANSIENT = frozenset(("kick", "snare", "hat", "tom", "cymbal", "beat", "drop", "section_change"))
+    _TRANSIENT = frozenset(("kick", "snare", "hat", "tom", "cymbal", "beat", "drop", "section_change", "beat_strength"))
     _SPECTRUM = frozenset(("band_sub", "band_bass", "band_mid", "band_high", "brightness", "fullness"))
     _LEVEL = frozenset(("loudness", "kick_level", "bass_level", "drums_level", "vocal_level", "other_level"))
 

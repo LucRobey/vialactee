@@ -13,8 +13,8 @@ work; nothing the analyzer already computes is changed.
                                      Promoted on 2026-11-27 (research/scoreboard/runs/2026-11-27_no_beat/PROPOSAL.md)
 
 These are slots listed in MusicSignals.PRODUCED (the others: `brightness`, music/BrightnessSignal.py,
-`loudness`, music/LoudnessSignal.py, `fullness`, music/FullnessSignal.py, and `kick_level`, music/KickLevelSignal.py,
-which reads the confirmed kicks through `kick_count` and `kick_time`).
+`loudness`, music/LoudnessSignal.py, `fullness`, music/FullnessSignal.py, `kick_level`, music/KickLevelSignal.py,
+which reads the confirmed kicks through `kick_count` and `kick_time`, and `beat_strength`, music/BeatStrengthSignal.py).
 
 How:
 - Levels: the spectrum bands of the audio front end are summed in three ranges (under 250 Hz, 250 Hz to
