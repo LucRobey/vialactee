@@ -39,6 +39,7 @@ Using standalone compiled `music/comb_kernels.py`, the engine builds dense trian
 $$f(\text{BPM}) = \log_2\left(\frac{\text{BPM}}{60}\right) \pmod 1$$
 - **Fast Scout Sweep:** Evaluates Pearson cross-correlation across tempo classes in $< 0.3\text{ ms}$ on Raspberry Pi CPU.
 - **Dyadic Judge:** Evaluates candidate octaves only ($\{0.5\times, 1.0\times, 2.0\times\}$; $3:2$ fifths are banned because they cause cross-metric polyrhythmic locks) with a Gaussian human prior centered at $125\text{ BPM}$.
+- **Reported half tempo** (`music/TempoOctaveJudge.py`, since 2026-12-04): after each sweep, if the chosen tempo $B \ge 140$ and the judge's score at half tempo $p(B/2) > 0.55\,p(B)$, `effective_bpm` (what `Listener.bpm` reports) is $B/2$; slow songs with eighth notes were read at double tempo. Only the reported number changes: $B$, the phase, the flywheel and the beats do not, so while halved two beats fall in each reported beat. The owner prefers the lowest plausible tempo; the beats are what matter.
 
 ### D. Speaker-Time Flywheel & Back-Projection
 The lookahead phase $\phi_{\text{ingest}}$ is back-projected to speaker playback time $T_{\text{speaker}}$:

@@ -99,7 +99,7 @@ Probabilistic estimates from the Anticipation Flywheel. **Guidance:** Consumers 
 
 | Signal | Type | Range / Values | Time Horizon | Description |
 | :--- | :--- | :--- | :-: | :--- |
-| `bpm` | `float` | $[60.0, \sim 260.0]$ | $T_{\text{speaker}}$ | Effective metrical tempo in BPM (`effective_bpm` when sub-pulses are active, else nominal tactus). Only `DyadicMetricalAudioAnalyzer` has sub-pulses; the main analyzer (`MultiBandOnsetAudioAnalyzer`) reports the tactus, 60 to 200. |
+| `bpm` | `float` | $[60.0, \sim 260.0]$ | $T_{\text{speaker}}$ | Effective metrical tempo in BPM (`effective_bpm` when sub-pulses are active, else nominal tactus). Only `DyadicMetricalAudioAnalyzer` has sub-pulses; the main analyzer (`MultiBandOnsetAudioAnalyzer`) reports the tactus, 60 to 200, or half of it (`effective_bpm`, `music/TempoOctaveJudge.py`) when it is 140 or more and half fits the onsets nearly as well; then two beats fall in each reported beat. |
 | `beat_phase` | `float` | $[0.0, 1.0)$ | $T_{\text{speaker}}$ | Continuous sawtooth metrical beat phase ($0.0$ = beat strike). |
 | `beat_count` | `int` | $\ge 0$ | $T_{\text{speaker}}$ | Cumulative metrical beat counter since startup/reset. |
 | `is_beat` | `bool` | `True` / `False` | $T_{\text{speaker}}$ | 1-frame impulse true on the frame `beat_phase` wraps across `0.0`. |
@@ -111,7 +111,7 @@ Probabilistic estimates from the Anticipation Flywheel. **Guidance:** Consumers 
 | `live_beat_trust` | `float` | $[0.0, 1.0]$ | $T_{\text{lookahead}}$ | Lookahead beat tracking trust score. |
 | `rhythm_salience` | `float` | $[0.0, 1.0]$ | $T_{\text{speaker}}$ | Speaker-delayed rhythmic salience (pulse clarity + crest factor + periodicity). |
 | `live_rhythm_salience` | `float` | $[0.0, 1.0]$ | $T_{\text{lookahead}}$ | Lookahead rhythmic salience score. |
-| `standalone_bpm` | `float` | $[60.0, \sim 260.0]$ | $T_{\text{speaker}}$ | Backward-compatibility alias for `bpm` (`effective_bpm` in `DyadicMetricalAudioAnalyzer`). |
+| `standalone_bpm` | `float` | $[60.0, \sim 260.0]$ | $T_{\text{speaker}}$ | Backward-compatibility alias for `bpm` (`effective_bpm` in both analyzers). |
 | `standalone_phase` | `float` | $[0.0, 1.0)$ | $T_{\text{speaker}}$ | Backward-compatibility alias for `beat_phase`. |
 | `flywheel_status` | `str` | `"locked"`, `"coasting"`, ... | $T_{\text{speaker}}$ | Diagnostic status label of the Anticipation Flywheel. |
 

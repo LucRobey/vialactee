@@ -31,6 +31,7 @@ from music.KickLevelSignal import KickLevelSignal
 from music.LoudnessSignal import LoudnessSignal
 from music.RhythmConfig import RhythmConfig
 from music.StructuralNoveltyDetector import StructuralNoveltyDetector
+from music.TempoOctaveJudge import TempoOctaveJudge
 from music.comb_kernels import build_dense_phase_bank
 
 
@@ -111,6 +112,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self._brightness: BrightnessSignal = BrightnessSignal(self.ingestion, self.lookahead_seconds)
         self._loudness: LoudnessSignal = LoudnessSignal(self.ingestion, self.lookahead_seconds)
         self._fullness: FullnessSignal = FullnessSignal(self.ingestion, self.lookahead_seconds); self._kick_level = KickLevelSignal(self.lookahead_seconds)
+        self._octave = TempoOctaveJudge()   # reports half of a fast tempo when half fits nearly as well (effective_bpm)
 
         # Causal exponential decay curve (applied ONCE to lookahead buffer)
         m_idx = np.arange(self.M, dtype=np.float64)
@@ -165,9 +167,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self.last_beat_time: float = -100.0
         self._frames_processed: int = 0
 
-        self.is_beat: bool = False
-        self.is_real_beat: bool = False
-        self.is_dropped_beat: bool = False
+        self.is_beat: bool = False; self.is_real_beat: bool = False; self.is_dropped_beat: bool = False
         self.current_beat_tag: str = "Bass/Kick"
 
     def _setup_instrument_routing(self) -> None:
@@ -195,7 +195,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         for buf in (self.prev_fft_band_values, self.diff_buffer, self.dE, self.band_flux, self.smoothed_flux, self.peak_times, self.band_flux_history, self.odf_buffer, self.kick_odf_buffer, self.band_flux_buffer, self._drum_flux_history, self._real_beat_history):
             buf.fill(0.0)
         self.peak_sensitivity.fill(1.8)
-        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset(); self._fullness.reset(); self._kick_level.reset()
+        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset(); self._fullness.reset(); self._kick_level.reset(); self._octave.reset()
         self.dynamic_squelch.fill(1.0)
         self.h_idx = self.h_count = self.band_flux_write_idx = self._drum_flux_idx = self._real_beat_idx = self._frames_processed = 0
         self.rolling_flux_baseline = self._live_rhythm_salience = self.phi_drum = 0.0
@@ -210,9 +210,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self.beat_count = 0
         self.last_beat_time = -100.0
 
-        self.is_beat = False
-        self.is_real_beat = False
-        self.is_dropped_beat = False
+        self.is_beat = self.is_real_beat = self.is_dropped_beat = False
         self.current_beat_tag = "Bass/Kick"
 
         detector_bands = len(self.ingestion.band_proportion) if hasattr(self.ingestion, 'band_proportion') and len(self.ingestion.band_proportion) > 0 else self.nb_bands
@@ -242,7 +240,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         is_strong_peak = self._ingest_multiband_derivative_odf(current_time, fps_ratio)
 
         # 2. Fast Scout across S^1, Dyadic Pearson Judge, & Sub-Frame Parabolic Soft-Snap
-        self._run_tempo_and_phase_sweep(dt, is_strong_peak)
+        self._run_tempo_and_phase_sweep(dt, is_strong_peak); self._octave.update_from(self)   # half or not, after each sweep
 
         # 3. Continuous Speaker Flywheel Advancement & Physical Beat Validation
         self._advance_speaker_flywheel(current_time, dt)
@@ -556,7 +554,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
     def capture_frame_telemetry(self) -> Dict[str, Any]:
         """Captures rich per-frame telemetry for MIR benchmark evaluation."""
         return {
-            "bpm": float(self.bpm),
+            "bpm": self.effective_bpm,
             "beat_phase": float(self.speaker_phase),
             "confidence": float(self.confidence_score),
             "status": str(self.flywheel_status),
@@ -585,7 +583,10 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
     def standalone_phase(self) -> float: return float(self.speaker_phase)
 
     @property
-    def standalone_bpm(self) -> float: return float(self.bpm)
+    def effective_bpm(self) -> float: return self._octave.report(self.bpm)   # the tempo reported: bpm, or half of it
+
+    @property
+    def standalone_bpm(self) -> float: return self.effective_bpm
 
     @property
     def live_rhythm_salience(self) -> float: return float(self._live_rhythm_salience)

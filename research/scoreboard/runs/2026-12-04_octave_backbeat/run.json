@@ -1,0 +1,61 @@
+{
+ "run": "2026-12-04_octave_backbeat",
+ "started": "2026-12-04",
+ "signals": [
+  "bpm"
+ ],
+ "idea": "M08",
+ "candidate": "OctaveJudgeAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-04",
+   "candidate": "OctaveJudgeAudioAnalyzer",
+   "open": {
+    "bpm": 0.77321
+   },
+   "gate_passed": false
+  },
+  {
+   "date": "2026-12-04",
+   "candidate": "OctaveJudgeAudioAnalyzer",
+   "open": {
+    "bpm": 0.77321
+   },
+   "gate_passed": false
+  },
+  {
+   "date": "2026-12-04",
+   "candidate": "OctaveJudgeAudioAnalyzer",
+   "open": {
+    "bpm": 0.7737700000000001
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-04",
+  "candidate": "OctaveJudgeAudioAnalyzer",
+  "signals": {
+   "bpm": {
+    "production": 0.77931,
+    "candidate": 0.89771,
+    "open": 0.7737700000000001
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-04",
+  "verdict": "propose",
+  "summary": "Report half the tempo when production's tempo is 140 BPM or more and half of it fits the onsets nearly as well; the beats stay as they are."
+ },
+ "decision": {
+  "date": "2026-12-04",
+  "decision": "approved",
+  "note": "Owner: I like your idea, so let's do it. The most important thing is to have the beats, not to know the BPM. Prefers the lowest tempo."
+ },
+ "findings": true
+}

@@ -1,6 +1,6 @@
 # Waiting for you
 
-Built 2026-12-02 by `python -m research.inbox`. Do not edit by hand.
+Built 2026-12-04 by `python -m research.inbox`. Do not edit by hand.
 
 **0 proposal(s) to answer, 12 clip(s) to watch.**
 
@@ -43,13 +43,14 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 - **Seven more installation modes fail the lab's flash rule** (measured on 2026-11-29 while adapting the modes to the heard kick, on the same three passages; the limit is 3 flashes in one second). Worst second, as the code stands now: `Construction_mode` 7.5, `Negative_space_mode` 7, `Stalagmites_mode` 7, `Horizon_scanning_blade_mode` 4.5, `Flip_flop_mode` 4, `Bar_clock_mode` 4, `Coloured_middle_wave_mode` 4. All were over the limit before that change; none got worse. Making them safe changes how they look, so it waits for your word.
 - **The bass, middle and high levels run one tick (17 ms) late** (found on 2026-11-29 when the grader was fixed; `music/` not changed). `music/BandKickSignals.py` writes the first value that is at least 5 s old; the rounding of the clock makes 300 ticks a hair less than 5 s, so in the replay it writes the value 301 ticks old. On the ten open tracks `band_bass`, `band_mid` and `band_high` score 78, 86 and 89, and 82, 89 and 93 read one tick earlier. `music/BrightnessSignal.py` takes the value closest to 5 s and is on time. The same code writes `kick` (its scores read one tick earlier were not measured). On the installation, where the ticks are uneven, the delay is likely smaller (not measured). Shall the band code take the closest value too?
 - **`kick_level` and `beat_strength` cannot be proposed as the truth stands** (found 2026-12-01). `kick_level` is graded against the kick band of the separated drum track (one tool, M1). `beat_strength` is graded only as "all truth": the grader never gives it a checked score, and its truth (beat salience) is built from the drum stem. Work list lines M06 and M07 are therefore exploration only, like the lines under "Blocked". A second measurement or your ear on a few passages would unlock them. **Update 2026-12-01: `kick_level` is unlocked** (the owner approved a second separation model, Open-Unmix; the kick level is now checked where the two agree, 18 of 20 songs). `beat_strength` is still waiting.
+- **Sucker for Pain: are the truth's beats on the right half?** (run `2026-12-04_octave_backbeat`, work list M08) The two beat trackers agree on 84.5 BPM, but on their beats the kick and the onsets are weaker than halfway between them (kick 1984 on the beats, 3209 between; on Come Together, Message In A Bottle and Piece of My Heart it is the other way round). Either the groove is syncopated or the truth is half a beat off. It no longer needs to decide whether the analyzer halves its beats (the owner, 2026-12-04: the beats matter, not the tempo number, so the beats stay as they are), but it still decides whether `beat` is graded fairly on this song. Listening from 30 s to 50 s would tell: does the kick or clap fall on the counted beat?
 
 ## Recently closed
 
+- `2026-12-04_octave_backbeat` (bpm): approved by you on 2026-12-04
 - `2026-12-02_kick_level_envelope` (kick_level): approved by you on 2026-12-02
 - `2026-12-01_kick_present_strict` (kick_present): dropped by the lab: 3 kicks in the 3 s on each side: 87 on the open tracks (production 81) but only 89.6 against 89.1 on the check tracks, bought by losing 9 points of 'right while on' and switching 0.6 s earlier at the edges; dropped, a hysteresis variant is the next try
 - `2026-12-01_kick_present_hold_new_kicks` (kick_present): dropped by the lab: the hold rule on the new kicks: 94.3 on the open tracks (production 91.9) but 89.9 against 91.6 on the check tracks; dropped, production's kick_present is the best since the kick decay test
 - `2026-12-01_kick_present_hold` (kick_present): dropped by the lab: production's kick stretches kept only once their kicks get dense (5 in 4 s on each side): 89 on the open tracks (production 81) but 89.6 against 89.1 on the check tracks, the same as the previous run; dropped, the check tracks hold almost none of the false-kick passages this fixes
-- `2026-12-01_kick_false_alarms` (kick): approved by you on 2026-12-01
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

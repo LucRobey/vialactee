@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02",
+ "built": "2026-12-04",
  "lookahead_s": 5.0,
  "models": {
   "MultiBandOnsetAudioAnalyzer": {
@@ -422,7 +422,7 @@
       }
      }
     },
-    "frame_ms": 0.9789
+    "frame_ms": 2.5915
    },
    "02": {
     "signals": {
@@ -440,11 +440,11 @@
      },
      "bpm": {
       "produced": true,
-      "checked": 0.2418,
-      "all": 0.2681,
+      "checked": 0.7198,
+      "all": 0.6848,
       "detail": {
-       "double": 0.6359,
-       "half": 0.0
+       "double": 0.0072,
+       "half": 0.212
       }
      },
      "no_beat": {
@@ -843,7 +843,7 @@
       }
      }
     },
-    "frame_ms": 0.9748
+    "frame_ms": 2.5548
    },
    "03": {
     "signals": {
@@ -861,11 +861,11 @@
      },
      "bpm": {
       "produced": true,
-      "checked": 0.2416,
-      "all": 0.2613,
+      "checked": 0.5974,
+      "all": 0.6005,
       "detail": {
-       "double": 0.7186,
-       "half": 0.0
+       "double": 0.2513,
+       "half": 0.1281
       }
      },
      "no_beat": {
@@ -1264,7 +1264,7 @@
       }
      }
     },
-    "frame_ms": 0.9757
+    "frame_ms": 2.6896
    },
    "04": {
     "signals": {
@@ -1282,11 +1282,11 @@
      },
      "bpm": {
       "produced": true,
-      "checked": 0.0176,
-      "all": 0.0237,
+      "checked": 0.7007,
+      "all": 0.678,
       "detail": {
-       "double": 0.8915,
-       "half": 0.0
+       "double": 0.2305,
+       "half": 0.0068
       }
      },
      "no_beat": {
@@ -1685,7 +1685,7 @@
       }
      }
     },
-    "frame_ms": 0.9677
+    "frame_ms": 2.7693
    },
    "05": {
     "signals": {
@@ -1703,11 +1703,11 @@
      },
      "bpm": {
       "produced": true,
-      "checked": 1.0,
-      "all": 1.0,
+      "checked": 0.8573,
+      "all": 0.8573,
       "detail": {
        "double": 0.0,
-       "half": 0.0
+       "half": 0.1427
       }
      },
      "no_beat": {
@@ -2106,7 +2106,7 @@
       }
      }
     },
-    "frame_ms": 0.9832
+    "frame_ms": 2.7037
    },
    "06": {
     "signals": {
@@ -2124,11 +2124,11 @@
      },
      "bpm": {
       "produced": true,
-      "checked": 0.5971,
-      "all": 0.6004,
+      "checked": 0.62,
+      "all": 0.6148,
       "detail": {
-       "double": 0.3238,
-       "half": 0.0
+       "double": 0.0717,
+       "half": 0.2377
       }
      },
      "no_beat": {
@@ -2527,7 +2527,7 @@
       }
      }
     },
-    "frame_ms": 0.9963
+    "frame_ms": 1.8928
    },
    "07": {
     "signals": {
@@ -2545,11 +2545,11 @@
      },
      "bpm": {
       "produced": true,
-      "checked": 0.6786,
-      "all": 0.6908,
+      "checked": 0.2101,
+      "all": 0.1899,
       "detail": {
-       "double": 0.1121,
-       "half": 0.0036
+       "double": 0.0488,
+       "half": 0.5678
       }
      },
      "no_beat": {
@@ -2948,7 +2948,7 @@
       }
      }
     },
-    "frame_ms": 0.9974
+    "frame_ms": 1.827
    },
    "08": {
     "signals": {
@@ -3369,7 +3369,7 @@
       }
      }
     },
-    "frame_ms": 1.0158
+    "frame_ms": 1.8015
    },
    "09": {
     "signals": {
@@ -3790,7 +3790,7 @@
       }
      }
     },
-    "frame_ms": 1.0113
+    "frame_ms": 1.7403
    },
    "10": {
     "signals": {
@@ -4211,7 +4211,7 @@
       }
      }
     },
-    "frame_ms": 0.9962
+    "frame_ms": 1.7862
    },
    "11": {
     "signals": {
@@ -4229,10 +4229,10 @@
      },
      "bpm": {
       "produced": true,
-      "checked": 0.0,
-      "all": 0.0,
+      "checked": 0.8604,
+      "all": 0.8581,
       "detail": {
-       "double": 0.9774,
+       "double": 0.1194,
        "half": 0.0
       }
      },
@@ -4632,7 +4632,7 @@
       }
      }
     },
-    "frame_ms": 0.9557
+    "frame_ms": 1.8102
    },
    "12": {
     "signals": {
@@ -5053,7 +5053,7 @@
       }
      }
     },
-    "frame_ms": 0.9337
+    "frame_ms": 1.7782
    },
    "13": {
     "signals": {
@@ -5474,7 +5474,7 @@
       }
      }
     },
-    "frame_ms": 0.9505
+    "frame_ms": 1.7484
    },
    "14": {
     "signals": {
@@ -5895,7 +5895,7 @@
       }
      }
     },
-    "frame_ms": 0.9441
+    "frame_ms": 1.9176
    },
    "15": {
     "signals": {
@@ -6316,7 +6316,7 @@
       }
      }
     },
-    "frame_ms": 0.9418
+    "frame_ms": 1.8538
    },
    "16": {
     "signals": {
@@ -6737,7 +6737,7 @@
       }
      }
     },
-    "frame_ms": 0.993
+    "frame_ms": 2.1866
    },
    "17": {
     "signals": {
@@ -7158,7 +7158,7 @@
       }
      }
     },
-    "frame_ms": 1.0161
+    "frame_ms": 2.1578
    },
    "18": {
     "signals": {
@@ -7579,7 +7579,7 @@
       }
      }
     },
-    "frame_ms": 0.9499
+    "frame_ms": 1.8717
    },
    "19": {
     "signals": {
@@ -8000,7 +8000,7 @@
       }
      }
     },
-    "frame_ms": 0.9677
+    "frame_ms": 1.811
    },
    "20": {
     "signals": {
@@ -8421,7 +8421,7 @@
       }
      }
     },
-    "frame_ms": 0.9437
+    "frame_ms": 1.9252
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8844,7 +8844,7 @@
       }
      }
     },
-    "frame_ms": 0.9766
+    "frame_ms": 1.6552
    },
    "02": {
     "signals": {
@@ -9265,7 +9265,7 @@
       }
      }
     },
-    "frame_ms": 0.9791
+    "frame_ms": 1.633
    },
    "03": {
     "signals": {
@@ -9686,7 +9686,7 @@
       }
      }
     },
-    "frame_ms": 1.0056
+    "frame_ms": 1.634
    },
    "04": {
     "signals": {
@@ -10107,7 +10107,7 @@
       }
      }
     },
-    "frame_ms": 1.0019
+    "frame_ms": 1.6532
    },
    "05": {
     "signals": {
@@ -10528,7 +10528,7 @@
       }
      }
     },
-    "frame_ms": 0.9965
+    "frame_ms": 1.5788
    },
    "06": {
     "signals": {
@@ -10949,7 +10949,7 @@
       }
      }
     },
-    "frame_ms": 0.9766
+    "frame_ms": 1.5067
    },
    "07": {
     "signals": {
@@ -11370,7 +11370,7 @@
       }
      }
     },
-    "frame_ms": 0.9799
+    "frame_ms": 1.5136
    },
    "08": {
     "signals": {
@@ -11791,7 +11791,7 @@
       }
      }
     },
-    "frame_ms": 0.9896
+    "frame_ms": 1.5205
    },
    "09": {
     "signals": {
@@ -12212,7 +12212,7 @@
       }
      }
     },
-    "frame_ms": 0.9968
+    "frame_ms": 1.5348
    },
    "10": {
     "signals": {
@@ -12633,7 +12633,7 @@
       }
      }
     },
-    "frame_ms": 0.9912
+    "frame_ms": 1.5176
    },
    "11": {
     "signals": {
@@ -13054,7 +13054,7 @@
       }
      }
     },
-    "frame_ms": 1.1303
+    "frame_ms": 1.4921
    },
    "12": {
     "signals": {
@@ -13475,7 +13475,7 @@
       }
      }
     },
-    "frame_ms": 1.1054
+    "frame_ms": 1.6119
    },
    "13": {
     "signals": {
@@ -13896,7 +13896,7 @@
       }
      }
     },
-    "frame_ms": 1.168
+    "frame_ms": 1.5734
    },
    "14": {
     "signals": {
@@ -14317,7 +14317,7 @@
       }
      }
     },
-    "frame_ms": 1.1116
+    "frame_ms": 1.6067
    },
    "15": {
     "signals": {
@@ -14738,7 +14738,7 @@
       }
      }
     },
-    "frame_ms": 1.0909
+    "frame_ms": 1.617
    },
    "16": {
     "signals": {
@@ -15159,7 +15159,7 @@
       }
      }
     },
-    "frame_ms": 0.9262
+    "frame_ms": 1.5148
    },
    "17": {
     "signals": {
@@ -15580,7 +15580,7 @@
       }
      }
     },
-    "frame_ms": 0.9179
+    "frame_ms": 1.4026
    },
    "18": {
     "signals": {
@@ -16001,7 +16001,7 @@
       }
      }
     },
-    "frame_ms": 0.9062
+    "frame_ms": 1.3319
    },
    "19": {
     "signals": {
@@ -16422,7 +16422,7 @@
       }
      }
     },
-    "frame_ms": 0.8651
+    "frame_ms": 1.29
    },
    "20": {
     "signals": {
@@ -16843,7 +16843,7 @@
       }
      }
     },
-    "frame_ms": 0.9257
+    "frame_ms": 1.3265
    }
   }
  },

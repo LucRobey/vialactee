@@ -7,7 +7,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Signal | In the contract | Production today | Truth | Runs on it | Best candidate on the check tracks |
 |---|---|---|---|---|---|
 | `beat` | bridged | 81 | checked | 1 | 85 (`2026-11-27_best_beat`) |
-| `bpm` | bridged | 75 | checked | 1 | 78 (`2026-11-27_best_beat`) |
+| `bpm` | bridged | 75 | checked | 2 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 87 | checked | 1 | 87 (`2026-11-27_no_beat`) |
 | `bar_position` | empty | - | - | - | - |
 | `beats_per_bar` | empty | - | - | - | - |
@@ -47,6 +47,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-04_octave_backbeat` | bpm | OctaveJudgeAudioAnalyzer | bpm 77 | bpm 90 | decided | approved by the owner 2026-12-04. Owner: I like your idea, so let's do it. The most important thing is to have the beats, not to know the BPM. Prefers the lowest tempo. |
 | `2026-12-02_kick_level_envelope` | kick_level | KickLevelAudioAnalyzer | kick_level 68 | kick_level 68 | decided | approved by the owner 2026-12-02. approved by the owner 2026-12-02: 'Yes, promote it'. |
 | `2026-12-01_kick_present_strict` | kick_present | KickPresentStrictAudioAnalyzer | kick_present 87 | kick_present 90 | dropped | 3 kicks in the 3 s on each side: 87 on the open tracks (production 81) but only 89.6 against 89.1 on the check tracks, bought by losing 9 points of 'right while on' and switching 0.6 s earlier at the edges; dropped, a hysteresis variant is the next try |
 | `2026-12-01_kick_present_hold_new_kicks` | kick_present | KickPresentHold2AudioAnalyzer | kick_present 94 | kick_present 90 | dropped | the hold rule on the new kicks: 94.3 on the open tracks (production 91.9) but 89.9 against 91.6 on the check tracks; dropped, production's kick_present is the best since the kick decay test |
