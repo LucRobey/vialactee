@@ -86,7 +86,13 @@ Stop tuning when a new grade moves the score by less than a point, or after eigh
 
     PY -m research.scoreboard.cycle check <run> --candidate <ClassName>
 
-It plays the ten tracks nobody tuned on and gives **one number per signal**. The run is then frozen: no more grading. If the score holds, the result is real. If it falls by much more than the spread between open tracks, you fitted the open tracks: say so. Never look for the track detail of the check set, and never start a second run with the same candidate to "check again".
+It plays the ten tracks nobody tuned on and gives **one number per signal**. The run is then frozen: no more grading. If the score holds, the result is real. If it falls by much more than the spread between open tracks, you fitted the open tracks: say so. Never look for the track detail of the check set before the check, and never start a second run with the same candidate to "check again".
+
+Then draw the owner's chart, song by song on all 20 tracks, before and now (asked by the owner on 2026-12-04):
+
+    PY -m research.scoreboard.run_chart <run>
+
+It writes `TRACKS_<signal>.png` and `TRACKS.md` in the run folder, and refuses a run that is not checked yet. It shows the check songs' detail only because the run is frozen; never use it to choose your next idea's settings.
 
 ### Step 5. Close
 
@@ -135,3 +141,4 @@ The owner reads it in the chat and should not need to open a file to understand 
 4. **What was tried**: the table of variants and scores.
 5. **The proposal**: what would change on the installation and the question to answer, or why the idea is dropped and what you propose to try next.
 6. The paths of what you wrote, `FINDINGS.md` and `PROPOSAL.md` first.
+7. **The chart**, always last: every `TRACKS_<signal>.png` of `run_chart`, sent to the owner as an image, with the mean before and now on the open and the check songs. A run stopped before its check has no chart: say so.

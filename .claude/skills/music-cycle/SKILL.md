@@ -10,5 +10,6 @@ Run one cycle of the Vialactée music lab, alone, from start to finish.
 3. Do not ask questions along the way. If something blocks you, follow section 5 of the procedure (stop, write what you found) rather than waiting.
 4. Do not commit or push unless the arguments say so.
 5. End with the report described in section 6 of the procedure: the result, what you found, the mathematics, what was tried and the proposal, written in the chat and not only in files.
+6. Always end with the before-and-after chart of all 20 songs (the 10 open songs and the 10 check songs), one chart per target signal: run `research/analyzer_trials/.venv/Scripts/python.exe -m research.scoreboard.run_chart <run>` once the run is checked, show each `TRACKS_<signal>.png` to the owner with the file-sending tool, and put the mean before and now in the report. The owner asked for it on 2026-12-04. If the run stopped before its check, say there is no chart and why.
 
 Arguments: $ARGUMENTS

@@ -55,6 +55,7 @@ alone is `.agents/skills/vialactee-researcher/SKILL.md`.
 |---|---|
 | `cycle.py` | the steps of a run |
 | `split.json` | the open and the check tracks |
+| `run_chart.py` -> `runs/<run>/TRACKS_<signal>.png`, `TRACKS.md` | the owner's chart after a check: each of the 20 songs, before and now (refuses a run not yet checked) |
 | `status.py` -> `STATUS.md` | where every signal stands and every run made (rebuilt by `close` and `decide`) |
 | `BACKLOG.md` | the work list, kept by hand: what to work on next and what is blocked |
 
