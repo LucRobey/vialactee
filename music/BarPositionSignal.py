@@ -9,7 +9,7 @@ tick after the beat flywheel; nothing the analyzer already computes is changed. 
     bar_position    1 to 4: position in the bar of the latest beat, 1 being the first beat of the bar. 0 once the
                     music plays but before the first beat; None until the first audio has reached the speakers.
                     Assumes four beats to the bar (`beats_per_bar` stays empty). Production's own beats (`is_beat`)
-                    are counted, so where they run at double speed the count covers half a bar and the 1 is random.
+                    are counted; where they run at double speed, each position is held over two of them.
 
 How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
 - When the audio arrives, each tick stores three onset levels in dB from the rise of the bands (the analyzer's dE):
@@ -26,10 +26,16 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
   shifted by its distance in beats. Position = the best of S + look-ahead.
 - The position switches EARLY_TICKS ticks before the beat, at the tick it will play. Since 2026-12-04 the beats
   counted are the planned ones of music/BeatPlanner.py, with their phase and tempo (`BeatPlanner.phase_and_bpm`).
+- Beats at double speed (run 2026-12-04_bar_on_planned_beats, work list M19, owner approved 2026-12-05): an
+  eight-state tracker runs beside the four-state one on the same beats and evidence, state s meaning position
+  s // 2 + 1, first or second of its two beats; the evidence goes on the even states only. It is shown while the tempo
+  the analyzer reports (`effective_bpm`, halved by its tempo judge on slow songs) is 0.4 to 0.6 of the rate of the
+  beats played: then four of our beats are only half a bar.
 
 Scores (run 2026-12-04_bar_position): the right number on 49.8% of the checked truth beats of the open tracks and
-65.9% of the check tracks (a random choice: 25%); near 100% on steady songs, near chance where the beats run at
-double speed. Raspberry Pi cost not measured.
+65.9% of the check tracks (a random choice: 25%). On the planned beats with the eight-beat count (run
+2026-12-04_bar_on_planned_beats): 65.3% open, 71.5% check (57.7% and 62.0% without it). Raspberry Pi cost not
+measured.
 
 Real-time (AXIOM-02): fixed-size rings and vectors created in __init__, updated in place; scalar maths per tick, a few
 small vector operations per beat.
@@ -55,6 +61,7 @@ EARLY_TICKS: int = 3        # switch to the new position this many ticks before 
 NEAR: int = 3               # onset levels: largest within this many ticks either side
 N_GAPS: int = 8             # the usual beat interval: median of the last 8 gaps
 RESET_S: float = 2.5        # no beat for this long: the count starts again
+HALF_LO, HALF_HI = 0.4, 0.6  # reported tempo (effective_bpm) / rate of the beats played in this band: beats doubled
 
 
 class _RunZ:
@@ -106,6 +113,10 @@ class BarPositionSignal:
         self._tmp = np.zeros(4, dtype=np.float64)
         self._e = np.zeros(4, dtype=np.float64)
         self._look = np.zeros(4, dtype=np.float64)
+        self._S8 = np.zeros(8, dtype=np.float64)            # the eight-beat count (two of our beats per position)
+        self._tmp8 = np.zeros(8, dtype=np.float64)
+        self._look8 = np.zeros(8, dtype=np.float64)
+        self.half = False                                   # our beats run at double speed: show the eight-beat count
         self._feat = np.zeros(4, dtype=np.float64)          # low, mid, high, chg of one beat
         self._z = (_RunZ(), _RunZ(), _RunZ(), _RunZ())
         self.reset()
@@ -121,6 +132,7 @@ class BarPositionSignal:
 
     def _new_count(self) -> None:
         self._S.fill(0.0)
+        self._S8.fill(0.0)
         self._ngaps = 0
         self._last = None           # speaker time of the latest beat counted
         self._pos = 0
@@ -208,17 +220,12 @@ class BarPositionSignal:
             ibi = 30.0
         ibi = min(60.0, max(12.0, ibi))
         h = int(ibi)
-        S = self._S
+        S, S8 = self._S, self._S8
         if gap is not None:
             r = gap / ibi
             step = 0 if r < INSERT_R else (2 if r > SKIP_R else 1)
-            total = float(np.logaddexp.reduce(S))
-            tmp = self._tmp
-            for p in range(4):
-                tmp[p] = S[(p - step) % 4]
-            np.add(tmp, math.log(1.0 - EPS), out=tmp)
-            np.logaddexp(tmp, math.log(EPS / 3.0) + total, out=S)
-            S -= S.max()
+            self._move(S, self._tmp, step)
+            self._move(S8, self._tmp8, step)
         a = self._speaker_entry(now) + int(round(ahead_s * FPS))
         if self._features(a, h):
             for i in range(4):
@@ -226,18 +233,37 @@ class BarPositionSignal:
             self._evidence()
             S += self._e
             np.maximum(S, S.max() - CAP_S, out=S)
-        look = self._look
+            for p in range(4):
+                S8[2 * p] += self._e[p]                     # odd states: a beat between two true beats, no evidence
+            np.maximum(S8, S8.max() - CAP_S, out=S8)
+        n = 8 if self.half else 4
+        look = self._look8 if self.half else self._look
         look.fill(0.0)
         K = int((self.lookahead_seconds * FPS - 2 * ibi) // ibi)
         for k in range(1, K + 1):
             if not self._features(int(round(a + k * ibi)), h):
                 break
             self._evidence()
-            for p in range(4):
-                look[p] += W_AHEAD * self._e[(p + k) % 4]
-        np.add(S, look, out=look)
-        self._pos = int(np.argmax(look)) + 1
+            for p in range(n):
+                q = (p + k) % n
+                if n == 4:
+                    look[p] += W_AHEAD * self._e[q]
+                elif q % 2 == 0:
+                    look[p] += W_AHEAD * self._e[q // 2]
+        np.add(S8 if self.half else S, look, out=look)
+        self._pos = int(np.argmax(look)) // 2 + 1 if self.half else int(np.argmax(look)) + 1
         self._last = t_beat
+
+    @staticmethod
+    def _move(S: np.ndarray, tmp: np.ndarray, step: int) -> None:
+        """The count moves on by `step` positions, with a chance EPS of jumping to any other state."""
+        n = len(S)
+        total = float(np.logaddexp.reduce(S))
+        for p in range(n):
+            tmp[p] = S[(p - step) % n]
+        np.add(tmp, math.log(1.0 - EPS), out=tmp)
+        np.logaddexp(tmp, math.log(EPS / (n - 1)) + total, out=S)
+        S -= S.max()
 
     # ------------------------------------------------------------------ per tick
 
@@ -267,5 +293,7 @@ class BarPositionSignal:
         """One tick of the analyzer, after its beats and onset flux: the phase and tempo of the beats it plays."""
         beats = getattr(analyzer, "_beats", None)
         phase, bpm = beats.phase_and_bpm(analyzer) if beats is not None else (analyzer.speaker_phase, analyzer.bpm)
+        ratio = float(getattr(analyzer, "effective_bpm", bpm)) / max(1.0, float(bpm))
+        self.half = HALF_LO < ratio < HALF_HI
         self.update(now, dt, analyzer.dE, analyzer.ingestion.multiband_fft_values, analyzer.is_beat,
                     phase, bpm, analyzer.signals)

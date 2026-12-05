@@ -81,12 +81,29 @@ class TestBarPositionSignal(unittest.TestCase):
         seen, _, _ = _run(0.5, bp=bp, sig=sig, start=300)
         self.assertTrue(all(v is None for v in seen))
 
+    def test_doubled_beats_counted_in_eights(self):
+        """Our beats every 15 ticks (twice the music's): with `half` set, each position spans two of them."""
+        bp, sig = BarPositionSignal(LOOKAHEAD), MusicSignals()
+        bp.half = True
+        half = EVERY // 2
+        seen = []
+        for k in range(30 * FPS):
+            rises, levels = _inputs(k)
+            bp.update(k / FPS, 1.0 / FPS, rises, levels, k % half == 0, (k % half) / half, 240.0, sig)
+            seen.append(sig.bar_position)
+        right = total = 0
+        for k in range(15 * FPS, 30 * FPS, EVERY):          # each true beat
+            total += 1
+            right += seen[k] == ((k - LEAD) // EVERY) % 4 + 1
+        self.assertGreater(right / total, 0.9)
+
     def test_axiom_02_a_tick_allocates_nothing(self):
         _, bp, sig = _run(6.0)                              # steady state: the ring is full
         tracemalloc.start()
         before = tracemalloc.take_snapshot()
         for k in range(360, 960):
             rises, levels = _inputs(k)
+            bp.half = k >= 660                              # both counts shown in turn
             bp.update(k / FPS, 1.0 / FPS, rises, levels, k % EVERY == 0, (k % EVERY) / EVERY, 120.0, sig)
         after = tracemalloc.take_snapshot()
         tracemalloc.stop()

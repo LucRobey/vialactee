@@ -1,6 +1,6 @@
 # Waiting for you
 
-Built 2026-12-04 by `python -m research.inbox`. Do not edit by hand.
+Built 2026-12-05 by `python -m research.inbox`. Do not edit by hand.
 
 **0 proposal(s) to answer, 12 clip(s) to watch.**
 
@@ -51,6 +51,6 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 - `2026-12-04_beat_strength` (beat_strength): approved by you on 2026-12-04
 - `2026-12-04_beat_lookahead` (beat): approved by you on 2026-12-04
 - `2026-12-04_bar_position` (bar_position, beats_per_bar): approved by you on 2026-12-04
-- `2026-12-02_kick_level_envelope` (kick_level): approved by you on 2026-12-02
+- `2026-12-04_bar_on_planned_beats` (bar_position): approved by you on 2026-12-05
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

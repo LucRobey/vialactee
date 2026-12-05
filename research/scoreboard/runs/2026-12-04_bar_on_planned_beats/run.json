@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-04_bar_on_planned_beats",
+ "started": "2026-12-04",
+ "signals": [
+  "bar_position"
+ ],
+ "idea": "M19",
+ "candidate": "BarCount8AudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-04",
+   "candidate": "BarCount8AudioAnalyzer",
+   "open": {
+    "bar_position": 0.65262
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-04",
+  "candidate": "BarCount8AudioAnalyzer",
+  "signals": {
+   "bar_position": {
+    "production": 0.62016,
+    "candidate": 0.71521,
+    "open": 0.65262
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-04",
+  "verdict": "propose",
+  "summary": "bar_position: 8-beat count on the songs the tempo judge halves; open 57.7 -> 65.3, check 62.0 -> 71.5, gate passed"
+ },
+ "decision": {
+  "date": "2026-12-05",
+  "decision": "approved",
+  "note": "Owner, 2026-12-05: 'Yes, promote it'"
+ },
+ "findings": true
+}
