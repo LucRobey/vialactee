@@ -22,7 +22,8 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
   tested and tagged with the flywheel's own rule (onsets present around it; kick, snare or hat).
 
 Scores (run 2026-12-04_beat_lookahead): `beat` 76.4 -> 90.3 on the open tracks, 85.0 -> 90.7 on the check tracks; every
-one of the 20 songs better or equal. `bar_position` (which counts these beats) 49.8 -> 57.7 open, 65.9 -> 62.0 check.
+one of the 20 songs better or equal. `bar_position` (which counts these beats) 49.8 -> 57.7 open, 65.9 -> 62.0 check; then 65.3 open, 71.5 check
+once it counted doubled beats in eights (music/BarPositionSignal.py, 2026-12-05).
 Cost on the PC: +0.14 ms per listener step, mostly the tempo check. Raspberry Pi cost not measured.
 
 Real-time (AXIOM-02): every array is created in __init__ and updated in place.

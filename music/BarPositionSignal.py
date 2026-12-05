@@ -91,7 +91,8 @@ def _db(x: float) -> float:
 
 
 class BarPositionSignal:
-    """Measures the band onsets at arrival time; counts the analyzer's beats in fours at speaker time."""
+    """Measures the band onsets at arrival time; counts the analyzer's beats at speaker time, in fours, or in eights
+    (two beats per position) while `half` says the beats run at double speed."""
 
     def __init__(self, lookahead_seconds: float) -> None:
         self.lookahead_seconds: float = float(lookahead_seconds)
@@ -236,6 +237,8 @@ class BarPositionSignal:
             for p in range(4):
                 S8[2 * p] += self._e[p]                     # odd states: a beat between two true beats, no evidence
             np.maximum(S8, S8.max() - CAP_S, out=S8)
+        # Both counts are updated on every beat; only the one shown reads the beats ahead. In the eight-beat count a
+        # beat k steps ahead lands on state (p + k) % 8, which carries evidence only when it is even (a true beat).
         n = 8 if self.half else 4
         look = self._look8 if self.half else self._look
         look.fill(0.0)
