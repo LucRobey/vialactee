@@ -1,0 +1,8472 @@
+{
+ "built": "2026-12-08",
+ "lookahead_s": 5.0,
+ "models": {
+  "AttackNoBeatAudioAnalyzer": {
+   "01": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9815,
+      "all": 0.9815,
+      "detail": {
+       "found": 0.9801,
+       "right": 0.9829,
+       "offset_ms": -13.3,
+       "n_truth": 703,
+       "n_est": 701
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.9659,
+      "all": 0.9659,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.8908,
+      "all": 0.8908,
+      "detail": {
+       "balanced": 0.8908,
+       "when_on": 0.8241,
+       "when_off": 0.9575,
+       "share_on_truth": 0.0524,
+       "edge_delay_s": 3.2667,
+       "edges_found": 1
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.872,
+      "all": 0.872,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.7918,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.9325,
+      "all": 0.931,
+      "detail": {
+       "found": 0.9124,
+       "right": 0.9502,
+       "offset_ms": 16.6667,
+       "n_truth": 628,
+       "n_est": 603
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.8179,
+      "all": 0.8179,
+      "detail": {
+       "balanced": 0.8179,
+       "when_on": 0.999,
+       "when_off": 0.6368,
+       "share_on_truth": 0.8813,
+       "edge_delay_s": -0.1583,
+       "edges_found": 2
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.7944,
+      "all": 0.5526,
+      "detail": {
+       "corr": 0.5526,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 6
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 15,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.899,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9946,
+      "all": 0.9946,
+      "detail": {
+       "balanced": 0.9946,
+       "when_on": 0.9937,
+       "when_off": 0.9956,
+       "share_on_truth": 0.0074,
+       "edge_delay_s": -0.7583,
+       "edges_found": 2
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9522,
+      "all": 0.9522,
+      "detail": {
+       "corr": 0.9522,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.6768,
+      "all": 0.6768,
+      "detail": {
+       "corr": 0.6768,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.768,
+      "all": 0.768,
+      "detail": {
+       "corr": 0.768,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.8528,
+      "all": 0.8528,
+      "detail": {
+       "corr": 0.8528,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9492,
+      "all": 0.9492,
+      "detail": {
+       "corr": 0.9492,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9512,
+      "all": 0.9512,
+      "detail": {
+       "corr": 0.9512,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.4995,
+      "all": 0.4985,
+      "detail": {
+       "found": 0.4045,
+       "right": 0.6496,
+       "offset_ms": 0.0,
+       "n_truth": 628,
+       "n_est": 391
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.5008,
+      "detail": {
+       "found": 0.5238,
+       "right": 0.4797,
+       "offset_ms": -3.3333,
+       "n_truth": 315,
+       "n_est": 350
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 217,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.7602,
+      "all": 0.7592,
+      "detail": {
+       "found": 0.9236,
+       "right": 0.6444,
+       "offset_ms": 16.6667,
+       "n_truth": 628,
+       "n_est": 900
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2,
+      "detail": {
+       "found": 0.1333,
+       "right": 0.4,
+       "offset_ms": 1596.0,
+       "n_truth": 15,
+       "n_est": 5
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.7202,
+      "all": 0.7202,
+      "detail": {
+       "balanced": 0.7202,
+       "when_on": 1.0,
+       "when_off": 0.4404,
+       "share_on_truth": 0.0524,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.821,
+      "all": 0.821,
+      "detail": {
+       "balanced": 0.821,
+       "when_on": 0.868,
+       "when_off": 0.774,
+       "share_on_truth": 0.0524,
+       "edge_delay_s": 1.9833,
+       "edges_found": 1
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.9285,
+      "all": 0.9285,
+      "detail": {
+       "corr": 0.9285,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8176,
+      "all": 0.8176,
+      "detail": {
+       "corr": 0.8176,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7672,
+      "all": 0.7672,
+      "detail": {
+       "corr": 0.7672,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.6896,
+      "all": 0.8427,
+      "detail": {
+       "corr": 0.8427,
+       "lag_ms": 50.0
+      }
+     }
+    },
+    "frame_ms": 1.0334
+   },
+   "03": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.7143,
+      "all": 0.7198,
+      "detail": {
+       "found": 0.995,
+       "right": 0.5638,
+       "offset_ms": -14.1,
+       "n_truth": 404,
+       "n_est": 713
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.5974,
+      "all": 0.6005,
+      "detail": {
+       "double": 0.2513,
+       "half": 0.1281
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8876,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.4867,
+      "all": 0.3985,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.7138,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.6592,
+      "all": 0.6276,
+      "detail": {
+       "found": 0.608,
+       "right": 0.6485,
+       "offset_ms": 20.0,
+       "n_truth": 352,
+       "n_est": 330
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": null,
+      "all": 0.8783,
+      "detail": {
+       "balanced": 0.8783,
+       "when_on": 0.9575,
+       "when_off": 0.799,
+       "share_on_truth": 0.9352,
+       "edge_delay_s": -0.325,
+       "edges_found": 4
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.561,
+      "all": 0.5004,
+      "detail": {
+       "corr": 0.5004,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 2
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 9,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9415,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9897,
+      "all": 0.9897,
+      "detail": {
+       "balanced": 0.9897,
+       "when_on": 1.0,
+       "when_off": 0.9794,
+       "share_on_truth": 0.0251,
+       "edge_delay_s": -1.3583,
+       "edges_found": 2
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9691,
+      "all": 0.9691,
+      "detail": {
+       "corr": 0.9691,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.9313,
+      "all": 0.9313,
+      "detail": {
+       "corr": 0.9313,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8955,
+      "all": 0.8955,
+      "detail": {
+       "corr": 0.8955,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.9399,
+      "all": 0.9399,
+      "detail": {
+       "corr": 0.9399,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9269,
+      "all": 0.9269,
+      "detail": {
+       "corr": 0.9269,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9443,
+      "all": 0.9443,
+      "detail": {
+       "corr": 0.9443,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.6341,
+      "all": 0.6467,
+      "detail": {
+       "found": 0.8267,
+       "right": 0.531,
+       "offset_ms": 0.0,
+       "n_truth": 352,
+       "n_est": 548
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2882,
+      "detail": {
+       "found": 0.4648,
+       "right": 0.2089,
+       "offset_ms": -3.3333,
+       "n_truth": 71,
+       "n_est": 165
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 11,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.5873,
+      "all": 0.6013,
+      "detail": {
+       "found": 0.9148,
+       "right": 0.4478,
+       "offset_ms": 16.6667,
+       "n_truth": 352,
+       "n_est": 719
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.1176,
+      "detail": {
+       "found": 0.1111,
+       "right": 0.125,
+       "offset_ms": 1050.0,
+       "n_truth": 9,
+       "n_est": 8
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8898,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9658,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8893,
+      "all": 0.8893,
+      "detail": {
+       "corr": 0.8893,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8812,
+      "all": 0.8812,
+      "detail": {
+       "corr": 0.8812,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8099,
+      "all": 0.8099,
+      "detail": {
+       "corr": 0.8099,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.4406,
+      "all": 0.4369,
+      "detail": {
+       "corr": 0.4369,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.0908
+   },
+   "05": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9841,
+      "all": 0.9841,
+      "detail": {
+       "found": 0.9834,
+       "right": 0.9847,
+       "offset_ms": -14.5667,
+       "n_truth": 722,
+       "n_est": 721
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.8573,
+      "all": 0.8573,
+      "detail": {
+       "double": 0.0,
+       "half": 0.1427
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.965,
+      "all": 0.965,
+      "detail": {
+       "balanced": 0.965,
+       "when_on": 0.9302,
+       "when_off": 0.9998,
+       "share_on_truth": 0.0123,
+       "edge_delay_s": 0.25,
+       "edges_found": 1
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.4157,
+      "all": 0.4003,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.9474,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.951,
+      "all": 0.9524,
+      "detail": {
+       "found": 0.9231,
+       "right": 0.9836,
+       "offset_ms": 16.6667,
+       "n_truth": 715,
+       "n_est": 671
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9994,
+      "all": 0.9994,
+      "detail": {
+       "balanced": 0.9994,
+       "when_on": 0.9988,
+       "when_off": 1.0,
+       "share_on_truth": 0.9854,
+       "edge_delay_s": -0.1667,
+       "edges_found": 2
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.8014,
+      "all": 0.7915,
+      "detail": {
+       "corr": 0.7915,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 1
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 12,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9675,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9855,
+      "all": 0.9855,
+      "detail": {
+       "balanced": 0.9855,
+       "when_on": 1.0,
+       "when_off": 0.971,
+       "share_on_truth": 0.0131,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9788,
+      "all": 0.9788,
+      "detail": {
+       "corr": 0.9788,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.8718,
+      "all": 0.8718,
+      "detail": {
+       "corr": 0.8718,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8593,
+      "all": 0.8593,
+      "detail": {
+       "corr": 0.8593,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.9017,
+      "all": 0.9017,
+      "detail": {
+       "corr": 0.9017,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9442,
+      "all": 0.9442,
+      "detail": {
+       "corr": 0.9442,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9603,
+      "all": 0.9603,
+      "detail": {
+       "corr": 0.9603,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.8743,
+      "all": 0.8758,
+      "detail": {
+       "found": 0.7888,
+       "right": 0.9843,
+       "offset_ms": 0.0,
+       "n_truth": 715,
+       "n_est": 573
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.4863,
+      "detail": {
+       "found": 0.3594,
+       "right": 0.7516,
+       "offset_ms": -3.3333,
+       "n_truth": 320,
+       "n_est": 157
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 921,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.8795,
+      "all": 0.8647,
+      "detail": {
+       "found": 0.9385,
+       "right": 0.8017,
+       "offset_ms": 16.6667,
+       "n_truth": 715,
+       "n_est": 837
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.3,
+      "detail": {
+       "found": 0.25,
+       "right": 0.375,
+       "offset_ms": 1550.0,
+       "n_truth": 12,
+       "n_est": 8
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.4885,
+      "all": 0.4885,
+      "detail": {
+       "balanced": 0.4885,
+       "when_on": 0.0,
+       "when_off": 0.9771,
+       "share_on_truth": 0.0123,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.4941,
+      "all": 0.4941,
+      "detail": {
+       "balanced": 0.4941,
+       "when_on": 0.0,
+       "when_off": 0.9881,
+       "share_on_truth": 0.0123,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.857,
+      "all": 0.857,
+      "detail": {
+       "corr": 0.857,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.9071,
+      "all": 0.9071,
+      "detail": {
+       "corr": 0.9071,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.79,
+      "all": 0.79,
+      "detail": {
+       "corr": 0.79,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.5975,
+      "all": 0.5759,
+      "detail": {
+       "corr": 0.5759,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.0698
+   },
+   "07": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9021,
+      "all": 0.9009,
+      "detail": {
+       "found": 0.9551,
+       "right": 0.8526,
+       "offset_ms": -13.0667,
+       "n_truth": 557,
+       "n_est": 624
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.2101,
+      "all": 0.1899,
+      "detail": {
+       "double": 0.0488,
+       "half": 0.5678
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9425,
+      "all": 0.9425,
+      "detail": {
+       "balanced": 0.9425,
+       "when_on": 1.0,
+       "when_off": 0.885,
+       "share_on_truth": 0.0555,
+       "edge_delay_s": -0.9333,
+       "edges_found": 1
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.1913,
+      "all": 0.222,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.882,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.6193,
+      "all": 0.5792,
+      "detail": {
+       "found": 0.424,
+       "right": 0.9138,
+       "offset_ms": 16.6667,
+       "n_truth": 500,
+       "n_est": 232
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.8682,
+      "all": 0.8682,
+      "detail": {
+       "balanced": 0.8682,
+       "when_on": 0.8525,
+       "when_off": 0.884,
+       "share_on_truth": 0.8718,
+       "edge_delay_s": -0.1417,
+       "edges_found": 10
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.5351,
+      "all": 0.5144,
+      "detail": {
+       "corr": 0.5144,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 2
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 2,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.94,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9944,
+      "all": 0.9944,
+      "detail": {
+       "balanced": 0.9944,
+       "when_on": 1.0,
+       "when_off": 0.9888,
+       "share_on_truth": 0.0067,
+       "edge_delay_s": -2.5833,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9726,
+      "all": 0.9726,
+      "detail": {
+       "corr": 0.9726,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.8495,
+      "all": 0.8495,
+      "detail": {
+       "corr": 0.8495,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8449,
+      "all": 0.8449,
+      "detail": {
+       "corr": 0.8449,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.8617,
+      "all": 0.8617,
+      "detail": {
+       "corr": 0.8617,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9696,
+      "all": 0.9696,
+      "detail": {
+       "corr": 0.9696,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.8762,
+      "all": 0.8762,
+      "detail": {
+       "corr": 0.8762,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.5567,
+      "all": 0.5331,
+      "detail": {
+       "found": 0.386,
+       "right": 0.8616,
+       "offset_ms": 0.0,
+       "n_truth": 500,
+       "n_est": 224
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.489,
+      "detail": {
+       "found": 0.7094,
+       "right": 0.3731,
+       "offset_ms": 0.0,
+       "n_truth": 203,
+       "n_est": 433
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 105,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.824,
+      "all": 0.7921,
+      "detail": {
+       "found": 0.842,
+       "right": 0.7478,
+       "offset_ms": 16.6667,
+       "n_truth": 500,
+       "n_est": 563
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 2,
+       "n_est": 4
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.7502,
+      "all": 0.7502,
+      "detail": {
+       "balanced": 0.7502,
+       "when_on": 0.7698,
+       "when_off": 0.7306,
+       "share_on_truth": 0.0555,
+       "edge_delay_s": 3.15,
+       "edges_found": 1
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.8217,
+      "all": 0.8217,
+      "detail": {
+       "balanced": 0.8217,
+       "when_on": 0.7698,
+       "when_off": 0.8736,
+       "share_on_truth": 0.0555,
+       "edge_delay_s": 3.15,
+       "edges_found": 1
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8535,
+      "all": 0.8535,
+      "detail": {
+       "corr": 0.8535,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8941,
+      "all": 0.8941,
+      "detail": {
+       "corr": 0.8941,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8101,
+      "all": 0.8101,
+      "detail": {
+       "corr": 0.8101,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.7302,
+      "all": 0.6487,
+      "detail": {
+       "corr": 0.6487,
+       "lag_ms": 50.0
+      }
+     }
+    },
+    "frame_ms": 1.0973
+   },
+   "09": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9603,
+      "all": 0.9603,
+      "detail": {
+       "found": 0.968,
+       "right": 0.9527,
+       "offset_ms": -14.7333,
+       "n_truth": 437,
+       "n_est": 444
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.984,
+      "all": 0.984,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9304,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.7048,
+      "all": 0.7048,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.8149,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.8328,
+      "all": 0.7893,
+      "detail": {
+       "found": 0.7118,
+       "right": 0.8859,
+       "offset_ms": 23.3333,
+       "n_truth": 458,
+       "n_est": 368
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9297,
+      "all": 0.9297,
+      "detail": {
+       "balanced": 0.9297,
+       "when_on": 0.9916,
+       "when_off": 0.8678,
+       "share_on_truth": 0.9303,
+       "edge_delay_s": -0.3167,
+       "edges_found": 4
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.6555,
+      "all": 0.5671,
+      "detail": {
+       "corr": 0.5671,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": -16.6667,
+       "n_truth": 0,
+       "n_est": 10
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 7,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8114,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9926,
+      "all": 0.9926,
+      "detail": {
+       "balanced": 0.9926,
+       "when_on": 1.0,
+       "when_off": 0.9852,
+       "share_on_truth": 0.0193,
+       "edge_delay_s": -2.1167,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9632,
+      "all": 0.9632,
+      "detail": {
+       "corr": 0.9632,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.9277,
+      "all": 0.9277,
+      "detail": {
+       "corr": 0.9277,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.9207,
+      "all": 0.9207,
+      "detail": {
+       "corr": 0.9207,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.876,
+      "all": 0.876,
+      "detail": {
+       "corr": 0.876,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9536,
+      "all": 0.9536,
+      "detail": {
+       "corr": 0.9536,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9357,
+      "all": 0.9357,
+      "detail": {
+       "corr": 0.9357,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.4669,
+      "all": 0.4715,
+      "detail": {
+       "found": 0.3886,
+       "right": 0.5993,
+       "offset_ms": 0.0,
+       "n_truth": 458,
+       "n_est": 297
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.4659,
+      "detail": {
+       "found": 0.322,
+       "right": 0.8425,
+       "offset_ms": -3.3333,
+       "n_truth": 382,
+       "n_est": 147
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 824,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.6223,
+      "all": 0.6731,
+      "detail": {
+       "found": 0.9192,
+       "right": 0.5309,
+       "offset_ms": 16.6667,
+       "n_truth": 458,
+       "n_est": 793
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.1667,
+      "detail": {
+       "found": 0.1429,
+       "right": 0.2,
+       "offset_ms": 1247.3333,
+       "n_truth": 7,
+       "n_est": 5
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.0447,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.5004,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8219,
+      "all": 0.8219,
+      "detail": {
+       "corr": 0.8219,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.868,
+      "all": 0.868,
+      "detail": {
+       "corr": 0.868,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7962,
+      "all": 0.7962,
+      "detail": {
+       "corr": 0.7962,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.5362,
+      "all": 0.5639,
+      "detail": {
+       "corr": 0.5639,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.0727
+   },
+   "11": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.6558,
+      "all": 0.6573,
+      "detail": {
+       "found": 0.9839,
+       "right": 0.4935,
+       "offset_ms": -9.8333,
+       "n_truth": 310,
+       "n_est": 618
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.8604,
+      "all": 0.8581,
+      "detail": {
+       "double": 0.1194,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9094,
+      "all": 0.9094,
+      "detail": {
+       "balanced": 0.9094,
+       "when_on": 0.9993,
+       "when_off": 0.8195,
+       "share_on_truth": 0.0971,
+       "edge_delay_s": 0.4,
+       "edges_found": 1
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.8705,
+      "all": 0.8677,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.5547,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.8313,
+      "all": 0.8329,
+      "detail": {
+       "found": 0.9441,
+       "right": 0.7451,
+       "offset_ms": 23.3333,
+       "n_truth": 161,
+       "n_est": 204
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.8106,
+      "all": 0.8106,
+      "detail": {
+       "balanced": 0.8106,
+       "when_on": 0.9884,
+       "when_off": 0.6327,
+       "share_on_truth": 0.584,
+       "edge_delay_s": -0.3333,
+       "edges_found": 10
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": null,
+      "all": 0.6855,
+      "detail": {
+       "corr": 0.6855,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 2,
+       "n_est": 6
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 7,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8793,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9935,
+      "all": 0.9935,
+      "detail": {
+       "balanced": 0.9935,
+       "when_on": 1.0,
+       "when_off": 0.987,
+       "share_on_truth": 0.0071,
+       "edge_delay_s": -2.7167,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9738,
+      "all": 0.9738,
+      "detail": {
+       "corr": 0.9738,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.5876,
+      "all": 0.5876,
+      "detail": {
+       "corr": 0.5876,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8417,
+      "all": 0.8417,
+      "detail": {
+       "corr": 0.8417,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.8894,
+      "all": 0.8894,
+      "detail": {
+       "corr": 0.8894,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9745,
+      "all": 0.9745,
+      "detail": {
+       "corr": 0.9745,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.8682,
+      "all": 0.8682,
+      "detail": {
+       "corr": 0.8682,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.6824,
+      "all": 0.7086,
+      "detail": {
+       "found": 0.9441,
+       "right": 0.5672,
+       "offset_ms": 3.3333,
+       "n_truth": 161,
+       "n_est": 268
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.4778,
+      "detail": {
+       "found": 1.0,
+       "right": 0.3139,
+       "offset_ms": 0.0,
+       "n_truth": 129,
+       "n_est": 413
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 213,
+       "n_est": 3
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.6718,
+      "all": 0.6895,
+      "detail": {
+       "found": 0.9379,
+       "right": 0.5451,
+       "offset_ms": 16.6667,
+       "n_truth": 161,
+       "n_est": 277
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.3077,
+      "detail": {
+       "found": 0.2857,
+       "right": 0.3333,
+       "offset_ms": 1734.3333,
+       "n_truth": 7,
+       "n_est": 6
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.454,
+      "all": 0.454,
+      "detail": {
+       "balanced": 0.454,
+       "when_on": 0.1714,
+       "when_off": 0.7366,
+       "share_on_truth": 0.0971,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.5074,
+      "all": 0.5074,
+      "detail": {
+       "balanced": 0.5074,
+       "when_on": 0.0663,
+       "when_off": 0.9486,
+       "share_on_truth": 0.0971,
+       "edge_delay_s": 1.4333,
+       "edges_found": 1
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.9165,
+      "all": 0.9165,
+      "detail": {
+       "corr": 0.9165,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8311,
+      "all": 0.8311,
+      "detail": {
+       "corr": 0.8311,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7012,
+      "all": 0.7012,
+      "detail": {
+       "corr": 0.7012,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": null,
+      "all": 0.6684,
+      "detail": {
+       "corr": 0.6684,
+       "lag_ms": 50.0
+      }
+     }
+    },
+    "frame_ms": 1.1257
+   },
+   "13": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9865,
+      "all": 0.9865,
+      "detail": {
+       "found": 0.9918,
+       "right": 0.9812,
+       "offset_ms": -10.8667,
+       "n_truth": 368,
+       "n_est": 372
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.9946,
+      "all": 0.9946,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9436,
+      "all": 0.9436,
+      "detail": {
+       "balanced": 0.9436,
+       "when_on": 0.8969,
+       "when_off": 0.9903,
+       "share_on_truth": 0.0633,
+       "edge_delay_s": -0.2667,
+       "edges_found": 3
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 1.0,
+      "all": 0.9264,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.4441,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.8473,
+      "all": 0.8528,
+      "detail": {
+       "found": 0.8797,
+       "right": 0.8275,
+       "offset_ms": 20.0,
+       "n_truth": 349,
+       "n_est": 371
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9847,
+      "all": 0.9847,
+      "detail": {
+       "balanced": 0.9847,
+       "when_on": 0.9934,
+       "when_off": 0.9761,
+       "share_on_truth": 0.9383,
+       "edge_delay_s": -0.4667,
+       "edges_found": 4
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.7421,
+      "all": 0.6856,
+      "detail": {
+       "corr": 0.6856,
+       "lag_ms": 550.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 1,
+       "n_est": 10
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 9,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8484,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9386,
+      "all": 0.9386,
+      "detail": {
+       "balanced": 0.9386,
+       "when_on": 1.0,
+       "when_off": 0.8771,
+       "share_on_truth": 0.0093,
+       "edge_delay_s": -1.8,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9911,
+      "all": 0.9911,
+      "detail": {
+       "corr": 0.9911,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.9514,
+      "all": 0.9514,
+      "detail": {
+       "corr": 0.9514,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.9566,
+      "all": 0.9566,
+      "detail": {
+       "corr": 0.9566,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.9219,
+      "all": 0.9219,
+      "detail": {
+       "corr": 0.9219,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9721,
+      "all": 0.9721,
+      "detail": {
+       "corr": 0.9721,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9583,
+      "all": 0.9583,
+      "detail": {
+       "corr": 0.9583,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.904,
+      "all": 0.9007,
+      "detail": {
+       "found": 0.8968,
+       "right": 0.9046,
+       "offset_ms": 0.0,
+       "n_truth": 349,
+       "n_est": 346
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.1647,
+      "detail": {
+       "found": 0.1005,
+       "right": 0.4565,
+       "offset_ms": 1.6667,
+       "n_truth": 209,
+       "n_est": 51
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 618,
+       "n_est": 1
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.7573,
+      "all": 0.7727,
+      "detail": {
+       "found": 0.9742,
+       "right": 0.6403,
+       "offset_ms": 16.6667,
+       "n_truth": 349,
+       "n_est": 531
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2857,
+      "detail": {
+       "found": 0.2222,
+       "right": 0.4,
+       "offset_ms": 676.5,
+       "n_truth": 9,
+       "n_est": 5
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.9145,
+      "all": 0.9145,
+      "detail": {
+       "balanced": 0.9145,
+       "when_on": 0.8785,
+       "when_off": 0.9504,
+       "share_on_truth": 0.0633,
+       "edge_delay_s": 1.2667,
+       "edges_found": 3
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.8295,
+      "all": 0.8295,
+      "detail": {
+       "balanced": 0.8295,
+       "when_on": 0.6896,
+       "when_off": 0.9694,
+       "share_on_truth": 0.0633,
+       "edge_delay_s": 0.3833,
+       "edges_found": 3
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8669,
+      "all": 0.8669,
+      "detail": {
+       "corr": 0.8669,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.875,
+      "all": 0.875,
+      "detail": {
+       "corr": 0.875,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.6204,
+      "all": 0.6204,
+      "detail": {
+       "corr": 0.6204,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.6531,
+      "all": 0.468,
+      "detail": {
+       "corr": 0.468,
+       "lag_ms": 550.0
+      }
+     }
+    },
+    "frame_ms": 1.1193
+   },
+   "15": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9912,
+      "all": 0.9899,
+      "detail": {
+       "found": 0.9899,
+       "right": 0.9899,
+       "offset_ms": -21.1667,
+       "n_truth": 297,
+       "n_est": 297
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.9754,
+      "all": 0.9764,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9271,
+      "all": 0.9271,
+      "detail": {
+       "balanced": 0.9271,
+       "when_on": 0.9987,
+       "when_off": 0.8555,
+       "share_on_truth": 0.3375,
+       "edge_delay_s": -1.5,
+       "edges_found": 3
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.6599,
+      "all": 0.6599,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.9535,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.8667,
+      "all": 0.9162,
+      "detail": {
+       "found": 0.9273,
+       "right": 0.9053,
+       "offset_ms": 26.6667,
+       "n_truth": 165,
+       "n_est": 169
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9838,
+      "all": 0.9838,
+      "detail": {
+       "balanced": 0.9838,
+       "when_on": 0.9944,
+       "when_off": 0.9731,
+       "share_on_truth": 0.5688,
+       "edge_delay_s": -0.3,
+       "edges_found": 4
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.784,
+      "all": 0.6236,
+      "detail": {
+       "corr": 0.6236,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 2
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 7,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9458,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.8934,
+      "all": 0.8934,
+      "detail": {
+       "balanced": 0.8934,
+       "when_on": 0.7949,
+       "when_off": 0.9919,
+       "share_on_truth": 0.0319,
+       "edge_delay_s": -1.525,
+       "edges_found": 2
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.8957,
+      "all": 0.8957,
+      "detail": {
+       "corr": 0.8957,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.4647,
+      "all": 0.4647,
+      "detail": {
+       "corr": 0.4647,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8023,
+      "all": 0.8023,
+      "detail": {
+       "corr": 0.8023,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.8779,
+      "all": 0.8779,
+      "detail": {
+       "corr": 0.8779,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9029,
+      "all": 0.9029,
+      "detail": {
+       "corr": 0.9029,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9698,
+      "all": 0.9698,
+      "detail": {
+       "corr": 0.9698,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.52,
+      "all": 0.7718,
+      "detail": {
+       "found": 0.9939,
+       "right": 0.6308,
+       "offset_ms": -6.6667,
+       "n_truth": 165,
+       "n_est": 260
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 110,
+       "n_est": 191
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 215,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.638,
+      "all": 0.8454,
+      "detail": {
+       "found": 0.9939,
+       "right": 0.7354,
+       "offset_ms": 10.0,
+       "n_truth": 165,
+       "n_est": 223
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.1818,
+      "detail": {
+       "found": 0.1429,
+       "right": 0.25,
+       "offset_ms": 1550.0,
+       "n_truth": 7,
+       "n_est": 4
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.7872,
+      "all": 0.7872,
+      "detail": {
+       "balanced": 0.7872,
+       "when_on": 0.9454,
+       "when_off": 0.6291,
+       "share_on_truth": 0.3375,
+       "edge_delay_s": 2.1667,
+       "edges_found": 3
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.8225,
+      "all": 0.8225,
+      "detail": {
+       "balanced": 0.8225,
+       "when_on": 0.8017,
+       "when_off": 0.8432,
+       "share_on_truth": 0.3375,
+       "edge_delay_s": 1.8,
+       "edges_found": 3
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.899,
+      "all": 0.899,
+      "detail": {
+       "corr": 0.899,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.902,
+      "all": 0.902,
+      "detail": {
+       "corr": 0.902,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8051,
+      "all": 0.8051,
+      "detail": {
+       "corr": 0.8051,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.6116,
+      "all": 0.6343,
+      "detail": {
+       "corr": 0.6343,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.1158
+   },
+   "17": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9132,
+      "all": 0.9132,
+      "detail": {
+       "found": 0.9209,
+       "right": 0.9056,
+       "offset_ms": -12.8167,
+       "n_truth": 354,
+       "n_est": 360
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.839,
+      "all": 0.839,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9122,
+      "all": 0.9122,
+      "detail": {
+       "balanced": 0.9122,
+       "when_on": 0.9997,
+       "when_off": 0.8246,
+       "share_on_truth": 0.2189,
+       "edge_delay_s": 0.15,
+       "edges_found": 3
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.4133,
+      "all": 0.4661,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.702,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.6517,
+      "all": 0.66,
+      "detail": {
+       "found": 0.7374,
+       "right": 0.5973,
+       "offset_ms": 20.0,
+       "n_truth": 179,
+       "n_est": 221
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9306,
+      "all": 0.9306,
+      "detail": {
+       "balanced": 0.9306,
+       "when_on": 0.9313,
+       "when_off": 0.9299,
+       "share_on_truth": 0.7025,
+       "edge_delay_s": -0.1917,
+       "edges_found": 6
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.5358,
+      "all": 0.4728,
+      "detail": {
+       "corr": 0.4728,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 7
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 7,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8299,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9886,
+      "all": 0.9886,
+      "detail": {
+       "balanced": 0.9886,
+       "when_on": 0.9811,
+       "when_off": 0.9961,
+       "share_on_truth": 0.0113,
+       "edge_delay_s": 0.025,
+       "edges_found": 2
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9285,
+      "all": 0.9285,
+      "detail": {
+       "corr": 0.9285,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.8839,
+      "all": 0.8839,
+      "detail": {
+       "corr": 0.8839,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8411,
+      "all": 0.8411,
+      "detail": {
+       "corr": 0.8411,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.907,
+      "all": 0.907,
+      "detail": {
+       "corr": 0.907,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9705,
+      "all": 0.9705,
+      "detail": {
+       "corr": 0.9705,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9197,
+      "all": 0.9197,
+      "detail": {
+       "corr": 0.9197,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.5467,
+      "all": 0.5696,
+      "detail": {
+       "found": 0.7542,
+       "right": 0.4576,
+       "offset_ms": -3.3333,
+       "n_truth": 179,
+       "n_est": 295
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.461,
+      "detail": {
+       "found": 0.5,
+       "right": 0.4277,
+       "offset_ms": -3.3333,
+       "n_truth": 142,
+       "n_est": 168
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 136,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.3521,
+      "all": 0.3953,
+      "detail": {
+       "found": 0.8436,
+       "right": 0.2581,
+       "offset_ms": 16.6667,
+       "n_truth": 179,
+       "n_est": 585
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2857,
+      "detail": {
+       "found": 0.2857,
+       "right": 0.2857,
+       "offset_ms": 0.1667,
+       "n_truth": 7,
+       "n_est": 7
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.5389,
+      "all": 0.5389,
+      "detail": {
+       "balanced": 0.5389,
+       "when_on": 0.9345,
+       "when_off": 0.1433,
+       "share_on_truth": 0.2189,
+       "edge_delay_s": 3.3667,
+       "edges_found": 1
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.7169,
+      "all": 0.7169,
+      "detail": {
+       "balanced": 0.7169,
+       "when_on": 0.7553,
+       "when_off": 0.6785,
+       "share_on_truth": 0.2189,
+       "edge_delay_s": 2.0667,
+       "edges_found": 5
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7419,
+      "all": 0.7419,
+      "detail": {
+       "corr": 0.7419,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.6891,
+      "all": 0.6891,
+      "detail": {
+       "corr": 0.6891,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7344,
+      "all": 0.7344,
+      "detail": {
+       "corr": 0.7344,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.4849,
+      "all": 0.4216,
+      "detail": {
+       "corr": 0.4216,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.0851
+   },
+   "19": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9434,
+      "all": 0.9434,
+      "detail": {
+       "found": 0.9509,
+       "right": 0.936,
+       "offset_ms": -16.6667,
+       "n_truth": 754,
+       "n_est": 766
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.4536,
+      "all": 0.4536,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9727,
+      "all": 0.9727,
+      "detail": {
+       "balanced": 0.9727,
+       "when_on": 0.9912,
+       "when_off": 0.9541,
+       "share_on_truth": 0.1446,
+       "edge_delay_s": 0.0833,
+       "edges_found": 5
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.912,
+      "all": 0.8924,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.8916,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.9604,
+      "all": 0.9152,
+      "detail": {
+       "found": 0.8457,
+       "right": 0.9972,
+       "offset_ms": 16.6667,
+       "n_truth": 849,
+       "n_est": 720
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9896,
+      "all": 0.9896,
+      "detail": {
+       "balanced": 0.9896,
+       "when_on": 0.9823,
+       "when_off": 0.9968,
+       "share_on_truth": 0.8317,
+       "edge_delay_s": -0.0333,
+       "edges_found": 8
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.698,
+      "all": 0.6145,
+      "detail": {
+       "corr": 0.6145,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 3,
+       "n_est": 2
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 14,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9744,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9985,
+      "all": 0.9985,
+      "detail": {
+       "balanced": 0.9985,
+       "when_on": 1.0,
+       "when_off": 0.9969,
+       "share_on_truth": 0.003,
+       "edge_delay_s": -0.15,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.7715,
+      "all": 0.7715,
+      "detail": {
+       "corr": 0.7715,
+       "lag_ms": -1000.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.7037,
+      "all": 0.7037,
+      "detail": {
+       "corr": 0.7037,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.9072,
+      "all": 0.9072,
+      "detail": {
+       "corr": 0.9072,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.9078,
+      "all": 0.9078,
+      "detail": {
+       "corr": 0.9078,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9488,
+      "all": 0.9488,
+      "detail": {
+       "corr": 0.9488,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.93,
+      "all": 0.93,
+      "detail": {
+       "corr": 0.93,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.8774,
+      "all": 0.8406,
+      "detail": {
+       "found": 0.8233,
+       "right": 0.8587,
+       "offset_ms": -3.3333,
+       "n_truth": 849,
+       "n_est": 814
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0256,
+      "detail": {
+       "found": 0.0153,
+       "right": 0.0784,
+       "offset_ms": 0.0,
+       "n_truth": 522,
+       "n_est": 106
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 1133,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.7722,
+      "all": 0.7612,
+      "detail": {
+       "found": 0.8916,
+       "right": 0.664,
+       "offset_ms": 13.3333,
+       "n_truth": 849,
+       "n_est": 1140
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2857,
+      "detail": {
+       "found": 0.2143,
+       "right": 0.4286,
+       "offset_ms": 746.3333,
+       "n_truth": 14,
+       "n_est": 7
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.5408,
+      "all": 0.5408,
+      "detail": {
+       "balanced": 0.5408,
+       "when_on": 0.6792,
+       "when_off": 0.4023,
+       "share_on_truth": 0.1446,
+       "edge_delay_s": 2.4167,
+       "edges_found": 3
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.3785,
+      "all": 0.3785,
+      "detail": {
+       "balanced": 0.3785,
+       "when_on": 0.3355,
+       "when_off": 0.4215,
+       "share_on_truth": 0.1446,
+       "edge_delay_s": 2.125,
+       "edges_found": 4
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.5818,
+      "all": 0.5818,
+      "detail": {
+       "corr": 0.5818,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7694,
+      "all": 0.7694,
+      "detail": {
+       "corr": 0.7694,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.5588,
+      "all": 0.5588,
+      "detail": {
+       "corr": 0.5588,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.559,
+      "all": 0.5598,
+      "detail": {
+       "corr": 0.5598,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.0105
+   }
+  },
+  "MultiBandOnsetAudioAnalyzer": {
+   "01": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9815,
+      "all": 0.9815,
+      "detail": {
+       "found": 0.9801,
+       "right": 0.9829,
+       "offset_ms": -13.3,
+       "n_truth": 703,
+       "n_est": 701
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.9659,
+      "all": 0.9659,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.8908,
+      "all": 0.8908,
+      "detail": {
+       "balanced": 0.8908,
+       "when_on": 0.8241,
+       "when_off": 0.9575,
+       "share_on_truth": 0.0524,
+       "edge_delay_s": 3.2667,
+       "edges_found": 1
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.872,
+      "all": 0.872,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.7918,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.9325,
+      "all": 0.931,
+      "detail": {
+       "found": 0.9124,
+       "right": 0.9502,
+       "offset_ms": 16.6667,
+       "n_truth": 628,
+       "n_est": 603
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.8179,
+      "all": 0.8179,
+      "detail": {
+       "balanced": 0.8179,
+       "when_on": 0.999,
+       "when_off": 0.6368,
+       "share_on_truth": 0.8813,
+       "edge_delay_s": -0.1583,
+       "edges_found": 2
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.7944,
+      "all": 0.5526,
+      "detail": {
+       "corr": 0.5526,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 6
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 15,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.899,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9946,
+      "all": 0.9946,
+      "detail": {
+       "balanced": 0.9946,
+       "when_on": 0.9937,
+       "when_off": 0.9956,
+       "share_on_truth": 0.0074,
+       "edge_delay_s": -0.7583,
+       "edges_found": 2
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9522,
+      "all": 0.9522,
+      "detail": {
+       "corr": 0.9522,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.6768,
+      "all": 0.6768,
+      "detail": {
+       "corr": 0.6768,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.768,
+      "all": 0.768,
+      "detail": {
+       "corr": 0.768,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.8528,
+      "all": 0.8528,
+      "detail": {
+       "corr": 0.8528,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9492,
+      "all": 0.9492,
+      "detail": {
+       "corr": 0.9492,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9512,
+      "all": 0.9512,
+      "detail": {
+       "corr": 0.9512,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.4995,
+      "all": 0.4985,
+      "detail": {
+       "found": 0.4045,
+       "right": 0.6496,
+       "offset_ms": 0.0,
+       "n_truth": 628,
+       "n_est": 391
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.5008,
+      "detail": {
+       "found": 0.5238,
+       "right": 0.4797,
+       "offset_ms": -3.3333,
+       "n_truth": 315,
+       "n_est": 350
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 217,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.7602,
+      "all": 0.7592,
+      "detail": {
+       "found": 0.9236,
+       "right": 0.6444,
+       "offset_ms": 16.6667,
+       "n_truth": 628,
+       "n_est": 900
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2,
+      "detail": {
+       "found": 0.1333,
+       "right": 0.4,
+       "offset_ms": 1596.0,
+       "n_truth": 15,
+       "n_est": 5
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.7202,
+      "all": 0.7202,
+      "detail": {
+       "balanced": 0.7202,
+       "when_on": 1.0,
+       "when_off": 0.4404,
+       "share_on_truth": 0.0524,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.821,
+      "all": 0.821,
+      "detail": {
+       "balanced": 0.821,
+       "when_on": 0.868,
+       "when_off": 0.774,
+       "share_on_truth": 0.0524,
+       "edge_delay_s": 1.9833,
+       "edges_found": 1
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.9285,
+      "all": 0.9285,
+      "detail": {
+       "corr": 0.9285,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8176,
+      "all": 0.8176,
+      "detail": {
+       "corr": 0.8176,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7672,
+      "all": 0.7672,
+      "detail": {
+       "corr": 0.7672,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.6896,
+      "all": 0.8427,
+      "detail": {
+       "corr": 0.8427,
+       "lag_ms": 50.0
+      }
+     }
+    },
+    "frame_ms": 1.07
+   },
+   "03": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.7143,
+      "all": 0.7198,
+      "detail": {
+       "found": 0.995,
+       "right": 0.5638,
+       "offset_ms": -14.1,
+       "n_truth": 404,
+       "n_est": 713
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.5974,
+      "all": 0.6005,
+      "detail": {
+       "double": 0.2513,
+       "half": 0.1281
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9684,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.4867,
+      "all": 0.3985,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.7138,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.6592,
+      "all": 0.6276,
+      "detail": {
+       "found": 0.608,
+       "right": 0.6485,
+       "offset_ms": 20.0,
+       "n_truth": 352,
+       "n_est": 330
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": null,
+      "all": 0.8783,
+      "detail": {
+       "balanced": 0.8783,
+       "when_on": 0.9575,
+       "when_off": 0.799,
+       "share_on_truth": 0.9352,
+       "edge_delay_s": -0.325,
+       "edges_found": 4
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.561,
+      "all": 0.5004,
+      "detail": {
+       "corr": 0.5004,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 2
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 9,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9415,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9897,
+      "all": 0.9897,
+      "detail": {
+       "balanced": 0.9897,
+       "when_on": 1.0,
+       "when_off": 0.9794,
+       "share_on_truth": 0.0251,
+       "edge_delay_s": -1.3583,
+       "edges_found": 2
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9691,
+      "all": 0.9691,
+      "detail": {
+       "corr": 0.9691,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.9313,
+      "all": 0.9313,
+      "detail": {
+       "corr": 0.9313,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8955,
+      "all": 0.8955,
+      "detail": {
+       "corr": 0.8955,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.9399,
+      "all": 0.9399,
+      "detail": {
+       "corr": 0.9399,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9269,
+      "all": 0.9269,
+      "detail": {
+       "corr": 0.9269,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9443,
+      "all": 0.9443,
+      "detail": {
+       "corr": 0.9443,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.6341,
+      "all": 0.6467,
+      "detail": {
+       "found": 0.8267,
+       "right": 0.531,
+       "offset_ms": 0.0,
+       "n_truth": 352,
+       "n_est": 548
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2882,
+      "detail": {
+       "found": 0.4648,
+       "right": 0.2089,
+       "offset_ms": -3.3333,
+       "n_truth": 71,
+       "n_est": 165
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 11,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.5873,
+      "all": 0.6013,
+      "detail": {
+       "found": 0.9148,
+       "right": 0.4478,
+       "offset_ms": 16.6667,
+       "n_truth": 352,
+       "n_est": 719
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.1176,
+      "detail": {
+       "found": 0.1111,
+       "right": 0.125,
+       "offset_ms": 1050.0,
+       "n_truth": 9,
+       "n_est": 8
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8898,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9658,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8893,
+      "all": 0.8893,
+      "detail": {
+       "corr": 0.8893,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8812,
+      "all": 0.8812,
+      "detail": {
+       "corr": 0.8812,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8099,
+      "all": 0.8099,
+      "detail": {
+       "corr": 0.8099,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.4406,
+      "all": 0.4369,
+      "detail": {
+       "corr": 0.4369,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.1014
+   },
+   "05": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9841,
+      "all": 0.9841,
+      "detail": {
+       "found": 0.9834,
+       "right": 0.9847,
+       "offset_ms": -14.5667,
+       "n_truth": 722,
+       "n_est": 721
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.8573,
+      "all": 0.8573,
+      "detail": {
+       "double": 0.0,
+       "half": 0.1427
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9371,
+      "all": 0.9371,
+      "detail": {
+       "balanced": 0.9371,
+       "when_on": 0.8744,
+       "when_off": 0.9998,
+       "share_on_truth": 0.0123,
+       "edge_delay_s": 0.45,
+       "edges_found": 1
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.4157,
+      "all": 0.4003,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.9474,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.951,
+      "all": 0.9524,
+      "detail": {
+       "found": 0.9231,
+       "right": 0.9836,
+       "offset_ms": 16.6667,
+       "n_truth": 715,
+       "n_est": 671
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9994,
+      "all": 0.9994,
+      "detail": {
+       "balanced": 0.9994,
+       "when_on": 0.9988,
+       "when_off": 1.0,
+       "share_on_truth": 0.9854,
+       "edge_delay_s": -0.1667,
+       "edges_found": 2
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.8014,
+      "all": 0.7915,
+      "detail": {
+       "corr": 0.7915,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 1
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 12,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9675,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9855,
+      "all": 0.9855,
+      "detail": {
+       "balanced": 0.9855,
+       "when_on": 1.0,
+       "when_off": 0.971,
+       "share_on_truth": 0.0131,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9788,
+      "all": 0.9788,
+      "detail": {
+       "corr": 0.9788,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.8718,
+      "all": 0.8718,
+      "detail": {
+       "corr": 0.8718,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8593,
+      "all": 0.8593,
+      "detail": {
+       "corr": 0.8593,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.9017,
+      "all": 0.9017,
+      "detail": {
+       "corr": 0.9017,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9442,
+      "all": 0.9442,
+      "detail": {
+       "corr": 0.9442,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9603,
+      "all": 0.9603,
+      "detail": {
+       "corr": 0.9603,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.8743,
+      "all": 0.8758,
+      "detail": {
+       "found": 0.7888,
+       "right": 0.9843,
+       "offset_ms": 0.0,
+       "n_truth": 715,
+       "n_est": 573
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.4863,
+      "detail": {
+       "found": 0.3594,
+       "right": 0.7516,
+       "offset_ms": -3.3333,
+       "n_truth": 320,
+       "n_est": 157
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 921,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.8795,
+      "all": 0.8647,
+      "detail": {
+       "found": 0.9385,
+       "right": 0.8017,
+       "offset_ms": 16.6667,
+       "n_truth": 715,
+       "n_est": 837
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.3,
+      "detail": {
+       "found": 0.25,
+       "right": 0.375,
+       "offset_ms": 1550.0,
+       "n_truth": 12,
+       "n_est": 8
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.4885,
+      "all": 0.4885,
+      "detail": {
+       "balanced": 0.4885,
+       "when_on": 0.0,
+       "when_off": 0.9771,
+       "share_on_truth": 0.0123,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.4941,
+      "all": 0.4941,
+      "detail": {
+       "balanced": 0.4941,
+       "when_on": 0.0,
+       "when_off": 0.9881,
+       "share_on_truth": 0.0123,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.857,
+      "all": 0.857,
+      "detail": {
+       "corr": 0.857,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.9071,
+      "all": 0.9071,
+      "detail": {
+       "corr": 0.9071,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.79,
+      "all": 0.79,
+      "detail": {
+       "corr": 0.79,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.5975,
+      "all": 0.5759,
+      "detail": {
+       "corr": 0.5759,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.1023
+   },
+   "07": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9021,
+      "all": 0.9009,
+      "detail": {
+       "found": 0.9551,
+       "right": 0.8526,
+       "offset_ms": -13.0667,
+       "n_truth": 557,
+       "n_est": 624
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.2101,
+      "all": 0.1899,
+      "detail": {
+       "double": 0.0488,
+       "half": 0.5678
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9576,
+      "all": 0.9576,
+      "detail": {
+       "balanced": 0.9576,
+       "when_on": 1.0,
+       "when_off": 0.9152,
+       "share_on_truth": 0.0555,
+       "edge_delay_s": -0.45,
+       "edges_found": 1
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.1913,
+      "all": 0.222,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.882,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.6193,
+      "all": 0.5792,
+      "detail": {
+       "found": 0.424,
+       "right": 0.9138,
+       "offset_ms": 16.6667,
+       "n_truth": 500,
+       "n_est": 232
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.8682,
+      "all": 0.8682,
+      "detail": {
+       "balanced": 0.8682,
+       "when_on": 0.8525,
+       "when_off": 0.884,
+       "share_on_truth": 0.8718,
+       "edge_delay_s": -0.1417,
+       "edges_found": 10
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.5351,
+      "all": 0.5144,
+      "detail": {
+       "corr": 0.5144,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 2
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 2,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.94,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9944,
+      "all": 0.9944,
+      "detail": {
+       "balanced": 0.9944,
+       "when_on": 1.0,
+       "when_off": 0.9888,
+       "share_on_truth": 0.0067,
+       "edge_delay_s": -2.5833,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9726,
+      "all": 0.9726,
+      "detail": {
+       "corr": 0.9726,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.8495,
+      "all": 0.8495,
+      "detail": {
+       "corr": 0.8495,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8449,
+      "all": 0.8449,
+      "detail": {
+       "corr": 0.8449,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.8617,
+      "all": 0.8617,
+      "detail": {
+       "corr": 0.8617,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9696,
+      "all": 0.9696,
+      "detail": {
+       "corr": 0.9696,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.8762,
+      "all": 0.8762,
+      "detail": {
+       "corr": 0.8762,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.5567,
+      "all": 0.5331,
+      "detail": {
+       "found": 0.386,
+       "right": 0.8616,
+       "offset_ms": 0.0,
+       "n_truth": 500,
+       "n_est": 224
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.489,
+      "detail": {
+       "found": 0.7094,
+       "right": 0.3731,
+       "offset_ms": 0.0,
+       "n_truth": 203,
+       "n_est": 433
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 105,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.824,
+      "all": 0.7921,
+      "detail": {
+       "found": 0.842,
+       "right": 0.7478,
+       "offset_ms": 16.6667,
+       "n_truth": 500,
+       "n_est": 563
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 2,
+       "n_est": 4
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.7502,
+      "all": 0.7502,
+      "detail": {
+       "balanced": 0.7502,
+       "when_on": 0.7698,
+       "when_off": 0.7306,
+       "share_on_truth": 0.0555,
+       "edge_delay_s": 3.15,
+       "edges_found": 1
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.8217,
+      "all": 0.8217,
+      "detail": {
+       "balanced": 0.8217,
+       "when_on": 0.7698,
+       "when_off": 0.8736,
+       "share_on_truth": 0.0555,
+       "edge_delay_s": 3.15,
+       "edges_found": 1
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8535,
+      "all": 0.8535,
+      "detail": {
+       "corr": 0.8535,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8941,
+      "all": 0.8941,
+      "detail": {
+       "corr": 0.8941,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8101,
+      "all": 0.8101,
+      "detail": {
+       "corr": 0.8101,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.7302,
+      "all": 0.6487,
+      "detail": {
+       "corr": 0.6487,
+       "lag_ms": 50.0
+      }
+     }
+    },
+    "frame_ms": 1.1057
+   },
+   "09": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9603,
+      "all": 0.9603,
+      "detail": {
+       "found": 0.968,
+       "right": 0.9527,
+       "offset_ms": -14.7333,
+       "n_truth": 437,
+       "n_est": 444
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.984,
+      "all": 0.984,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9304,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.7048,
+      "all": 0.7048,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.8149,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.8328,
+      "all": 0.7893,
+      "detail": {
+       "found": 0.7118,
+       "right": 0.8859,
+       "offset_ms": 23.3333,
+       "n_truth": 458,
+       "n_est": 368
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9297,
+      "all": 0.9297,
+      "detail": {
+       "balanced": 0.9297,
+       "when_on": 0.9916,
+       "when_off": 0.8678,
+       "share_on_truth": 0.9303,
+       "edge_delay_s": -0.3167,
+       "edges_found": 4
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.6555,
+      "all": 0.5671,
+      "detail": {
+       "corr": 0.5671,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": -16.6667,
+       "n_truth": 0,
+       "n_est": 10
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 7,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8114,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9926,
+      "all": 0.9926,
+      "detail": {
+       "balanced": 0.9926,
+       "when_on": 1.0,
+       "when_off": 0.9852,
+       "share_on_truth": 0.0193,
+       "edge_delay_s": -2.1167,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9632,
+      "all": 0.9632,
+      "detail": {
+       "corr": 0.9632,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.9277,
+      "all": 0.9277,
+      "detail": {
+       "corr": 0.9277,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.9207,
+      "all": 0.9207,
+      "detail": {
+       "corr": 0.9207,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.876,
+      "all": 0.876,
+      "detail": {
+       "corr": 0.876,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9536,
+      "all": 0.9536,
+      "detail": {
+       "corr": 0.9536,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9357,
+      "all": 0.9357,
+      "detail": {
+       "corr": 0.9357,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.4669,
+      "all": 0.4715,
+      "detail": {
+       "found": 0.3886,
+       "right": 0.5993,
+       "offset_ms": 0.0,
+       "n_truth": 458,
+       "n_est": 297
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.4659,
+      "detail": {
+       "found": 0.322,
+       "right": 0.8425,
+       "offset_ms": -3.3333,
+       "n_truth": 382,
+       "n_est": 147
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 824,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.6223,
+      "all": 0.6731,
+      "detail": {
+       "found": 0.9192,
+       "right": 0.5309,
+       "offset_ms": 16.6667,
+       "n_truth": 458,
+       "n_est": 793
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.1667,
+      "detail": {
+       "found": 0.1429,
+       "right": 0.2,
+       "offset_ms": 1247.3333,
+       "n_truth": 7,
+       "n_est": 5
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.0447,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.5004,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8219,
+      "all": 0.8219,
+      "detail": {
+       "corr": 0.8219,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.868,
+      "all": 0.868,
+      "detail": {
+       "corr": 0.868,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7962,
+      "all": 0.7962,
+      "detail": {
+       "corr": 0.7962,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.5362,
+      "all": 0.5639,
+      "detail": {
+       "corr": 0.5639,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.0805
+   },
+   "11": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.6558,
+      "all": 0.6573,
+      "detail": {
+       "found": 0.9839,
+       "right": 0.4935,
+       "offset_ms": -9.8333,
+       "n_truth": 310,
+       "n_est": 618
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.8604,
+      "all": 0.8581,
+      "detail": {
+       "double": 0.1194,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.5169,
+      "all": 0.5169,
+      "detail": {
+       "balanced": 0.5169,
+       "when_on": 0.1389,
+       "when_off": 0.8949,
+       "share_on_truth": 0.0971,
+       "edge_delay_s": 0.4,
+       "edges_found": 1
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.8705,
+      "all": 0.8677,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.5547,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.8313,
+      "all": 0.8329,
+      "detail": {
+       "found": 0.9441,
+       "right": 0.7451,
+       "offset_ms": 23.3333,
+       "n_truth": 161,
+       "n_est": 204
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.8106,
+      "all": 0.8106,
+      "detail": {
+       "balanced": 0.8106,
+       "when_on": 0.9884,
+       "when_off": 0.6327,
+       "share_on_truth": 0.584,
+       "edge_delay_s": -0.3333,
+       "edges_found": 10
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": null,
+      "all": 0.6855,
+      "detail": {
+       "corr": 0.6855,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 2,
+       "n_est": 6
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 7,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8793,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9935,
+      "all": 0.9935,
+      "detail": {
+       "balanced": 0.9935,
+       "when_on": 1.0,
+       "when_off": 0.987,
+       "share_on_truth": 0.0071,
+       "edge_delay_s": -2.7167,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9738,
+      "all": 0.9738,
+      "detail": {
+       "corr": 0.9738,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.5876,
+      "all": 0.5876,
+      "detail": {
+       "corr": 0.5876,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8417,
+      "all": 0.8417,
+      "detail": {
+       "corr": 0.8417,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.8894,
+      "all": 0.8894,
+      "detail": {
+       "corr": 0.8894,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9745,
+      "all": 0.9745,
+      "detail": {
+       "corr": 0.9745,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.8682,
+      "all": 0.8682,
+      "detail": {
+       "corr": 0.8682,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.6824,
+      "all": 0.7086,
+      "detail": {
+       "found": 0.9441,
+       "right": 0.5672,
+       "offset_ms": 3.3333,
+       "n_truth": 161,
+       "n_est": 268
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.4778,
+      "detail": {
+       "found": 1.0,
+       "right": 0.3139,
+       "offset_ms": 0.0,
+       "n_truth": 129,
+       "n_est": 413
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 213,
+       "n_est": 3
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.6718,
+      "all": 0.6895,
+      "detail": {
+       "found": 0.9379,
+       "right": 0.5451,
+       "offset_ms": 16.6667,
+       "n_truth": 161,
+       "n_est": 277
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.3077,
+      "detail": {
+       "found": 0.2857,
+       "right": 0.3333,
+       "offset_ms": 1734.3333,
+       "n_truth": 7,
+       "n_est": 6
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.454,
+      "all": 0.454,
+      "detail": {
+       "balanced": 0.454,
+       "when_on": 0.1714,
+       "when_off": 0.7366,
+       "share_on_truth": 0.0971,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.5074,
+      "all": 0.5074,
+      "detail": {
+       "balanced": 0.5074,
+       "when_on": 0.0663,
+       "when_off": 0.9486,
+       "share_on_truth": 0.0971,
+       "edge_delay_s": 1.4333,
+       "edges_found": 1
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.9165,
+      "all": 0.9165,
+      "detail": {
+       "corr": 0.9165,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8311,
+      "all": 0.8311,
+      "detail": {
+       "corr": 0.8311,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7012,
+      "all": 0.7012,
+      "detail": {
+       "corr": 0.7012,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": null,
+      "all": 0.6684,
+      "detail": {
+       "corr": 0.6684,
+       "lag_ms": 50.0
+      }
+     }
+    },
+    "frame_ms": 1.0479
+   },
+   "13": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9865,
+      "all": 0.9865,
+      "detail": {
+       "found": 0.9918,
+       "right": 0.9812,
+       "offset_ms": -10.8667,
+       "n_truth": 368,
+       "n_est": 372
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.9946,
+      "all": 0.9946,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9436,
+      "all": 0.9436,
+      "detail": {
+       "balanced": 0.9436,
+       "when_on": 0.8969,
+       "when_off": 0.9903,
+       "share_on_truth": 0.0633,
+       "edge_delay_s": -0.2667,
+       "edges_found": 3
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 1.0,
+      "all": 0.9264,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.4441,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.8473,
+      "all": 0.8528,
+      "detail": {
+       "found": 0.8797,
+       "right": 0.8275,
+       "offset_ms": 20.0,
+       "n_truth": 349,
+       "n_est": 371
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9847,
+      "all": 0.9847,
+      "detail": {
+       "balanced": 0.9847,
+       "when_on": 0.9934,
+       "when_off": 0.9761,
+       "share_on_truth": 0.9383,
+       "edge_delay_s": -0.4667,
+       "edges_found": 4
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.7421,
+      "all": 0.6856,
+      "detail": {
+       "corr": 0.6856,
+       "lag_ms": 550.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 1,
+       "n_est": 10
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 9,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8484,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9386,
+      "all": 0.9386,
+      "detail": {
+       "balanced": 0.9386,
+       "when_on": 1.0,
+       "when_off": 0.8771,
+       "share_on_truth": 0.0093,
+       "edge_delay_s": -1.8,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9911,
+      "all": 0.9911,
+      "detail": {
+       "corr": 0.9911,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.9514,
+      "all": 0.9514,
+      "detail": {
+       "corr": 0.9514,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.9566,
+      "all": 0.9566,
+      "detail": {
+       "corr": 0.9566,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.9219,
+      "all": 0.9219,
+      "detail": {
+       "corr": 0.9219,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9721,
+      "all": 0.9721,
+      "detail": {
+       "corr": 0.9721,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9583,
+      "all": 0.9583,
+      "detail": {
+       "corr": 0.9583,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.904,
+      "all": 0.9007,
+      "detail": {
+       "found": 0.8968,
+       "right": 0.9046,
+       "offset_ms": 0.0,
+       "n_truth": 349,
+       "n_est": 346
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.1647,
+      "detail": {
+       "found": 0.1005,
+       "right": 0.4565,
+       "offset_ms": 1.6667,
+       "n_truth": 209,
+       "n_est": 51
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 618,
+       "n_est": 1
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.7573,
+      "all": 0.7727,
+      "detail": {
+       "found": 0.9742,
+       "right": 0.6403,
+       "offset_ms": 16.6667,
+       "n_truth": 349,
+       "n_est": 531
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2857,
+      "detail": {
+       "found": 0.2222,
+       "right": 0.4,
+       "offset_ms": 676.5,
+       "n_truth": 9,
+       "n_est": 5
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.9145,
+      "all": 0.9145,
+      "detail": {
+       "balanced": 0.9145,
+       "when_on": 0.8785,
+       "when_off": 0.9504,
+       "share_on_truth": 0.0633,
+       "edge_delay_s": 1.2667,
+       "edges_found": 3
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.8295,
+      "all": 0.8295,
+      "detail": {
+       "balanced": 0.8295,
+       "when_on": 0.6896,
+       "when_off": 0.9694,
+       "share_on_truth": 0.0633,
+       "edge_delay_s": 0.3833,
+       "edges_found": 3
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8669,
+      "all": 0.8669,
+      "detail": {
+       "corr": 0.8669,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.875,
+      "all": 0.875,
+      "detail": {
+       "corr": 0.875,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.6204,
+      "all": 0.6204,
+      "detail": {
+       "corr": 0.6204,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.6531,
+      "all": 0.468,
+      "detail": {
+       "corr": 0.468,
+       "lag_ms": 550.0
+      }
+     }
+    },
+    "frame_ms": 1.0091
+   },
+   "15": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9912,
+      "all": 0.9899,
+      "detail": {
+       "found": 0.9899,
+       "right": 0.9899,
+       "offset_ms": -21.1667,
+       "n_truth": 297,
+       "n_est": 297
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.9754,
+      "all": 0.9764,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9259,
+      "all": 0.9259,
+      "detail": {
+       "balanced": 0.9259,
+       "when_on": 0.993,
+       "when_off": 0.8588,
+       "share_on_truth": 0.3375,
+       "edge_delay_s": -1.2167,
+       "edges_found": 3
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.6599,
+      "all": 0.6599,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.9535,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.8667,
+      "all": 0.9162,
+      "detail": {
+       "found": 0.9273,
+       "right": 0.9053,
+       "offset_ms": 26.6667,
+       "n_truth": 165,
+       "n_est": 169
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9838,
+      "all": 0.9838,
+      "detail": {
+       "balanced": 0.9838,
+       "when_on": 0.9944,
+       "when_off": 0.9731,
+       "share_on_truth": 0.5688,
+       "edge_delay_s": -0.3,
+       "edges_found": 4
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.784,
+      "all": 0.6236,
+      "detail": {
+       "corr": 0.6236,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 2
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 7,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9458,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.8934,
+      "all": 0.8934,
+      "detail": {
+       "balanced": 0.8934,
+       "when_on": 0.7949,
+       "when_off": 0.9919,
+       "share_on_truth": 0.0319,
+       "edge_delay_s": -1.525,
+       "edges_found": 2
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.8957,
+      "all": 0.8957,
+      "detail": {
+       "corr": 0.8957,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.4647,
+      "all": 0.4647,
+      "detail": {
+       "corr": 0.4647,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8023,
+      "all": 0.8023,
+      "detail": {
+       "corr": 0.8023,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.8779,
+      "all": 0.8779,
+      "detail": {
+       "corr": 0.8779,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9029,
+      "all": 0.9029,
+      "detail": {
+       "corr": 0.9029,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9698,
+      "all": 0.9698,
+      "detail": {
+       "corr": 0.9698,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.52,
+      "all": 0.7718,
+      "detail": {
+       "found": 0.9939,
+       "right": 0.6308,
+       "offset_ms": -6.6667,
+       "n_truth": 165,
+       "n_est": 260
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 110,
+       "n_est": 191
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 215,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.638,
+      "all": 0.8454,
+      "detail": {
+       "found": 0.9939,
+       "right": 0.7354,
+       "offset_ms": 10.0,
+       "n_truth": 165,
+       "n_est": 223
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.1818,
+      "detail": {
+       "found": 0.1429,
+       "right": 0.25,
+       "offset_ms": 1550.0,
+       "n_truth": 7,
+       "n_est": 4
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.7872,
+      "all": 0.7872,
+      "detail": {
+       "balanced": 0.7872,
+       "when_on": 0.9454,
+       "when_off": 0.6291,
+       "share_on_truth": 0.3375,
+       "edge_delay_s": 2.1667,
+       "edges_found": 3
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.8225,
+      "all": 0.8225,
+      "detail": {
+       "balanced": 0.8225,
+       "when_on": 0.8017,
+       "when_off": 0.8432,
+       "share_on_truth": 0.3375,
+       "edge_delay_s": 1.8,
+       "edges_found": 3
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.899,
+      "all": 0.899,
+      "detail": {
+       "corr": 0.899,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.902,
+      "all": 0.902,
+      "detail": {
+       "corr": 0.902,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.8051,
+      "all": 0.8051,
+      "detail": {
+       "corr": 0.8051,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.6116,
+      "all": 0.6343,
+      "detail": {
+       "corr": 0.6343,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 1.0123
+   },
+   "17": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9132,
+      "all": 0.9132,
+      "detail": {
+       "found": 0.9209,
+       "right": 0.9056,
+       "offset_ms": -12.8167,
+       "n_truth": 354,
+       "n_est": 360
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.839,
+      "all": 0.839,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.9131,
+      "all": 0.9131,
+      "detail": {
+       "balanced": 0.9131,
+       "when_on": 0.9997,
+       "when_off": 0.8265,
+       "share_on_truth": 0.2189,
+       "edge_delay_s": 0.15,
+       "edges_found": 3
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.4133,
+      "all": 0.4661,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.702,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.6517,
+      "all": 0.66,
+      "detail": {
+       "found": 0.7374,
+       "right": 0.5973,
+       "offset_ms": 20.0,
+       "n_truth": 179,
+       "n_est": 221
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9306,
+      "all": 0.9306,
+      "detail": {
+       "balanced": 0.9306,
+       "when_on": 0.9313,
+       "when_off": 0.9299,
+       "share_on_truth": 0.7025,
+       "edge_delay_s": -0.1917,
+       "edges_found": 6
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.5358,
+      "all": 0.4728,
+      "detail": {
+       "corr": 0.4728,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "found": null,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 0,
+       "n_est": 7
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 7,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8299,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9886,
+      "all": 0.9886,
+      "detail": {
+       "balanced": 0.9886,
+       "when_on": 0.9811,
+       "when_off": 0.9961,
+       "share_on_truth": 0.0113,
+       "edge_delay_s": 0.025,
+       "edges_found": 2
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.9285,
+      "all": 0.9285,
+      "detail": {
+       "corr": 0.9285,
+       "lag_ms": 0.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.8839,
+      "all": 0.8839,
+      "detail": {
+       "corr": 0.8839,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.8411,
+      "all": 0.8411,
+      "detail": {
+       "corr": 0.8411,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.907,
+      "all": 0.907,
+      "detail": {
+       "corr": 0.907,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9705,
+      "all": 0.9705,
+      "detail": {
+       "corr": 0.9705,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.9197,
+      "all": 0.9197,
+      "detail": {
+       "corr": 0.9197,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.5467,
+      "all": 0.5696,
+      "detail": {
+       "found": 0.7542,
+       "right": 0.4576,
+       "offset_ms": -3.3333,
+       "n_truth": 179,
+       "n_est": 295
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.461,
+      "detail": {
+       "found": 0.5,
+       "right": 0.4277,
+       "offset_ms": -3.3333,
+       "n_truth": 142,
+       "n_est": 168
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 136,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.3521,
+      "all": 0.3953,
+      "detail": {
+       "found": 0.8436,
+       "right": 0.2581,
+       "offset_ms": 16.6667,
+       "n_truth": 179,
+       "n_est": 585
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2857,
+      "detail": {
+       "found": 0.2857,
+       "right": 0.2857,
+       "offset_ms": 0.1667,
+       "n_truth": 7,
+       "n_est": 7
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.5389,
+      "all": 0.5389,
+      "detail": {
+       "balanced": 0.5389,
+       "when_on": 0.9345,
+       "when_off": 0.1433,
+       "share_on_truth": 0.2189,
+       "edge_delay_s": 3.3667,
+       "edges_found": 1
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.7169,
+      "all": 0.7169,
+      "detail": {
+       "balanced": 0.7169,
+       "when_on": 0.7553,
+       "when_off": 0.6785,
+       "share_on_truth": 0.2189,
+       "edge_delay_s": 2.0667,
+       "edges_found": 5
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7419,
+      "all": 0.7419,
+      "detail": {
+       "corr": 0.7419,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.6891,
+      "all": 0.6891,
+      "detail": {
+       "corr": 0.6891,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7344,
+      "all": 0.7344,
+      "detail": {
+       "corr": 0.7344,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.4849,
+      "all": 0.4216,
+      "detail": {
+       "corr": 0.4216,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 0.978
+   },
+   "19": {
+    "signals": {
+     "beat": {
+      "produced": true,
+      "checked": 0.9434,
+      "all": 0.9434,
+      "detail": {
+       "found": 0.9509,
+       "right": 0.936,
+       "offset_ms": -16.6667,
+       "n_truth": 754,
+       "n_est": 766
+      }
+     },
+     "bpm": {
+      "produced": true,
+      "checked": 0.4536,
+      "all": 0.4536,
+      "detail": {
+       "double": 0.0,
+       "half": 0.0
+      }
+     },
+     "no_beat": {
+      "produced": true,
+      "checked": 0.8048,
+      "all": 0.8048,
+      "detail": {
+       "balanced": 0.8048,
+       "when_on": 0.6554,
+       "when_off": 0.9543,
+       "share_on_truth": 0.1446,
+       "edge_delay_s": 0.1667,
+       "edges_found": 4
+      }
+     },
+     "bar_position": {
+      "produced": true,
+      "checked": 0.912,
+      "all": 0.8924,
+      "detail": {}
+     },
+     "beats_per_bar": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "beat_strength": {
+      "produced": true,
+      "checked": null,
+      "all": 0.8916,
+      "detail": {}
+     },
+     "kick": {
+      "produced": true,
+      "checked": 0.9604,
+      "all": 0.9152,
+      "detail": {
+       "found": 0.8457,
+       "right": 0.9972,
+       "offset_ms": 16.6667,
+       "n_truth": 849,
+       "n_est": 720
+      }
+     },
+     "snare": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "hat": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "tom": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "cymbal": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "kick_present": {
+      "produced": true,
+      "checked": 0.9896,
+      "all": 0.9896,
+      "detail": {
+       "balanced": 0.9896,
+       "when_on": 0.9823,
+       "when_off": 0.9968,
+       "share_on_truth": 0.8317,
+       "edge_delay_s": -0.0333,
+       "edges_found": 8
+      }
+     },
+     "kick_level": {
+      "produced": true,
+      "checked": 0.698,
+      "all": 0.6145,
+      "detail": {
+       "corr": 0.6145,
+       "lag_ms": 0.0
+      }
+     },
+     "drop": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": 0.0,
+       "offset_ms": null,
+       "n_truth": 3,
+       "n_est": 2
+      }
+     },
+     "section_change": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 14,
+       "n_est": 0
+      }
+     },
+     "breakdown": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "buildup": {
+      "produced": true,
+      "checked": null,
+      "all": null,
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9744,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
+     },
+     "riser": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "silence": {
+      "produced": true,
+      "checked": 0.9985,
+      "all": 0.9985,
+      "detail": {
+       "balanced": 0.9985,
+       "when_on": 1.0,
+       "when_off": 0.9969,
+       "share_on_truth": 0.003,
+       "edge_delay_s": -0.15,
+       "edges_found": 1
+      }
+     },
+     "bass_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_present": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "bass_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "drums_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "vocal_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "other_level": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "layers": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "loudness": {
+      "produced": true,
+      "checked": 0.7715,
+      "all": 0.7715,
+      "detail": {
+       "corr": 0.7715,
+       "lag_ms": -1000.0
+      }
+     },
+     "band_sub": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     },
+     "band_bass": {
+      "produced": true,
+      "checked": 0.7037,
+      "all": 0.7037,
+      "detail": {
+       "corr": 0.7037,
+       "lag_ms": 0.0
+      }
+     },
+     "band_mid": {
+      "produced": true,
+      "checked": 0.9072,
+      "all": 0.9072,
+      "detail": {
+       "corr": 0.9072,
+       "lag_ms": 0.0
+      }
+     },
+     "band_high": {
+      "produced": true,
+      "checked": 0.9078,
+      "all": 0.9078,
+      "detail": {
+       "corr": 0.9078,
+       "lag_ms": 0.0
+      }
+     },
+     "brightness": {
+      "produced": true,
+      "checked": 0.9488,
+      "all": 0.9488,
+      "detail": {
+       "corr": 0.9488,
+       "lag_ms": 0.0
+      }
+     },
+     "fullness": {
+      "produced": true,
+      "checked": 0.93,
+      "all": 0.93,
+      "detail": {
+       "corr": 0.93,
+       "lag_ms": 0.0
+      }
+     },
+     "chord": {
+      "produced": false,
+      "checked": null,
+      "all": null,
+      "detail": {}
+     }
+    },
+    "candidates": {
+     "kick <- beat tag": {
+      "produced": true,
+      "checked": 0.8774,
+      "all": 0.8406,
+      "detail": {
+       "found": 0.8233,
+       "right": 0.8587,
+       "offset_ms": -3.3333,
+       "n_truth": 849,
+       "n_est": 814
+      }
+     },
+     "snare <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0256,
+      "detail": {
+       "found": 0.0153,
+       "right": 0.0784,
+       "offset_ms": 0.0,
+       "n_truth": 522,
+       "n_est": 106
+      }
+     },
+     "hat <- beat tag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.0,
+      "detail": {
+       "found": 0.0,
+       "right": null,
+       "offset_ms": null,
+       "n_truth": 1133,
+       "n_est": 0
+      }
+     },
+     "kick <- sudden rise of the lowest band": {
+      "produced": true,
+      "checked": 0.7722,
+      "all": 0.7612,
+      "detail": {
+       "found": 0.8916,
+       "right": 0.664,
+       "offset_ms": 13.3333,
+       "n_truth": 849,
+       "n_est": 1140
+      }
+     },
+     "section_change <- the 'song change' flag": {
+      "produced": true,
+      "checked": null,
+      "all": 0.2857,
+      "detail": {
+       "found": 0.2143,
+       "right": 0.4286,
+       "offset_ms": 746.3333,
+       "n_truth": 14,
+       "n_est": 7
+      }
+     },
+     "no_beat <- not locked": {
+      "produced": true,
+      "checked": 0.5408,
+      "all": 0.5408,
+      "detail": {
+       "balanced": 0.5408,
+       "when_on": 0.6792,
+       "when_off": 0.4023,
+       "share_on_truth": 0.1446,
+       "edge_delay_s": 2.4167,
+       "edges_found": 3
+      }
+     },
+     "no_beat <- beat trust under 0.35": {
+      "produced": true,
+      "checked": 0.3785,
+      "all": 0.3785,
+      "detail": {
+       "balanced": 0.3785,
+       "when_on": 0.3355,
+       "when_off": 0.4215,
+       "share_on_truth": 0.1446,
+       "edge_delay_s": 2.125,
+       "edges_found": 4
+      }
+     },
+     "band_bass <- 1 of the 16 bands": {
+      "produced": true,
+      "checked": 0.5818,
+      "all": 0.5818,
+      "detail": {
+       "corr": 0.5818,
+       "lag_ms": 50.0
+      }
+     },
+     "band_mid <- 8 of the 16 bands": {
+      "produced": true,
+      "checked": 0.7694,
+      "all": 0.7694,
+      "detail": {
+       "corr": 0.7694,
+       "lag_ms": 50.0
+      }
+     },
+     "band_high <- 7 of the 16 bands": {
+      "produced": true,
+      "checked": 0.5588,
+      "all": 0.5588,
+      "detail": {
+       "corr": 0.5588,
+       "lag_ms": 50.0
+      }
+     },
+     "kick_level <- lowest band": {
+      "produced": true,
+      "checked": 0.559,
+      "all": 0.5598,
+      "detail": {
+       "corr": 0.5598,
+       "lag_ms": 0.0
+      }
+     }
+    },
+    "frame_ms": 0.9393
+   }
+  }
+ },
+ "tracks": {
+  "01": {
+   "file": "Sweet Child O' Mine.mp3",
+   "group": "rock"
+  },
+  "03": {
+   "file": "Come Together - Remastered.mp3",
+   "group": "rock"
+  },
+  "05": {
+   "file": "Message In A Bottle - Remastered 2003.mp3",
+   "group": "rock"
+  },
+  "07": {
+   "file": "Piece of My Heart - Live at The Grande Ballroom, Detroit, MI - March 1968.mp3",
+   "group": "rock"
+  },
+  "09": {
+   "file": "You Know I'm No Good.mp3",
+   "group": "pop"
+  },
+  "11": {
+   "file": "Sucker for Pain (with Wiz Khalifa, Imagine Dragons, Logic & Ty Dolla $ign feat. X Ambassadors).mp3",
+   "group": "pop"
+  },
+  "13": {
+   "file": "Another One Bites The Dust - Remastered 2011.mp3",
+   "group": "pop"
+  },
+  "15": {
+   "file": "Roadgame.mp3",
+   "group": "electro"
+  },
+  "17": {
+   "file": "Genesis.mp3",
+   "group": "electro"
+  },
+  "19": {
+   "file": "01-Plastic-People.mp3",
+   "group": "electro"
+  }
+ }
+}

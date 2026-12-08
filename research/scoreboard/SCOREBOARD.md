@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-12-05 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-12-08 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -21,7 +21,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 |---|---|---|---|---|---|
 | beat | 91 | 20 | 91 | 20 | finds 97% of them; 86% of what it reports is real; typically 14 ms early |
 | bpm | 84 | 20 | 83 | 20 | double tempo 4% of the time, half tempo 6% |
-| no_beat | 87 | 14 | 87 | 14 | right 82% of the time while it is on, 91% while it is off; edges 0.1 s late |
+| no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
 | bar_position | 68 | 20 | 67 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
@@ -70,7 +70,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 |---|---|---|---|---|---|
 | beat | 78 | 20 | 78 | 20 | finds 87% of them; 73% of what it reports is real; typically 17 ms early |
 | bpm | 67 | 20 | 67 | 20 | double tempo 26% of the time, half tempo 0% |
-| no_beat | 87 | 14 | 87 | 14 | right 82% of the time while it is on, 91% while it is off; edges 0.1 s late |
+| no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
 | bar_position | 51 | 20 | 49 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |

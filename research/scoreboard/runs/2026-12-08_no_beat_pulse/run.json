@@ -1,0 +1,53 @@
+{
+ "run": "2026-12-08_no_beat_pulse",
+ "started": "2026-12-08",
+ "signals": [
+  "no_beat"
+ ],
+ "idea": "M11",
+ "candidate": "AttackNoBeatAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-08",
+   "candidate": "AttackNoBeatAudioAnalyzer",
+   "open": {
+    "no_beat": 0.8820250000000001
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-08",
+   "candidate": "AttackNoBeatAudioAnalyzer",
+   "open": {
+    "no_beat": 0.9329125
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-08",
+  "candidate": "AttackNoBeatAudioAnalyzer",
+  "signals": {
+   "no_beat": {
+    "production": 0.8818666666666667,
+    "candidate": 0.88325,
+    "open": 0.9329125
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-08",
+  "verdict": "propose",
+  "summary": "no_beat also says no beat where the low end holds notes without drum attacks: 86 to 93 on the open songs, 88.2 to 88.3 on the check songs"
+ },
+ "decision": {
+  "date": "2026-12-08",
+  "decision": "approved",
+  "note": "Owner 2026-12-08: Yes, promote it"
+ },
+ "findings": true
+}

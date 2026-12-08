@@ -91,10 +91,22 @@ class TestBandKickSignals(unittest.TestCase):
         self.assertIs(at(6.5), False)                                    # kicks before and after
         self.assertIs(at(12.0), True)                                    # the kick is gone again
 
-    def test_no_beat_stays_off_while_the_tempo_judge_is_sure(self):
-        _run(8.0, set(), confidence=0.9)                                 # no kick at all, but a sure tempo: a pulse without drums
-        self.assertFalse(any(v for v in no_beat if v is not None))
-        self.assertIs(no_beat[-1], False)
+    def test_no_beat_stays_off_while_the_tempo_judge_is_sure_and_the_low_end_is_hit(self):
+        # no kick found, but a sure tempo and a low end that is hit every half second and dies away
+        pulsing = [QUIET.copy() for _ in range(30)]
+        for j in range(30):
+            pulsing[j][:3] = 10.0 + 90.0 * max(0.0, 1.0 - j / 6.0)
+        bk, sig = BandKickSignals(NB_BANDS, LOOKAHEAD), MusicSignals()
+        said = []
+        for k in range(8 * FPS):
+            bk.update(k / FPS, 1.0 / FPS, pulsing[k % 30], 0.0, 0.0, sig, 0.9)
+            said.append(sig.no_beat)
+        self.assertFalse(any(v for v in said if v is not None))
+        self.assertIs(said[-1], False)
+
+    def test_no_beat_with_a_sure_judge_when_the_low_end_is_held(self):
+        _run(8.0, set(), confidence=0.9)                                 # no kick, a sure tempo, a low end without attack
+        self.assertIs(no_beat[-1], True)
 
     def test_a_peak_without_low_band_is_not_a_kick(self):
         _, _, seen = _run(5.0, set(range(60, 240, 30)), low_share=0.05)
@@ -137,7 +149,7 @@ class TestBandKickSignals(unittest.TestCase):
             bk.update(k / FPS, 1.0 / FPS, THUMP if k % 30 in (0, 1, 2) else QUIET, y, y, sig)   # kicks confirmed too
         after = tracemalloc.take_snapshot()
         tracemalloc.stop()
-        stats = [s for s in after.compare_to(before, "lineno") if "BandKickSignals.py" in s.traceback[0].filename]
+        stats = [s for s in after.compare_to(before, "lineno") if s.traceback[0].filename.endswith(("BandKickSignals.py", "LowAttackShare.py"))]
         grown = sum(s.size_diff for s in stats if s.size_diff > 0)
         # a few float objects are swapped for new ones of the same size; an array per tick would be kilobytes
         self.assertLess(grown, 512, "\n".join(str(s) for s in stats))

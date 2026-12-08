@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05",
+ "built": "2026-12-08",
  "lookahead_s": 5.0,
  "models": {
   "MultiBandOnsetAudioAnalyzer": {
@@ -422,7 +422,7 @@
       }
      }
     },
-    "frame_ms": 0.8225
+    "frame_ms": 0.9507
    },
    "02": {
     "signals": {
@@ -454,7 +454,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.7955,
+       "when_off": 0.7899,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -843,7 +843,7 @@
       }
      }
     },
-    "frame_ms": 0.8309
+    "frame_ms": 1.0151
    },
    "03": {
     "signals": {
@@ -875,7 +875,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9684,
+       "when_off": 0.8876,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -1264,7 +1264,7 @@
       }
      }
     },
-    "frame_ms": 0.861
+    "frame_ms": 0.8815
    },
    "04": {
     "signals": {
@@ -1291,15 +1291,15 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9676,
-      "all": 0.9676,
+      "checked": 0.9628,
+      "all": 0.9628,
       "detail": {
-       "balanced": 0.9676,
+       "balanced": 0.9628,
        "when_on": 0.9993,
-       "when_off": 0.936,
+       "when_off": 0.9263,
        "share_on_truth": 0.1013,
-       "edge_delay_s": 2.3417,
-       "edges_found": 2
+       "edge_delay_s": -0.25,
+       "edges_found": 1
       }
      },
      "bar_position": {
@@ -1685,7 +1685,7 @@
       }
      }
     },
-    "frame_ms": 0.8585
+    "frame_ms": 0.8566
    },
    "05": {
     "signals": {
@@ -1712,14 +1712,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9371,
-      "all": 0.9371,
+      "checked": 0.965,
+      "all": 0.965,
       "detail": {
-       "balanced": 0.9371,
-       "when_on": 0.8744,
+       "balanced": 0.965,
+       "when_on": 0.9302,
        "when_off": 0.9998,
        "share_on_truth": 0.0123,
-       "edge_delay_s": 0.45,
+       "edge_delay_s": 0.25,
        "edges_found": 1
       }
      },
@@ -2106,7 +2106,7 @@
       }
      }
     },
-    "frame_ms": 0.8458
+    "frame_ms": 0.8909
    },
    "06": {
     "signals": {
@@ -2133,15 +2133,15 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.7361,
-      "all": 0.7361,
+      "checked": 0.6723,
+      "all": 0.6723,
       "detail": {
-       "balanced": 0.7361,
-       "when_on": 0.8183,
-       "when_off": 0.6538,
+       "balanced": 0.6723,
+       "when_on": 0.8867,
+       "when_off": 0.4579,
        "share_on_truth": 0.2196,
-       "edge_delay_s": -3.8833,
-       "edges_found": 3
+       "edge_delay_s": -2.9333,
+       "edges_found": 5
       }
      },
      "bar_position": {
@@ -2527,7 +2527,7 @@
       }
      }
     },
-    "frame_ms": 0.8251
+    "frame_ms": 1.2089
    },
    "07": {
     "signals": {
@@ -2554,14 +2554,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9576,
-      "all": 0.9576,
+      "checked": 0.9425,
+      "all": 0.9425,
       "detail": {
-       "balanced": 0.9576,
+       "balanced": 0.9425,
        "when_on": 1.0,
-       "when_off": 0.9152,
+       "when_off": 0.885,
        "share_on_truth": 0.0555,
-       "edge_delay_s": -0.45,
+       "edge_delay_s": -0.9333,
        "edges_found": 1
       }
      },
@@ -2948,7 +2948,7 @@
       }
      }
     },
-    "frame_ms": 0.8314
+    "frame_ms": 1.2634
    },
    "08": {
     "signals": {
@@ -2980,7 +2980,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9674,
+       "when_off": 0.945,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -3369,7 +3369,7 @@
       }
      }
     },
-    "frame_ms": 0.8297
+    "frame_ms": 1.2762
    },
    "09": {
     "signals": {
@@ -3790,7 +3790,7 @@
       }
      }
     },
-    "frame_ms": 0.8238
+    "frame_ms": 1.1518
    },
    "10": {
     "signals": {
@@ -3822,7 +3822,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.6572,
+       "when_off": 0.6522,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -4211,7 +4211,7 @@
       }
      }
     },
-    "frame_ms": 0.8359
+    "frame_ms": 1.1644
    },
    "11": {
     "signals": {
@@ -4238,12 +4238,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.5169,
-      "all": 0.5169,
+      "checked": 0.9094,
+      "all": 0.9094,
       "detail": {
-       "balanced": 0.5169,
-       "when_on": 0.1389,
-       "when_off": 0.8949,
+       "balanced": 0.9094,
+       "when_on": 0.9993,
+       "when_off": 0.8195,
        "share_on_truth": 0.0971,
        "edge_delay_s": 0.4,
        "edges_found": 1
@@ -4632,7 +4632,7 @@
       }
      }
     },
-    "frame_ms": 0.851
+    "frame_ms": 1.2391
    },
    "12": {
     "signals": {
@@ -4659,14 +4659,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.829,
-      "all": 0.829,
+      "checked": 0.8303,
+      "all": 0.8303,
       "detail": {
-       "balanced": 0.829,
-       "when_on": 0.658,
+       "balanced": 0.8303,
+       "when_on": 0.6606,
        "when_off": 1.0,
        "share_on_truth": 0.0225,
-       "edge_delay_s": 2.2,
+       "edge_delay_s": 2.1833,
        "edges_found": 1
       }
      },
@@ -5053,7 +5053,7 @@
       }
      }
     },
-    "frame_ms": 0.7999
+    "frame_ms": 1.2794
    },
    "13": {
     "signals": {
@@ -5474,7 +5474,7 @@
       }
      }
     },
-    "frame_ms": 0.8196
+    "frame_ms": 1.3652
    },
    "14": {
     "signals": {
@@ -5501,12 +5501,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9965,
-      "all": 0.9965,
+      "checked": 0.99,
+      "all": 0.99,
       "detail": {
-       "balanced": 0.9965,
+       "balanced": 0.99,
        "when_on": 0.9986,
-       "when_off": 0.9944,
+       "when_off": 0.9815,
        "share_on_truth": 0.0447,
        "edge_delay_s": 0.3,
        "edges_found": 1
@@ -5895,7 +5895,7 @@
       }
      }
     },
-    "frame_ms": 0.7944
+    "frame_ms": 1.3915
    },
    "15": {
     "signals": {
@@ -5922,14 +5922,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9259,
-      "all": 0.9259,
+      "checked": 0.9271,
+      "all": 0.9271,
       "detail": {
-       "balanced": 0.9259,
-       "when_on": 0.993,
-       "when_off": 0.8588,
+       "balanced": 0.9271,
+       "when_on": 0.9987,
+       "when_off": 0.8555,
        "share_on_truth": 0.3375,
-       "edge_delay_s": -1.2167,
+       "edge_delay_s": -1.5,
        "edges_found": 3
       }
      },
@@ -6316,7 +6316,7 @@
       }
      }
     },
-    "frame_ms": 0.8104
+    "frame_ms": 1.4322
    },
    "16": {
     "signals": {
@@ -6348,9 +6348,9 @@
       "detail": {
        "balanced": 0.9433,
        "when_on": 1.0,
-       "when_off": 0.8867,
+       "when_off": 0.8866,
        "share_on_truth": 0.0473,
-       "edge_delay_s": -2.55,
+       "edge_delay_s": -2.5667,
        "edges_found": 1
       }
      },
@@ -6737,7 +6737,7 @@
       }
      }
     },
-    "frame_ms": 0.7968
+    "frame_ms": 1.6479
    },
    "17": {
     "signals": {
@@ -6764,12 +6764,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9131,
-      "all": 0.9131,
+      "checked": 0.9122,
+      "all": 0.9122,
       "detail": {
-       "balanced": 0.9131,
+       "balanced": 0.9122,
        "when_on": 0.9997,
-       "when_off": 0.8265,
+       "when_off": 0.8246,
        "share_on_truth": 0.2189,
        "edge_delay_s": 0.15,
        "edges_found": 3
@@ -7158,7 +7158,7 @@
       }
      }
     },
-    "frame_ms": 0.7947
+    "frame_ms": 1.6333
    },
    "18": {
     "signals": {
@@ -7579,7 +7579,7 @@
       }
      }
     },
-    "frame_ms": 0.799
+    "frame_ms": 1.4983
    },
    "19": {
     "signals": {
@@ -7606,15 +7606,15 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.8048,
-      "all": 0.8048,
+      "checked": 0.9727,
+      "all": 0.9727,
       "detail": {
-       "balanced": 0.8048,
-       "when_on": 0.6554,
-       "when_off": 0.9543,
+       "balanced": 0.9727,
+       "when_on": 0.9912,
+       "when_off": 0.9541,
        "share_on_truth": 0.1446,
-       "edge_delay_s": 0.1667,
-       "edges_found": 4
+       "edge_delay_s": 0.0833,
+       "edges_found": 5
       }
      },
      "bar_position": {
@@ -8000,7 +8000,7 @@
       }
      }
     },
-    "frame_ms": 0.8373
+    "frame_ms": 1.6138
    },
    "20": {
     "signals": {
@@ -8027,11 +8027,11 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.8187,
-      "all": 0.8187,
+      "checked": 0.9008,
+      "all": 0.9008,
       "detail": {
-       "balanced": 0.8187,
-       "when_on": 0.692,
+       "balanced": 0.9008,
+       "when_on": 0.8563,
        "when_off": 0.9454,
        "share_on_truth": 0.1604,
        "edge_delay_s": -0.1333,
@@ -8421,7 +8421,7 @@
       }
      }
     },
-    "frame_ms": 0.8059
+    "frame_ms": 1.5428
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8844,7 +8844,7 @@
       }
      }
     },
-    "frame_ms": 0.8306
+    "frame_ms": 1.4577
    },
    "02": {
     "signals": {
@@ -8876,7 +8876,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.7955,
+       "when_off": 0.7899,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -9265,7 +9265,7 @@
       }
      }
     },
-    "frame_ms": 0.8366
+    "frame_ms": 1.4566
    },
    "03": {
     "signals": {
@@ -9297,7 +9297,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9684,
+       "when_off": 0.8876,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -9686,7 +9686,7 @@
       }
      }
     },
-    "frame_ms": 0.8619
+    "frame_ms": 1.574
    },
    "04": {
     "signals": {
@@ -9713,15 +9713,15 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9676,
-      "all": 0.9676,
+      "checked": 0.9628,
+      "all": 0.9628,
       "detail": {
-       "balanced": 0.9676,
+       "balanced": 0.9628,
        "when_on": 0.9993,
-       "when_off": 0.936,
+       "when_off": 0.9263,
        "share_on_truth": 0.1013,
-       "edge_delay_s": 2.3417,
-       "edges_found": 2
+       "edge_delay_s": -0.25,
+       "edges_found": 1
       }
      },
      "bar_position": {
@@ -10107,7 +10107,7 @@
       }
      }
     },
-    "frame_ms": 0.8535
+    "frame_ms": 1.5514
    },
    "05": {
     "signals": {
@@ -10134,14 +10134,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9371,
-      "all": 0.9371,
+      "checked": 0.965,
+      "all": 0.965,
       "detail": {
-       "balanced": 0.9371,
-       "when_on": 0.8744,
+       "balanced": 0.965,
+       "when_on": 0.9302,
        "when_off": 0.9998,
        "share_on_truth": 0.0123,
-       "edge_delay_s": 0.45,
+       "edge_delay_s": 0.25,
        "edges_found": 1
       }
      },
@@ -10528,7 +10528,7 @@
       }
      }
     },
-    "frame_ms": 0.8738
+    "frame_ms": 1.4281
    },
    "06": {
     "signals": {
@@ -10555,15 +10555,15 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.7361,
-      "all": 0.7361,
+      "checked": 0.6723,
+      "all": 0.6723,
       "detail": {
-       "balanced": 0.7361,
-       "when_on": 0.8183,
-       "when_off": 0.6538,
+       "balanced": 0.6723,
+       "when_on": 0.8867,
+       "when_off": 0.4579,
        "share_on_truth": 0.2196,
-       "edge_delay_s": -3.8833,
-       "edges_found": 3
+       "edge_delay_s": -2.9333,
+       "edges_found": 5
       }
      },
      "bar_position": {
@@ -10949,7 +10949,7 @@
       }
      }
     },
-    "frame_ms": 0.8739
+    "frame_ms": 1.4732
    },
    "07": {
     "signals": {
@@ -10976,14 +10976,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9576,
-      "all": 0.9576,
+      "checked": 0.9425,
+      "all": 0.9425,
       "detail": {
-       "balanced": 0.9576,
+       "balanced": 0.9425,
        "when_on": 1.0,
-       "when_off": 0.9152,
+       "when_off": 0.885,
        "share_on_truth": 0.0555,
-       "edge_delay_s": -0.45,
+       "edge_delay_s": -0.9333,
        "edges_found": 1
       }
      },
@@ -11370,7 +11370,7 @@
       }
      }
     },
-    "frame_ms": 0.871
+    "frame_ms": 1.4627
    },
    "08": {
     "signals": {
@@ -11402,7 +11402,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.9674,
+       "when_off": 0.945,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -11791,7 +11791,7 @@
       }
      }
     },
-    "frame_ms": 0.8975
+    "frame_ms": 1.5502
    },
    "09": {
     "signals": {
@@ -12212,7 +12212,7 @@
       }
      }
     },
-    "frame_ms": 0.8555
+    "frame_ms": 1.4919
    },
    "10": {
     "signals": {
@@ -12244,7 +12244,7 @@
       "detail": {
        "balanced": null,
        "when_on": null,
-       "when_off": 0.6572,
+       "when_off": 0.6522,
        "share_on_truth": 0.0,
        "edge_delay_s": null,
        "edges_found": 0
@@ -12633,7 +12633,7 @@
       }
      }
     },
-    "frame_ms": 0.9349
+    "frame_ms": 1.5785
    },
    "11": {
     "signals": {
@@ -12660,12 +12660,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.5169,
-      "all": 0.5169,
+      "checked": 0.9094,
+      "all": 0.9094,
       "detail": {
-       "balanced": 0.5169,
-       "when_on": 0.1389,
-       "when_off": 0.8949,
+       "balanced": 0.9094,
+       "when_on": 0.9993,
+       "when_off": 0.8195,
        "share_on_truth": 0.0971,
        "edge_delay_s": 0.4,
        "edges_found": 1
@@ -13054,7 +13054,7 @@
       }
      }
     },
-    "frame_ms": 1.0277
+    "frame_ms": 1.5918
    },
    "12": {
     "signals": {
@@ -13081,14 +13081,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.829,
-      "all": 0.829,
+      "checked": 0.8303,
+      "all": 0.8303,
       "detail": {
-       "balanced": 0.829,
-       "when_on": 0.658,
+       "balanced": 0.8303,
+       "when_on": 0.6606,
        "when_off": 1.0,
        "share_on_truth": 0.0225,
-       "edge_delay_s": 2.2,
+       "edge_delay_s": 2.1833,
        "edges_found": 1
       }
      },
@@ -13475,7 +13475,7 @@
       }
      }
     },
-    "frame_ms": 1.0069
+    "frame_ms": 1.537
    },
    "13": {
     "signals": {
@@ -13896,7 +13896,7 @@
       }
      }
     },
-    "frame_ms": 1.0446
+    "frame_ms": 1.6099
    },
    "14": {
     "signals": {
@@ -13923,12 +13923,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9965,
-      "all": 0.9965,
+      "checked": 0.99,
+      "all": 0.99,
       "detail": {
-       "balanced": 0.9965,
+       "balanced": 0.99,
        "when_on": 0.9986,
-       "when_off": 0.9944,
+       "when_off": 0.9815,
        "share_on_truth": 0.0447,
        "edge_delay_s": 0.3,
        "edges_found": 1
@@ -14317,7 +14317,7 @@
       }
      }
     },
-    "frame_ms": 1.0722
+    "frame_ms": 1.6356
    },
    "15": {
     "signals": {
@@ -14344,14 +14344,14 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9259,
-      "all": 0.9259,
+      "checked": 0.9271,
+      "all": 0.9271,
       "detail": {
-       "balanced": 0.9259,
-       "when_on": 0.993,
-       "when_off": 0.8588,
+       "balanced": 0.9271,
+       "when_on": 0.9987,
+       "when_off": 0.8555,
        "share_on_truth": 0.3375,
-       "edge_delay_s": -1.2167,
+       "edge_delay_s": -1.5,
        "edges_found": 3
       }
      },
@@ -14738,7 +14738,7 @@
       }
      }
     },
-    "frame_ms": 1.0634
+    "frame_ms": 1.6666
    },
    "16": {
     "signals": {
@@ -14770,9 +14770,9 @@
       "detail": {
        "balanced": 0.9433,
        "when_on": 1.0,
-       "when_off": 0.8867,
+       "when_off": 0.8866,
        "share_on_truth": 0.0473,
-       "edge_delay_s": -2.55,
+       "edge_delay_s": -2.5667,
        "edges_found": 1
       }
      },
@@ -15159,7 +15159,7 @@
       }
      }
     },
-    "frame_ms": 0.9922
+    "frame_ms": 1.6791
    },
    "17": {
     "signals": {
@@ -15186,12 +15186,12 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.9131,
-      "all": 0.9131,
+      "checked": 0.9122,
+      "all": 0.9122,
       "detail": {
-       "balanced": 0.9131,
+       "balanced": 0.9122,
        "when_on": 0.9997,
-       "when_off": 0.8265,
+       "when_off": 0.8246,
        "share_on_truth": 0.2189,
        "edge_delay_s": 0.15,
        "edges_found": 3
@@ -15580,7 +15580,7 @@
       }
      }
     },
-    "frame_ms": 1.0163
+    "frame_ms": 1.7138
    },
    "18": {
     "signals": {
@@ -16001,7 +16001,7 @@
       }
      }
     },
-    "frame_ms": 0.9124
+    "frame_ms": 1.5664
    },
    "19": {
     "signals": {
@@ -16028,15 +16028,15 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.8048,
-      "all": 0.8048,
+      "checked": 0.9727,
+      "all": 0.9727,
       "detail": {
-       "balanced": 0.8048,
-       "when_on": 0.6554,
-       "when_off": 0.9543,
+       "balanced": 0.9727,
+       "when_on": 0.9912,
+       "when_off": 0.9541,
        "share_on_truth": 0.1446,
-       "edge_delay_s": 0.1667,
-       "edges_found": 4
+       "edge_delay_s": 0.0833,
+       "edges_found": 5
       }
      },
      "bar_position": {
@@ -16422,7 +16422,7 @@
       }
      }
     },
-    "frame_ms": 0.8873
+    "frame_ms": 1.4455
    },
    "20": {
     "signals": {
@@ -16449,11 +16449,11 @@
      },
      "no_beat": {
       "produced": true,
-      "checked": 0.8187,
-      "all": 0.8187,
+      "checked": 0.9008,
+      "all": 0.9008,
       "detail": {
-       "balanced": 0.8187,
-       "when_on": 0.692,
+       "balanced": 0.9008,
+       "when_on": 0.8563,
        "when_off": 0.9454,
        "share_on_truth": 0.1604,
        "edge_delay_s": -0.1333,
@@ -16843,7 +16843,7 @@
       }
      }
     },
-    "frame_ms": 0.9177
+    "frame_ms": 1.4693
    }
   }
  },

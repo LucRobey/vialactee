@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-04 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-05 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -8,8 +8,8 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 |---|---|---|---|---|---|
 | `beat` | bridged | 91 | checked | 2 | 91 (`2026-12-04_beat_lookahead`) |
 | `bpm` | bridged | 84 | checked | 2 | 90 (`2026-12-04_octave_backbeat`) |
-| `no_beat` | produced | 87 | checked | 1 | 87 (`2026-11-27_no_beat`) |
-| `bar_position` | produced | 60 | checked | 2 | 72 (`2026-12-04_bar_on_planned_beats`) |
+| `no_beat` | produced | 87 | checked | 2 | 88 (`2026-12-08_no_beat_pulse`) |
+| `bar_position` | produced | 68 | checked | 2 | 72 (`2026-12-04_bar_on_planned_beats`) |
 | `beats_per_bar` | empty | - | - | 1 | - |
 | `beat_strength` | produced | 78 | one tool only | 1 | 79 (`2026-12-04_beat_strength`) |
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
@@ -47,6 +47,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-08_no_beat_pulse` | no_beat | AttackNoBeatAudioAnalyzer | no_beat 93 | no_beat 88 | decided | approved by the owner 2026-12-08. Owner 2026-12-08: Yes, promote it |
 | `2026-12-04_octave_backbeat` | bpm | OctaveJudgeAudioAnalyzer | bpm 77 | bpm 90 | decided | approved by the owner 2026-12-04. Owner: I like your idea, so let's do it. The most important thing is to have the beats, not to know the BPM. Prefers the lowest tempo. |
 | `2026-12-04_beat_strength` | beat_strength | BeatStrengthAudioAnalyzer | beat_strength 77 | beat_strength 79 | decided | approved by the owner 2026-12-04. Owner: '(b) Accept one model', answering whether to accept the one separation model for the strength truth; promoted under the owner's rule of 2026-12-01: 'If the results are better than our current model, let's just use the better one.' |
 | `2026-12-04_beat_lookahead` | beat | LookaheadBeatAudioAnalyzer | beat 90 | beat 91 | decided | approved by the owner 2026-12-04. Owner: 'first the most important thing is the beat. So if we have a better beat now, we promote it. We promote it, we commit, we push. Then we'll take care of bar position.' Promoted into music/BeatPlanner.py. |

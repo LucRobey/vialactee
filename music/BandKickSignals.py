@@ -33,7 +33,9 @@ How:
   the speakers the slots stay None.
 - No beat: for an instant, the raw answer is "no beat" when no kick surrounds it (more than NO_BEAT_KICK_GAP_S
   between the kick before and the kick after) AND the analyzer's tempo judge is unsure of the look-ahead seconds
-  centred on it (confidence under NO_BEAT_UNSURE_BELOW). The judge speaks about the audio that has just arrived,
+  centred on it (confidence under NO_BEAT_UNSURE_BELOW) OR the low end around it has little attack (the share of
+  music/LowAttackShare.py, over ±1 s, under ATTACK_BELOW: held notes, no drums; added on 2026-12-08 with the owner's
+  approval, research/scoreboard/runs/2026-12-08_no_beat_pulse/PROPOSAL.md). The judge speaks about the audio that has just arrived,
   whose middle is half a look-ahead ahead of the speakers; so the raw answers of the last look-ahead seconds
   are centred on what the speakers play now, and the slot is their majority.
 
@@ -45,6 +47,8 @@ import math
 from typing import Any, Sequence
 
 import numpy as np
+
+from music.LowAttackShare import LowAttackShare
 
 BASS_TOP_HZ: float = 250.0
 MID_TOP_HZ: float = 4000.0
@@ -69,6 +73,8 @@ KICK_QUEUE: int = 512               # kick times waiting to reach the speakers
 # Settings chosen on the ten open tracks by research/scoreboard/runs/2026-11-27_no_beat/tune_no_beat.py.
 NO_BEAT_KICK_GAP_S: float = 2.0     # no kick around: the kick before and the kick after are further apart than this
 NO_BEAT_UNSURE_BELOW: float = 0.45  # the tempo judge is unsure under this confidence (0..1)
+# Chosen on the ten open tracks by research/scoreboard/runs/2026-12-08_no_beat_pulse/tune_no_beat_pulse.py.
+ATTACK_BELOW: float = 0.08          # under this attack share (music/LowAttackShare.py) the low end has no drum attack
 
 
 def band_centres_hz(n_bands: int) -> np.ndarray:
@@ -100,6 +106,7 @@ class BandKickSignals:
         self._p_row: np.ndarray = np.zeros(KICK_PENDING, dtype=np.int64)        # its row in the delay line
         self._p_str: np.ndarray = np.zeros(KICK_PENDING, dtype=np.float64)      # its strength
         self._p_low: np.ndarray = np.zeros(KICK_PENDING, dtype=np.float64)      # low level at its peak
+        self._attack: LowAttackShare = LowAttackShare(self._cap)               # second reason for "no beat"
         self.reset()
 
     def reset(self) -> None:
@@ -123,6 +130,7 @@ class BandKickSignals:
         self._p_t.fill(0.0); self._p_row.fill(0); self._p_str.fill(0.0); self._p_low.fill(0.0)
         self._p_r = self._p_n = 0                  # read index and count of the kicks waiting for their decay test
         self._low_level_prev = 0.0                 # level of the lowest bands one tick ago
+        self._attack.reset()
 
     @property
     def kick_count(self) -> int:
@@ -137,6 +145,7 @@ class BandKickSignals:
                confidence: float = 1.0) -> None:
         """One tick. `bands`: spectrum of the front end; `kick_stream`, `low_rise`, `confidence` (of the tempo judge,
         0..1): the analyzer's values for this tick."""
+        self._attack.push(now, bands)
         self._measure(now, max(1e-4, dt), bands, kick_stream, low_rise)
         if signals is not None:
             self._write_slots(now, signals)
@@ -152,6 +161,7 @@ class BandKickSignals:
 
     def _no_beat(self, now: float, confidence: float, sig: Any) -> None:
         """Raw answer for the instant half a look-ahead ago; the slot is the majority over the last look-ahead seconds."""
+        dt = 1.0 / 60.0 if self._nb_n == 0 else max(1e-4, now - self._nb_time[(self._nb_w - 1) % self._cap])
         if self._nb_start < 0.0:
             self._nb_start = now
         instant = now - self._nb_half                               # the middle of the audio the judge has just heard
@@ -168,7 +178,10 @@ class BandKickSignals:
                 gap += instant - self._k_times[(self._nb_next - 1) % KICK_QUEUE]
             else:
                 gap = 1e9                                           # no kick yet
-            raw = 1.0 if (gap > NO_BEAT_KICK_GAP_S and confidence < NO_BEAT_UNSURE_BELOW) else 0.0
+            raw = 0.0
+            if gap > NO_BEAT_KICK_GAP_S:
+                if confidence < NO_BEAT_UNSURE_BELOW or self._attack.share(instant, dt) < ATTACK_BELOW:
+                    raw = 1.0
 
         w = self._nb_w
         if self._nb_n == self._cap:                                 # full (only if ticks come faster than planned)
