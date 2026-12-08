@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-08_fullness_sparse_memory",
+ "started": "2026-12-08",
+ "signals": [
+  "fullness"
+ ],
+ "idea": "M12",
+ "candidate": "SparseFullnessAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-08",
+   "candidate": "SparseFullnessAudioAnalyzer",
+   "open": {
+    "fullness": 0.9312799999999999
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-08",
+  "candidate": "SparseFullnessAudioAnalyzer",
+  "signals": {
+   "fullness": {
+    "production": 0.8767099999999999,
+    "candidate": 0.87615,
+    "open": 0.9312799999999999
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-08",
+  "verdict": "propose",
+  "summary": "fullness reads its memory of heard levels 4 times a second instead of every tick: the same score (93.1 open, 87.6 against 87.7 check) for 15 microseconds less per tick on this PC"
+ },
+ "decision": {
+  "date": "2026-12-08",
+  "decision": "approved",
+  "note": "Owner, 2026-12-08: 'Yes, promote it'"
+ },
+ "findings": true
+}

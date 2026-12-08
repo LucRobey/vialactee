@@ -1,0 +1,20 @@
+{
+ "run": "2026-12-08_bpm_harmonic_rhythm",
+ "started": "2026-12-08",
+ "signals": [
+  "bpm"
+ ],
+ "idea": "M14",
+ "candidate": null,
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [],
+ "check": null,
+ "verdict": {
+  "date": "2026-12-08",
+  "verdict": "archive",
+  "summary": "the bass changes evenly on both halves of the fast beat in doubled slow songs and mostly on one half in really fast ones; averaged over 30 s it replays at 82.8 against 77.3 on the open tracks, but it needs a bass chroma the front end does not compute (music/AudioIngestion.py, locked), and the front end's own chroma and low bands do not separate the songs"
+ },
+ "decision": null,
+ "findings": true
+}

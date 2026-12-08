@@ -1,4 +1,4 @@
-# Standing questions for the owner
+﻿# Standing questions for the owner
 
 Kept by hand. A lab agent may add a question at the end (then run `python -m research.inbox`), never remove one. Remove a line only when the owner has answered, and write the answer where it belongs.
 

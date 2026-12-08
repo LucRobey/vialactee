@@ -284,10 +284,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9512,
-      "all": 0.9512,
+      "checked": 0.9511,
+      "all": 0.9511,
       "detail": {
-       "corr": 0.9512,
+       "corr": 0.9511,
        "lag_ms": 0.0
       }
      },
@@ -422,7 +422,7 @@
       }
      }
     },
-    "frame_ms": 0.9507
+    "frame_ms": 0.8951
    },
    "02": {
     "signals": {
@@ -843,7 +843,7 @@
       }
      }
     },
-    "frame_ms": 1.0151
+    "frame_ms": 0.9055
    },
    "03": {
     "signals": {
@@ -1264,7 +1264,7 @@
       }
      }
     },
-    "frame_ms": 0.8815
+    "frame_ms": 0.9085
    },
    "04": {
     "signals": {
@@ -1547,10 +1547,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.8309,
-      "all": 0.8309,
+      "checked": 0.8279,
+      "all": 0.8279,
       "detail": {
-       "corr": 0.8309,
+       "corr": 0.8279,
        "lag_ms": 0.0
       }
      },
@@ -1685,7 +1685,7 @@
       }
      }
     },
-    "frame_ms": 0.8566
+    "frame_ms": 0.9055
    },
    "05": {
     "signals": {
@@ -1968,10 +1968,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9603,
-      "all": 0.9603,
+      "checked": 0.96,
+      "all": 0.96,
       "detail": {
-       "corr": 0.9603,
+       "corr": 0.96,
        "lag_ms": 0.0
       }
      },
@@ -2106,7 +2106,7 @@
       }
      }
     },
-    "frame_ms": 0.8909
+    "frame_ms": 0.9051
    },
    "06": {
     "signals": {
@@ -2389,10 +2389,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9308,
-      "all": 0.9308,
+      "checked": 0.9307,
+      "all": 0.9307,
       "detail": {
-       "corr": 0.9308,
+       "corr": 0.9307,
        "lag_ms": 0.0
       }
      },
@@ -2527,7 +2527,7 @@
       }
      }
     },
-    "frame_ms": 1.2089
+    "frame_ms": 0.9479
    },
    "07": {
     "signals": {
@@ -2810,10 +2810,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.8762,
-      "all": 0.8762,
+      "checked": 0.8763,
+      "all": 0.8763,
       "detail": {
-       "corr": 0.8762,
+       "corr": 0.8763,
        "lag_ms": 0.0
       }
      },
@@ -2948,7 +2948,7 @@
       }
      }
     },
-    "frame_ms": 1.2634
+    "frame_ms": 0.9358
    },
    "08": {
     "signals": {
@@ -3231,10 +3231,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.8818,
-      "all": 0.8818,
+      "checked": 0.8814,
+      "all": 0.8814,
       "detail": {
-       "corr": 0.8818,
+       "corr": 0.8814,
        "lag_ms": 0.0
       }
      },
@@ -3369,7 +3369,7 @@
       }
      }
     },
-    "frame_ms": 1.2762
+    "frame_ms": 0.9252
    },
    "09": {
     "signals": {
@@ -3652,10 +3652,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9357,
-      "all": 0.9357,
+      "checked": 0.9356,
+      "all": 0.9356,
       "detail": {
-       "corr": 0.9357,
+       "corr": 0.9356,
        "lag_ms": 0.0
       }
      },
@@ -3790,7 +3790,7 @@
       }
      }
     },
-    "frame_ms": 1.1518
+    "frame_ms": 0.948
    },
    "10": {
     "signals": {
@@ -4073,10 +4073,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9235,
-      "all": 0.9235,
+      "checked": 0.9234,
+      "all": 0.9234,
       "detail": {
-       "corr": 0.9235,
+       "corr": 0.9234,
        "lag_ms": -50.0
       }
      },
@@ -4211,7 +4211,7 @@
       }
      }
     },
-    "frame_ms": 1.1644
+    "frame_ms": 0.9693
    },
    "11": {
     "signals": {
@@ -4494,10 +4494,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.8682,
-      "all": 0.8682,
+      "checked": 0.8677,
+      "all": 0.8677,
       "detail": {
-       "corr": 0.8682,
+       "corr": 0.8677,
        "lag_ms": 0.0
       }
      },
@@ -4632,7 +4632,7 @@
       }
      }
     },
-    "frame_ms": 1.2391
+    "frame_ms": 0.9471
    },
    "12": {
     "signals": {
@@ -5053,7 +5053,7 @@
       }
      }
     },
-    "frame_ms": 1.2794
+    "frame_ms": 0.8909
    },
    "13": {
     "signals": {
@@ -5474,7 +5474,7 @@
       }
      }
     },
-    "frame_ms": 1.3652
+    "frame_ms": 0.8882
    },
    "14": {
     "signals": {
@@ -5757,10 +5757,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9574,
-      "all": 0.9574,
+      "checked": 0.957,
+      "all": 0.957,
       "detail": {
-       "corr": 0.9574,
+       "corr": 0.957,
        "lag_ms": 0.0
       }
      },
@@ -5895,7 +5895,7 @@
       }
      }
     },
-    "frame_ms": 1.3915
+    "frame_ms": 0.8602
    },
    "15": {
     "signals": {
@@ -6178,10 +6178,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9698,
-      "all": 0.9698,
+      "checked": 0.9699,
+      "all": 0.9699,
       "detail": {
-       "corr": 0.9698,
+       "corr": 0.9699,
        "lag_ms": 0.0
       }
      },
@@ -6316,7 +6316,7 @@
       }
      }
     },
-    "frame_ms": 1.4322
+    "frame_ms": 0.8719
    },
    "16": {
     "signals": {
@@ -6599,10 +6599,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9635,
-      "all": 0.9635,
+      "checked": 0.9631,
+      "all": 0.9631,
       "detail": {
-       "corr": 0.9635,
+       "corr": 0.9631,
        "lag_ms": 0.0
       }
      },
@@ -6737,7 +6737,7 @@
       }
      }
     },
-    "frame_ms": 1.6479
+    "frame_ms": 0.8896
    },
    "17": {
     "signals": {
@@ -7020,10 +7020,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9197,
-      "all": 0.9197,
+      "checked": 0.9196,
+      "all": 0.9196,
       "detail": {
-       "corr": 0.9197,
+       "corr": 0.9196,
        "lag_ms": 0.0
       }
      },
@@ -7158,7 +7158,7 @@
       }
      }
     },
-    "frame_ms": 1.6333
+    "frame_ms": 0.9
    },
    "18": {
     "signals": {
@@ -7441,10 +7441,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.6962,
-      "all": 0.6962,
+      "checked": 0.6951,
+      "all": 0.6951,
       "detail": {
-       "corr": 0.6962,
+       "corr": 0.6951,
        "lag_ms": -650.0
       }
      },
@@ -7579,7 +7579,7 @@
       }
      }
     },
-    "frame_ms": 1.4983
+    "frame_ms": 0.8716
    },
    "19": {
     "signals": {
@@ -8000,7 +8000,7 @@
       }
      }
     },
-    "frame_ms": 1.6138
+    "frame_ms": 0.8923
    },
    "20": {
     "signals": {
@@ -8283,10 +8283,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.943,
-      "all": 0.943,
+      "checked": 0.9429,
+      "all": 0.9429,
       "detail": {
-       "corr": 0.943,
+       "corr": 0.9429,
        "lag_ms": 0.0
       }
      },
@@ -8421,7 +8421,7 @@
       }
      }
     },
-    "frame_ms": 1.5428
+    "frame_ms": 0.8892
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8706,10 +8706,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9512,
-      "all": 0.9512,
+      "checked": 0.9511,
+      "all": 0.9511,
       "detail": {
-       "corr": 0.9512,
+       "corr": 0.9511,
        "lag_ms": 0.0
       }
      },
@@ -8844,7 +8844,7 @@
       }
      }
     },
-    "frame_ms": 1.4577
+    "frame_ms": 0.8496
    },
    "02": {
     "signals": {
@@ -9265,7 +9265,7 @@
       }
      }
     },
-    "frame_ms": 1.4566
+    "frame_ms": 0.8622
    },
    "03": {
     "signals": {
@@ -9686,7 +9686,7 @@
       }
      }
     },
-    "frame_ms": 1.574
+    "frame_ms": 0.8824
    },
    "04": {
     "signals": {
@@ -9969,10 +9969,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.8309,
-      "all": 0.8309,
+      "checked": 0.8279,
+      "all": 0.8279,
       "detail": {
-       "corr": 0.8309,
+       "corr": 0.8279,
        "lag_ms": 0.0
       }
      },
@@ -10107,7 +10107,7 @@
       }
      }
     },
-    "frame_ms": 1.5514
+    "frame_ms": 0.8849
    },
    "05": {
     "signals": {
@@ -10390,10 +10390,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9603,
-      "all": 0.9603,
+      "checked": 0.96,
+      "all": 0.96,
       "detail": {
-       "corr": 0.9603,
+       "corr": 0.96,
        "lag_ms": 0.0
       }
      },
@@ -10528,7 +10528,7 @@
       }
      }
     },
-    "frame_ms": 1.4281
+    "frame_ms": 0.8847
    },
    "06": {
     "signals": {
@@ -10811,10 +10811,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9308,
-      "all": 0.9308,
+      "checked": 0.9307,
+      "all": 0.9307,
       "detail": {
-       "corr": 0.9308,
+       "corr": 0.9307,
        "lag_ms": 0.0
       }
      },
@@ -10949,7 +10949,7 @@
       }
      }
     },
-    "frame_ms": 1.4732
+    "frame_ms": 0.8897
    },
    "07": {
     "signals": {
@@ -11232,10 +11232,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.8762,
-      "all": 0.8762,
+      "checked": 0.8763,
+      "all": 0.8763,
       "detail": {
-       "corr": 0.8762,
+       "corr": 0.8763,
        "lag_ms": 0.0
       }
      },
@@ -11370,7 +11370,7 @@
       }
      }
     },
-    "frame_ms": 1.4627
+    "frame_ms": 0.8875
    },
    "08": {
     "signals": {
@@ -11653,10 +11653,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.8818,
-      "all": 0.8818,
+      "checked": 0.8814,
+      "all": 0.8814,
       "detail": {
-       "corr": 0.8818,
+       "corr": 0.8814,
        "lag_ms": 0.0
       }
      },
@@ -11791,7 +11791,7 @@
       }
      }
     },
-    "frame_ms": 1.5502
+    "frame_ms": 0.9178
    },
    "09": {
     "signals": {
@@ -12074,10 +12074,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9357,
-      "all": 0.9357,
+      "checked": 0.9356,
+      "all": 0.9356,
       "detail": {
-       "corr": 0.9357,
+       "corr": 0.9356,
        "lag_ms": 0.0
       }
      },
@@ -12212,7 +12212,7 @@
       }
      }
     },
-    "frame_ms": 1.4919
+    "frame_ms": 0.877
    },
    "10": {
     "signals": {
@@ -12495,10 +12495,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9235,
-      "all": 0.9235,
+      "checked": 0.9234,
+      "all": 0.9234,
       "detail": {
-       "corr": 0.9235,
+       "corr": 0.9234,
        "lag_ms": -50.0
       }
      },
@@ -12633,7 +12633,7 @@
       }
      }
     },
-    "frame_ms": 1.5785
+    "frame_ms": 0.8767
    },
    "11": {
     "signals": {
@@ -12916,10 +12916,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.8682,
-      "all": 0.8682,
+      "checked": 0.8677,
+      "all": 0.8677,
       "detail": {
-       "corr": 0.8682,
+       "corr": 0.8677,
        "lag_ms": 0.0
       }
      },
@@ -13054,7 +13054,7 @@
       }
      }
     },
-    "frame_ms": 1.5918
+    "frame_ms": 0.8856
    },
    "12": {
     "signals": {
@@ -13475,7 +13475,7 @@
       }
      }
     },
-    "frame_ms": 1.537
+    "frame_ms": 0.8318
    },
    "13": {
     "signals": {
@@ -13896,7 +13896,7 @@
       }
      }
     },
-    "frame_ms": 1.6099
+    "frame_ms": 0.8603
    },
    "14": {
     "signals": {
@@ -14179,10 +14179,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9574,
-      "all": 0.9574,
+      "checked": 0.957,
+      "all": 0.957,
       "detail": {
-       "corr": 0.9574,
+       "corr": 0.957,
        "lag_ms": 0.0
       }
      },
@@ -14317,7 +14317,7 @@
       }
      }
     },
-    "frame_ms": 1.6356
+    "frame_ms": 0.8548
    },
    "15": {
     "signals": {
@@ -14600,10 +14600,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9698,
-      "all": 0.9698,
+      "checked": 0.9699,
+      "all": 0.9699,
       "detail": {
-       "corr": 0.9698,
+       "corr": 0.9699,
        "lag_ms": 0.0
       }
      },
@@ -14738,7 +14738,7 @@
       }
      }
     },
-    "frame_ms": 1.6666
+    "frame_ms": 0.8452
    },
    "16": {
     "signals": {
@@ -15021,10 +15021,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9635,
-      "all": 0.9635,
+      "checked": 0.9631,
+      "all": 0.9631,
       "detail": {
-       "corr": 0.9635,
+       "corr": 0.9631,
        "lag_ms": 0.0
       }
      },
@@ -15159,7 +15159,7 @@
       }
      }
     },
-    "frame_ms": 1.6791
+    "frame_ms": 0.8332
    },
    "17": {
     "signals": {
@@ -15442,10 +15442,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.9197,
-      "all": 0.9197,
+      "checked": 0.9196,
+      "all": 0.9196,
       "detail": {
-       "corr": 0.9197,
+       "corr": 0.9196,
        "lag_ms": 0.0
       }
      },
@@ -15580,7 +15580,7 @@
       }
      }
     },
-    "frame_ms": 1.7138
+    "frame_ms": 0.8433
    },
    "18": {
     "signals": {
@@ -15863,10 +15863,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.6962,
-      "all": 0.6962,
+      "checked": 0.6951,
+      "all": 0.6951,
       "detail": {
-       "corr": 0.6962,
+       "corr": 0.6951,
        "lag_ms": -650.0
       }
      },
@@ -16001,7 +16001,7 @@
       }
      }
     },
-    "frame_ms": 1.5664
+    "frame_ms": 0.8343
    },
    "19": {
     "signals": {
@@ -16422,7 +16422,7 @@
       }
      }
     },
-    "frame_ms": 1.4455
+    "frame_ms": 0.9408
    },
    "20": {
     "signals": {
@@ -16705,10 +16705,10 @@
      },
      "fullness": {
       "produced": true,
-      "checked": 0.943,
-      "all": 0.943,
+      "checked": 0.9429,
+      "all": 0.9429,
       "detail": {
-       "corr": 0.943,
+       "corr": 0.9429,
        "lag_ms": 0.0
       }
      },
@@ -16843,7 +16843,7 @@
       }
      }
     },
-    "frame_ms": 1.4693
+    "frame_ms": 0.8547
    }
   }
  },

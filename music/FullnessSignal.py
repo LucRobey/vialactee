@@ -14,6 +14,10 @@ How (the truth's recipe, research/truth/measures.py `fullness`, with a "usual lo
 - each octave's level is averaged over 0.5 s, centred (with less than 0.23 s of look-ahead, over the past);
 - the usual loud level of an octave is the level it stays under 97% of the time, over what has been HEARD, the 5 s
   not yet played included; old music fades from it (half in 60 s of sound). The truth takes the whole song;
+- every heard tick adds its levels to that memory, but the memory is faded and read only every LEARN_EVERY heard
+  ticks (4 times a second), and on the first heard tick: the 1 dB levels it gives hardly ever move in a quarter of a
+  second (run 2026-12-08_fullness_sparse_memory, approved by the owner 2026-12-08: same score, the signal's cost
+  41 -> 27 microseconds a tick on the PC);
 - no octave's usual level is taken lower than 6 dB under the highest of the eight: a part of the spectrum that the
   music has not used yet does not pass for full because a faint sound is its loudest so far;
 - an octave counts as busy from 18 dB under its usual level: nothing at 24 dB under, fully from 12 dB under, in
@@ -39,6 +43,7 @@ SMOOTH_TICKS: int = 30           # 0.5 s at 60 ticks a second
 AHEAD_TICKS: int = 14            # ticks of the window that come after the instant it describes
 PERCENTILE: float = 0.97         # the usual loud level of an octave: under it this share of the time
 HALF_LIFE_S: float = 60.0        # sound heard this long ago counts half
+LEARN_EVERY: int = 15            # the memory is faded and read every 15 heard ticks (4 times a second)
 BELOW_HIGHEST_DB: float = 6.0    # no usual level lower than this far under the highest of the eight
 ACTIVE_DB: float = 18.0          # an octave this far under its usual level counts half
 RAMP_DB: float = 12.0            # width of the passage from not busy to busy
@@ -103,6 +108,8 @@ class FullnessSignal:
         self._heard.fill(False)
         self._ticks = 0
         self._known = False                      # has any sound been heard to compare with?
+        self._pending_dt = 0.0                   # time heard since the memory was last faded
+        self._since = 0                          # heard ticks since the memory was last read
         self._write = self._read = self._count = 0
 
     def update(self, now: float, dt: float, signals: Any) -> None:
@@ -139,13 +146,20 @@ class FullnessSignal:
         self._push(float(self._recent_time[centre]), heard)
 
     def _learn(self, dt: float) -> None:
-        """Add the smoothed levels to what has been heard and read the usual loud level of each octave."""
+        """Add the smoothed levels to what has been heard; every LEARN_EVERY heard ticks (and on the first), fade the
+        memory by the time gathered since and read the usual loud level of each octave."""
         hist = self._hist
-        hist *= 0.5 ** (min(max(dt, 0.0), 0.1) / HALF_LIFE_S)
         for octave in range(len(self._smooth)):
             level = float(self._smooth[octave])
             if math.isfinite(level):
                 hist[octave, max(0, min(CELLS - 1, int(level - CELL_LOW_DB)))] += 1.0
+        self._pending_dt += min(max(dt, 0.0), 0.1)
+        self._since += 1
+        if self._known and self._since < LEARN_EVERY:
+            return
+        hist *= 0.5 ** (self._pending_dt / HALF_LIFE_S)
+        self._pending_dt = 0.0
+        self._since = 0
         np.cumsum(hist, axis=1, out=self._cum)
         np.multiply(self._cum[:, -1:], PERCENTILE, out=self._target)
         np.less(self._cum, self._target, out=self._under)
