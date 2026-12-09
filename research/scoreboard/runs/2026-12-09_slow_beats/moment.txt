@@ -1,0 +1,19 @@
+﻿beat 168 at  60.100 s  half 0  high rise    118.7 (log 2.07)  M0 1.46 M1 2.45  H 0.77  -> left out  (nearest truth beat 349 ms)
+beat 169 at  60.450 s  half 1  high rise    452.9 (log 2.66)  M0 1.46 M1 2.47  H 0.78  -> played  (nearest truth beat 19 ms)
+beat 170 at  60.800 s  half 0  high rise     19.5 (log 1.29)  M0 1.45 M1 2.47  H 0.78  -> left out  (nearest truth beat 331 ms)
+beat 171 at  61.167 s  half 1  high rise    248.3 (log 2.40)  M0 1.45 M1 2.46  H 0.79  -> played  (nearest truth beat 16 ms)
+beat 172 at  61.533 s  half 0  high rise     86.8 (log 1.94)  M0 1.48 M1 2.46  H 0.79  -> left out  (nearest truth beat 351 ms)
+beat 173 at  61.883 s  half 1  high rise    417.5 (log 2.62)  M0 1.48 M1 2.47  H 0.80  -> played  (nearest truth beat 13 ms)
+beat 174 at  62.233 s  half 0  high rise      3.0 (log 0.48)  M0 1.42 M1 2.47  H 0.80  -> left out  (nearest truth beat 337 ms)
+beat 175 at  62.583 s  half 1  high rise    431.3 (log 2.63)  M0 1.42 M1 2.48  H 0.81  -> played  (nearest truth beat 18 ms)
+beat 176 at  62.950 s  half 0  high rise     48.1 (log 1.68)  M0 1.43 M1 2.48  H 0.81  -> left out  (nearest truth beat 349 ms)
+[01] Sweet Child O' Min judged doubled (H > 0.5)   0% of the song
+[03] Come Together - Re judged doubled (H > 0.5)  80% of the song
+[05] Message In A Bottl judged doubled (H > 0.5)   0% of the song
+[07] Piece of My Heart  judged doubled (H > 0.5)  90% of the song
+[09] You Know I'm No Go judged doubled (H > 0.5)   0% of the song
+[11] Sucker for Pain (w judged doubled (H > 0.5)  94% of the song
+[13] Another One Bites  judged doubled (H > 0.5)   0% of the song
+[15] Roadgame.mp3       judged doubled (H > 0.5)   0% of the song
+[17] Genesis.mp3        judged doubled (H > 0.5)   0% of the song
+[19] 01-Plastic-People. judged doubled (H > 0.5)  51% of the song

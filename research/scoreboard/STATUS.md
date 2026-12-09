@@ -1,17 +1,17 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-08 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-09 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
 | Signal | In the contract | Production today | Truth | Runs on it | Best candidate on the check tracks |
 |---|---|---|---|---|---|
-| `beat` | bridged | 91 | checked | 2 | 91 (`2026-12-04_beat_lookahead`) |
+| `beat` | bridged | 94 | checked | 3 | 95 (`2026-12-09_slow_beats`) |
 | `bpm` | bridged | 84 | checked | 3 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 91 | checked | 2 | 88 (`2026-12-08_no_beat_pulse`) |
-| `bar_position` | produced | 68 | checked | 2 | 72 (`2026-12-04_bar_on_planned_beats`) |
+| `bar_position` | produced | 70 | checked | 2 | 72 (`2026-12-04_bar_on_planned_beats`) |
 | `beats_per_bar` | empty | - | - | 1 | - |
-| `beat_strength` | produced | 78 | one tool only | 1 | 79 (`2026-12-04_beat_strength`) |
+| `beat_strength` | produced | 78 | one tool only | 2 | 79 (`2026-12-08_beat_strength_decay`) |
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
 | `snare` | empty | - | - | - | - |
 | `hat` | empty | - | - | - | - |
@@ -47,9 +47,11 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-09_slow_beats` | beat | HalfBeatAudioAnalyzer | beat 94 | beat 95 | decided | approved by the owner 2026-12-09. Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the halved beats accepting that Piece of My Heart flashes on every other beat |
 | `2026-12-08_no_beat_pulse` | no_beat | AttackNoBeatAudioAnalyzer | no_beat 93 | no_beat 88 | decided | approved by the owner 2026-12-08. Owner 2026-12-08: Yes, promote it |
 | `2026-12-08_fullness_sparse_memory` | fullness | SparseFullnessAudioAnalyzer | fullness 93 | fullness 88 | decided | approved by the owner 2026-12-08. Owner, 2026-12-08: 'Yes, promote it' |
 | `2026-12-08_bpm_harmonic_rhythm` | bpm | - | - | - | dropped | the bass changes evenly on both halves of the fast beat in doubled slow songs and mostly on one half in really fast ones; averaged over 30 s it replays at 82.8 against 77.3 on the open tracks, but it needs a bass chroma the front end does not compute (music/AudioIngestion.py, locked), and the front end's own chroma and low bands do not separate the songs |
+| `2026-12-08_beat_strength_decay` | beat_strength | DecayBeatStrengthAudioAnalyzer | beat_strength 78 | beat_strength 79 | **waiting for the owner** | beat_strength counts fully only the low rise that dies away within 100 ms; a held bass or guitar note counts half: +0.7 on the open and on the check songs |
 | `2026-12-04_octave_backbeat` | bpm | OctaveJudgeAudioAnalyzer | bpm 77 | bpm 90 | decided | approved by the owner 2026-12-04. Owner: I like your idea, so let's do it. The most important thing is to have the beats, not to know the BPM. Prefers the lowest tempo. |
 | `2026-12-04_beat_strength` | beat_strength | BeatStrengthAudioAnalyzer | beat_strength 77 | beat_strength 79 | decided | approved by the owner 2026-12-04. Owner: '(b) Accept one model', answering whether to accept the one separation model for the strength truth; promoted under the owner's rule of 2026-12-01: 'If the results are better than our current model, let's just use the better one.' |
 | `2026-12-04_beat_lookahead` | beat | LookaheadBeatAudioAnalyzer | beat 90 | beat 91 | decided | approved by the owner 2026-12-04. Owner: 'first the most important thing is the beat. So if we have a better beat now, we promote it. We promote it, we commit, we push. Then we'll take care of bar position.' Promoted into music/BeatPlanner.py. |

@@ -1,12 +1,15 @@
 # Waiting for you
 
-Built 2026-12-08 by `python -m research.inbox`. Do not edit by hand.
+Built 2026-12-09 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **beat_strength** (run `2026-12-08_beat_strength_decay`, 2026-12-08): beat_strength counts fully only the low rise that dies away within 100 ms; a held bass or guitar note counts half: +0.7 on the open and on the check songs
+  - On the tracks nobody tuned on: beat_strength 79 (today 79).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-08_beat_strength_decay/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-08_beat_strength_decay/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 
@@ -47,10 +50,10 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 ## Recently closed
 
+- `2026-12-09_slow_beats` (beat): approved by you on 2026-12-09
 - `2026-12-08_no_beat_pulse` (no_beat): approved by you on 2026-12-08
 - `2026-12-08_fullness_sparse_memory` (fullness): approved by you on 2026-12-08
 - `2026-12-08_bpm_harmonic_rhythm` (bpm): dropped by the lab: the bass changes evenly on both halves of the fast beat in doubled slow songs and mostly on one half in really fast ones; averaged over 30 s it replays at 82.8 against 77.3 on the open tracks, but it needs a bass chroma the front end does not compute (music/AudioIngestion.py, locked), and the front end's own chroma and low bands do not separate the songs
 - `2026-12-04_octave_backbeat` (bpm): approved by you on 2026-12-04
-- `2026-12-04_beat_strength` (beat_strength): approved by you on 2026-12-04
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

@@ -108,5 +108,56 @@ class TestBeatPlanner(unittest.TestCase):
         self.assertLess(grown, 1024, "\n".join(str(s) for s in stats))
 
 
+class TestDoubledSlowSongs(unittest.TestCase):
+    """Since 2026-12-09 (run 2026-12-09_slow_beats): hits every 20 ticks (180 BPM), every other one with hats. While the
+    tempo judge says "half", only the hits with hats are played; without it, all of them."""
+
+    def _run(self, half, ticks=2400, p=None):
+        p = p or BeatPlanner()
+        a = _analyzer()
+        a.bpm = 180.0
+        a._octave = SimpleNamespace(half=half)
+        played = []
+        for k in range(ticks):
+            a.dE[:] = 0.01
+            if k % 20 == 7:
+                a.dE[:4] += 3.0
+                if (k // 20) % 2 == 1:
+                    a.dE[20:] += 2.0
+            a.is_beat = False
+            p.play(a, k / FPS, a.beat_count)
+            if a.is_beat:
+                played.append(k - LEAD)
+        return [b for b in played if b > 60 * 25]          # after the judge's share has passed one half
+
+    def test_judged_doubled_plays_the_half_with_the_hats(self):
+        played = self._run(True)
+        self.assertGreater(len(played), 10)
+        self.assertTrue(all((b // 20) % 2 == 1 for b in played), played)
+
+    def test_not_judged_doubled_plays_every_hit(self):
+        played = self._run(False)
+        self.assertTrue(any((b // 20) % 2 == 0 for b in played))
+        self.assertTrue(any((b // 20) % 2 == 1 for b in played))
+
+    def test_axiom_02_halving_allocates_nothing(self):
+        p = BeatPlanner()
+        self._run(True, 2400, p)
+        a = _analyzer()
+        a.bpm = 180.0
+        a._octave = SimpleNamespace(half=True)
+        tracemalloc.start()
+        before = tracemalloc.take_snapshot()
+        for k in range(2400, 3000):
+            a.dE[:] = 0.01
+            if k % 20 == 7:
+                a.dE[:4] += 3.0
+            p.play(a, k / FPS, a.beat_count)
+        after = tracemalloc.take_snapshot()
+        tracemalloc.stop()
+        stats = [s for s in after.compare_to(before, "lineno") if "BeatPlanner.py" in s.traceback[0].filename]
+        self.assertLess(sum(s.size_diff for s in stats if s.size_diff > 0), 1024, "\n".join(str(s) for s in stats))
+
+
 if __name__ == "__main__":
     unittest.main()

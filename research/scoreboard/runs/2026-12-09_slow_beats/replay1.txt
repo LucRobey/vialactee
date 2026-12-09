@@ -1,0 +1,36 @@
+﻿python.exe : C:\Users\lucro\Desktop\vialactee\research\scoreboard\runs\2026-12-09_slow_beats\tune_slow.py:164: 
+RuntimeWarning: Mean of empty slice
+Au caractère Ligne:1 : 445
++ ... beats/tune_slow.py"; & $py $s bass_look; & $py $s replay 2>&1 | Tee-O ...
++                                              ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\lucro\... of empty slice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  e, o = np.nanmean(cc[idx % 2 == 0]) if np.any(idx % 2 == 0) else np.nan, np.nanmean(cc[idx % 2 == 1]) if np.any(idx 
+% 2 == 1) else np.nan
+ 94.4 | judge half (avg 15 s > 0.5) and bass parity >= 0.65        | 01:98 03:81 05:98 07:89 09:96 11:98 13:99 15:99 17:91 19:95
+ 94.2 | judge half (avg 15 s > 0.5) and bass parity >= 0.7         | 01:98 03:80 05:98 07:90 09:96 11:96 13:99 15:99 17:91 19:95
+ 93.6 | judge half averaged 5 s > 0.5                              | 01:98 03:82 05:98 07:80 09:96 11:98 13:99 15:99 17:91 19:95
+ 93.6 | judge half averaged 15 s > 0.5                             | 01:98 03:83 05:98 07:78 09:96 11:98 13:99 15:99 17:91 19:95
+ 93.3 | judge half averaged 30 s > 0.3                             | 01:98 03:83 05:98 07:76 09:96 11:98 13:99 15:99 17:91 19:95
+ 93.3 | judge half, oracle parity                                  | 01:98 03:84 05:97 07:82 09:96 11:92 13:99 15:99 17:91 19:95
+ 93.3 | judge half averaged 30 s > 0.5                             | 01:98 03:86 05:98 07:74 09:96 11:97 13:99 15:99 17:91 19:95
+ 93.2 | judge half averaged 15 s > 0.3                             | 01:98 03:82 05:97 07:77 09:96 11:98 13:99 15:99 17:91 19:95
+ 92.8 | judge half averaged 5 s > 0.3                              | 01:98 03:79 05:95 07:78 09:96 11:98 13:99 15:99 17:91 19:95
+ 92.8 | judge half averaged 5 s > 0.7                              | 01:98 03:78 05:98 07:81 09:96 11:93 13:99 15:99 17:91 19:95
+ 92.7 | judge half averaged 15 s > 0.7                             | 01:98 03:76 05:98 07:79 09:96 11:97 13:99 15:99 17:91 19:94
+ 92.7 | judge half, parity by bands 24-31, 32 beats                | 01:98 03:78 05:97 07:82 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.7 | judge half, parity by bands 20-31, 32 beats                | 01:98 03:78 05:97 07:82 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.6 | judge half, parity by bands 20-31, 16 beats                | 01:98 03:77 05:97 07:82 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.6 | judge half, parity by bands 16-31, 16 beats                | 01:98 03:77 05:97 07:82 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.6 | judge half, parity by bands 16-31, 32 beats                | 01:98 03:78 05:97 07:82 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.6 | judge half, parity by bands 24-31, 16 beats                | 01:98 03:77 05:97 07:82 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.5 | judge half (avg 15 s > 0.5) and bass parity >= 0.75        | 01:98 03:76 05:98 07:90 09:96 11:83 13:99 15:99 17:91 19:95
+ 92.5 | judge half, parity by bands 20-31, 8 beats                 | 01:98 03:76 05:97 07:82 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.5 | judge half, parity by bands 16-31, 8 beats                 | 01:98 03:76 05:97 07:81 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.4 | judge half, parity by bands 24-31, 8 beats                 | 01:98 03:77 05:96 07:81 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.4 | judge half, parity by bands 10-31, 8 beats                 | 01:98 03:75 05:97 07:82 09:96 11:92 13:98 15:99 17:91 19:95
+ 92.2 | judge half, parity by bands 10-31, 16 beats                | 01:98 03:74 05:97 07:82 09:96 11:91 13:98 15:99 17:91 19:95
+ 92.2 | judge half averaged 30 s > 0.7                             | 01:98 03:73 05:98 07:81 09:96 11:92 13:99 15:99 17:91 19:94
+ 92.0 | judge half, parity by bands 10-31, 32 beats                | 01:98 03:74 05:97 07:82 09:96 11:89 13:98 15:99 17:91 19:95
+ 90.3 | production                                                 | 01:98 03:71 05:98 07:90 09:96 11:66 13:99 15:99 17:91 19:94

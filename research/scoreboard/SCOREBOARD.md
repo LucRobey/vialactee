@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-12-08 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-12-09 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -19,10 +19,10 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
-| beat | 91 | 20 | 91 | 20 | finds 97% of them; 86% of what it reports is real; typically 14 ms early |
+| beat | 94 | 20 | 94 | 20 | finds 93% of them; 95% of what it reports is real; typically 14 ms early |
 | bpm | 84 | 20 | 83 | 20 | double tempo 4% of the time, half tempo 6% |
 | no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
-| bar_position | 68 | 20 | 67 | 20 | the truth has none on these tracks; the signal is on -% of the time |
+| bar_position | 70 | 20 | 69 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
@@ -48,9 +48,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 | Slot <- candidate | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
-| kick <- beat tag | 73 | 20 | 74 | 20 | finds 78% of them; 75% of what it reports is real; typically 1 ms early |
-| snare <- beat tag | - | 0 | 27 | 20 | finds 32% of them; 30% of what it reports is real; typically 2 ms early |
-| hat <- beat tag | - | 0 | 0 | 20 | finds 0% of them; 19% of what it reports is real; typically 7 ms early |
+| kick <- beat tag | 69 | 20 | 69 | 20 | finds 68% of them; 76% of what it reports is real; typically 1 ms early |
+| snare <- beat tag | - | 0 | 29 | 20 | finds 31% of them; 34% of what it reports is real; typically 2 ms early |
+| hat <- beat tag | - | 0 | 0 | 20 | finds 0% of them; 7% of what it reports is real; typically 10 ms early |
 | kick <- sudden rise of the lowest band | 72 | 20 | 75 | 20 | finds 93% of them; 64% of what it reports is real; typically 17 ms late |
 | section_change <- the 'song change' flag | - | 0 | 28 | 20 | finds 25% of them; 36% of what it reports is real; typically 803 ms late |
 | no_beat <- not locked | 71 | 14 | 71 | 14 | right 70% of the time while it is on, 70% while it is off; edges 2.5 s late |
@@ -114,16 +114,16 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | # | Track | Group | beat MultiBandOns | tempo MultiBandOns | beat DyadicMetric | tempo DyadicMetric |
 |---|---|---|---|---|---|---|
 | 01 | Sweet Child O' Mine | rock | 98 | 97 | 79 | 83 |
-| 02 | Hotel California - 2013 Remaster | rock | 71 | 72 | 64 | 23 |
-| 03 | Come Together - Remastered | rock | 71 | 60 | 65 | 23 |
-| 04 | Where Is My Mind_ | rock | 65 | 70 | 53 | 2 |
+| 02 | Hotel California - 2013 Remaster | rock | 87 | 72 | 64 | 23 |
+| 03 | Come Together - Remastered | rock | 83 | 60 | 65 | 23 |
+| 04 | Where Is My Mind_ | rock | 93 | 70 | 53 | 2 |
 | 05 | Message In A Bottle - Remastered 2 | rock | 98 | 86 | 89 | 100 |
-| 06 | Bohemian Rhapsody - Remastered 201 | rock | 84 | 62 | 69 | 60 |
-| 07 | Piece of My Heart - Live at The Gr | rock | 90 | 21 | 65 | 68 |
+| 06 | Bohemian Rhapsody - Remastered 201 | rock | 82 | 62 | 69 | 60 |
+| 07 | Piece of My Heart - Live at The Gr | rock | 78 | 21 | 65 | 68 |
 | 08 | Pumped Up Kicks | pop | 99 | 99 | 73 | 34 |
 | 09 | You Know I'm No Good | pop | 96 | 98 | 65 | 98 |
 | 10 | Sugar (feat. Francesco Yates) | pop | 92 | 97 | 77 | 97 |
-| 11 | Sucker for Pain (with Wiz Khalifa, | pop | 66 | 86 | 65 | 0 |
+| 11 | Sucker for Pain (with Wiz Khalifa, | pop | 98 | 86 | 65 | 0 |
 | 12 | Stayin' Alive - From _Saturday Nig | pop | 100 | 100 | 100 | 100 |
 | 13 | Another One Bites The Dust - Remas | pop | 99 | 99 | 96 | 99 |
 | 14 | Nightcall | electro | 100 | 100 | 74 | 29 |
@@ -131,7 +131,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | 16 | Flashback | electro | 99 | 98 | 96 | 98 |
 | 17 | Genesis | electro | 91 | 84 | 81 | 83 |
 | 18 | Palladium | electro | 100 | 100 | 99 | 100 |
-| 19 | 01-Plastic-People | electro | 94 | 45 | 60 | 45 |
+| 19 | 01-Plastic-People | electro | 95 | 45 | 60 | 45 |
 | 20 | Nobody Rules the Streets | electro | 98 | 100 | 98 | 100 |
 
 ## What each signal is graded against

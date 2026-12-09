@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-09_slow_beats",
+ "started": "2026-12-09",
+ "signals": [
+  "beat"
+ ],
+ "idea": "M20",
+ "candidate": "HalfBeatAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-09",
+   "candidate": "HalfBeatAudioAnalyzer",
+   "open": {
+    "beat": 0.9357
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-09",
+  "candidate": "HalfBeatAudioAnalyzer",
+  "signals": {
+   "beat": {
+    "production": 0.90723,
+    "candidate": 0.94858,
+    "open": 0.9357
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-09",
+  "verdict": "propose",
+  "summary": "on slow songs heard at double speed, play every other planned beat, the half with the hats and snares: beat 90.3 -> 93.6 open, 90.7 -> 94.9 check"
+ },
+ "decision": {
+  "date": "2026-12-09",
+  "decision": "approved",
+  "note": "Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the halved beats accepting that Piece of My Heart flashes on every other beat"
+ },
+ "findings": true
+}
