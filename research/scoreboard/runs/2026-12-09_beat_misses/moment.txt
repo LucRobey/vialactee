@@ -1,0 +1,8 @@
+﻿hats 42.05 half1 f 2.30 M 1.58/1.57 choose 0 and
+hats 42.42 half0 f 1.74 M 1.59/1.57 choose 0 true
+hats 42.77 half1 f 2.52 M 1.59/1.63 choose 1 and
+hats 43.13 half0 f 0.26 M 1.51/1.63 choose 1 true
+hats+kick 42.05 half1 f 5.48 M 4.63/4.14 choose 0 and
+hats+kick 42.42 half0 f 4.37 M 4.61/4.14 choose 0 true
+hats+kick 42.77 half1 f 5.16 M 4.61/4.20 choose 0 and
+hats+kick 43.13 half0 f 3.13 M 4.52/4.20 choose 0 true

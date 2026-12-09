@@ -23,8 +23,10 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
 - Doubled slow songs (since 2026-12-09, run 2026-12-09_slow_beats, work list M20, owner approved): while the tempo
   judge (music/TempoOctaveJudge.py) has said "half" over more than HALF_SHARE of the last HALF_TAU_S, and the beats run
   at HALF_MIN_BPM or faster, only every other beat of the chain is committed: the half (by the order of the beats)
-  whose running mean of log high-band rise (bands HIGH_LO..31, hats and snares; over about PARITY_TAU beats) is the
-  larger. The phase and tempo handed on then follow the beats played.
+  whose running mean of log high-band rise (bands HIGH_LO..31, hats and snares) plus log low-band rise (bands
+  0..LOW_N-1, kick), over about PARITY_TAU beats, is the larger. The phase and tempo handed on then follow the beats
+  played. The kick was added the same day (run 2026-12-09_beat_misses, work list M29, owner approved): on hats alone
+  Come Together's two halves are nearly tied and the choice flipped to the "and".
 
 Scores (run 2026-12-04_beat_lookahead): `beat` 76.4 -> 90.3 on the open tracks, 85.0 -> 90.7 on the check tracks; every
 one of the 20 songs better or equal. `bar_position` (which counts these beats) 49.8 -> 57.7 open, 65.9 -> 62.0 check; then 65.3 open, 71.5 check
@@ -33,6 +35,8 @@ Cost on the PC: +0.14 ms per listener step, mostly the tempo check. Raspberry Pi
 Doubled slow songs (run 2026-12-09_slow_beats): `beat` 90.3 -> 93.6 open, 90.7 -> 94.9 check (Sucker for Pain 66 -> 98,
 Where Is My Mind 65 -> 93, Hotel California 71 -> 87, Come Together 71 -> 83; Piece of My Heart, a really fast song the
 judge halves too, 90 -> 78); `bar_position` 65.3 -> 68.0 open, 71.5 -> 71.9 check.
+Hats and kick (run 2026-12-09_beat_misses): `beat` 93.6 -> 94.5 open, all of it Come Together (83 -> 92); 94.9 -> 94.9
+check.
 
 Real-time (AXIOM-02): every array is created in __init__ and updated in place.
 """
@@ -64,8 +68,9 @@ QUEUE: int = 256               # committed beats waiting for the speakers
 HALF_TAU_S: float = 15.0       # doubled slow songs: the judge's "half" averaged over about this long...
 HALF_SHARE: float = 0.5        # ...must hold more than this share of it,
 HALF_MIN_BPM: float = 140.0    # and the beats run at least this fast (the judge's own bound)
-HIGH_LO: int = 20              # bands HIGH_LO..31 (hats, snares) tell which half of the beats is the right one
-HIGH_NEAR: int = 3             # a beat's high-band rise: the largest within this many ticks either side
+HIGH_LO: int = 20              # bands HIGH_LO..31 (hats, snares)...
+LOW_N: int = 4                 # ...and bands 0..LOW_N-1 (kick) tell which half of the beats is the right one
+HIGH_NEAR: int = 3             # a beat's rise in those bands: the largest within this many ticks either side
 PARITY_TAU: float = 16.0       # running mean over about this many beats of each half
 
 
@@ -97,8 +102,9 @@ class BeatPlanner:
         self._chain = np.zeros(RING, dtype=np.int64)
         self._q = np.zeros(QUEUE)
         self._hi = np.zeros(RING)               # high-band rise of each tick
+        self._lo = np.zeros(RING)               # low-band rise of each tick
         self._H = np.zeros(RING)                # running share of the judge's "half" at each tick
-        self._M = np.zeros(2)                   # running mean of log high-band rise of each half of the beats
+        self._M = np.zeros(2)                   # running mean of log high + log low rise of each half of the beats
         self._Mn = np.zeros(2, dtype=np.int64)
         self.reset()
 
@@ -114,7 +120,7 @@ class BeatPlanner:
         self._last_fired: Optional[float] = None   # speaker-clock time of the latest beat played
         self.phase = 0.0
         self.bpm = 120.0
-        self._hi.fill(0.0); self._H.fill(0.0); self._M.fill(0.0); self._Mn.fill(0)
+        self._hi.fill(0.0); self._lo.fill(0.0); self._H.fill(0.0); self._M.fill(0.0); self._Mn.fill(0)
         self._h = 0.0                              # running share of the judge's "half"
         self._parity = 0                           # beats of the chain committed so far (played or not)
 
@@ -173,6 +179,7 @@ class BeatPlanner:
         w = k % RING
         x = float(np.sum(rises))
         self._hi[w] = float(np.sum(rises[HIGH_LO:]))
+        self._lo[w] = float(np.sum(rises[:LOW_N]))
         self._h += ((1.0 if half else 0.0) - self._h) / (HALF_TAU_S * FPS)
         self._H[w] = self._h
         a = 1.0 / (NORM_S * FPS)
@@ -239,13 +246,14 @@ class BeatPlanner:
 
     def _played_half(self, b: int, Tb: float) -> bool:
         """Every beat of the chain passes here once, in order. False when the song is judged doubled and beat b is in
-        the half of the beats with less high-band rise (hats and snares)."""
+        the half of the beats with less high-band times low-band rise (hats and snares, kick)."""
         j = self._parity % 2
         self._parity += 1
-        f = 0.0
+        hi = lo = 0.0
         for t in range(max(0, b - HIGH_NEAR, self._n - RING), min(self._n, b + HIGH_NEAR + 1)):
-            f = max(f, float(self._hi[t % RING]))
-        f = math.log10(f + 1e-3)
+            hi = max(hi, float(self._hi[t % RING]))
+            lo = max(lo, float(self._lo[t % RING]))
+        f = math.log10(hi + 1e-3) + math.log10(lo + 1e-3)
         self._Mn[j] += 1
         self._M[j] = f if self._Mn[j] == 1 else self._M[j] + (f - self._M[j]) / PARITY_TAU
         if not (self._H[b % RING] > HALF_SHARE and 60.0 * FPS / max(Tb, 1e-6) >= HALF_MIN_BPM

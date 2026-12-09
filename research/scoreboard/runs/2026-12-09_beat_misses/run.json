@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-09_beat_misses",
+ "started": "2026-12-09",
+ "signals": [
+  "beat"
+ ],
+ "idea": "M29",
+ "candidate": "HatKickHalfAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-09",
+   "candidate": "HatKickHalfAudioAnalyzer",
+   "open": {
+    "beat": 0.9447300000000001
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-09",
+  "candidate": "HatKickHalfAudioAnalyzer",
+  "signals": {
+   "beat": {
+    "production": 0.94858,
+    "candidate": 0.94923,
+    "open": 0.9447300000000001
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-09",
+  "verdict": "propose",
+  "summary": "On doubled slow songs, pick the half of the beats by hats and kick together instead of hats alone: Come Together 83 -> 92, open songs 93.6 -> 94.5, check songs unchanged at 94.9"
+ },
+ "decision": {
+  "date": "2026-12-09",
+  "decision": "approved",
+  "note": "Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the hats-and-kick rule into production"
+ },
+ "findings": true
+}

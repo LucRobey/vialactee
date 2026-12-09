@@ -1,0 +1,28 @@
+﻿== 03
+    1.1-    1.1 s    1 missed  {'start': 1}  our/truth period 1.29  dist median 150 ms
+   22.1-   22.1 s    1 missed  {'off-beat': 1}  our/truth period 0.99  dist median 359 ms
+   43.1-   59.2 s   22 missed  {'off-beat': 22}  our/truth period 1.00  dist median 354 ms
+   80.9-   83.7 s    5 missed  {'off-beat': 5}  our/truth period 1.01  dist median 340 ms
+   94.5-   99.7 s    8 missed  {'off-beat': 8}  our/truth period 1.00  dist median 360 ms
+  109.6-  109.6 s    1 missed  {'slow grid': 1}  our/truth period 1.99  dist median 338 ms
+  149.5-  151.0 s    3 missed  {'off-beat': 2, 'gap': 1}  our/truth period 1.02  dist median 750 ms
+  185.0-  191.4 s   11 missed  {'slow grid': 9, 'gap': 2}  our/truth period 1.99  dist median 341 ms
+== 19
+   72.3-   78.2 s   13 missed  {'other': 3, 'misplaced': 2, 'off-beat': 5, 'slow grid': 3}  our/truth period 1.02  dist median 223 ms
+  101.8-  106.5 s    7 missed  {'edge': 6, 'misplaced': 1}  our/truth period 0.75  dist median 117 ms
+  146.0-  150.8 s    8 missed  {'off-beat': 6, 'misplaced': 1, 'other': 1}  our/truth period 1.50  dist median 241 ms
+  219.1-  219.6 s    2 missed  {'edge': 2}  our/truth period 0.39  dist median 122 ms
+  304.0-  309.4 s    8 missed  {'edge': 6, 'other': 1, 'misplaced': 1}  our/truth period 0.75  dist median 113 ms
+== 17
+   39.2-   39.2 s    1 missed  {'start': 1}  our/truth period 0.99  dist median 201 ms
+  107.3-  116.6 s   17 missed  {'misplaced': 15, 'other': 2}  our/truth period 1.00  dist median 96 ms
+  161.2-  161.2 s    1 missed  {'misplaced': 1}  our/truth period 0.98  dist median 67 ms
+  197.1-  199.7 s    6 missed  {'misplaced': 5, 'other': 1}  our/truth period 0.97  dist median 94 ms
+  208.5-  208.5 s    1 missed  {'edge': 1}  our/truth period 0.17  dist median 76 ms
+  212.1-  212.6 s    2 missed  {'edge': 1, 'misplaced': 1}  our/truth period 0.91  dist median 129 ms
+== 01
+  279.7-  279.7 s    1 missed  {'misplaced': 1}  our/truth period 0.98  dist median 56 ms
+  284.8-  291.8 s   12 missed  {'off-beat': 9, 'slow grid': 1, 'misplaced': 2}  our/truth period 1.02  dist median 223 ms
+  336.0-  336.0 s    1 missed  {'off-beat': 1}  our/truth period 1.02  dist median 473 ms
+== 05
+    0.0-    4.4 s   12 missed  {'start': 12}  our/truth period 1.00  dist median 189 ms

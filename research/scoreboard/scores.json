@@ -422,20 +422,20 @@
       }
      }
     },
-    "frame_ms": 0.9195
+    "frame_ms": 0.7582
    },
    "02": {
     "signals": {
      "beat": {
       "produced": true,
-      "checked": 0.8738,
-      "all": 0.8519,
+      "checked": 0.8782,
+      "all": 0.8582,
       "detail": {
-       "found": 0.8244,
-       "right": 0.8812,
-       "offset_ms": -12.15,
+       "found": 0.8297,
+       "right": 0.8887,
+       "offset_ms": -12.2,
        "n_truth": 558,
-       "n_est": 522
+       "n_est": 521
       }
      },
      "bpm": {
@@ -462,8 +462,8 @@
      },
      "bar_position": {
       "produced": true,
-      "checked": 0.5344,
-      "all": 0.5335,
+      "checked": 0.5851,
+      "all": 0.5841,
       "detail": {}
      },
      "beats_per_bar": {
@@ -722,26 +722,26 @@
     "candidates": {
      "kick <- beat tag": {
       "produced": true,
-      "checked": 0.5589,
-      "all": 0.5428,
+      "checked": 0.5571,
+      "all": 0.5412,
       "detail": {
        "found": 0.6456,
-       "right": 0.4682,
+       "right": 0.4658,
        "offset_ms": 0.0,
        "n_truth": 285,
-       "n_est": 393
+       "n_est": 395
       }
      },
      "snare <- beat tag": {
       "produced": true,
       "checked": null,
-      "all": 0.0119,
+      "all": 0.012,
       "detail": {
        "found": 0.0095,
-       "right": 0.0161,
+       "right": 0.0165,
        "offset_ms": -6.6667,
        "n_truth": 211,
-       "n_est": 126
+       "n_est": 123
       }
      },
      "hat <- beat tag": {
@@ -843,20 +843,20 @@
       }
      }
     },
-    "frame_ms": 0.9037
+    "frame_ms": 0.7312
    },
    "03": {
     "signals": {
      "beat": {
       "produced": true,
-      "checked": 0.8339,
-      "all": 0.8293,
+      "checked": 0.9242,
+      "all": 0.915,
       "detail": {
-       "found": 0.854,
-       "right": 0.8061,
-       "offset_ms": -14.0,
+       "found": 0.9455,
+       "right": 0.8863,
+       "offset_ms": -13.9833,
        "n_truth": 404,
-       "n_est": 428
+       "n_est": 431
       }
      },
      "bpm": {
@@ -883,8 +883,8 @@
      },
      "bar_position": {
       "produced": true,
-      "checked": 0.6122,
-      "all": 0.5088,
+      "checked": 0.5703,
+      "all": 0.4336,
       "detail": {}
      },
      "beats_per_bar": {
@@ -1143,26 +1143,26 @@
     "candidates": {
      "kick <- beat tag": {
       "produced": true,
-      "checked": 0.5792,
-      "all": 0.5648,
+      "checked": 0.6101,
+      "all": 0.5931,
       "detail": {
-       "found": 0.5511,
-       "right": 0.5791,
+       "found": 0.5881,
+       "right": 0.5983,
        "offset_ms": 0.0,
        "n_truth": 352,
-       "n_est": 335
+       "n_est": 346
       }
      },
      "snare <- beat tag": {
       "produced": true,
       "checked": null,
-      "all": 0.4099,
+      "all": 0.4314,
       "detail": {
        "found": 0.4648,
-       "right": 0.3667,
+       "right": 0.4024,
        "offset_ms": -3.3333,
        "n_truth": 71,
-       "n_est": 93
+       "n_est": 85
       }
      },
      "hat <- beat tag": {
@@ -1264,20 +1264,20 @@
       }
      }
     },
-    "frame_ms": 0.956
+    "frame_ms": 0.7949
    },
    "04": {
     "signals": {
      "beat": {
       "produced": true,
-      "checked": 0.9275,
-      "all": 0.9124,
+      "checked": 0.9103,
+      "all": 0.8955,
       "detail": {
-       "found": 0.9293,
-       "right": 0.8961,
-       "offset_ms": -19.2167,
+       "found": 0.9091,
+       "right": 0.8824,
+       "offset_ms": -19.2833,
        "n_truth": 297,
-       "n_est": 308
+       "n_est": 306
       }
      },
      "bpm": {
@@ -1304,8 +1304,8 @@
      },
      "bar_position": {
       "produced": true,
-      "checked": 0.8279,
-      "all": 0.8712,
+      "checked": 0.814,
+      "all": 0.861,
       "detail": {}
      },
      "beats_per_bar": {
@@ -1564,23 +1564,23 @@
     "candidates": {
      "kick <- beat tag": {
       "produced": true,
-      "checked": 0.5517,
-      "all": 0.5517,
+      "checked": 0.5541,
+      "all": 0.5541,
       "detail": {
        "found": 0.4848,
-       "right": 0.64,
+       "right": 0.6465,
        "offset_ms": -3.3333,
        "n_truth": 264,
-       "n_est": 200
+       "n_est": 198
       }
      },
      "snare <- beat tag": {
       "produced": true,
       "checked": null,
-      "all": 0.5541,
+      "all": 0.5473,
       "detail": {
-       "found": 0.5655,
-       "right": 0.543,
+       "found": 0.5586,
+       "right": 0.5364,
        "offset_ms": -3.3333,
        "n_truth": 145,
        "n_est": 151
@@ -1685,7 +1685,7 @@
       }
      }
     },
-    "frame_ms": 0.9542
+    "frame_ms": 0.7986
    },
    "05": {
     "signals": {
@@ -2106,18 +2106,18 @@
       }
      }
     },
-    "frame_ms": 0.9514
+    "frame_ms": 0.7765
    },
    "06": {
     "signals": {
      "beat": {
       "produced": true,
-      "checked": 0.8194,
-      "all": 0.8178,
+      "checked": 0.8387,
+      "all": 0.8369,
       "detail": {
-       "found": 0.7814,
-       "right": 0.8578,
-       "offset_ms": -15.6667,
+       "found": 0.7996,
+       "right": 0.8778,
+       "offset_ms": -15.3667,
        "n_truth": 494,
        "n_est": 450
       }
@@ -2146,8 +2146,8 @@
      },
      "bar_position": {
       "produced": true,
-      "checked": 0.4022,
-      "all": 0.3612,
+      "checked": 0.4162,
+      "all": 0.3714,
       "detail": {}
      },
      "beats_per_bar": {
@@ -2406,26 +2406,26 @@
     "candidates": {
      "kick <- beat tag": {
       "produced": true,
-      "checked": 0.4589,
-      "all": 0.4718,
+      "checked": 0.4609,
+      "all": 0.4737,
       "detail": {
        "found": 0.4643,
-       "right": 0.4795,
+       "right": 0.4835,
        "offset_ms": 0.0,
        "n_truth": 252,
-       "n_est": 244
+       "n_est": 242
       }
      },
      "snare <- beat tag": {
       "produced": true,
       "checked": null,
-      "all": 0.1041,
+      "all": 0.1039,
       "detail": {
        "found": 0.2449,
-       "right": 0.0661,
+       "right": 0.0659,
        "offset_ms": -3.3333,
        "n_truth": 98,
-       "n_est": 363
+       "n_est": 364
       }
      },
      "hat <- beat tag": {
@@ -2527,7 +2527,7 @@
       }
      }
     },
-    "frame_ms": 0.9475
+    "frame_ms": 0.6386
    },
    "07": {
     "signals": {
@@ -2827,26 +2827,26 @@
     "candidates": {
      "kick <- beat tag": {
       "produced": true,
-      "checked": 0.3688,
-      "all": 0.3446,
+      "checked": 0.3681,
+      "all": 0.3441,
       "detail": {
        "found": 0.214,
-       "right": 0.8843,
+       "right": 0.877,
        "offset_ms": -3.3333,
        "n_truth": 500,
-       "n_est": 121
+       "n_est": 122
       }
      },
      "snare <- beat tag": {
       "produced": true,
       "checked": null,
-      "all": 0.561,
+      "all": 0.5596,
       "detail": {
        "found": 0.5665,
-       "right": 0.5556,
+       "right": 0.5529,
        "offset_ms": 0.0,
        "n_truth": 203,
-       "n_est": 236
+       "n_est": 237
       }
      },
      "hat <- beat tag": {
@@ -2948,7 +2948,7 @@
       }
      }
     },
-    "frame_ms": 0.8884
+    "frame_ms": 0.6479
    },
    "08": {
     "signals": {
@@ -3369,7 +3369,7 @@
       }
      }
     },
-    "frame_ms": 0.9208
+    "frame_ms": 0.6465
    },
    "09": {
     "signals": {
@@ -3790,7 +3790,7 @@
       }
      }
     },
-    "frame_ms": 0.9679
+    "frame_ms": 0.633
    },
    "10": {
     "signals": {
@@ -4211,7 +4211,7 @@
       }
      }
     },
-    "frame_ms": 0.9934
+    "frame_ms": 0.6282
    },
    "11": {
     "signals": {
@@ -4632,7 +4632,7 @@
       }
      }
     },
-    "frame_ms": 1.121
+    "frame_ms": 0.6123
    },
    "12": {
     "signals": {
@@ -5053,7 +5053,7 @@
       }
      }
     },
-    "frame_ms": 1.1304
+    "frame_ms": 0.5889
    },
    "13": {
     "signals": {
@@ -5474,7 +5474,7 @@
       }
      }
     },
-    "frame_ms": 1.1808
+    "frame_ms": 0.5911
    },
    "14": {
     "signals": {
@@ -5895,7 +5895,7 @@
       }
      }
     },
-    "frame_ms": 1.1881
+    "frame_ms": 0.5741
    },
    "15": {
     "signals": {
@@ -6316,7 +6316,7 @@
       }
      }
     },
-    "frame_ms": 1.2098
+    "frame_ms": 0.5778
    },
    "16": {
     "signals": {
@@ -6737,7 +6737,7 @@
       }
      }
     },
-    "frame_ms": 1.191
+    "frame_ms": 0.5843
    },
    "17": {
     "signals": {
@@ -7158,7 +7158,7 @@
       }
      }
     },
-    "frame_ms": 1.1846
+    "frame_ms": 0.5865
    },
    "18": {
     "signals": {
@@ -7579,7 +7579,7 @@
       }
      }
     },
-    "frame_ms": 1.1441
+    "frame_ms": 0.5903
    },
    "19": {
     "signals": {
@@ -7892,13 +7892,13 @@
      "snare <- beat tag": {
       "produced": true,
       "checked": null,
-      "all": 0.0229,
+      "all": 0.023,
       "detail": {
        "found": 0.0134,
-       "right": 0.0778,
+       "right": 0.0795,
        "offset_ms": 0.0,
        "n_truth": 522,
-       "n_est": 93
+       "n_est": 91
       }
      },
      "hat <- beat tag": {
@@ -8000,7 +8000,7 @@
       }
      }
     },
-    "frame_ms": 1.1101
+    "frame_ms": 0.5816
    },
    "20": {
     "signals": {
@@ -8421,7 +8421,7 @@
       }
      }
     },
-    "frame_ms": 1.1497
+    "frame_ms": 0.5927
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8844,7 +8844,7 @@
       }
      }
     },
-    "frame_ms": 1.0331
+    "frame_ms": 0.5626
    },
    "02": {
     "signals": {
@@ -9265,7 +9265,7 @@
       }
      }
     },
-    "frame_ms": 1.0444
+    "frame_ms": 0.5505
    },
    "03": {
     "signals": {
@@ -9686,7 +9686,7 @@
       }
      }
     },
-    "frame_ms": 1.0388
+    "frame_ms": 0.5544
    },
    "04": {
     "signals": {
@@ -10107,7 +10107,7 @@
       }
      }
     },
-    "frame_ms": 1.0423
+    "frame_ms": 0.5611
    },
    "05": {
     "signals": {
@@ -10528,7 +10528,7 @@
       }
      }
     },
-    "frame_ms": 1.1481
+    "frame_ms": 0.555
    },
    "06": {
     "signals": {
@@ -10949,7 +10949,7 @@
       }
      }
     },
-    "frame_ms": 1.2798
+    "frame_ms": 0.5666
    },
    "07": {
     "signals": {
@@ -11370,7 +11370,7 @@
       }
      }
     },
-    "frame_ms": 1.2702
+    "frame_ms": 0.5492
    },
    "08": {
     "signals": {
@@ -11791,7 +11791,7 @@
       }
      }
     },
-    "frame_ms": 1.307
+    "frame_ms": 0.5678
    },
    "09": {
     "signals": {
@@ -12212,7 +12212,7 @@
       }
      }
     },
-    "frame_ms": 1.2785
+    "frame_ms": 0.5762
    },
    "10": {
     "signals": {
@@ -12633,7 +12633,7 @@
       }
      }
     },
-    "frame_ms": 1.3454
+    "frame_ms": 0.5868
    },
    "11": {
     "signals": {
@@ -13054,7 +13054,7 @@
       }
      }
     },
-    "frame_ms": 1.3693
+    "frame_ms": 0.6538
    },
    "12": {
     "signals": {
@@ -13475,7 +13475,7 @@
       }
      }
     },
-    "frame_ms": 1.3307
+    "frame_ms": 0.6634
    },
    "13": {
     "signals": {
@@ -13896,7 +13896,7 @@
       }
      }
     },
-    "frame_ms": 1.343
+    "frame_ms": 0.6854
    },
    "14": {
     "signals": {
@@ -14317,7 +14317,7 @@
       }
      }
     },
-    "frame_ms": 1.3501
+    "frame_ms": 0.7442
    },
    "15": {
     "signals": {
@@ -14738,7 +14738,7 @@
       }
      }
     },
-    "frame_ms": 1.3412
+    "frame_ms": 0.8311
    },
    "16": {
     "signals": {
@@ -15159,7 +15159,7 @@
       }
      }
     },
-    "frame_ms": 1.3479
+    "frame_ms": 0.8126
    },
    "17": {
     "signals": {
@@ -15580,7 +15580,7 @@
       }
      }
     },
-    "frame_ms": 1.372
+    "frame_ms": 0.8207
    },
    "18": {
     "signals": {
@@ -16001,7 +16001,7 @@
       }
      }
     },
-    "frame_ms": 1.1774
+    "frame_ms": 0.7135
    },
    "19": {
     "signals": {
@@ -16422,7 +16422,7 @@
       }
      }
     },
-    "frame_ms": 1.0742
+    "frame_ms": 0.6494
    },
    "20": {
     "signals": {
@@ -16843,7 +16843,7 @@
       }
      }
     },
-    "frame_ms": 1.175
+    "frame_ms": 0.6723
    }
   }
  },

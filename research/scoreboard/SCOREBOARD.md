@@ -19,10 +19,10 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
-| beat | 94 | 20 | 94 | 20 | finds 93% of them; 95% of what it reports is real; typically 14 ms early |
+| beat | 95 | 20 | 94 | 20 | finds 93% of them; 95% of what it reports is real; typically 14 ms early |
 | bpm | 84 | 20 | 83 | 20 | double tempo 4% of the time, half tempo 6% |
 | no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
-| bar_position | 70 | 20 | 69 | 20 | the truth has none on these tracks; the signal is on -% of the time |
+| bar_position | 70 | 20 | 68 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
@@ -48,7 +48,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 | Slot <- candidate | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
-| kick <- beat tag | 69 | 20 | 69 | 20 | finds 68% of them; 76% of what it reports is real; typically 1 ms early |
+| kick <- beat tag | 69 | 20 | 70 | 20 | finds 68% of them; 76% of what it reports is real; typically 1 ms early |
 | snare <- beat tag | - | 0 | 29 | 20 | finds 31% of them; 34% of what it reports is real; typically 2 ms early |
 | hat <- beat tag | - | 0 | 0 | 20 | finds 0% of them; 7% of what it reports is real; typically 10 ms early |
 | kick <- sudden rise of the lowest band | 72 | 20 | 75 | 20 | finds 93% of them; 64% of what it reports is real; typically 17 ms late |
@@ -114,11 +114,11 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | # | Track | Group | beat MultiBandOns | tempo MultiBandOns | beat DyadicMetric | tempo DyadicMetric |
 |---|---|---|---|---|---|---|
 | 01 | Sweet Child O' Mine | rock | 98 | 97 | 79 | 83 |
-| 02 | Hotel California - 2013 Remaster | rock | 87 | 72 | 64 | 23 |
-| 03 | Come Together - Remastered | rock | 83 | 60 | 65 | 23 |
-| 04 | Where Is My Mind_ | rock | 93 | 70 | 53 | 2 |
+| 02 | Hotel California - 2013 Remaster | rock | 88 | 72 | 64 | 23 |
+| 03 | Come Together - Remastered | rock | 92 | 60 | 65 | 23 |
+| 04 | Where Is My Mind_ | rock | 91 | 70 | 53 | 2 |
 | 05 | Message In A Bottle - Remastered 2 | rock | 98 | 86 | 89 | 100 |
-| 06 | Bohemian Rhapsody - Remastered 201 | rock | 82 | 62 | 69 | 60 |
+| 06 | Bohemian Rhapsody - Remastered 201 | rock | 84 | 62 | 69 | 60 |
 | 07 | Piece of My Heart - Live at The Gr | rock | 78 | 21 | 65 | 68 |
 | 08 | Pumped Up Kicks | pop | 99 | 99 | 73 | 34 |
 | 09 | You Know I'm No Good | pop | 96 | 98 | 65 | 98 |

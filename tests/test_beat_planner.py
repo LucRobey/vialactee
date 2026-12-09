@@ -112,7 +112,8 @@ class TestDoubledSlowSongs(unittest.TestCase):
     """Since 2026-12-09 (run 2026-12-09_slow_beats): hits every 20 ticks (180 BPM), every other one with hats. While the
     tempo judge says "half", only the hits with hats are played; without it, all of them."""
 
-    def _run(self, half, ticks=2400, p=None):
+    def _run(self, half, ticks=2400, p=None, even=(3.0, 0.0), odd=(3.0, 2.0)):
+        """`even`, `odd`: the rise per low band and per high band of every other hit."""
         p = p or BeatPlanner()
         a = _analyzer()
         a.bpm = 180.0
@@ -121,9 +122,9 @@ class TestDoubledSlowSongs(unittest.TestCase):
         for k in range(ticks):
             a.dE[:] = 0.01
             if k % 20 == 7:
-                a.dE[:4] += 3.0
-                if (k // 20) % 2 == 1:
-                    a.dE[20:] += 2.0
+                low, high = odd if (k // 20) % 2 == 1 else even
+                a.dE[:4] += low
+                a.dE[20:] += high
             a.is_beat = False
             p.play(a, k / FPS, a.beat_count)
             if a.is_beat:
@@ -132,6 +133,17 @@ class TestDoubledSlowSongs(unittest.TestCase):
 
     def test_judged_doubled_plays_the_half_with_the_hats(self):
         played = self._run(True)
+        self.assertGreater(len(played), 10)
+        self.assertTrue(all((b // 20) % 2 == 1 for b in played), played)
+
+    def test_the_kick_breaks_a_near_tie_of_the_hats(self):
+        # run 2026-12-09_beat_misses: twice the kick and 10% less hats, the even hits win (hats alone chose the odd)
+        played = self._run(True, even=(6.0, 1.0), odd=(3.0, 1.1))
+        self.assertGreater(len(played), 10)
+        self.assertTrue(all((b // 20) % 2 == 0 for b in played), played)
+
+    def test_much_louder_hats_win_over_a_slightly_louder_kick(self):
+        played = self._run(True, even=(6.0, 0.3), odd=(5.0, 3.0))
         self.assertGreater(len(played), 10)
         self.assertTrue(all((b // 20) % 2 == 1 for b in played), played)
 

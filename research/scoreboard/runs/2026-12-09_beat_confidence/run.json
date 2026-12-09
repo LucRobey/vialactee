@@ -1,0 +1,20 @@
+{
+ "run": "2026-12-09_beat_confidence",
+ "started": "2026-12-09",
+ "signals": [
+  "beat"
+ ],
+ "idea": "M27",
+ "candidate": null,
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [],
+ "check": null,
+ "verdict": {
+  "date": "2026-12-09",
+  "verdict": "archive",
+  "summary": "A beat confidence from the measured accent profile tells false beats from hits no better than production's own peak test (pooled 0.73 vs 0.75) and dropping low-confidence beats loses F1 at every threshold (93.6 -> 93.3 at best); no candidate built"
+ },
+ "decision": null,
+ "findings": true
+}

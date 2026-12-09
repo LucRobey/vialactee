@@ -1,0 +1,26 @@
+﻿song                       truth  miss |     start      edge misplaced       gap slow grid  off-beat     other
+[01] Sweet Child O' Mine.mp   703    14 |         0         0         3         0         1        10         0
+[03] Come Together - Remast   391    52 |         1         0         0         3        10        38         0
+[05] Message In A Bottle -    722    12 |        12         0         0         0         0         0         0
+[07] Piece of My Heart - Li   480   161 |         1         0         3         1       154         2         0
+[09] You Know I'm No Good.m   437    14 |         0         0         4         0         0         7         3
+[11] Sucker for Pain (with    308     6 |         0         0         3         0         0         3         0
+[13] Another One Bites The    368     3 |         0         1         1         0         0         1         0
+[15] Roadgame.mp3            285     2 |         0         1         1         0         0         0         0
+[17] Genesis.mp3             354    28 |         1         2        22         0         0         0         3
+[19] 01-Plastic-People.mp3   754    38 |         0        14         5         0         3        11         5
+all open songs                     330 |        15        18        42         4       168        72        11
+share                                  |        5%        5%       13%        1%       51%       22%        3%
+
+production: F1 93.6, found 93.0%
+oracle fix of 'start    ': F1  93.7 (+0.1), found  93.2% | 01:98 03:84 05:99 07:78 09:96 11:98 13:99 15:99 17:91 19:95
+oracle fix of 'edge     ': F1  93.7 (+0.2), found  93.3% | 01:98 03:83 05:98 07:78 09:96 11:98 13:99 15:99 17:92 19:96
+oracle fix of 'misplaced': F1  94.6 (+1.0), found  94.0% | 01:99 03:83 05:98 07:79 09:97 11:99 13:99 15:99 17:97 19:95
+oracle fix of 'gap      ': F1  93.6 (+0.0), found  93.1% | 01:98 03:84 05:98 07:78 09:96 11:98 13:99 15:99 17:91 19:95
+oracle fix of 'slow grid': F1  95.7 (+2.1), found  96.5% | 01:98 03:85 05:98 07:97 09:96 11:98 13:99 15:99 17:91 19:95
+oracle fix of 'off-beat ': F1  94.4 (+0.8), found  94.5% | 01:99 03:89 05:98 07:78 09:97 11:99 13:99 15:99 17:91 19:95
+oracle fix of 'other    ': F1  93.7 (+0.1), found  93.2% | 01:98 03:83 05:98 07:78 09:96 11:98 13:99 15:99 17:92 19:95
+
+onset at the missed beat (largest within 50 ms / median of +-2 s), median per cause:
+  start: 39.7 edge: 33.3 misplaced: 4.0 gap: 13.3 slow grid: 11.9 off-beat: 23.0 other: 7.4
+misplaced: distance to our beat, ms: p25 71, median 89, p75 108
