@@ -1,0 +1,3 @@
+fixed beats 75 (between 18 and 194 s), newly wrong 0
+fixed at (s): 18 23 27 31 34 38 171 175 179 182 186 189 193
+ 25.68s truth 1 prod 3 cand 1 | zmid -1.14 zhigh -1.51 zlow -0.08 zchg +0.18 NOTES 0.311 mean 0.193 spread 0.060 znotes +1.98 | e [ 2.34 -1.89  1.42 -1.89] | S [ 2.34 -7.12  0.06 -7.24] | total [  6.   -10.88   4.31 -11.45]

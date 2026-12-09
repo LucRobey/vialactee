@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-09_bar_profile",
+ "started": "2026-12-09",
+ "signals": [
+  "bar_position"
+ ],
+ "idea": "M28",
+ "candidate": "ChordBarAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-09",
+   "candidate": "ChordBarAudioAnalyzer",
+   "open": {
+    "bar_position": 0.71056
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-09",
+  "candidate": "ChordBarAudioAnalyzer",
+  "signals": {
+   "bar_position": {
+    "production": 0.72389,
+    "candidate": 0.8170999999999999,
+    "open": 0.71056
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-09",
+  "verdict": "propose",
+  "summary": "bar_position also listens to the change of notes to tell beat 1 from beat 3: 67.6 to 71.1 on the open songs, 72.4 to 81.7 on the check songs"
+ },
+ "decision": {
+  "date": "2026-12-09",
+  "decision": "approved",
+  "note": "Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the change of notes into the main analyzer"
+ },
+ "findings": true
+}

@@ -22,7 +22,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | beat | 95 | 20 | 94 | 20 | finds 93% of them; 95% of what it reports is real; typically 14 ms early |
 | bpm | 84 | 20 | 83 | 20 | double tempo 4% of the time, half tempo 6% |
 | no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
-| bar_position | 70 | 20 | 68 | 20 | the truth has none on these tracks; the signal is on -% of the time |
+| bar_position | 76 | 20 | 73 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
@@ -71,7 +71,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | beat | 78 | 20 | 78 | 20 | finds 87% of them; 73% of what it reports is real; typically 17 ms early |
 | bpm | 67 | 20 | 67 | 20 | double tempo 26% of the time, half tempo 0% |
 | no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
-| bar_position | 51 | 20 | 49 | 20 | the truth has none on these tracks; the signal is on -% of the time |
+| bar_position | 57 | 20 | 54 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |

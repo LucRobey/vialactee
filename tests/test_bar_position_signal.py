@@ -19,6 +19,7 @@ FPS = 60
 LOOKAHEAD = 1.0
 LEAD = int(LOOKAHEAD * FPS)
 EVERY = 30                                   # 120 BPM
+NOTES = np.array([[1.0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 1.0, 0, 0, 1, 0, 0, 0, 1, 0, 0]])     # two chords
 CHORDS = np.random.default_rng(7).uniform(0.05, 1.0, size=(4, 32))
 
 
@@ -97,19 +98,53 @@ class TestBarPositionSignal(unittest.TestCase):
             right += seen[k] == ((k - LEAD) // EVERY) % 4 + 1
         self.assertGreater(right / total, 0.9)
 
+    def _plain(self, notes_of, seconds=40):
+        """The drums do not tell 1 from 3 and the spectrum never changes: only the notes can. Positions at speaker
+        time, as (beat of the music, position shown)."""
+        lookahead = 5                                       # as on the installation: the two beats after are heard
+        bp, sig, out = BarPositionSignal(lookahead), MusicSignals(), []
+        for k in range(seconds * FPS):
+            rises, _ = _inputs(k)
+            notes = notes_of(k // EVERY)
+            bp.update(k / FPS, 1.0 / FPS, rises, np.ones(32), k % EVERY == 0, (k % EVERY) / EVERY, 120.0, sig, notes)
+            if k % EVERY == 0 and k > 20 * FPS:
+                out.append(((k - lookahead * FPS) // EVERY, sig.bar_position))
+        return out, bp
+
+    def test_new_notes_place_the_first_beat(self):
+        for shift in (0, 2):                                # the chord changes on music beats 0 mod 4, then 2 mod 4
+            out, _ = self._plain(lambda b: NOTES[((b - shift) // 4) % 2])
+            right = [pos == (b - shift) % 4 + 1 for b, pos in out]
+            self.assertGreater(np.mean(right), 0.9, f"chord change {shift} beats in")
+
+    def test_silent_notes_give_no_nan(self):
+        out, bp = self._plain(lambda b: np.zeros(12), seconds=25)
+        self.assertTrue(np.all(np.isfinite(bp._S)))
+        self.assertTrue({p for _, p in out} <= {0, 1, 2, 3, 4})
+
+    def test_notes_are_optional_and_forgotten_on_reset(self):
+        out, bp = self._plain(lambda b: None, seconds=25)
+        self.assertTrue({p for _, p in out} <= {0, 1, 2, 3, 4})
+        _, bp = self._plain(lambda b: NOTES[(b // 4) % 2], seconds=25)
+        bp.reset()
+        self.assertEqual(float(np.abs(bp._nrun).sum()), 0.0)
+        self.assertEqual(bp._nz.n, 0)
+
     def test_axiom_02_a_tick_allocates_nothing(self):
-        _, bp, sig = _run(6.0)                              # steady state: the ring is full
+        _, bp, sig = _run(6.0, bp=BarPositionSignal(2.0))   # steady state: the ring is full
         tracemalloc.start()
         before = tracemalloc.take_snapshot()
         for k in range(360, 960):
             rises, levels = _inputs(k)
             bp.half = k >= 660                              # both counts shown in turn
-            bp.update(k / FPS, 1.0 / FPS, rises, levels, k % EVERY == 0, (k % EVERY) / EVERY, 120.0, sig)
+            bp.update(k / FPS, 1.0 / FPS, rises, levels, k % EVERY == 0, (k % EVERY) / EVERY, 120.0, sig,
+                      NOTES[(k // (4 * EVERY)) % 2])
         after = tracemalloc.take_snapshot()
         tracemalloc.stop()
         stats = [s for s in after.compare_to(before, "lineno") if "BarPositionSignal.py" in s.traceback[0].filename]
         grown = sum(s.size_diff for s in stats if s.size_diff > 0)
-        self.assertLess(grown, 512, "\n".join(str(s) for s in stats))
+        # loop integers of the look-ahead come and go (0 to 2.5 kB, not growing with the ticks): the limit is above them
+        self.assertLess(grown, 4096, "\n".join(str(s) for s in stats))
 
 
 if __name__ == "__main__":

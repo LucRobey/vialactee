@@ -17,9 +17,11 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
   bands 4-25, to get the mean spectrum over any stretch.
 - At each beat (speaker time), the features of that beat: low, mid, high = their largest value within 3 ticks either
   side; chg = how much the shape of the spectrum differs between the beat interval after the beat and the one before.
+  notes (since 2026-12-09) = how much the 12 notes (the front end's chroma, scaled to length 1 each tick) differ
+  between the two beats after the beat and the two before; left out where those beats are not all heard.
   Each is turned into "how unusual" (z: minus its running mean, over its running spread, both over about 64 beats).
-- Evidence for each position: B = z_mid + 0.5 z_high (the snare: beats 2 and 4), C = 0.4 z_chg (a new chord: beat 1,
-  not beat 3), L = 0.3 z_low (the kick: beat 1). e = (-B + C + L, B, -B - C, B), each clipped to +-3.
+- Evidence for each position: B = z_mid + 0.5 z_high (the snare: beats 2 and 4), C = 0.4 z_chg + 0.2 z_notes (a new
+  chord: beat 1, not beat 3), L = 0.3 z_low (the kick: beat 1). e = (-B + C + L, B, -B - C, B), each clipped to +-3.
 - A four-state tracker (log scores S): at each beat, the position moves on by one (by none when the beat came after
   under 0.7 of the usual interval, by two after over 1.6), with a 1% chance of jumping anywhere; then S += e.
 - Looking ahead: the beats the flywheel predicts within the look-ahead already heard add half their evidence, each
@@ -34,7 +36,9 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
 
 Scores (run 2026-12-04_bar_position): the right number on 49.8% of the checked truth beats of the open tracks and
 65.9% of the check tracks (a random choice: 25%). On the planned beats with the eight-beat count (run
-2026-12-04_bar_on_planned_beats): 65.3% open, 71.5% check (57.7% and 62.0% without it). Raspberry Pi cost not
+2026-12-04_bar_on_planned_beats): 65.3% open, 71.5% check (57.7% and 62.0% without it). With the
+change of notes (run 2026-12-09_bar_profile, work list M28, owner approved 2026-12-09): 67.6% -> 71.1% open, 72.4% ->
+81.7% check; the drums look the same on beats 1 and 3, the chords do not. Raspberry Pi cost not
 measured.
 
 Real-time (AXIOM-02): fixed-size rings and vectors created in __init__, updated in place; scalar maths per tick, a few
@@ -43,7 +47,7 @@ small vector operations per beat.
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, Optional
 
 import numpy as np
 
@@ -51,6 +55,8 @@ FPS: float = 60.0
 LOW, MID, HIGH = (0, 4), (8, 20), (20, 32)     # bands summed for the three onset levels
 SPEC = (4, 26)                                  # bands whose spectrum shape is compared across the beat
 W_MID, W_HIGH, W_CHG, W_LOW = 1.0, 0.5, 0.4, 0.3
+W_NOTES: float = 0.2        # weight of the change of notes
+NOTE_BEATS: int = 2         # notes compared over this many beats before and after
 CLIP: float = 3.0           # one beat says at most this much
 CAP_S: float = 12.0         # scores more than this under the best are held there (keeps the tracker able to turn)
 EPS: float = 0.01           # chance per beat that the count jumped (a slip of our beats, an odd bar)
@@ -108,6 +114,10 @@ class BarPositionSignal:
         self._lev = np.zeros(nspec, dtype=np.float64)
         self._x0 = np.zeros(nspec, dtype=np.float64)
         self._x1 = np.zeros(nspec, dtype=np.float64)
+        self._ncum = np.zeros((cap, 12), dtype=np.float64)  # running sum of the notes, entry by entry
+        self._nrun = np.zeros(12, dtype=np.float64)
+        self._n0 = np.zeros(12, dtype=np.float64)
+        self._n1 = np.zeros(12, dtype=np.float64)
         self._gaps = np.zeros(N_GAPS, dtype=np.float64)
         self._sorted = np.zeros(N_GAPS, dtype=np.float64)
         self._S = np.zeros(4, dtype=np.float64)
@@ -120,6 +130,7 @@ class BarPositionSignal:
         self.half = False                                   # our beats run at double speed: show the eight-beat count
         self._feat = np.zeros(4, dtype=np.float64)          # low, mid, high, chg of one beat
         self._z = (_RunZ(), _RunZ(), _RunZ(), _RunZ())
+        self._nz = _RunZ()
         self.reset()
 
     def reset(self) -> None:
@@ -127,6 +138,9 @@ class BarPositionSignal:
         self._t0 = 0.0              # arrival time of the first entry
         self._t.fill(0.0)
         self._run.fill(0.0)
+        self._nrun.fill(0.0)
+        self._nz.clear()
+        self._notes = -1.0          # change of notes of the beat measured last, -1 when not known
         for z in self._z:
             z.clear()
         self._new_count()
@@ -141,7 +155,7 @@ class BarPositionSignal:
 
     # ------------------------------------------------------------------ arrival time
 
-    def _store(self, now: float, rises: Any, levels: Any) -> None:
+    def _store(self, now: float, rises: Any, levels: Any, notes: Optional[Any]) -> None:
         w = self._n % self._cap
         self._low[w] = _db(float(rises[LOW[0]:LOW[1]].sum()))
         self._mid[w] = _db(float(rises[MID[0]:MID[1]].sum()))
@@ -151,6 +165,12 @@ class BarPositionSignal:
         np.log(buf, out=buf)
         np.add(self._run, buf, out=self._run)
         self._cum[w] = self._run
+        if notes is not None:
+            x = self._n0
+            np.copyto(x, notes)
+            x /= math.sqrt(float(np.dot(x, x))) + 1e-9
+            np.add(self._nrun, x, out=self._nrun)
+        self._ncum[w] = self._nrun
         self._t[w] = now
         if self._n == 0:
             self._t0 = now
@@ -177,6 +197,15 @@ class BarPositionSignal:
         x1 -= x1.mean()
         self._feat[0], self._feat[1], self._feat[2] = lo, mi, hi
         self._feat[3] = math.sqrt(float(np.dot(x1, x1)))
+        self._notes = -1.0
+        w = NOTE_BEATS * h
+        if a - w - 1 >= max(0, n - cap) and a + w - 1 <= n - 1:
+            x0, x1, C = self._n0, self._n1, self._ncum
+            np.subtract(C[(a - 1) % cap], C[(a - w - 1) % cap], out=x0)   # sum over [a - w, a)
+            np.subtract(C[(a + w - 1) % cap], C[(a - 1) % cap], out=x1)   # sum over [a, a + w)
+            x1 -= x0
+            x1 /= w
+            self._notes = math.sqrt(float(np.dot(x1, x1)))
         return True
 
     def _evidence(self) -> None:
@@ -184,6 +213,8 @@ class BarPositionSignal:
         z, f, e = self._z, self._feat, self._e
         back = W_MID * z[1].z(f[1]) + W_HIGH * z[2].z(f[2])
         chg = W_CHG * z[3].z(f[3])
+        if self._notes >= 0.0:
+            chg += W_NOTES * self._nz.z(self._notes)
         low = W_LOW * z[0].z(f[0])
         e[0], e[1], e[2], e[3] = -back + chg + low, back, -back - chg, back
         np.clip(e, -CLIP, CLIP, out=e)
@@ -231,6 +262,8 @@ class BarPositionSignal:
         if self._features(a, h):
             for i in range(4):
                 self._z[i].push(float(self._feat[i]))
+            if self._notes >= 0.0:
+                self._nz.push(self._notes)
             self._evidence()
             S += self._e
             np.maximum(S, S.max() - CAP_S, out=S)
@@ -271,10 +304,11 @@ class BarPositionSignal:
     # ------------------------------------------------------------------ per tick
 
     def update(self, now: float, dt: float, rises: Any, levels: Any, is_beat: bool, phase: float, bpm: float,
-               signals: Any) -> None:
+               signals: Any, notes: Optional[Any] = None) -> None:
         """One tick. `rises`: the rise of each band this tick (dE); `levels`: the level of each band; `is_beat`,
-        `phase`, `bpm`: the speaker flywheel after this tick (a beat fires when the phase wraps)."""
-        self._store(now, rises, levels)
+        `phase`, `bpm`: the speaker flywheel after this tick (a beat fires when the phase wraps); `notes`: the
+        strength of the 12 notes this tick (without them the change of notes is not used)."""
+        self._store(now, rises, levels, notes)
         if now - self._t0 < self.lookahead_seconds:
             return                                                # the music has not reached the speakers: None
         rate = max(1.0, float(bpm)) / 60.0                        # flywheel beats a second
@@ -299,4 +333,4 @@ class BarPositionSignal:
         ratio = float(getattr(analyzer, "effective_bpm", bpm)) / max(1.0, float(bpm))
         self.half = HALF_LO < ratio < HALF_HI
         self.update(now, dt, analyzer.dE, analyzer.ingestion.multiband_fft_values, analyzer.is_beat,
-                    phase, bpm, analyzer.signals)
+                    phase, bpm, analyzer.signals, getattr(analyzer.ingestion, "chroma_values", None))

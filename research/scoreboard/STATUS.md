@@ -9,7 +9,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `beat` | bridged | 95 | checked | 5 | 95 (`2026-12-09_beat_misses`) |
 | `bpm` | bridged | 84 | checked | 5 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 91 | checked | 2 | 88 (`2026-12-08_no_beat_pulse`) |
-| `bar_position` | produced | 70 | checked | 2 | 72 (`2026-12-04_bar_on_planned_beats`) |
+| `bar_position` | produced | 76 | checked | 3 | 82 (`2026-12-09_bar_profile`) |
 | `beats_per_bar` | empty | - | - | 1 | - |
 | `beat_strength` | produced | 78 | one tool only | 2 | 79 (`2026-12-08_beat_strength_decay`) |
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
@@ -51,6 +51,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `2026-12-09_slow_beats` | beat | HalfBeatAudioAnalyzer | beat 94 | beat 95 | decided | approved by the owner 2026-12-09. Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the halved beats accepting that Piece of My Heart flashes on every other beat |
 | `2026-12-09_beat_misses` | beat | HatKickHalfAudioAnalyzer | beat 94 | beat 95 | decided | approved by the owner 2026-12-09. Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the hats-and-kick rule into production |
 | `2026-12-09_beat_confidence` | beat | - | - | - | dropped | A beat confidence from the measured accent profile tells false beats from hits no better than production's own peak test (pooled 0.73 vs 0.75) and dropping low-confidence beats loses F1 at every threshold (93.6 -> 93.3 at best); no candidate built |
+| `2026-12-09_bar_profile` | bar_position | ChordBarAudioAnalyzer | bar_position 71 | bar_position 82 | decided | approved by the owner 2026-12-09. Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the change of notes into the main analyzer |
 | `2026-12-09_accent_comb` | bpm | AccentCombAudioAnalyzer | bpm 83 | bpm 89 | dropped | A comb shaped like the measured accents, used only where it disagrees with production by more than an octave: tempo 77 -> 83 on the open songs (Plastic People 45 -> 99) but 89.8 -> 88.6 on the check songs (Bohemian Rhapsody -9); beats unchanged |
 | `2026-12-08_no_beat_pulse` | no_beat | AttackNoBeatAudioAnalyzer | no_beat 93 | no_beat 88 | decided | approved by the owner 2026-12-08. Owner 2026-12-08: Yes, promote it |
 | `2026-12-08_fullness_sparse_memory` | fullness | SparseFullnessAudioAnalyzer | fullness 93 | fullness 88 | decided | approved by the owner 2026-12-08. Owner, 2026-12-08: 'Yes, promote it' |
