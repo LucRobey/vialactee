@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-08_beat_strength_decay",
+ "started": "2026-12-08",
+ "signals": [
+  "beat_strength"
+ ],
+ "idea": "M16",
+ "candidate": "DecayBeatStrengthAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "proposed",
+ "grades": [
+  {
+   "date": "2026-12-08",
+   "candidate": "DecayBeatStrengthAudioAnalyzer",
+   "open": {
+    "beat_strength": 0.77645
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-08",
+  "candidate": "DecayBeatStrengthAudioAnalyzer",
+  "signals": {
+   "beat_strength": {
+    "production": 0.78518,
+    "candidate": 0.79237,
+    "open": 0.77645
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-08",
+  "verdict": "propose",
+  "summary": "beat_strength counts fully only the low rise that dies away within 100 ms; a held bass or guitar note counts half: +0.7 on the open and on the check songs"
+ },
+ "decision": null,
+ "findings": true
+}

@@ -1,0 +1,5 @@
+﻿beat   25.22 s truth 0.00 | largest rise at  25.200 s: rise 690.3666 (28.4 dB), low level 2359.0254 -> 2148.3393 6 ticks later, died 0.22, weight 0.87 (27.8 dB) | value before 0.80 now 0.77 (recorded live: 0.83)
+beat   25.71 s truth 0.00 | largest rise at  25.717 s: rise 114.1852 (20.6 dB), low level 2165.5150 -> 2090.1330 6 ticks later, died 0.04, weight 0.57 (18.2 dB) | value before 0.34 now 0.20 (recorded live: 0.26)
+beat   26.18 s truth 0.00 | largest rise at  26.117 s: rise 173.4043 (22.4 dB), low level 2059.8404 -> 1964.9069 6 ticks later, died 0.05, weight 0.58 (20.0 dB) | value before 0.45 now 0.31 (recorded live: 0.31)
+beat   69.07 s truth 1.00 | largest rise at  69.050 s: rise 2184.9048 (33.4 dB), low level 4702.8758 -> 2372.7981 6 ticks later, died 0.56, weight 1.00 (33.4 dB) | value before 1.00 now 1.00 (recorded live: 1.00)
+beat   69.54 s truth 1.00 | largest rise at  69.533 s: rise 2444.4045 (33.9 dB), low level 5543.1176 -> 3032.8298 6 ticks later, died 0.52, weight 1.00 (33.9 dB) | value before 1.00 now 1.00 (recorded live: 1.00)
