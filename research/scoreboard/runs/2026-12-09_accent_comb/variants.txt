@@ -1,0 +1,1 @@
+g1 beat profile, non-octave fix: bpm 77.2->82.8, beat 92.9->93.1, found 91.9->92.2, right 94.7->95.0, bar 66.3->66.8  env SBC_HALF=- SBC_QUARTER=- SBC_OCT=- SBC_CONF=-

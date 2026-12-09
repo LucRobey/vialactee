@@ -4,6 +4,7 @@ this document stores random ideas by luc, not organised or anything
 - we should work more on this idea of "beat confidence". with that, whenever we have a doubt in our beat/bpm, we could start another flywheel (while keeping the main one) and if, a few seconds later, we realize this new flywheel is working, we swith to this one
 - maybe using more bands could help? Going beyond 8 bands (e.g., 16, 24, or 32 bands / mel-spectrogram bins) to isolate instruments much more cleanly so electric guitars and vocals don't bleed into kicks and snares.
 - don't be afraid to take a step back and test new radical ways rather than only incremental tweaks.
+- (2026-12-09, written by Claude from the discussion with luc) hits between the beats (the "and", the sixteenths) are extra information, never a reason to make a calculation worse. Measured on the open songs: beat 1, "and" 0.47, sixteenths 0.10-0.15 (run 2026-12-09_accent_comb). luc prefers combs shaped like this measured profile, and wants it reused: beat confidence (M27), the 1-2-3-4 count (M28), a groove signal for the choreography (M24). It does not settle "slow song read double or truly fast song": that needs another clue (the bass, M21).
 
 ---
 

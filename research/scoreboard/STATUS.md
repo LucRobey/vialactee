@@ -7,7 +7,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Signal | In the contract | Production today | Truth | Runs on it | Best candidate on the check tracks |
 |---|---|---|---|---|---|
 | `beat` | bridged | 94 | checked | 3 | 95 (`2026-12-09_slow_beats`) |
-| `bpm` | bridged | 84 | checked | 3 | 90 (`2026-12-04_octave_backbeat`) |
+| `bpm` | bridged | 84 | checked | 5 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 91 | checked | 2 | 88 (`2026-12-08_no_beat_pulse`) |
 | `bar_position` | produced | 70 | checked | 2 | 72 (`2026-12-04_bar_on_planned_beats`) |
 | `beats_per_bar` | empty | - | - | 1 | - |
@@ -47,7 +47,9 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-09_subbeat_comb` | bpm | SubBeatCombAudioAnalyzer | bpm 86 | bpm 71 | dropped | A tempo comb that counts half-beat hits for the tempo instead of against it: 77 -> 86 on the open songs but 90 -> 71 on the check songs (reported raw it loses the halving of doubled slow songs; Nightcall 100 -> 0); beats unchanged |
 | `2026-12-09_slow_beats` | beat | HalfBeatAudioAnalyzer | beat 94 | beat 95 | decided | approved by the owner 2026-12-09. Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the halved beats accepting that Piece of My Heart flashes on every other beat |
+| `2026-12-09_accent_comb` | bpm | AccentCombAudioAnalyzer | bpm 83 | bpm 89 | dropped | A comb shaped like the measured accents, used only where it disagrees with production by more than an octave: tempo 77 -> 83 on the open songs (Plastic People 45 -> 99) but 89.8 -> 88.6 on the check songs (Bohemian Rhapsody -9); beats unchanged |
 | `2026-12-08_no_beat_pulse` | no_beat | AttackNoBeatAudioAnalyzer | no_beat 93 | no_beat 88 | decided | approved by the owner 2026-12-08. Owner 2026-12-08: Yes, promote it |
 | `2026-12-08_fullness_sparse_memory` | fullness | SparseFullnessAudioAnalyzer | fullness 93 | fullness 88 | decided | approved by the owner 2026-12-08. Owner, 2026-12-08: 'Yes, promote it' |
 | `2026-12-08_bpm_harmonic_rhythm` | bpm | - | - | - | dropped | the bass changes evenly on both halves of the fast beat in doubled slow songs and mostly on one half in really fast ones; averaged over 30 s it replays at 82.8 against 77.3 on the open tracks, but it needs a bass chroma the front end does not compute (music/AudioIngestion.py, locked), and the front end's own chroma and low bands do not separate the songs |

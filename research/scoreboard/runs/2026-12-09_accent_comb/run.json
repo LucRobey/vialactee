@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-09_accent_comb",
+ "started": "2026-12-09",
+ "signals": [
+  "bpm"
+ ],
+ "idea": "M26",
+ "candidate": "AccentCombAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [
+  {
+   "date": "2026-12-09",
+   "candidate": "AccentCombAudioAnalyzer",
+   "open": {
+    "bpm": 0.83016
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-09",
+  "candidate": "AccentCombAudioAnalyzer",
+  "signals": {
+   "bpm": {
+    "production": 0.89771,
+    "candidate": 0.8864599999999999,
+    "open": 0.83016
+   }
+  },
+  "gate_passed": true,
+  "target_ok": false
+ },
+ "verdict": {
+  "date": "2026-12-09",
+  "verdict": "archive",
+  "summary": "A comb shaped like the measured accents, used only where it disagrees with production by more than an octave: tempo 77 -> 83 on the open songs (Plastic People 45 -> 99) but 89.8 -> 88.6 on the check songs (Bohemian Rhapsody -9); beats unchanged"
+ },
+ "decision": null,
+ "findings": true
+}

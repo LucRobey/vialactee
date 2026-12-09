@@ -1,0 +1,7 @@
+g1 half0.5: bpm 77.2->83.6, beat 92.9->86.9, found 91.9->87.0, right 94.7->87.5, bar 66.3->60.0  env SBC_HALF=0.5 SBC_QUARTER=0.0 SBC_OCT=- SBC_CONF=-
+g2 fold half0.5: bpm 77.2->85.5, beat 92.9->92.8, found 91.9->91.9, right 94.7->94.8, bar 66.3->66.1  env SBC_HALF=0.5 SBC_QUARTER=- SBC_OCT=- SBC_CONF=-
+g3 fold+persist8s half0.5 report_half: bpm 77.2->82.9, beat 92.9->93.0, found 91.9->92.0, right 94.7->94.9, bar 66.3->66.4  env SBC_HALF=0.5 SBC_QUARTER=- SBC_OCT=- SBC_CONF=-
+fold+persist raw half0.7: bpm 77.2->85.8, beat 92.9->92.8, found 91.9->91.8, right 94.7->94.7, bar 66.3->66.9  env SBC_HALF=0.7 SBC_QUARTER=- SBC_OCT=- SBC_CONF=-
+fold+persist raw half0.3: bpm 77.2->84.7, beat 92.9->93.0, found 91.9->92.0, right 94.7->94.9, bar 66.3->67.7  env SBC_HALF=0.3 SBC_QUARTER=- SBC_OCT=- SBC_CONF=-
+fold+persist raw half0.5 quarter0.25: bpm 77.2->77.6, beat 92.9->92.8, found 91.9->91.9, right 94.7->94.7, bar 66.3->67.8  env SBC_HALF=0.5 SBC_QUARTER=0.25 SBC_OCT=- SBC_CONF=-
+FINAL defaults: fold+persist8s raw half0.5: bpm 77.2->85.5, beat 92.9->93.0, found 91.9->92.0, right 94.7->94.9, bar 66.3->67.0  env SBC_HALF=- SBC_QUARTER=- SBC_OCT=- SBC_CONF=-

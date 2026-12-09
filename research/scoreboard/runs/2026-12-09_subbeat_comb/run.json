@@ -1,0 +1,89 @@
+{
+ "run": "2026-12-09_subbeat_comb",
+ "started": "2026-12-09",
+ "signals": [
+  "bpm"
+ ],
+ "idea": "M23",
+ "candidate": "SubBeatCombAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [
+  {
+   "date": "2026-12-09",
+   "candidate": "SubBeatCombAudioAnalyzer",
+   "open": {
+    "bpm": 0.8405400000000001
+   },
+   "gate_passed": false
+  },
+  {
+   "date": "2026-12-09",
+   "candidate": "SubBeatCombAudioAnalyzer",
+   "open": {
+    "bpm": 0.85574
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-09",
+   "candidate": "SubBeatCombAudioAnalyzer",
+   "open": {
+    "bpm": 0.83308
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-09",
+   "candidate": "SubBeatCombAudioAnalyzer",
+   "open": {
+    "bpm": 0.8597400000000001
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-09",
+   "candidate": "SubBeatCombAudioAnalyzer",
+   "open": {
+    "bpm": 0.84482
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-09",
+   "candidate": "SubBeatCombAudioAnalyzer",
+   "open": {
+    "bpm": 0.7793599999999999
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-09",
+   "candidate": "SubBeatCombAudioAnalyzer",
+   "open": {
+    "bpm": 0.85574
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-09",
+  "candidate": "SubBeatCombAudioAnalyzer",
+  "signals": {
+   "bpm": {
+    "production": 0.89771,
+    "candidate": 0.70511,
+    "open": 0.85574
+   }
+  },
+  "gate_passed": true,
+  "target_ok": false
+ },
+ "verdict": {
+  "date": "2026-12-09",
+  "verdict": "archive",
+  "summary": "A tempo comb that counts half-beat hits for the tempo instead of against it: 77 -> 86 on the open songs but 90 -> 71 on the check songs (reported raw it loses the halving of doubled slow songs; Nightcall 100 -> 0); beats unchanged"
+ },
+ "decision": null,
+ "findings": true
+}

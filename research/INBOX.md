@@ -50,10 +50,10 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 ## Recently closed
 
+- `2026-12-09_subbeat_comb` (bpm): dropped by the lab: A tempo comb that counts half-beat hits for the tempo instead of against it: 77 -> 86 on the open songs but 90 -> 71 on the check songs (reported raw it loses the halving of doubled slow songs; Nightcall 100 -> 0); beats unchanged
 - `2026-12-09_slow_beats` (beat): approved by you on 2026-12-09
+- `2026-12-09_accent_comb` (bpm): dropped by the lab: A comb shaped like the measured accents, used only where it disagrees with production by more than an octave: tempo 77 -> 83 on the open songs (Plastic People 45 -> 99) but 89.8 -> 88.6 on the check songs (Bohemian Rhapsody -9); beats unchanged
 - `2026-12-08_no_beat_pulse` (no_beat): approved by you on 2026-12-08
 - `2026-12-08_fullness_sparse_memory` (fullness): approved by you on 2026-12-08
-- `2026-12-08_bpm_harmonic_rhythm` (bpm): dropped by the lab: the bass changes evenly on both halves of the fast beat in doubled slow songs and mostly on one half in really fast ones; averaged over 30 s it replays at 82.8 against 77.3 on the open tracks, but it needs a bass chroma the front end does not compute (music/AudioIngestion.py, locked), and the front end's own chroma and low bands do not separate the songs
-- `2026-12-04_octave_backbeat` (bpm): approved by you on 2026-12-04
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).
