@@ -28,7 +28,8 @@ How:
   (research/scoreboard/runs/2026-12-01_kick_false_alarms/PROPOSAL.md). The kick keeps its time; only its
   confirmation waits, inside the look-ahead.
 - Speaker time: all of this is measured when the audio arrives, look-ahead seconds before the speakers play
-  it. Each value goes through a delay line and is written to its slot when the speakers reach it. Because the
+  it. Each value goes through a delay line and is written to its slot when the speakers reach it: the entry
+  closest to look-ahead old (not "at least": the rounding of the clock made it one tick late until 2026-12-10). Because the
   kicks of the next seconds are already known, kick_present can look both ways. Until the first audio reaches
   the speakers the slots stay None.
 - No beat: for an instant, the raw answer is "no beat" when no kick surrounds it (more than NO_BEAT_KICK_GAP_S
@@ -148,7 +149,7 @@ class BandKickSignals:
         self._attack.push(now, bands)
         self._measure(now, max(1e-4, dt), bands, kick_stream, low_rise)
         if signals is not None:
-            self._write_slots(now, signals)
+            self._write_slots(now, dt, signals)
         self._no_beat(now, confidence, signals)
 
     def update_from(self, analyzer: Any, now: float, dt: float) -> None:
@@ -260,11 +261,12 @@ class BandKickSignals:
         else:
             self._ring_r = (self._ring_r + 1) % self._cap
 
-    def _write_slots(self, now: float, sig: Any) -> None:
-        """Write to the slots what the speakers are playing now: the entries that are look-ahead seconds old."""
+    def _write_slots(self, now: float, dt: float, sig: Any) -> None:
+        """Write to the slots what the speakers are playing now: the entries closest to look-ahead seconds old."""
+        due = self.lookahead_seconds - 0.5 * min(max(dt, 0.0), 0.05)
         kick, last, v = 0.0, -1, self._ring_v
         # keep one entry in the line: the newest one may still receive the kick found on the next tick
-        while self._ring_n > 1 and now - self._ring_t[self._ring_r] >= self.lookahead_seconds:
+        while self._ring_n > 1 and now - self._ring_t[self._ring_r] >= due:
             last = self._ring_r
             kick = max(kick, float(v[last, 3]))
             self._ring_r = (last + 1) % self._cap
@@ -276,7 +278,7 @@ class BandKickSignals:
             sig.kick = 0.0                         # nothing new reached the speakers on this tick
 
         # kick_present: the latest kick the speakers have played, and the next one they will play
-        speaker_now = now - self.lookahead_seconds
+        speaker_now = now - due                    # the same instant as the kick slot
         while self._k_next < self._k_count and self._k_times[self._k_next % KICK_QUEUE] <= speaker_now:
             self._k_next += 1
         if last >= 0 or sig.kick_present is not None:

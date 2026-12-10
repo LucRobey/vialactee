@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-09 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-10 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -36,9 +36,9 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `layers` | empty | - | - | - | - |
 | `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
 | `band_sub` | empty | - | - | - | - |
-| `band_bass` | produced | 80 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
-| `band_mid` | produced | 86 | checked | 1 | 88 (`2026-11-27_bands_kick`) |
-| `band_high` | produced | 90 | checked | 1 | 94 (`2026-11-27_bands_kick`) |
+| `band_bass` | produced | 83 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
+| `band_mid` | produced | 89 | checked | 1 | 88 (`2026-11-27_bands_kick`) |
+| `band_high` | produced | 93 | checked | 1 | 94 (`2026-11-27_bands_kick`) |
 | `brightness` | produced | 95 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
 | `fullness` | produced | 90 | checked | 2 | 88 (`2026-11-30_fullness_bands`) |
 | `chord` | empty | - | - | - | - |

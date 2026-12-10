@@ -73,6 +73,35 @@ class TestBandKickSignals(unittest.TestCase):
         for k in out:
             self.assertTrue(0.0 < seen[k][0] <= 1.0)
 
+    def test_levels_and_kicks_come_out_on_the_tick_closest_to_the_lookahead(self):
+        # each tick carries its own bass level; the rounding of the clock must not make it come out a tick late
+        bk, sig, lookahead = BandKickSignals(NB_BANDS, 5.0), MusicSignals(), 5.0
+        lead, heard, late = int(lookahead * FPS), [], []
+        kicks = set(range(330, 700, 37))
+        played = []
+        for k in range(1200):
+            b = THUMP.copy() if any(k - j in (0, 1, 2) for j in kicks) else QUIET.copy()
+            b[:3] += (k * 7) % 11                                        # neighbouring ticks never read the same
+            y = 1.0 if k in kicks else 0.0
+            bk.update(k / FPS, 1.0 / FPS, b, y, y, sig)
+            heard.append(float(bk._ring_v[(bk._ring_w - 1) % bk._cap, 0]))
+            if k >= lead and sig.band_bass != heard[k - lead]:
+                late.append(k)
+            if sig.kick:
+                played.append(k)
+        self.assertEqual(late, [], f"{len(late)} ticks do not play the level heard {lead} ticks before")
+        self.assertEqual(played, [j + lead for j in sorted(kicks)])
+
+    def test_uneven_ticks_come_out_at_the_lookahead_on_average(self):
+        bk, sig, now, ages = BandKickSignals(NB_BANDS, LOOKAHEAD), MusicSignals(), 0.0, []
+        for k in range(600):
+            dt = (0.012, 0.021, 0.017, 0.015)[k % 4]
+            now += dt
+            bk.update(now, dt, QUIET, 0.0, 0.0, sig)
+            if now > 2 * LOOKAHEAD:
+                ages.append(now - float(bk._ring_t[(bk._ring_r - 1) % bk._cap]))   # age of the entry written last
+        self.assertLess(abs(float(np.mean(ages)) - LOOKAHEAD), 0.003)    # "at least look-ahead old" gives half a tick more
+
     def test_kick_present_needs_a_kick_before_and_after(self):
         kicks = set(range(60, 360, 30))                                  # heard 1.0 s to 5.5 s, played 2.0 s to 6.5 s
         _, _, seen = _run(12.0, kicks)

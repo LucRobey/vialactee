@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-12-09 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-12-10 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -24,7 +24,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
 | bar_position | 76 | 20 | 73 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
-| kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
+| kick | 84 | 20 | 84 | 20 | finds 82% of them; 88% of what it reports is real; typically 4 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
 | drop | - | 0 | 5 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
@@ -32,9 +32,9 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
-| band_bass | 80 | 20 | 80 | 20 | 0 ms early |
-| band_mid | 86 | 20 | 86 | 20 | 0 ms early |
-| band_high | 90 | 20 | 90 | 20 | 50 ms early |
+| band_bass | 83 | 20 | 83 | 20 | 0 ms early |
+| band_mid | 89 | 20 | 89 | 20 | 0 ms early |
+| band_high | 93 | 20 | 93 | 20 | 0 ms early |
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
@@ -73,7 +73,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
 | bar_position | 57 | 20 | 54 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
-| kick | 84 | 20 | 83 | 20 | finds 81% of them; 87% of what it reports is real; typically 21 ms late |
+| kick | 84 | 20 | 84 | 20 | finds 82% of them; 88% of what it reports is real; typically 4 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
 | drop | - | 0 | 5 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
@@ -81,9 +81,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
-| band_bass | 80 | 20 | 80 | 20 | 0 ms early |
-| band_mid | 86 | 20 | 86 | 20 | 0 ms early |
-| band_high | 90 | 20 | 90 | 20 | 50 ms early |
+| band_bass | 83 | 20 | 83 | 20 | 0 ms early |
+| band_mid | 89 | 20 | 89 | 20 | 0 ms early |
+| band_high | 93 | 20 | 93 | 20 | 0 ms early |
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
