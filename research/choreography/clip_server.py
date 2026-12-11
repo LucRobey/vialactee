@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Optional
@@ -22,7 +23,7 @@ from research.choreography.layout import load_layout
 HERE = Path(__file__).resolve().parent
 CLIPS = HERE / "output" / "clips"
 VERDICTS = HERE / "verdicts.jsonl"
-PORT = 8768
+PORT = int(os.environ.get("PORT", "8768"))     # the app preview sets PORT when 8768 is taken
 TYPES = {".bin": "application/octet-stream", ".wav": "audio/wav", ".json": "application/json; charset=utf-8"}
 
 

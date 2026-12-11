@@ -378,6 +378,7 @@ class Fake_leds(HardwareInterface):
         self._analyzer = None
         self._transitions = None
         self._mood = None
+        self._panel_state = None
 
     def set_analyzer(self, analyzer):
         self._analyzer = analyzer
@@ -389,7 +390,8 @@ class Fake_leds(HardwareInterface):
     def set_mood_controller(self, mood):
         self._mood = mood
 
-    def set_control_handler(self, handler, mode_catalog=None):
+    def set_control_handler(self, handler, mode_catalog=None, panel_state=None):
+        self._panel_state = panel_state
         visualizer.set_control_handler(handler)
         if mode_catalog:
             visualizer.update_mode_catalog(mode_catalog)
@@ -435,6 +437,8 @@ class Fake_leds(HardwareInterface):
             })
         if self._transitions is not None or self._mood is not None:
             td = dict(visualizer._transition_data or {"type": "transition_state"})
+            if self._panel_state is not None:
+                td.update(self._panel_state())
             if self._transitions is not None:
                 st = self._transitions.get_status()
                 td.update({

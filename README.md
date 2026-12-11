@@ -23,7 +23,7 @@ python Main.py
 ```
 This spawns:
 - The async audio ingestion and beat tracking engine.
-- The visual modes: 13 standard modes animated segment by segment, and 16 Global Modes that draw on the whole chandelier at once.
+- The visual modes: 13 standard modes animated segment by segment, and 31 Global Modes that draw on the whole chandelier at once.
 - The Pygame visualizer (`hardware/Fake_leds.py`) reconstructing chandelier geometry from `config/segments_small.json` or `config/segments_full.json`.
 - The Web App API server on `http://localhost:8080` (if `startServer: true` in `config/app_config.json`).
 
@@ -62,6 +62,6 @@ Vialactée is strictly governed by **The 9 Untouchable Golden Axioms (Tier 0)**:
 All documentation is hierarchically classified into the [5-Tier Documentation Authority Matrix](./docs/README.md):
 - **[Documentation Portal](./docs/README.md)**: Central table of contents & task-based navigation map.
 - **[System Architecture Blueprints](./docs/architecture/system_overview.md)**: Deep dive into the audio pipeline, rhythm tracker, transition service, and hardware abstraction.
-- **[Reference Catalogs & Schemas](./docs/reference/modes_catalog.md)**: Complete catalog of the 13 active mounted visual modes, the list of the 16 Global Modes, configuration schemas, and coordinate matrices.
+- **[Reference Catalogs & Schemas](./docs/reference/modes_catalog.md)**: Complete catalog of the 13 active mounted visual modes, the list of the 31 Global Modes, configuration schemas, and coordinate matrices.
 - **[Operational Manuals](./docs/manuals/mode_authoring_guide.md)**: Step-by-step guides for authoring modes, Raspberry Pi deployment, developer tools, and the web interface.
 - **[AI Agent Onboarding](./.agents/AGENT.md)**: Primary router for AI agents working in this repository.

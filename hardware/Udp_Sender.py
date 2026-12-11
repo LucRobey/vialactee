@@ -32,6 +32,7 @@ class Udp_Sender(HardwareInterface):
         self._last_segment_heartbeats = {}  # {segment_name: monotonic_timestamp}
         self._cached_segment_modes = {}     # {segment_name: (mode_name, target_mode_name)}
         self._control_handler = None        # callable(dict) applying panel commands (HOLD, segment mode)
+        self._panel_state = None            # callable() -> dict added to the transition_state packet
         self._mode_catalog = None           # {segment_id: [mode names]} behind the panel's < > buttons
         self._last_catalog_send = 0.0
 
@@ -45,7 +46,7 @@ class Udp_Sender(HardwareInterface):
             except OSError:
                 self._control_sock = None
 
-    def set_control_handler(self, handler, mode_catalog=None):
+    def set_control_handler(self, handler, mode_catalog=None, panel_state=None):
         """
         Let the simulator/ESP32 panel drive the show.
 
@@ -54,9 +55,12 @@ class Udp_Sender(HardwareInterface):
                 `request_transition` (e.g. `set_locked`, `set_segment_mode`).
             mode_catalog: {segment_id: [mode names]} streamed to the panel at 1 Hz so
                 it knows which modes each segment accepts.
+            panel_state: callable returning extra fields for the transition_state packet
+                (`christmas_only`).
         """
         self._control_handler = handler
         self._mode_catalog = mode_catalog
+        self._panel_state = panel_state
         if handler is not None:
             self._ensure_control_sock()
 
@@ -159,6 +163,8 @@ class Udp_Sender(HardwareInterface):
             self._last_transition_state = curr
             self._last_transition_send = now
             payload = {"type": "transition_state"}
+            if self._panel_state is not None:
+                payload.update(self._panel_state())
             if st is not None:
                 payload.update({
                     "is_in_transition": bool(st.is_in_transition),

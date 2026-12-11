@@ -3,7 +3,7 @@
 > **Location:** `docs/contracts/global_mode_contract.md` (Tier 1 Canonical Specification — Sealed Sector Contract)  
 > **Scope:** Every global visual mode in [`modes/`](../../modes/) (and its base class [`modes/Mode.py`](../../modes/Mode.py)) orchestrating all 11 segments across the chandelier (1,304 physical LEDs) as a single physical instrument.  
 > **Inheritance & Hierarchy:** Global modes inherit all foundational sector invariants from [`docs/contracts/mode_contract.md`](./mode_contract.md) while establishing global installation-wide spatial, perceptual, and performance invariants.  
-> **Enforced by:** `tests/test_global_modes.py`, `tests/test_cast_modes.py`, `tests/test_ensemble_modes.py`, `tests/test_mode_helpers.py`, `tests/governance/test_axiom_01_frame_budget.py`, `tests/governance/test_axiom_02_zero_allocation.py`, `tests/governance/test_axiom_03_geometry.py`, `tests/governance/test_axiom_07_code_governance.py`, `tests/governance/test_mode_choreography.py`, `tests/governance/test_docs_parity.py`.
+> **Enforced by:** `tests/test_global_modes.py`, `tests/test_cast_modes.py`, `tests/test_ensemble_modes.py`, `tests/test_christmas_modes.py`, `tests/test_mode_helpers.py`, `tests/governance/test_axiom_01_frame_budget.py`, `tests/governance/test_axiom_02_zero_allocation.py`, `tests/governance/test_axiom_03_geometry.py`, `tests/governance/test_axiom_07_code_governance.py`, `tests/governance/test_mode_choreography.py`, `tests/governance/test_docs_parity.py`.
 
 ---
 
@@ -553,6 +553,17 @@ Parts may react to each other: a rung lights when the bars on both its pillars p
 
 ### Law E6: Legible Part by Part
 The 2-bar spectator test (Law 8.3) applies to **each part alone**: someone watching only that part can state its job within 2 bars (*"that pillar is the bass"*, *"the top flashes on the hi-hat"*). The whole mode may take longer to take in, and that is accepted: it is the price of complexity and the reason to choose this family. There is no cap on the number of parts or jobs. The mode's docstring must be able to state every job in one line (Law E2); a job that needs two lines is two jobs and must be split across two parts.
+
+---
+
+# Part B4 — Christmas Modes (`"theme": "christmas"` in `config/modes.json`)
+
+The owner's decision of 2026-12-11 ("don't focus too much on the synchronisation with music. I want more something fun"). These modes may:
+- **Law 4.2:** show steady white and pale ice blue (candy cane stripes, snow, the train's headlight).
+- **Laws 1.1 to 1.3 and 7:** tell a story in a loop that follows no beat. `LEAD = "level"` then only means that the loudness changes the speed of the story or the height of the fire; the mute test does not apply. Christmas Street, Christmas Stars and Christmas Tree Meter do follow the music; their `LEAD` says what they follow.
+- **Law 2:** use their own colours instead of the mood palette.
+
+Everything else applies, above all the silence protocol (Law 1.5), Law 6 and Law 10. They flash at most 3 times a second. Except Christmas Street, they subclass [`modes/Christmas_mode_base.py`](../../modes/Christmas_mode_base.py). Enforced by `tests/test_christmas_modes.py`.
 
 ---
 

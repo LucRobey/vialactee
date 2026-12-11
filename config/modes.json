@@ -258,6 +258,127 @@
         "color:palette",
         "layer:meter"
       ]
+    },
+    {
+      "name": "Christmas Street",
+      "module": "Christmas_street_mode",
+      "class": "Christmas_street_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:transient", "form:bar", "origin:bottom", "color:own-hue", "layer:pulse"]
+    },
+    {
+      "name": "Santa Train",
+      "module": "Santa_train_mode",
+      "class": "Santa_train_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:head", "origin:sweep", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Santa Sleigh",
+      "module": "Santa_sleigh_mode",
+      "class": "Santa_sleigh_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:head", "origin:sweep", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Grinch",
+      "module": "Grinch_mode",
+      "class": "Grinch_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:head", "origin:sweep", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Snowball Fight",
+      "module": "Snowball_fight_mode",
+      "class": "Snowball_fight_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:head", "origin:global", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Snow Globe",
+      "module": "Snow_globe_mode",
+      "class": "Snow_globe_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:field", "origin:global", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Christmas Trees",
+      "module": "Christmas_trees_mode",
+      "class": "Christmas_trees_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:bar", "origin:bottom", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Fireplace",
+      "module": "Fireplace_mode",
+      "class": "Fireplace_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:field", "origin:bottom", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Northern Lights",
+      "module": "Northern_lights_mode",
+      "class": "Northern_lights_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:wave", "origin:global", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Advent Calendar",
+      "module": "Advent_calendar_mode",
+      "class": "Advent_calendar_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:field", "origin:scatter", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Christmas Stars",
+      "module": "Christmas_stars_mode",
+      "class": "Christmas_stars_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:transient", "form:sparkle", "origin:scatter", "color:own-hue", "layer:accent"]
+    },
+    {
+      "name": "Christmas Tree Meter",
+      "module": "Christmas_tree_meter_mode",
+      "class": "Christmas_tree_meter_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:bar", "origin:bottom", "color:own-hue", "layer:meter"]
+    },
+    {
+      "name": "Candles",
+      "module": "Candles_mode",
+      "class": "Candles_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:field", "origin:sweep", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Rudolph",
+      "module": "Rudolph_mode",
+      "class": "Rudolph_mode",
+      "theme": "christmas",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:head", "origin:sweep", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Christmas Party",
+      "module": "Christmas_party_mode",
+      "class": "Christmas_party_mode",
+      "theme": "christmas",
+      "auto_pick": false,
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.50, "complexity": 0.35 },
+      "tags": ["lead:level", "form:field", "origin:global", "color:own-hue", "layer:bed"]
     }
   ]
 }

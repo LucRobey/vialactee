@@ -85,30 +85,48 @@ def build_music_snapshot(listener: Any) -> MusicSnapshot:
     )
 
 
+def _modes_config() -> Dict[str, Any]:
+    """The parsed config/modes.json (cached by Segment); {} when it cannot be read."""
+    cfg: Dict[str, Any] = {}
+    if Segment.Segment._MODES_CONFIG_CACHE:
+        cfg = next(iter(Segment.Segment._MODES_CONFIG_CACHE.values()))
+    else:
+        config_path = os.path.join(os.path.dirname(__file__), "..", "config", "modes.json")
+        try:
+            key = (os.path.abspath(config_path), os.stat(config_path).st_mtime_ns)
+            with open(config_path, "r", encoding="utf-8") as f:
+                cfg = json.load(f)
+            Segment.Segment._MODES_CONFIG_CACHE.clear()
+            Segment.Segment._MODES_CONFIG_CACHE[key] = cfg
+        except Exception:
+            cfg = {}
+    return cfg or {}
+
+
+def theme_mode_names(theme: str) -> Tuple[str, ...]:
+    """Names of the Global Modes whose config/modes.json entry carries this "theme"."""
+    entries = _modes_config().get("global_modes", [])
+    return tuple(str(e["name"]) for e in entries if isinstance(e, dict) and e.get("name") and e.get("theme") == theme)
+
+
 def build_mode_profiles(
     modes_config: Optional[Dict[str, Any]] = None,
     global_only: bool = False,
+    theme: Optional[str] = None,
 ) -> Tuple[ModeProfile, ...]:
-    """Build frozen ModeProfile objects from config/modes.json (or cached Segment config)."""
-    cfg = modes_config
-    if cfg is None:
-        if Segment.Segment._MODES_CONFIG_CACHE:
-            cfg = next(iter(Segment.Segment._MODES_CONFIG_CACHE.values()))
-        else:
-            config_path = os.path.join(os.path.dirname(__file__), "..", "config", "modes.json")
-            try:
-                key = (os.path.abspath(config_path), os.stat(config_path).st_mtime_ns)
-                with open(config_path, "r", encoding="utf-8") as f:
-                    cfg = json.load(f)
-                Segment.Segment._MODES_CONFIG_CACHE.clear()
-                Segment.Segment._MODES_CONFIG_CACHE[key] = cfg
-            except Exception:
-                cfg = {}
+    """
+    Build frozen ModeProfile objects from config/modes.json (or cached Segment config).
 
+    With `theme`, only the modes of that theme. An entry with `"auto_pick": false` is never offered to the
+    automatic picker (it can still be picked by hand).
+    """
+    cfg = modes_config if modes_config is not None else _modes_config()
     section = "global_modes" if global_only else "standard_modes"
     profiles: List[ModeProfile] = []
     for entry in (cfg or {}).get(section, []):
-        if not isinstance(entry, dict) or not entry.get("name"):
+        if not isinstance(entry, dict) or not entry.get("name") or entry.get("auto_pick") is False:
+            continue
+        if theme is not None and entry.get("theme") != theme:
             continue
         dna_raw = entry.get("dna") or {}
         dna = (
@@ -144,9 +162,10 @@ def build_installation_snapshot(
     room_bounds: Optional[Tuple[float, float]] = None,
     modes: Optional[Tuple[ModeProfile, ...]] = None,
     global_only: bool = False,
+    theme: Optional[str] = None,
 ) -> InstallationSnapshot:
     """Describe the physical segments and mode profiles to the sector."""
-    mode_profiles = modes if modes is not None else build_mode_profiles(global_only=global_only)
+    mode_profiles = modes if modes is not None else build_mode_profiles(global_only=global_only, theme=theme)
     return InstallationSnapshot(
         segments=tuple(_segment_descriptor(seg) for seg in segments),
         modes=mode_profiles,
@@ -162,10 +181,15 @@ def apply_orders(mode_master: Any, orders: TransitionOrders) -> OrderAck:
     """
     accepted: List[str] = []
     refused: List[str] = []
+    christmas_only = getattr(mode_master, "christmas_only", False) is True
 
     for order in orders.orders:
         segment = mode_master._find_segment_by_name(order.segment)
         if segment is None or getattr(segment, "isBlocked", False) is True:
+            refused.append(order.segment)
+            continue
+        # An order queued just before the CHRISTMAS ONLY button was pressed may still ask for another mode.
+        if christmas_only and not mode_master.mode_allowed(order.target_mode):
             refused.append(order.segment)
             continue
         cfg = {

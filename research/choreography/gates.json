@@ -95,6 +95,30 @@
   "source_sha": "c5f6ca4ab5b8",
   "thresholds_provisional": true
  },
+ "Christmas_street_mode": {
+  "date": "2026-12-11",
+  "passed": true,
+  "failed_rules": [],
+  "rules": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass"
+  },
+  "numbers": {
+   "renders_ok": 9,
+   "renders": 9,
+   "today_dark_share_max": 0.0,
+   "today_movement_min": 0.2561,
+   "flashes_per_second_max": 2.5,
+   "tied_gap_min": 0.8,
+   "draw_ms": 0.731
+  },
+  "source": "candidates",
+  "source_sha": "28eee3954979",
+  "thresholds_provisional": true
+ },
  "Concentric_radial_ripple_mode": {
   "date": "2026-11-27",
   "passed": true,

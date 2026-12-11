@@ -34,6 +34,17 @@ def _load_global_mode_names() -> List[str]:
     return list(_FALLBACK_GLOBAL_MODES)
 
 
+def _load_christmas_mode_names() -> List[str]:
+    """Names of the Global Modes marked "theme": "christmas" in config/modes.json."""
+    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "modes.json")
+    try:
+        with open(config_path, "r", encoding="utf-8") as f:
+            entries = json.load(f).get("global_modes", [])
+        return sorted(str(m["name"]) for m in entries if m.get("theme") == "christmas")
+    except Exception:
+        return []
+
+
 def _load_mood_catalog() -> Tuple[List[str], Dict[str, List[Tuple[int, int, int]]]]:
     """Query mood.api once at init for curated palette names and their 4 RGB swatches."""
     names = list(create_mood_service().get_status().available_palettes)
@@ -53,6 +64,8 @@ class ShowControlPanel(AnalyzerHud):
         self.is_locked, self.global_scope, self.selected_global_idx = False, False, 0
         self.mode_catalog: Dict[str, Any] = {}
         self.global_modes: List[str] = _load_global_mode_names()
+        self.christmas_modes = [m for m in _load_christmas_mode_names() if m in self.global_modes]
+        self.christmas_only, self._last_xmas_ts = False, 0.0
         self.mood_palettes, self._palette_swatches = _load_mood_catalog()
         self.selected_mood_idx: int = 0
         self.mood_palette: str = self.mood_palettes[0] if self.mood_palettes else "Cyberpunk"
@@ -67,7 +80,8 @@ class ShowControlPanel(AnalyzerHud):
 
     def _update_control_rects(self, px: int, py: int) -> None:
         self._rect_hold = pygame.Rect(px + 14, py + 34, 372, 30)
-        self._rect_scope = pygame.Rect(px + 14, py + 69, 372, 28)
+        self._rect_scope = pygame.Rect(px + 14, py + 69, 190, 28)
+        self._rect_xmas = pygame.Rect(px + 210, py + 69, 176, 28)
         self._rect_global_prev = pygame.Rect(px + 14, py + 102, 36, 26)
         self._rect_global_next = pygame.Rect(px + 350, py + 102, 36, 26)
         self._rect_global_apply = pygame.Rect(px + 56, py + 102, 288, 26)
@@ -90,7 +104,19 @@ class ShowControlPanel(AnalyzerHud):
         self._last_hold_ts = time.monotonic()
         on_command({"type": "set_locked", "locked": not self.is_locked})
 
+    @property
+    def pickable_global_modes(self) -> List[str]:
+        """What the Global < > buttons cycle through."""
+        return self.christmas_modes if self.christmas_only and self.christmas_modes else self.global_modes
+
+    def _toggle_christmas(self, on_command: Command) -> None:
+        self._last_xmas_ts, self.christmas_only = time.monotonic(), not self.christmas_only
+        self._optimistic_modes.clear()
+        on_command({"type": "set_christmas_only", "enabled": self.christmas_only})
+
     def _toggle_scope(self, on_command: Command) -> None:
+        if self.christmas_only:         # Christmas modes are Global Modes: nothing to switch to
+            return
         now = time.monotonic()
         self._last_scope_ts, self.global_scope = now, not self.global_scope
         if self.global_scope and self.global_modes:
@@ -107,8 +133,12 @@ class ShowControlPanel(AnalyzerHud):
         now = time.monotonic()
         self._last_scope_ts, self.global_scope = now, True
         if delta != 0:
-            self.selected_global_idx = (self.selected_global_idx + delta) % len(self.global_modes)
+            names, shown = self.pickable_global_modes, self.selected_global_mode
+            nxt = names[(names.index(shown) + delta) % len(names)] if shown in names else names[0 if delta > 0 else -1]
+            self.selected_global_idx = self.global_modes.index(nxt)
         gmode = self.selected_global_mode
+        if gmode not in self.pickable_global_modes:
+            return
         self._optimistic_modes.update({k: (gmode, now) for k in self._modes_snapshot})
         on_command({"type": "set_global_mode", "mode": gmode})
 
@@ -129,6 +159,8 @@ class ShowControlPanel(AnalyzerHud):
 
     def _cycle_segment_mode(self, name: str, delta: int, on_command: Command) -> None:
         """Send the previous/next local mode (wrapping) of a segment."""
+        if self.christmas_only:
+            return
         seg_id = name[len("segment_"):] if name.startswith("segment_") else name
         raw_modes = self.mode_catalog.get(seg_id) or []
         modes = [m for m in raw_modes if m not in self.global_modes] or raw_modes
@@ -155,6 +187,9 @@ class ShowControlPanel(AnalyzerHud):
         if self._rect_scope.collidepoint(pos):
             self._toggle_scope(on_command)
             return True
+        if self._rect_xmas.collidepoint(pos):
+            self._toggle_christmas(on_command)
+            return True
         for rect, delta in ((self._rect_global_prev, -1), (self._rect_global_next, 1), (self._rect_global_apply, 0)):
             if rect.collidepoint(pos):
                 self._step_global_mode(delta, on_command)
@@ -173,12 +208,15 @@ class ShowControlPanel(AnalyzerHud):
         return False
 
     def _handle_control_key(self, event: Any, on_command: Command) -> bool:
-        """Hotkeys H (hold), G (scope), M / Shift+M (mood) and A (mood auto)."""
+        """Hotkeys H (hold), G (scope), C (Christmas only), M / Shift+M (mood) and A (mood auto)."""
         if event.key == pygame.K_h:
             self._toggle_hold(on_command)
             return True
         if event.key == pygame.K_g:
             self._toggle_scope(on_command)
+            return True
+        if event.key == pygame.K_c:
+            self._toggle_christmas(on_command)
             return True
         if event.key == pygame.K_m:
             self._step_mood(-1 if (getattr(event, "mod", 0) & pygame.KMOD_SHIFT) else 1, on_command)
@@ -259,6 +297,8 @@ class ShowControlPanel(AnalyzerHud):
     def _sync_control_state(self, td: Dict[str, Any], now: float) -> None:
         """Reconcile the panel's selections with the latest scope, lock and mood telemetry."""
         self.is_locked = bool(td.get("is_locked", False))
+        if now - self._last_xmas_ts >= 0.5:
+            self.christmas_only = bool(td.get("christmas_only", False))
 
         if now - self._last_scope_ts >= 0.5 and self._modes_snapshot:
             active = [v.get("mode") for v in self._modes_snapshot.values() if isinstance(v, dict) and v.get("mode")]
@@ -330,21 +370,27 @@ class ShowControlPanel(AnalyzerHud):
         """Draw the MODE SCOPE button and the Global Mode picker; return the footer hint (text, colour)."""
         if self.global_scope:
             sc_bg, sc_border = (32, 95, 138), (110, 235, 255)
-            sc_label = "MODE SCOPE: GLOBAL (All Segments)  (Hotkey: G)"
-            hint = ("Global < > cycles all segs | Keys: H Hold, G Scope, M/A Mood", (130, 235, 255))
+            sc_label = "SCOPE: GLOBAL  (Hotkey: G)"
+            hint = ("Global < > all segs | H Hold, G Scope, C Xmas, M/A Mood", (130, 235, 255))
         else:
             sc_bg, sc_border = (38, 52, 68), (90, 145, 185)
-            sc_label = "MODE SCOPE: LOCAL (Per-Segment)  (Hotkey: G)"
-            hint = ("Local < > in SEGMENT MODES | Keys: H Hold, G Scope, M/A Mood", (160, 185, 200))
+            sc_label = "SCOPE: LOCAL  (Hotkey: G)"
+            hint = ("Local < > on the left | H Hold, G Scope, C Xmas, M/A Mood", (160, 185, 200))
         self._draw_button(screen, self._rect_scope, sc_label, sc_bg, self._flash(now, self._last_scope_ts, sc_border))
+        if self.christmas_only:
+            x_label, x_bg, x_border = "CHRISTMAS ONLY: ON  (C)", (150, 24, 34), (90, 230, 120)
+        else:
+            x_label, x_bg, x_border = "CHRISTMAS ONLY: OFF  (C)", (38, 52, 68), (150, 70, 80)
+        self._draw_button(screen, self._rect_xmas, x_label, x_bg, self._flash(now, self._last_xmas_ts, x_border))
 
         self._draw_button(screen, self._rect_global_prev, "<", (45, 65, 85), (100, 190, 230))
         self._draw_button(screen, self._rect_global_next, ">", (45, 65, 85), (100, 190, 230))
         g_bg, g_border = ((30, 46, 66), (255, 200, 95)) if self.global_scope else ((22, 30, 42), (70, 120, 150))
         self._draw_box(screen, self._rect_global_apply, g_bg, g_border)
         if self.global_modes:
-            g_pos = (self.selected_global_idx % len(self.global_modes)) + 1
-            g_str = f"GLOBAL [{g_pos}/{len(self.global_modes)}]: {self.selected_global_mode}"
+            names = self.pickable_global_modes
+            g_pos = names.index(self.selected_global_mode) + 1 if self.selected_global_mode in names else "-"
+            g_str = f"{'XMAS' if self.christmas_only else 'GLOBAL'} [{g_pos}/{len(names)}]: {self.selected_global_mode}"
         else:
             g_str = "GLOBAL: (none)"
         g_surf = self._hud_value(g_str, (255, 225, 120) if self.global_scope else (175, 215, 235))

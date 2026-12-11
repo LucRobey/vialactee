@@ -7,12 +7,23 @@ Do not edit by hand. The gate's limits are provisional proposals, not decisions 
 
 | Mode | Latest gate | Failed rule | Clips nominated | Still waiting | Against another mode: chosen / not chosen / no difference | Feeds clips: what the owner chose |
 |---|---|---|---|---|---|---|
-| `Avalanche_bands_mode` | passed 2026-11-27 | - | 3 | 3 | - | - |
-| `Band_vu_mode` | passed 2026-11-27 | - | 3 | 3 | - | - |
-| `Beat_blast_kick_mode` | passed 2026-11-27 | - | 3 | 3 | - | - |
-| `Kick_bands_mode` | FAILED 2026-11-27 | 3 (flash safety) | 0 | 0 | - | truth 2 |
-| `Kick_bands_safe_mode` | passed 2026-11-27 | - | 3 | 0 | - | today 1, truth 2 |
-| `Ripple_kick_mode` | passed 2026-11-27 | - | 3 | 3 | - | - |
+| `Advent_calendar_mode` | never checked | - | 0 | 0 | - | - |
+| `Avalanche_bands_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Band_vu_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Beat_blast_kick_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Christmas_party_mode` | never checked | - | 0 | 0 | - | - |
+| `Christmas_street_mode` | passed 2026-12-11 | - | 0 | 0 | - | - |
+| `Christmas_trees_mode` | never checked | - | 0 | 0 | - | - |
+| `Fireplace_mode` | never checked | - | 0 | 0 | - | - |
+| `Grinch_mode` | never checked | - | 0 | 0 | - | - |
+| `Kick_bands_mode` | FAILED 2026-11-27 (the mode has changed since: check it again) | 3 (flash safety) | 0 | 0 | - | truth 2 |
+| `Kick_bands_safe_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 0 | - | today 1, truth 2 |
+| `Northern_lights_mode` | never checked | - | 0 | 0 | - | - |
+| `Ripple_kick_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Santa_sleigh_mode` | never checked | - | 0 | 0 | - | - |
+| `Santa_train_mode` | never checked | - | 0 | 0 | - | - |
+| `Snow_globe_mode` | never checked | - | 0 | 0 | - | - |
+| `Snowball_fight_mode` | never checked | - | 0 | 0 | - | - |
 
 ## Other modes that went through the gate
 

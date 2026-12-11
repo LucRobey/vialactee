@@ -66,7 +66,7 @@ python tools/mode_studio.py -m "chaser" --leds 120 --bands 8 --model DyadicMetri
 | :--- | :--- |
 | `[R]` | **Hot-Reload** the current mode's `.py` file from disk (`importlib.reload`) without restarting audio |
 | `[Space]` | Pause / Resume audio playback |
-| `[↑]` / `[↓]` | Cycle through every mode found in `modes/` (the 13 standard modes and the 16 Global Modes) |
+| `[↑]` / `[↓]` | Cycle through every mode found in `modes/` (the 13 standard modes and the 31 Global Modes) |
 | `[←]` / `[→]` | Seek `-5s` / `+5s` in the active song (or click the timeline bar) |
 | `[B]` / `[D]` / `[C]` | Trigger synthetic `BUILDUP` (`4s` ramp -> drop) / immediate `DROP_IMPACT` / reset drop cooldown |
 | `[N]` / `[P]` | Next / Previous song in `assets/musics/mp3_files/` |

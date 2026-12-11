@@ -1,11 +1,11 @@
 # Modes Visual Catalog (All 13 Active Modes)
 
 > **Location:** `docs/reference/modes_catalog.md` (Tier 1 Canonical Specification)  
-> **Registry:** [`config/modes.json`](../../config/modes.json) (`standard_modes`: the 13 mounted active modes of sections 1 to 4; `global_modes`: the 16 Global Modes of section 5)  
+> **Registry:** [`config/modes.json`](../../config/modes.json) (`standard_modes`: the 13 mounted active modes of sections 1 to 4; `global_modes`: the 31 Global Modes of section 5)  
 > **Source Directory:** [`modes/`](../../modes/)  
 > **Sector Contract:** [`docs/contracts/mode_contract.md`](../contracts/mode_contract.md)
 
-This catalog provides the canonical visual description, orientation support, lead/secondary choreographic drivers (Law 7), behavioral characteristics, and live-tunable parameter schemas for all 13 active mounted modes in Vialactée (the modes drawn segment by segment). The 16 Global Modes, which draw on the whole chandelier at once, are listed in section 5; their rules are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md).
+This catalog provides the canonical visual description, orientation support, lead/secondary choreographic drivers (Law 7), behavioral characteristics, and live-tunable parameter schemas for all 13 active mounted modes in Vialactée (the modes drawn segment by segment). The 31 Global Modes, which draw on the whole chandelier at once, are listed in section 5; their rules are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md).
 
 ---
 
@@ -108,7 +108,7 @@ All remaining modes of the 13 (`Bary_rainbow_mode`, `Middle_bar_mode`, `Proporti
 
 ## 5. Global Modes (`global_modes` in [`config/modes.json`](../../config/modes.json))
 
-The 16 Global Modes (`IS_GLOBAL = True`) draw one picture on the whole chandelier instead of one animation per segment. Their contract, the three families and their laws are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md); their tests are `tests/test_global_modes.py`, `tests/test_cast_modes.py` and `tests/test_ensemble_modes.py`. A class without a `FAMILY` attribute is a field mode.
+The 31 Global Modes (`IS_GLOBAL = True`) draw one picture on the whole chandelier instead of one animation per segment. Their contract, the three families and their laws are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md); their tests are `tests/test_global_modes.py`, `tests/test_cast_modes.py`, `tests/test_ensemble_modes.py` and `tests/test_christmas_modes.py`. A class without a `FAMILY` attribute is a field mode.
 
 | # | Mode Name | Python Class | Family | Lead | Secondary | Settings (`key`) |
 |:---:|:---|:---|:---:|:---:|:---:|:---|
@@ -128,5 +128,42 @@ The 16 Global Modes (`IS_GLOBAL = True`) draw one picture on the whole chandelie
 | 14 | **Ripple Kick** | [`Ripple_kick_mode`](../../modes/Ripple_kick_mode.py) | field | `transient` | `spectrum` | `ring_speed` |
 | 15 | **Band VU** | [`Band_vu_mode`](../../modes/Band_vu_mode.py) | field | `spectrum` | `transient` | none |
 | 16 | **Avalanche Bands** | [`Avalanche_bands_mode`](../../modes/Avalanche_bands_mode.py) | field | `transient` | `spectrum` | `gravity` |
+| 17 | **Christmas Street** | [`Christmas_street_mode`](../../modes/Christmas_street_mode.py) | ensemble | `transient` | `beat` | none |
+| 18 | **Santa Train** | [`Santa_train_mode`](../../modes/Santa_train_mode.py) | field | `level` | `none` | none |
+| 19 | **Santa Sleigh** | [`Santa_sleigh_mode`](../../modes/Santa_sleigh_mode.py) | field | `level` | `none` | none |
+| 20 | **Grinch** | [`Grinch_mode`](../../modes/Grinch_mode.py) | field | `level` | `none` | none |
+| 21 | **Snowball Fight** | [`Snowball_fight_mode`](../../modes/Snowball_fight_mode.py) | field | `level` | `none` | none |
+| 22 | **Snow Globe** | [`Snow_globe_mode`](../../modes/Snow_globe_mode.py) | field | `level` | `none` | none |
+| 23 | **Christmas Trees** | [`Christmas_trees_mode`](../../modes/Christmas_trees_mode.py) | field | `level` | `none` | none |
+| 24 | **Fireplace** | [`Fireplace_mode`](../../modes/Fireplace_mode.py) | field | `level` | `none` | none |
+| 25 | **Northern Lights** | [`Northern_lights_mode`](../../modes/Northern_lights_mode.py) | field | `level` | `none` | none |
+| 26 | **Advent Calendar** | [`Advent_calendar_mode`](../../modes/Advent_calendar_mode.py) | field | `level` | `none` | none |
+| 27 | **Christmas Party** | [`Christmas_party_mode`](../../modes/Christmas_party_mode.py) | field | `level` | `none` | none |
+| 28 | **Christmas Stars** | [`Christmas_stars_mode`](../../modes/Christmas_stars_mode.py) | field | `transient` | `spectrum` | none |
+| 29 | **Christmas Tree Meter** | [`Christmas_tree_meter_mode`](../../modes/Christmas_tree_meter_mode.py) | field | `level` | `beat` | none |
+| 30 | **Candles** | [`Candles_mode`](../../modes/Candles_mode.py) | field | `level` | `none` | none |
+| 31 | **Rudolph** | [`Rudolph_mode`](../../modes/Rudolph_mode.py) | field | `level` | `none` | none |
 
 Rows 13 to 16 were added on 2026-11-27 at the owner's request, before the owner had watched the lab clips. They are Monolithic Beat Blast, Concentric Radial Ripple, Architectural VU Equalizer and Spectral Avalanche adapted to the analyzer's new outputs: they read slots of `listener.signals` (among `kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high`, `drop` and `loudness`; the exact list is at the top of each file), each with a fallback for when the slot is empty (`None`). The originals are unchanged. The lab copies they come from stay in `research/choreography/candidates/`.
+
+### 5.1 Christmas modes (rows 17 to 31, added 2026-12-11)
+
+Marked `"theme": "christmas"` in `config/modes.json`. Except Christmas Street, Christmas Stars and Christmas Tree Meter, they tell a story in a loop and hear only the loudness, which changes the speed of the story or the height of the fire. Their exceptions to the laws are in the [global mode contract](../contracts/global_mode_contract.md), "Christmas modes".
+
+* **Christmas Street**: inner pillars are candy canes that climb on the kick; the top bars are a garland that swaps on the beat. Outer pillars and rungs stay black.
+* **Santa Train**: a train with a headlight and coloured wagons rides around the room.
+* **Santa Sleigh**: Rudolph leads the sleigh across the top; a gift falls at each pillar, then the piles burst into sparkles.
+* **Grinch**: a green thief steals every bulb; two eyes blink; his heart grows and the lights come back.
+* **Snowball Fight**: red pillars against green pillars; the winners get the whole room.
+* **Snow Globe**: snow falls and piles up, then someone shakes the globe.
+* **Christmas Trees**: four trees grow, dress up, get a star, then drop their baubles.
+* **Fireplace**: flames on the pillars, higher when the music is loud; glowing logs; a garland.
+* **Northern Lights**: green and violet curtains, with shooting stars.
+* **Advent Calendar**: 24 windows; they open up to today's date.
+* **Christmas Stars**: each note lights stars, red for the bass, green for the middle, white for the treble.
+* **Christmas Tree Meter**: trees rise with the music; a red bauble marks the highest point, a white star lights at the top.
+* **Candles**: eleven candles are lit one by one, burn, and are blown out.
+* **Rudolph**: one red nose wanders in the dark, sniffs, and runs away.
+* **Christmas Party**: the fourteen others in turn, 32 s each; picked by hand only.
+
+**CHRISTMAS ONLY** (SHOW CONTROL panel, or key `C`): while it is on, every automatic change lands on a Christmas mode (any but Christmas Party), the Global `<` `>` buttons cycle the fifteen, and picks of another mode are refused, from the web page too. Turning it off gives back the scope (global or local) from before. It is off after a restart. With the button off, the Christmas modes take part in the normal choice of Global Modes.

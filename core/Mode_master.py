@@ -41,6 +41,7 @@ class Mode_master:
             *leds: References to the LED strip hardware/simulators.
         """
         self.infos = infos
+        self.christmas_only = False  # desktop panel button: only the Christmas modes may be shown
         self.hardware_profile = infos.get("hardware_profile", "full")
         self.listener = listener
         self.onRaspberry = infos.get("onRaspberry", False)
@@ -75,7 +76,8 @@ class Mode_master:
         if len(self.leds_list) > 0 and hasattr(self.leds_list[0], "set_mood_controller"):
             self.leds_list[0].set_mood_controller(self.mood)
         if len(self.leds_list) > 0 and hasattr(self.leds_list[0], "set_control_handler"):
-            self.leds_list[0].set_control_handler(self.handle_panel_command, self._panel_mode_catalog())
+            self.leds_list[0].set_control_handler(
+                self.handle_panel_command, self._panel_mode_catalog(), self._panel_state)
         self.initiate_modes()
         self.system_status = System_status.SystemStatus(self.infos, self.listener, self.leds_list, getattr(self, "profiler", None))
 
@@ -430,6 +432,14 @@ class Mode_master:
             for segment in self.segments_list
         }
 
+    def _panel_state(self) -> Dict[str, Any]:
+        """Show state streamed to the desktop control panel next to the transition state."""
+        return {"christmas_only": self.christmas_only}
+
+    def mode_allowed(self, mode_name: str) -> bool:
+        """False only while CHRISTMAS ONLY is on and this is not a Christmas mode."""
+        return not self.christmas_only or mode_name in TransitionBridge.theme_mode_names("christmas")
+
     def handle_panel_command(self, command: Dict[str, Any]) -> bool:
         """Apply a desktop control panel command (see core/PanelCommands.py for the supported types)."""
         return PanelCommands.apply_panel_command(self, command)
@@ -441,6 +451,7 @@ class Mode_master:
                 self.segments_list,
                 self._room_bounds,
                 global_only=bool(getattr(self, "_use_global_modes", False)),
+                theme="christmas" if self.christmas_only else None,
             )
         )
 

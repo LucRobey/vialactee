@@ -8,12 +8,14 @@ render loop, and returns True when the command was applied.
 - set_segment_mode {segment, mode}: puts one segment (or, for a Global Mode, every segment) on a mode.
 - set_global_mode {mode}:        puts every segment on a Global Mode and switches to global scope.
 - set_mode_scope {scope, mode?}: "global" (unison Global Modes) or "local" (per-segment allocation).
+- set_christmas_only {enabled}:  only Christmas modes from now on (automatic or by hand); off restores the normal show.
 - set_mood {palette}:            manual palette pick, pausing auto-scene for DEFAULT_MANUAL_HOLD seconds.
 - set_mood_auto {auto_scene}:    turns mood auto-scene on or off.
 
 select_segment_mode() is also the entry point for the web UI's topology/select_segment_mode
 instruction, so a mode picked there switches the transition scope exactly like the panel does.
 """
+import random
 from typing import Any, Callable, Dict
 
 import core.TransitionBridge as TransitionBridge
@@ -22,6 +24,15 @@ from mood.api import DEFAULT_MANUAL_HOLD
 
 def _is_global(mode: Any) -> bool:
     return bool(getattr(mode, "IS_GLOBAL", False))
+
+
+def _christmas_only(mode_master: Any) -> bool:
+    return getattr(mode_master, "christmas_only", False) is True
+
+
+def _allowed(mode_master: Any, mode_name: str) -> bool:
+    """False while CHRISTMAS ONLY is on and this is not a Christmas mode."""
+    return not _christmas_only(mode_master) or mode_master.mode_allowed(mode_name)
 
 
 def sync_mode_scope(mode_master: Any, use_global: bool) -> None:
@@ -77,6 +88,8 @@ def select_segment_mode(mode_master: Any, segment_ref: Any, mode_name: Any) -> b
     if segment is None or segment._normalize_mode_name(mode_name) not in segment.modes:
         return False
     norm_name = segment._normalize_mode_name(mode_name)
+    if not _allowed(mode_master, norm_name):
+        return False
     is_global = _is_global(segment.modes[norm_name])
     for seg in (mode_master.segments_list if is_global else [segment]):
         seg.execute_mode_swap(norm_name)
@@ -99,6 +112,8 @@ def _set_global_mode(mode_master: Any, command: Dict[str, Any]) -> bool:
     norm_name = seg0._normalize_mode_name(mode_name)
     if norm_name not in seg0.modes or not _is_global(seg0.modes[norm_name]):
         return False
+    if not _allowed(mode_master, norm_name):
+        return False
     _swap_all_to_global(mode_master, norm_name)
     return True
 
@@ -112,6 +127,8 @@ def _scope_global(mode_master: Any, command: Dict[str, Any]) -> bool:
         if not gmodes:
             return False
         norm_name = gmodes[0]
+    if not _allowed(mode_master, norm_name):
+        return False
     _swap_all_to_global(mode_master, norm_name)
     return True
 
@@ -137,9 +154,38 @@ def _set_mode_scope(mode_master: Any, command: Dict[str, Any]) -> bool:
     scope = command.get("scope")
     if scope == "global":
         return _scope_global(mode_master, command)
-    if scope == "local":
+    if scope == "local" and not _christmas_only(mode_master):
         return _scope_local(mode_master)
     return False
+
+
+def _set_christmas_only(mode_master: Any, command: Dict[str, Any]) -> bool:
+    enabled = command.get("enabled")
+    if not isinstance(enabled, bool) or not mode_master.segments_list:
+        return False
+    if enabled == mode_master.christmas_only:
+        return True
+    if not enabled:
+        mode_master.christmas_only = False
+        if getattr(mode_master, "_scope_before_christmas", False):
+            sync_mode_scope(mode_master, True)      # the Christmas mode on show stays until the next transition
+        else:
+            _scope_local(mode_master)
+        return True
+    # The modes the automatic picker may choose: "auto_pick": false (Christmas Party) is for picking by hand.
+    names = [p.name for p in TransitionBridge.build_mode_profiles(global_only=True, theme="christmas")
+             if p.name in mode_master.segments_list[0].modes]
+    if not names:
+        return False
+    mode_master._scope_before_christmas = bool(getattr(mode_master, "_use_global_modes", False))
+    mode_master.christmas_only = True
+    shown = {seg.get_current_mode() for seg in mode_master.segments_list}
+    moving = any(seg.is_in_transition for seg in mode_master.segments_list)
+    if len(shown) == 1 and not moving and mode_master.mode_allowed(next(iter(shown))):
+        sync_mode_scope(mode_master, True)
+    else:
+        _swap_all_to_global(mode_master, random.choice(names))
+    return True
 
 
 def _set_mood(mode_master: Any, command: Dict[str, Any]) -> bool:
@@ -164,6 +210,7 @@ _HANDLERS: Dict[str, Callable[[Any, Dict[str, Any]], bool]] = {
     "set_segment_mode": _set_segment_mode,
     "set_global_mode": _set_global_mode,
     "set_mode_scope": _set_mode_scope,
+    "set_christmas_only": _set_christmas_only,
     "set_mood": _set_mood,
     "set_mood_auto": _set_mood_auto,
 }
