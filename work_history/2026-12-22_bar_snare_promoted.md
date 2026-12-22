@@ -26,8 +26,11 @@
 ## 3. Verification & Testing
 
 * Scoreboard on 20 songs: `bar_position` 77.6 -> 80.0; every signal of every song equal to the graded candidate.
-* Tests: all pass except two in `tests/governance/test_docs_parity.py`, which come from the uncommitted
-  `docs/ideas/core_model_reports/`.
+* Tests: all pass except four. Two in `tests/governance/test_docs_parity.py`, from the uncommitted
+  `docs/ideas/core_model_reports/` (in a clean copy one remains: `docs/README.md` links to `archive/playground/`, absent from git).
+  `test_transition_isolation.py`, because it scans a script in another worktree under `.claude/worktrees/`.
+  `test_axiom_01_frame_execution_time` (0.20 ms a frame) passes or fails from run to run on the busy PC: failed 3 of 5 on
+  158e2fd, 1 of 5 on b9bdff3 and 1 of 5 with this change.
 
 ## 4. Open Items
 
