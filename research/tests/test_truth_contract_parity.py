@@ -24,6 +24,8 @@ NOT_MIRRORED = {
     "regions.vocal_present_old_rule": "first vocal rule, kept for comparison",
     "curves.kick_db_2": "second separation model's kick level, the check of curves.kick_db (level of evidence)",
     "curves.kick_agree": "where the two kick levels agree: level of evidence for curves.kick_db, not music",
+    "curves.stem_drums_db_2": "second separation model's drum level, the check of curves.stem_drums_db (level of evidence)",
+    "curves.drums_agree": "where the two drum levels agree: level of evidence for curves.stem_drums_db, not music",
 }
 
 

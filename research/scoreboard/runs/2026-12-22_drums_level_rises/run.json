@@ -1,0 +1,52 @@
+{
+ "run": "2026-12-22_drums_level_rises",
+ "started": "2026-12-22",
+ "signals": [
+  "drums_level",
+  "drums_present"
+ ],
+ "idea": "M33",
+ "candidate": "DrumsLevelAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-22",
+   "candidate": "DrumsLevelAudioAnalyzer",
+   "open": {
+    "drums_level": 0.74612,
+    "drums_present": 0.7721666666666667
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-22",
+  "candidate": "DrumsLevelAudioAnalyzer",
+  "signals": {
+   "drums_level": {
+    "production": null,
+    "candidate": 0.78013,
+    "open": 0.74612
+   },
+   "drums_present": {
+    "production": null,
+    "candidate": 0.71799,
+    "open": 0.7721666666666667
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-22",
+  "verdict": "propose",
+  "summary": "Fill drums_level with the sudden rises of the bands, held and falling 55 dB a second: 74.6 on the open songs, 78.0 on the check songs, nothing else moves; drums_present explored, not proposed"
+ },
+ "decision": {
+  "date": "2026-12-22",
+  "decision": "approved",
+  "note": "Owner, 2026-12-22: 'yes', answering whether drums_level should go into the main analyser, then be committed and pushed to main with band_sub and the truth update; drums_present stays empty"
+ },
+ "findings": true
+}

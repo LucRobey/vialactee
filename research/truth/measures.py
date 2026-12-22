@@ -228,7 +228,8 @@ def measure_track(mix_path: str, stem_paths: Dict[str, str],
     """All direct measurements for one track. Returns (curves, regions, info).
 
     second_drums: the drum stem of a second separation model (Open-Unmix, analyzer_trials/run_openunmix.py). With it,
-    `kick_db_2` is the same kick-band level on that stem and `kick_agree` marks where the two agree (kick_agreement)."""
+    `kick_db_2` is the same kick-band level on that stem and `kick_agree` marks where the two agree (kick_agreement);
+    `stem_drums_db_2` and `drums_agree` are the same for the level of the whole drum stem (added 2026-12-22)."""
     y, sr = load_mono(mix_path)
     power, freqs = spectra(y, sr)
     n = power.shape[0]
@@ -278,5 +279,10 @@ def measure_track(mix_path: str, stem_paths: Dict[str, str],
             "second_model": "Open-Unmix umxhq (drums)", "usual_gap_db": round(gap, 2),
             "agreed_share": round(float(curves["kick_agree"][audible].mean()) if audible.any() else 0.0, 3),
             "corr": round(float(np.corrcoef(curves["kick_db"][audible], curves["kick_db_2"][audible])[0, 1]), 3) if audible.sum() > 20 else None}
+        curves["stem_drums_db_2"] = band_db(ps, fs, 0.0, srs)
+        curves["drums_agree"], gap = kick_agreement(curves["stem_drums_db"], curves["stem_drums_db_2"], mix_db)
+        info["drums_level_agreement"] = {
+            "second_model": "Open-Unmix umxhq (drums)", "usual_gap_db": round(gap, 2),
+            "agreed_share": round(float(curves["drums_agree"][audible].mean()) if audible.any() else 0.0, 3)}
         del ps
     return curves, regs, info

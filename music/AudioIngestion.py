@@ -21,6 +21,11 @@ class AudioIngestion:
         self.sample_rate = 44100
         self.buffer_size = 4096
         self.hanning_window = np.hanning(self.buffer_size)
+        # Energy from 20 to 60 Hz of the latest window, 1.0 = full scale. The lowest Mel band is too wide to tell it.
+        freqs = np.fft.rfftfreq(self.buffer_size, 1.0 / self.sample_rate)
+        self._sub_lo, self._sub_hi = (int(i) for i in np.searchsorted(freqs, (20.0, 60.0)))
+        self._sub_scale: float = 2.0 / (self.buffer_size * float(np.sum(self.hanning_window ** 2)))
+        self.sub_mean_square: float = 0.0           # read by music/SubLevelSignal.py
         
         fft_size = self.buffer_size // 2 + 1
 
@@ -168,6 +173,9 @@ class AudioIngestion:
 
         chroma_bands = np.dot(self.chroma_matrix, fft_result) * scale
         self.chroma_values[:] = chroma_bands
+
+        sub = fft_result[self._sub_lo:self._sub_hi]
+        self.sub_mean_square = float(sub.dot(sub)) * self._sub_scale
 
 
 

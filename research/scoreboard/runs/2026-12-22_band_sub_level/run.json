@@ -1,0 +1,53 @@
+{
+ "run": "2026-12-22_band_sub_level",
+ "started": "2026-12-22",
+ "signals": [
+  "band_sub"
+ ],
+ "idea": "M32",
+ "candidate": "SubLevelAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-22",
+   "candidate": "SubLevelAudioAnalyzer",
+   "open": {
+    "band_sub": 0.9790800000000001
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-22",
+   "candidate": "SubLevelAudioAnalyzer",
+   "open": {
+    "band_sub": 0.9790800000000001
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-22",
+  "candidate": "SubLevelAudioAnalyzer",
+  "signals": {
+   "band_sub": {
+    "production": null,
+    "candidate": 0.96531,
+    "open": 0.9790800000000001
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-22",
+  "verdict": "propose",
+  "summary": "Fill band_sub with the energy from 20 to 60 Hz on a fixed scale: 97.9 on the open songs, 96.5 on the check songs, nothing else moves"
+ },
+ "decision": {
+  "date": "2026-12-22",
+  "decision": "approved",
+  "note": "Owner, 2026-12-22: 'yes good job!', answering whether band_sub should go into the main analyser, including the addition to music/AudioIngestion.py"
+ },
+ "findings": true
+}

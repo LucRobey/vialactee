@@ -1,0 +1,18 @@
+band_bass read as band_sub, mean 48.6 | lowest of 16 bands, mean 61.5 [76, 40, 67, 26, 61, 73, 82, 88, 37, 65]
+truth: sub against bass, correlation [74, 27, 63, 19, 49, 65, 74, 83, 30, 1] mean 48.6
+lag ms [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+Plastic People seconds loud without deep: 46 [ 86  87  88  89  90  91  92  93 195 196 197 198 199 200 201 202 203 204
+ 205 206 207 208 209 210 211 212 213 214 215 216 217 289 290 291 292 293
+ 294 295 296 297]
+deep: 0 []
+second 210 truth sub/bass/loud dB -55.9 -27.0 -22.2 slots sub/bass/loudness 0.04 0.77 0.62
+tone 30 Hz at -13.5 dB -> band_sub 0.93 = -13.5 dB
+tone 40 Hz at -13.5 dB -> band_sub 0.93 = -13.5 dB
+tone 50 Hz at -13.5 dB -> band_sub 0.93 = -13.7 dB
+tone 60 Hz at -13.5 dB -> band_sub 0.86 = -17.0 dB
+tone 65 Hz at -13.5 dB -> band_sub 0.77 = -21.7 dB
+tone 70 Hz at -13.5 dB -> band_sub 0.59 = -30.6 dB
+tone 80 Hz at -13.5 dB -> band_sub 0.27 = -46.3 dB
+tone 100 Hz at -13.5 dB -> band_sub 0.00 = -60.0 dB
+tone 150 Hz at -13.5 dB -> band_sub 0.00 = -60.0 dB
+cost us 7.96119999140501

@@ -26,16 +26,16 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `riser` | empty | - | - | - | - |
 | `silence` | bridged | 98 | checked | - | - |
 | `bass_present` | empty | - | - | - | - |
-| `drums_present` | empty | - | - | - | - |
+| `drums_present` | empty | - | - | 1 | 72 (`2026-12-22_drums_level_rises`) |
 | `vocal_present` | empty | - | - | - | - |
 | `other_present` | empty | - | - | - | - |
 | `bass_level` | empty | - | - | - | - |
-| `drums_level` | empty | - | - | - | - |
+| `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
 | `vocal_level` | empty | - | - | - | - |
 | `other_level` | empty | - | - | - | - |
 | `layers` | empty | - | - | - | - |
 | `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
-| `band_sub` | empty | - | - | - | - |
+| `band_sub` | produced | 97 | checked | 1 | 97 (`2026-12-22_band_sub_level`) |
 | `band_bass` | produced | 83 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
 | `band_mid` | produced | 89 | checked | 1 | 88 (`2026-11-27_bands_kick`) |
 | `band_high` | produced | 93 | checked | 1 | 94 (`2026-11-27_bands_kick`) |
@@ -47,9 +47,11 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-22_drums_level_rises` | drums_level, drums_present | DrumsLevelAudioAnalyzer | drums_level 75, drums_present 77 | drums_level 78, drums_present 72 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether drums_level should go into the main analyser, then be committed and pushed to main with band_sub and the truth update; drums_present stays empty |
 | `2026-12-22_beat_strength_map` | beat_strength | MapBeatStrengthAudioAnalyzer | beat_strength 78 | beat_strength 81 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether this change should go into the main analyser and replace the 8 December proposal |
 | `2026-12-22_bar_snare_without_low` | bar_position | SnareBarAudioAnalyzer | bar_position 75 | bar_position 85 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether this fix should go into the main analyser, then be committed and pushed to main |
 | `2026-12-22_bar_downbeat_memory` | bar_position | HabitBarAudioAnalyzer | bar_position 73 | bar_position 82 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether the 16-bar memory should go into the main analyser |
+| `2026-12-22_band_sub_level` | band_sub | SubLevelAudioAnalyzer | band_sub 98 | band_sub 97 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes good job!', answering whether band_sub should go into the main analyser, including the addition to music/AudioIngestion.py |
 | `2026-12-09_subbeat_comb` | bpm | SubBeatCombAudioAnalyzer | bpm 86 | bpm 71 | dropped | A tempo comb that counts half-beat hits for the tempo instead of against it: 77 -> 86 on the open songs but 90 -> 71 on the check songs (reported raw it loses the halving of doubled slow songs; Nightcall 100 -> 0); beats unchanged |
 | `2026-12-09_slow_beats` | beat | HalfBeatAudioAnalyzer | beat 94 | beat 95 | decided | approved by the owner 2026-12-09. Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the halved beats accepting that Piece of My Heart flashes on every other beat |
 | `2026-12-09_beat_misses` | beat | HatKickHalfAudioAnalyzer | beat 94 | beat 95 | decided | approved by the owner 2026-12-09. Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the hats-and-kick rule into production |

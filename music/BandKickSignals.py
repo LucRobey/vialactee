@@ -13,7 +13,7 @@ work; nothing the analyzer already computes is changed.
                                      Promoted on 2026-11-27 (research/scoreboard/runs/2026-11-27_no_beat/PROPOSAL.md)
 
 These are slots listed in MusicSignals.PRODUCED (the others: `brightness`, music/BrightnessSignal.py,
-`loudness`, music/LoudnessSignal.py, `fullness`, music/FullnessSignal.py, `kick_level`, music/KickLevelSignal.py,
+`loudness`, music/LoudnessSignal.py, `band_sub`, music/SubLevelSignal.py, `drums_level`, music/DrumsLevelSignal.py, `fullness`, music/FullnessSignal.py, `kick_level`, music/KickLevelSignal.py,
 which reads the confirmed kicks through `kick_count` and `kick_time`, `beat_strength`, music/BeatStrengthSignal.py, and `bar_position`,
 music/BarPositionSignal.py).
 

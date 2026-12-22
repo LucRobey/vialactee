@@ -1,0 +1,5 @@
+lag ms [0.0, 0.0, 0.0, 0.0, 0.0, 50.0, 0.0, 0.0, 0.0, 0.0]
+t 100.667 rise 1.46e+05 dB 51.7 held 56.6 level 0.26 graded slot 0.26476336
+t 100.717 rise 8.11e+06 dB 69.1 held 69.1 level 0.76 graded slot 0.76353997
+t 100.817 rise 4.85e+03 dB 36.9 held 63.6 level 0.54 graded slot 0.54353994
+t 100.917 rise 1.17e+05 dB 50.7 held 58.1 level 0.32 graded slot 0.32353997
