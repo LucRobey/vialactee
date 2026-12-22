@@ -28,6 +28,13 @@ with sync_playwright() as p:
     ok('naming an effect fixes the layer', J("lay('A').fx") == 'Power Bar')
     C('[data-a=undo]'); ok('undo gives AUTO back', J("lay('A').fx") == 'AUTO')
     C('[data-a=redo]'); ok('redo', J("lay('A').fx") == 'Power Bar')
+    J("FAKE.reset()"); ok('nothing runs before Run', J("R.play") is False)
+    J("(()=>{for(let i=0;i<9000;i++){tlast=0;step(100)}})()"); ok('15 minutes without Run stay on the same cue', J("R.cue") == 3)
+    J("FAKE.reset()"); C('#low [data-a=pp]'); J("(()=>{for(let i=0;i<3100;i++){tlast=0;step(100)}})()"); ok('after Run, the 5 minute cue moves on', J("R.cue") == 4)
+    ok('no scheduling left', J("!FAKE.views.includes('Scheduling')&&!('sch' in D)&&D.lists.every(l=>l.cues.every(c=>!('tc' in c)&&!('date' in c)))"))
+    for kind, want in (('auto', 'AUTO,AUTO,AUTO'), ('fixed', 'Power Bar,Shining Stars,Middle Bar'), ('mixed', 'AUTO,Shining Stars,Middle Bar')):
+        J("FAKE.reset()"); C('[data-a="np|A"]'); C(f'[data-a="npk|{kind}"]'); pg.fill('[data-k="R.np.n"]', 'Mine'); C('[data-a=npmake]')
+        ok(f'+ New makes a {kind} place, on the deck that is not on stage', J("D.st[1][7].layers.map(l=>l.fx).join()") == want and J("D.st[1][7].n") == 'Mine' and J("[live(),R.dk.A.pl,R.dk.B.pl].join()") == 'A,3,7')
     J("FAKE.reset()"); C('[data-a="keepLook|A"]')
     ok('Keep look makes a fixed place 7', J("D.st[1][7].layers.every(l=>l.fx!='AUTO')"))
     J("FAKE.reset()"); C('[data-a=mode]'); J("(()=>{lay('B').sub=10;render()})()"); C('[data-a="pl|B|4"]')

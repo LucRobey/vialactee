@@ -44,3 +44,5 @@ nav{display:flex;gap:2px;align-items:center;padding:4px 0}nav>button,.menu>butto
 @media(max-width:760px){.pe,.pe.eff{grid-template-columns:1fr}.win button,.win select,.win input:not([type=checkbox],[type=range]){min-height:44px;font-size:16px}.win header{font-size:17px}.wc .al{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
 .f input[type=color],.r .f input[type=color]{width:60px;min-width:60px}.cp .f input[type=color]{width:100%}.r .f input[type=number]{width:84px}
+.pri{border-color:var(--sel);box-shadow:inset 0 0 0 1px var(--sel)}:root.light .pri{border-color:#5d7a00;box-shadow:inset 0 0 0 1px #5d7a00}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-bottom:14px}.card{white-space:normal;text-align:left;padding:12px 14px;min-height:88px}.card b{display:block;font-size:17px;margin-bottom:4px}.card span{font-weight:400}
