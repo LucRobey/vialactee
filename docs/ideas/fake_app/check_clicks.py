@@ -11,9 +11,9 @@ with sync_playwright() as p:
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('dialog',lambda d:d.dismiss())
     pg.goto(url,wait_until='domcontentloaded'); pg.wait_for_timeout(300)
     pages=[('view',v) for v in pg.evaluate('FAKE.views')]+[('win',w) for w in pg.evaluate('FAKE.windows')]+[('sec','build'),('sec','music'),('chan','fixtures'),('chan','zones')]
-    tabs={'build':['lib','scene','comp','colors','effects'],'Device Manager':['DMX Devices','Output','Input','Time Code'],'Remote Control':['Incoming','Outgoing','Activity','HTTP'],'Options':['Startup','General','User Interface','Previews','Performance']}
+    tabs={'build':['lib','scene','comp','look','rules','colors','effects'],'Device Manager':['DMX Devices','Output','Input','Time Code'],'Remote Control':['Incoming','Outgoing','Activity','HTTP'],'Options':['Startup','General','User Interface','Previews','Performance']}
     jobs=[(k,n,t) for k,n in pages for t in tabs.get(n,[None])]+[('chan','fixtures','DMX Map'),('layers','',None),('main','',None),('bar','',None),('menu','',None)]
-    jobs=[(k,n,t,d) for k,n,t in jobs for d in ((True,False) if k in('view','sec','chan','layers','main','bar') and n!='music' and (n,t)not in(('build','comp'),('fixtures','DMX Map')) else (True,))]  # with and without the deep settings
+    jobs=[(k,n,t,d) for k,n,t in jobs for d in ((True,False) if k in('view','sec','chan','layers','main','bar') and n!='music' and (n,t)not in(('build','comp'),('build','look'),('build','rules'),('fixtures','DMX Map')) else (True,))]  # with and without the deep settings
     total=0;bad=[]
     for k,n,t,d in jobs[part::parts]:
         def go():
@@ -21,6 +21,7 @@ with sync_playwright() as p:
             if k in('view','win','sec','chan'): pg.evaluate("([k,n])=>FAKE.run(k,n)",[k,n])
             if k=='layers': pg.evaluate("()=>FAKE.run('edit','1','2')")
             if n=='build' and t=='scene': pg.evaluate("()=>FAKE.run('edit','1','3')")
+            elif t in('look','rules'): pg.evaluate("k=>FAKE.run('copen',D.comps.findIndex(c=>!!c.rules==(k=='rules')),1)",t)
             elif n=='build': pg.evaluate("t=>FAKE.run('edtab',t)",t)
             elif t: pg.evaluate("([w,t])=>FAKE.run('wtab',w,t)",['patch' if t=='DMX Map' else n,t])
         go()

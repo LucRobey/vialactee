@@ -4,8 +4,8 @@
 const FEATS=[
 ['Everyday and deep settings','sec|list',{'Each page opens with everyday settings only':'n','Deep settings behind one button':'n','A warning when a hidden setting still acts':'n','Brightness, speed and colours for tonight':'n'}],
 ['Chandeliers','win|Open Setup',{'One setup is one chandelier, with its own scenes':'n','Choose the chandelier when the app opens':'n','Name the zones of each chandelier':'n','Zones suggested from the positions':'n','Copy a simple scene from another chandelier':'n'}],
-['Scene Editor','edit',{'Accept or refuse each effect':'t','Chance of each effect':'n','Accept an effect on some zones only':'n','Quick filters: energy, flashing, what it follows':'n','Lock an effect on a zone':'t','Combination rules inside a look':'t','Combination rules from one look to the next':'n','Every look must contain an effect':'n','How each zone is cut':'t','Share of mixes, room effects and compositions':'n','Changes of look, on a beat or a bar':'n','Several color lists per scene':'n','Transitions allowed per scene':'n','Try 200 changes before it plays':'n','Fix on this look':'n'}],
-['Compositions','edcomp',{'One effect per zone or per fixture':'n','Take what is on stage':'n','Own values per composition':'n'}],
+['Scene Editor','edit',{'Accept or refuse each effect':'t','Chance of each effect':'n','Accept an effect on some zones only':'n','Quick filters: energy, flashing, what it follows':'n','Lock an effect on a zone':'t','Combination rules inside a look':'t','Combination rules from one look to the next':'n','Every look must contain an effect':'n','How each zone is cut':'t','Share of mixes, room effects and saved looks':'n','A page of combinations, saved once and picked by any scene':'n','Changes of look, on a beat or a bar':'n','Several color lists per scene':'n','Transitions allowed per scene':'n','Try 200 changes before it plays':'n','Fix on this look':'n'}],
+['Combinations','edcomp',{'Saved looks, one effect per zone or per fixture':'n','Save what is on stage':'n','Own values per saved look':'n','Rules shared by several scenes':'n','Copy for one scene only':'n'}],
 ['Decks A and B','view|Playing now',{'Storage grid, 256 places in 256 Storages':'n','Start a Storage Place by name':'t','See a deck before it goes on stage':'n','New look':'t','Keep look, as a new place':'n','Description':'n','Copy, paste, swap, clear a place':'n','SUB and Speed of a place':'n','Color Filter, Freeze and Blackout per deck':'n'}],
 ['Output and crossfader','view|Playing now',{'Preview Output, in the app':'n','Crossfader by hand':'n','Auto Fade, with fade types':'t','Choice of the fade type and its time':'n','Programmer and Operator':'n'}],
 ['Tempo','view|Playing now',{'Tempo shown':'t','Tap, half, double, resync':'n'}],
@@ -82,7 +82,7 @@ document.addEventListener('click',e=>{
  if(!t||t.disabled){if(had)render();return}
  const D0=t.dataset;
  if(D0.t){const v=t.getAttribute('aria-pressed')!='true';put(pathOf(D0.t),v);say(`${t.textContent}: ${v?'on':'off'}`)}
- else if(D0.a){R.at=[e.clientX,e.clientY];const[a,...x]=D0.a.split('|');if(a=='pop')return had&&render();A[a](...x);if(/rules$/.test(x[0]||'')&&edP()?.a)rollScene(edP());if(t.closest('.menu'))document.activeElement.blur()}
+ else if(D0.a){R.at=[e.clientX,e.clientY];const[a,...x]=D0.a.split('|');if(a=='pop')return had&&render();A[a](...x);if(t.closest('.menu'))document.activeElement.blur()}
  else{if(e.target.closest('input,select,label'))return;A.sel(...D0.row.split('|'))}
  commit();render()});
 document.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-a^="pl|"]');if(!t||!deep())return;e.preventDefault();const[,d,n]=t.dataset.a.split('|');R.at=[e.clientX,e.clientY];const o=R.dk[other(d)];if(!(o.st==R.dk[d].st&&o.pl==n))setDeck(d,R.dk[d].st,n);A.more(d);render()});
