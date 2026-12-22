@@ -1,0 +1,52 @@
+{
+ "run": "2026-12-22_voice_timbre",
+ "started": "2026-12-22",
+ "signals": [
+  "vocal_level",
+  "other_level"
+ ],
+ "idea": "M38",
+ "candidate": "VoiceTimbreAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-22",
+   "candidate": "VoiceTimbreAudioAnalyzer",
+   "open": {
+    "vocal_level": 0.69001,
+    "other_level": 0.67971
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-22",
+  "candidate": "VoiceTimbreAudioAnalyzer",
+  "signals": {
+   "vocal_level": {
+    "production": null,
+    "candidate": 0.57894,
+    "open": 0.69001
+   },
+   "other_level": {
+    "production": null,
+    "candidate": 0.71185,
+    "open": 0.67971
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-22",
+  "verdict": "propose",
+  "summary": "a voice detector from the moving shape of the spectrum: other_level 67.8 -> 71.2 on the check songs, proposed; vocal_level 57.9, not reliable enough yet"
+ },
+ "decision": {
+  "date": "2026-12-23",
+  "decision": "approved",
+  "note": "other_level into the main analyser; vocal_level stays in the lab"
+ },
+ "findings": true
+}

@@ -27,6 +27,7 @@ import numpy as np
 
 from research.scoreboard import grade
 from research.scoreboard.report import write_report
+from research.truth import measures
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -43,6 +44,9 @@ EXACT_CURVES = {"loud_db", "sub_db", "bass_db", "mid_db", "high_db", "bright_oct
 AGREED_CURVES = {"kick_db": "kick_agree", "stem_drums_db": "drums_agree", "stem_bass_db": "bass_agree",
                  "stem_vocals_db": "vocals_agree", "stem_other_db": "other_agree"}
 AGREED_MIN_SHARE = 0.25
+# Stretches where a family plays, asked of two separation models: graded, as checked, only where both give the same answer.
+AGREED_PRESENCE = {"vocal_present": "vocals"}
+AGREED_MIN_S = 5.0          # and only with this much of both answers in the track, yes and no
 SILENT_DB = -50.0
 NAN = float("nan")
 
@@ -134,6 +138,14 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
         mask = grade.regions_to_mask([(r["start"], r["end"]) for r in regions], n, fps)
         res = grade.state_score(np.nan_to_num(est) > 0, mask, fps)
         out.update(checked=res["balanced"] if _span_grade(regions, name) else NAN, all=res["balanced"], detail=res)
+        family = AGREED_PRESENCE.get(name)
+        if family and f"stem_{family}_db_2" in curves:
+            same = measures.presence_agreement(curves[f"stem_{family}_db"], curves[f"stem_{family}_db_2"], loud, measures.STEM_REL_DB[family])
+            at = np.minimum((np.arange(n) * 20.0 / fps).astype(int), len(loud) - 1)
+            ok = (same[at] > 0.5) & audible[at]
+            res = grade.state_score(np.nan_to_num(est) > 0, mask, fps, ok)
+            enough = min((mask & ok).sum(), (~mask & ok).sum()) >= AGREED_MIN_S * fps
+            out.update(checked=res["balanced"] if enough else NAN, detail=res)
     elif ref.startswith("curves."):
         name = ref.split(".", 1)[1]
         curve = curves[name]

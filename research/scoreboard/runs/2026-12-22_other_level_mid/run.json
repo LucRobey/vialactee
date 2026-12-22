@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-22_other_level_mid",
+ "started": "2026-12-22",
+ "signals": [
+  "other_level"
+ ],
+ "idea": "M37",
+ "candidate": "OtherLevelAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-22",
+   "candidate": "OtherLevelAudioAnalyzer",
+   "open": {
+    "other_level": 0.64777
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-22",
+  "candidate": "OtherLevelAudioAnalyzer",
+  "signals": {
+   "other_level": {
+    "production": null,
+    "candidate": 0.67759,
+    "open": 0.64777
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-22",
+  "verdict": "propose",
+  "summary": "other_level from the held part of bands 3 to 12: 64.8 open, 67.8 check, ahead of band_mid; a voice is heard as an instrument"
+ },
+ "decision": {
+  "date": "2026-12-22",
+  "decision": "refused",
+  "note": "kept out of the main analyser until corrected for the voice (the owner, 2026-12-22: \"yes let's go\"); replaced by 2026-12-22_voice_timbre"
+ },
+ "findings": true
+}

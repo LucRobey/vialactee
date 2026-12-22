@@ -1,0 +1,22 @@
+open 01 agree % 97 candidate, band_mid, second tool [45.2 37.9 87.1] lag ms 0.0 | voice 10 dB over: s 8 reads 0.74 | instruments 10 dB over: s 189 reads 0.77
+open 03 agree % 64 candidate, band_mid, second tool [73.1 37.2 96. ] lag ms 0.0 | voice 10 dB over: s 18 reads 0.45 | instruments 10 dB over: s 110 reads 0.58
+open 05 agree % 93 candidate, band_mid, second tool [64.4 57.3 91.8] lag ms 400.0 | voice 10 dB over: s 39 reads 0.77 | instruments 10 dB over: s 88 reads 0.62
+open 07 agree % 95 candidate, band_mid, second tool [69.7 53.5 90.7] lag ms 0.0 | voice 10 dB over: s 13 reads 0.66 | instruments 10 dB over: s 85 reads 0.72
+open 09 agree % 92 candidate, band_mid, second tool [62.7 49.1 96.3] lag ms 0.0 | voice 10 dB over: s 24 reads 0.75 | instruments 10 dB over: s 94 reads 0.63
+open 11 agree % 69 candidate, band_mid, second tool [35.7 22.3 84. ] lag ms 300.0 | voice 10 dB over: s 92 reads 0.72 | instruments 10 dB over: s 3 reads 0.59
+open 13 agree % 32 candidate, band_mid, second tool [57.9 47.1 96.8] lag ms 300.0 | voice 10 dB over: s 21 reads 0.64 | instruments 10 dB over: s 30 reads 0.55
+open 15 agree % 98 candidate, band_mid, second tool [79.2 70.8 94.5] lag ms 0.0 | voice 10 dB over: s 0 reads None | instruments 10 dB over: s 210 reads 0.71
+open 17 agree % 63 candidate, band_mid, second tool [64.8 58.8 91.6] lag ms 0.0 | voice 10 dB over: s 1 reads None | instruments 10 dB over: s 131 reads 0.72
+open 19 agree % 97 candidate, band_mid, second tool [95.3 79.1 98.6] lag ms 0.0 | voice 10 dB over: s 0 reads None | instruments 10 dB over: s 384 reads 0.73
+open mean of 10 songs [64.8 51.3 92.7]
+check 02 agree % 96 candidate, band_mid, second tool [81.4 57.9 96.9] lag ms 0.0 | voice 10 dB over: s 19 reads 0.63 | instruments 10 dB over: s 241 reads 0.58
+check 04 agree % 70 candidate, band_mid, second tool [67.5 59.8 91.3] lag ms -100.0 | voice 10 dB over: s 10 reads 0.59 | instruments 10 dB over: s 88 reads 0.55
+check 06 agree % 70 candidate, band_mid, second tool [65.3 53.9 96.3] lag ms 0.0 | voice 10 dB over: s 45 reads 0.61 | instruments 10 dB over: s 85 reads 0.59
+check 08 agree % 76 candidate, band_mid, second tool [60.7 43.2 93.3] lag ms -100.0 | voice 10 dB over: s 28 reads 0.75 | instruments 10 dB over: s 43 reads 0.65
+check 10 agree % 95 candidate, band_mid, second tool [42.2 30.1 93.2] lag ms 0.0 | voice 10 dB over: s 18 reads 0.74 | instruments 10 dB over: s 64 reads 0.71
+check 12 agree % 93 candidate, band_mid, second tool [39.3 34.  79.8] lag ms -50.0 | voice 10 dB over: s 16 reads 0.76 | instruments 10 dB over: s 115 reads 0.68
+check 14 agree % 90 candidate, band_mid, second tool [81.8 60.2 96. ] lag ms 0.0 | voice 10 dB over: s 17 reads 0.71 | instruments 10 dB over: s 113 reads 0.75
+check 16 agree % 83 candidate, band_mid, second tool [80.  80.3 94. ] lag ms 0.0 | voice 10 dB over: s 2 reads None | instruments 10 dB over: s 208 reads 0.67
+check 18 agree % 52 candidate, band_mid, second tool [86.  78.6 86.7] lag ms 0.0 | voice 10 dB over: s 0 reads None | instruments 10 dB over: s 189 reads 0.69
+check 20 agree % 50 candidate, band_mid, second tool [73.5 61.2 96.3] lag ms 50.0 | voice 10 dB over: s 39 reads 0.56 | instruments 10 dB over: s 45 reads 0.47
+check mean of 10 songs [67.8 55.9 92.4]

@@ -127,6 +127,15 @@ def stem_presence(stem_db: np.ndarray, mix_db: np.ndarray, rel_db: float) -> np.
     return mask & (smooth(stem_db, 0.5) > STEM_FLOOR_DB)
 
 
+def presence_agreement(stem_a: np.ndarray, stem_b: np.ndarray, mix_db: np.ndarray, rel_db: float) -> np.ndarray:
+    """1 where two separation models give the same answer to "is this family playing?", by the rule of the `*_present` stretches."""
+    both = np.zeros((2, len(mix_db)), dtype=bool)
+    for k, db in enumerate((stem_a, stem_b)):
+        for a, b in regions(stem_presence(db, mix_db, rel_db), min_s=STEM_MIN_S, bridge_s=STEM_BRIDGE_S):
+            both[k, int(round(a * CURVE_HZ)):int(round(b * CURVE_HZ))] = True
+    return (both[0] == both[1]).astype(np.float32)
+
+
 def peak_times(x: np.ndarray, threshold: float, min_sep_s: float = 0.15, hz: int = CURVE_HZ) -> np.ndarray:
     """Times of local maxima of x at or above threshold, at least min_sep_s apart (strongest wins)."""
     idx = np.flatnonzero((x[1:-1] >= threshold) & (x[1:-1] >= x[:-2]) & (x[1:-1] > x[2:])) + 1

@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-22 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-23 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -27,12 +27,12 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `silence` | bridged | 98 | checked | - | - |
 | `bass_present` | empty | - | - | - | - |
 | `drums_present` | empty | - | - | 1 | 72 (`2026-12-22_drums_level_rises`) |
-| `vocal_present` | empty | - | - | - | - |
+| `vocal_present` | empty | - | - | 1 | 77 (`2026-12-22_vocal_present_net`) |
 | `other_present` | empty | - | - | - | - |
 | `bass_level` | produced | 71 | checked | 1 | 80 (`2026-12-22_bass_level_low_bands`) |
 | `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
-| `vocal_level` | empty | - | - | - | - |
-| `other_level` | empty | - | - | - | - |
+| `vocal_level` | empty | - | - | 1 | 58 (`2026-12-22_voice_timbre`) |
+| `other_level` | produced | 70 | checked | 2 | 71 (`2026-12-22_voice_timbre`) |
 | `layers` | empty | - | - | - | - |
 | `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
 | `band_sub` | produced | 97 | checked | 1 | 97 (`2026-12-22_band_sub_level`) |
@@ -47,6 +47,9 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-22_voice_timbre` | vocal_level, other_level | VoiceTimbreAudioAnalyzer | vocal_level 69, other_level 68 | vocal_level 58, other_level 71 | decided | approved by the owner 2026-12-23. other_level into the main analyser; vocal_level stays in the lab |
+| `2026-12-22_vocal_present_net` | vocal_present | VocalPresentAudioAnalyzer | vocal_present 87 | vocal_present 77 | dropped | a voice wrongly reported 6% of the time on the check songs, but 37% of the singing missed (bar: 30%) |
+| `2026-12-22_other_level_mid` | other_level | OtherLevelAudioAnalyzer | other_level 65 | other_level 68 | decided | refused by the owner 2026-12-22. kept out of the main analyser until corrected for the voice (the owner, 2026-12-22: "yes let's go"); replaced by 2026-12-22_voice_timbre |
 | `2026-12-22_drums_level_rises` | drums_level, drums_present | DrumsLevelAudioAnalyzer | drums_level 75, drums_present 77 | drums_level 78, drums_present 72 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether drums_level should go into the main analyser, then be committed and pushed to main with band_sub and the truth update; drums_present stays empty |
 | `2026-12-22_breakdown_kick_gap` | breakdown | BreakdownAudioAnalyzer | breakdown 93 | breakdown 85 | decided | approved by the owner 2026-12-22. owner, 2026-12-22: yes to the main analyser, commit and push to main |
 | `2026-12-22_beat_strength_map` | beat_strength | MapBeatStrengthAudioAnalyzer | beat_strength 78 | beat_strength 81 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether this change should go into the main analyser and replace the 8 December proposal |

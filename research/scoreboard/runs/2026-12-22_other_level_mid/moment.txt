@@ -1,0 +1,24 @@
+t=41.88s now 45.7 dB, held 44.5 dB, slot 0.15, truth other -30.4 drums -30.3
+t=42.08s now 58.0 dB, held 31.3 dB, slot 0.35, truth other -49.3 drums -21.2
+t=42.28s now 45.3 dB, held 44.3 dB, slot 0.39, truth other -30.2 drums -31.8
+01 voice within 10 dB of the others: 46 % of the time, score 45.2
+02 voice within 10 dB of the others: 36 % of the time, score 81.4
+03 voice within 10 dB of the others: 40 % of the time, score 73.1
+04 voice within 10 dB of the others: 49 % of the time, score 67.5
+05 voice within 10 dB of the others: 67 % of the time, score 64.4
+06 voice within 10 dB of the others: 69 % of the time, score 65.3
+07 voice within 10 dB of the others: 64 % of the time, score 69.7
+08 voice within 10 dB of the others: 76 % of the time, score 60.7
+09 voice within 10 dB of the others: 57 % of the time, score 62.7
+10 voice within 10 dB of the others: 70 % of the time, score 42.2
+11 voice within 10 dB of the others: 98 % of the time, score 35.7
+12 voice within 10 dB of the others: 56 % of the time, score 39.3
+13 voice within 10 dB of the others: 61 % of the time, score 57.9
+14 voice within 10 dB of the others: 55 % of the time, score 81.8
+15 voice within 10 dB of the others: 2 % of the time, score 79.2
+16 voice within 10 dB of the others: 5 % of the time, score 80.0
+17 voice within 10 dB of the others: 26 % of the time, score 64.8
+18 voice within 10 dB of the others: 1 % of the time, score 86.0
+19 voice within 10 dB of the others: 9 % of the time, score 95.3
+20 voice within 10 dB of the others: 61 % of the time, score 73.5
+voice over 30% of the time: 15 songs, mean 61.3 | less: 5 songs, mean 81.0

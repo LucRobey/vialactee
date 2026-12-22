@@ -1,0 +1,90 @@
+                                                               mean  |  01   03   05   07   09   11   13   15   17   19
+bands 3..12, smallest of 9, power 0.25 added                    62.1 |   38   65   65   70   69   35   61   78   51   88 | lag 100 50 100 50 100 400 300 50 100 100
+bands 3..12, smallest of 12, power 0.25 added                   62.6 |   38   67   66   71   70   37   64   75   51   87 | lag 150 100 150 100 100 400 150 100 150 50
+bands 3..12, smallest of 9, power 0.5 added                     63.3 |   40   68   64   70   67   36   59   79   57   94 | lag 100 50 100 50 50 400 400 50 100 100
+bands 3..12, smallest of 12, power 0.5 added                    63.7 |   40   70   65   71   68   36   61   75   57   93 | lag 150 100 150 100 100 450 400 100 150 100
+bands 3..12, smallest of 9, power 1.0 added                     63.5 |   43   71   64   68   62   34   55   78   63   96 | lag 100 50 500 50 50 400 400 50 100 100
+bands 3..12, smallest of 12, power 1.0 added                    63.8 |   42   72   64   70   63   35   57   75   62   96 | lag 150 100 550 100 100 450 400 100 150 100
+bands 3..16, smallest of 9, power 0.25 added                    60.9 |   41   58   68   67   69   36   59   81   45   84 | lag 100 50 50 50 100 400 300 50 100 100
+bands 3..16, smallest of 12, power 0.25 added                   61.6 |   40   60   69   69   70   38   62   77   46   83 | lag 150 100 150 100 100 400 150 100 150 50
+bands 3..16, smallest of 9, power 0.5 added                     62.7 |   42   62   68   68   67   36   58   81   53   93 | lag 100 50 100 50 100 400 400 50 100 100
+bands 3..16, smallest of 12, power 0.5 added                    63.3 |   41   65   68   70   69   38   60   77   53   92 | lag 150 100 150 100 100 400 400 100 150 100
+bands 3..16, smallest of 9, power 1.0 added                     63.2 |   44   66   65   67   62   35   55   80   61   96 | lag 100 50 100 50 50 400 400 50 100 100
+bands 3..16, smallest of 12, power 1.0 added                    63.7 |   43   69   66   69   64   36   57   76   61   96 | lag 150 100 150 100 100 450 400 100 150 100
+bands 4..12, smallest of 9, power 0.25 added                    60.4 |   38   60   63   69   70   34   63   78   47   81 | lag 100 50 50 50 100 400 100 50 100 100
+bands 4..12, smallest of 12, power 0.25 added                   60.9 |   38   62   64   70   71   35   66   75   47   81 | lag 150 100 150 100 100 400 150 100 150 50
+bands 4..12, smallest of 9, power 0.5 added                     61.4 |   40   61   62   68   70   33   62   78   53   86 | lag 100 50 100 50 100 400 -150 50 100 100
+bands 4..12, smallest of 12, power 0.5 added                    61.9 |   40   63   64   70   71   35   64   75   52   86 | lag 150 100 150 100 100 400 -100 100 150 100
+bands 4..12, smallest of 9, power 1.0 added                     62.0 |   43   61   61   67   68   32   60   78   59   91 | lag 100 50 500 50 100 400 -150 50 100 100
+bands 4..12, smallest of 12, power 1.0 added                    62.5 |   42   63   62   69   70   33   62   75   58   91 | lag 150 100 150 100 100 400 -100 100 150 100
+bands 3..12, smallest of 6, power .5 added, smoothed 0.05       63.0 |   40   67   65   68   66   36   57   81   56   94 | lag 50 50 450 50 50 400 350 100 100 100
+bands 3..12, smallest of 9, power .5 added, smoothed 0.05       64.0 |   41   69   65   71   68   37   60   79   57   94 | lag 100 100 500 100 100 400 400 100 150 100
+bands 3..12, smallest of 12, power .5 added, smoothed 0.05      64.3 |   40   71   66   72   69   38   62   76   57   94 | lag 150 150 150 150 150 450 450 150 150 150
+bands 3..12, smallest of 9, power .5 added, smoothed 0.1        64.2 |   41   70   66   71   68   38   62   77   56   94 | lag 150 100 500 150 100 450 150 150 150 150
+bands 3..16, smallest of 6, power .5 added, smoothed 0.05       62.1 |   42   61   67   66   66   36   56   82   51   93 | lag 50 50 50 50 50 400 350 100 100 100
+bands 3..16, smallest of 9, power .5 added, smoothed 0.05       63.3 |   42   63   68   69   68   38   59   80   52   93 | lag 100 100 100 100 100 400 400 100 150 100
+bands 3..16, smallest of 12, power .5 added, smoothed 0.05      63.9 |   42   66   69   70   70   39   61   77   53   92 | lag 150 150 150 150 150 450 450 150 150 150
+bands 3..16, smallest of 9, power .5 added, smoothed 0.1        63.5 |   42   64   68   69   69   39   61   78   51   93 | lag 150 100 150 150 100 450 400 150 150 150
+fine frequencies 215 to 1777 Hz, smallest of the last 1 ticks each  57.8 |   40   55   60   55   57   29   47   88   56   91 | lag 0 -50 950 0 0 300 250 0 0 0
+fine frequencies 215 to 1777 Hz, smallest of the last 4 ticks each  64.1 |   54   62   61   67   67   29   52   88   66   95 | lag 50 0 50 0 0 350 -250 50 50 50
+fine frequencies 215 to 1777 Hz, smallest of the last 6 ticks each  65.5 |   55   65   63   71   71   29   54   85   67   95 | lag 50 50 50 50 50 400 -200 50 50 50
+fine frequencies 215 to 1777 Hz, smallest of the last 9 ticks each  65.1 |   52   68   62   73   72   29   57   79   66   93 | lag 100 100 100 50 100 450 -150 100 100 50
+fine frequencies 215 to 1777 Hz, smallest of the last 12 ticks each  64.4 |   49   69   61   72   72   32   60   73   64   91 | lag 150 150 150 100 150 150 -150 100 150 100
+fine frequencies 215 to 1777 Hz, smallest of the last 18 ticks each  63.2 |   43   70   60   70   71   38   65   64   62   90 | lag 250 250 200 200 150 200 0 150 250 150
+fine frequencies 215 to 1777 Hz, smallest of the last 24 ticks each  62.3 |   39   70   59   68   70   41   68   59   60   90 | lag 350 300 300 300 250 300 100 100 300 200
+fine 215 to 1777 Hz, smallest of 4, magnitudes added            61.7 |   43   63   64   66   67   33   55   85   50   91 | lag 0 0 0 0 0 350 -250 50 50 50
+fine 215 to 1777 Hz, smallest of 6, magnitudes added            64.1 |   47   67   65   70   71   35   57   84   53   92 | lag 50 0 50 50 50 350 -200 50 50 50
+fine 215 to 1777 Hz, smallest of 9, magnitudes added            65.0 |   47   69   66   73   74   36   60   79   54   92 | lag 100 50 100 50 100 400 -200 100 100 100
+fine 215 to 1777 Hz, smallest of 12, magnitudes added           65.1 |   44   71   67   74   75   37   63   75   54   91 | lag 150 100 150 100 100 450 150 100 150 100
+fine 215 to 1777 Hz, smallest of 18, magnitudes added           64.7 |   39   72   67   74   76   42   67   67   52   91 | lag 200 200 200 200 200 200 0 200 250 150
+fine frequencies 280 to 1777 Hz, smallest of the last 1 ticks each  56.6 |   40   48   59   55   60   26   50   89   56   83 | lag 0 -100 950 0 0 300 -300 0 0 0
+fine frequencies 280 to 1777 Hz, smallest of the last 4 ticks each  62.5 |   54   52   59   66   71   26   55   88   66   88 | lag 50 0 50 0 0 350 -250 50 50 50
+fine frequencies 280 to 1777 Hz, smallest of the last 6 ticks each  64.1 |   55   55   61   71   75   26   58   85   68   88 | lag 50 0 50 50 50 350 -200 50 50 50
+fine frequencies 280 to 1777 Hz, smallest of the last 9 ticks each  64.0 |   53   57   61   72   77   26   61   79   67   87 | lag 100 50 100 50 100 400 -150 100 100 50
+fine frequencies 280 to 1777 Hz, smallest of the last 12 ticks each  63.4 |   50   58   60   73   77   29   64   73   65   86 | lag 150 100 150 100 150 -200 150 100 150 50
+fine frequencies 280 to 1777 Hz, smallest of the last 18 ticks each  62.4 |   45   60   59   71   75   34   70   64   62   84 | lag 250 200 200 200 200 200 0 200 250 150
+fine frequencies 280 to 1777 Hz, smallest of the last 24 ticks each  61.7 |   42   61   58   69   74   38   73   58   60   84 | lag 350 300 350 250 300 300 100 100 300 200
+fine 280 to 1777 Hz, smallest of 4, magnitudes added            60.2 |   44   57   63   65   68   30   58   85   48   84 | lag 0 0 0 0 0 300 -250 50 50 50
+fine 280 to 1777 Hz, smallest of 6, magnitudes added            62.7 |   48   60   64   69   73   32   60   84   52   85 | lag 50 0 50 50 50 350 -200 50 50 50
+fine 280 to 1777 Hz, smallest of 9, magnitudes added            63.7 |   48   63   65   72   76   33   63   79   53   85 | lag 100 50 100 50 100 400 -150 100 100 100
+fine 280 to 1777 Hz, smallest of 12, magnitudes added           63.9 |   46   64   66   74   77   35   66   75   52   85 | lag 150 100 150 100 100 400 150 100 150 100
+fine 280 to 1777 Hz, smallest of 18, magnitudes added           63.6 |   41   66   66   74   78   39   70   67   51   85 | lag 200 200 200 200 200 -100 0 200 250 150
+fine frequencies 280 to 1077 Hz, smallest of the last 1 ticks each  56.4 |   38   52   57   55   53   26   50   86   63   85 | lag 650 -50 950 0 0 300 -300 0 0 0
+fine frequencies 280 to 1077 Hz, smallest of the last 4 ticks each  61.5 |   49   55   57   65   63   26   56   85   71   88 | lag 50 0 1000 0 0 350 -250 50 50 50
+fine frequencies 280 to 1077 Hz, smallest of the last 6 ticks each  62.8 |   51   57   58   69   67   26   58   82   72   89 | lag 50 0 50 50 50 400 -200 50 50 50
+fine frequencies 280 to 1077 Hz, smallest of the last 9 ticks each  62.4 |   49   58   57   70   69   26   61   76   70   87 | lag 100 50 100 50 100 400 -150 100 100 50
+fine frequencies 280 to 1077 Hz, smallest of the last 12 ticks each  61.8 |   47   59   56   70   69   28   65   71   67   86 | lag 150 100 150 100 150 -200 150 100 150 50
+fine frequencies 280 to 1077 Hz, smallest of the last 18 ticks each  60.7 |   42   61   55   69   68   33   69   61   64   84 | lag 250 200 200 200 200 -100 0 150 250 150
+fine frequencies 280 to 1077 Hz, smallest of the last 24 ticks each  59.9 |   39   62   54   67   67   37   73   55   62   84 | lag 350 300 300 250 300 300 100 100 300 200
+fine 280 to 1077 Hz, smallest of 4, magnitudes added            61.2 |   44   61   61   65   62   31   58   82   61   87 | lag 0 0 0 0 0 350 -250 50 50 50
+fine 280 to 1077 Hz, smallest of 6, magnitudes added            63.3 |   48   64   62   69   66   32   60   81   64   89 | lag 50 0 50 50 50 350 -200 50 50 50
+fine 280 to 1077 Hz, smallest of 9, magnitudes added            63.8 |   47   66   63   71   68   33   63   75   63   88 | lag 100 50 100 50 100 400 -150 100 100 100
+fine 280 to 1077 Hz, smallest of 12, magnitudes added           63.7 |   45   67   62   72   69   34   67   71   62   88 | lag 150 100 150 100 100 450 150 100 150 100
+fine 280 to 1077 Hz, smallest of 18, magnitudes added           62.9 |   40   68   62   72   70   38   70   62   60   87 | lag 200 200 200 200 200 -100 0 200 250 150
+fine frequencies 377 to 1777 Hz, smallest of the last 1 ticks each  55.0 |   35   48   56   54   61   25   53   89   47   81 | lag 0 -50 950 0 0 300 -300 0 0 0
+fine frequencies 377 to 1777 Hz, smallest of the last 4 ticks each  61.0 |   48   54   57   65   71   26   59   87   58   84 | lag 50 0 50 0 0 350 -250 50 50 50
+fine frequencies 377 to 1777 Hz, smallest of the last 6 ticks each  63.2 |   51   57   59   70   77   26   62   85   60   84 | lag 50 0 50 50 50 350 -200 50 50 50
+fine frequencies 377 to 1777 Hz, smallest of the last 9 ticks each  63.4 |   50   59   60   71   78   27   66   79   60   83 | lag 100 50 100 50 100 400 -150 100 100 50
+fine frequencies 377 to 1777 Hz, smallest of the last 12 ticks each  63.0 |   48   60   59   72   78   29   70   73   59   82 | lag 150 100 150 100 150 450 -100 100 150 50
+fine frequencies 377 to 1777 Hz, smallest of the last 18 ticks each  62.2 |   43   61   59   70   77   36   75   65   57   79 | lag 250 200 200 200 200 200 0 200 250 100
+fine frequencies 377 to 1777 Hz, smallest of the last 24 ticks each  61.4 |   40   61   59   69   75   40   77   60   56   78 | lag 350 300 300 250 300 250 50 300 300 200
+fine 377 to 1777 Hz, smallest of 4, magnitudes added            58.4 |   41   57   61   64   68   29   60   84   41   80 | lag 0 0 0 0 0 300 -250 50 50 50
+fine 377 to 1777 Hz, smallest of 6, magnitudes added            60.9 |   44   60   63   68   73   31   62   83   44   81 | lag 50 0 50 50 50 350 -200 50 50 50
+fine 377 to 1777 Hz, smallest of 9, magnitudes added            62.1 |   45   62   64   72   76   32   65   78   45   81 | lag 100 50 50 50 100 400 -150 100 100 100
+fine 377 to 1777 Hz, smallest of 12, magnitudes added           62.4 |   43   63   64   73   77   34   69   74   45   81 | lag 150 100 150 100 100 400 150 100 150 50
+fine 377 to 1777 Hz, smallest of 18, magnitudes added           62.2 |   39   65   65   73   78   38   73   68   44   80 | lag 200 200 200 200 200 200 0 200 250 150
+fine frequencies 377 to 3016 Hz, smallest of the last 1 ticks each  53.7 |   39   39   59   52   59   26   52   91   42   78 | lag 0 -100 0 0 0 300 -300 0 0 0
+fine frequencies 377 to 3016 Hz, smallest of the last 4 ticks each  60.4 |   51   46   62   64   70   27   58   88   54   83 | lag 50 -50 0 0 50 350 -250 50 50 50
+fine frequencies 377 to 3016 Hz, smallest of the last 6 ticks each  63.0 |   54   51   64   69   76   28   61   88   56   84 | lag 50 0 50 50 50 350 -200 50 50 50
+fine frequencies 377 to 3016 Hz, smallest of the last 9 ticks each  63.6 |   53   54   64   71   78   30   65   82   57   82 | lag 100 50 100 50 100 400 -150 100 100 50
+fine frequencies 377 to 3016 Hz, smallest of the last 12 ticks each  63.5 |   51   56   64   72   78   32   69   77   56   81 | lag 150 100 150 100 150 450 150 100 150 50
+fine frequencies 377 to 3016 Hz, smallest of the last 18 ticks each  63.1 |   45   58   63   70   77   41   74   68   54   79 | lag 250 200 200 200 200 200 0 200 250 100
+fine frequencies 377 to 3016 Hz, smallest of the last 24 ticks each  62.5 |   42   59   63   69   76   45   77   64   53   77 | lag 350 300 350 250 300 250 50 300 300 200
+fine 377 to 3016 Hz, smallest of 4, magnitudes added            56.4 |   43   49   67   61   65   31   56   85   32   75 | lag 0 -50 0 0 0 300 -250 50 50 50
+fine 377 to 3016 Hz, smallest of 6, magnitudes added            59.2 |   46   52   68   65   71   34   58   86   36   77 | lag 50 0 50 50 50 350 -250 50 50 100
+fine 377 to 3016 Hz, smallest of 9, magnitudes added            60.8 |   46   56   69   68   75   36   62   81   37   78 | lag 100 0 50 50 100 350 -200 100 100 100
+fine 377 to 3016 Hz, smallest of 12, magnitudes added           61.5 |   45   58   69   70   76   38   65   79   38   78 | lag 150 50 100 100 100 400 150 100 150 50
+fine 377 to 3016 Hz, smallest of 18, magnitudes added           61.7 |   41   60   70   70   78   42   69   73   37   77 | lag 200 150 200 200 200 200 0 200 250 150
+fitted mix of 48 levels, song left out, lambda 10               64.5 |   54   76   64   71   60   33   64   75   61   86
+fitted mix of 48 levels, song left out, lambda 1000             64.5 |   53   76   64   71   60   33   64   75   61   86
+fitted mix of 48 levels, song left out, lambda 30000            64.6 |   53   76   64   72   61   33   64   75   61   86

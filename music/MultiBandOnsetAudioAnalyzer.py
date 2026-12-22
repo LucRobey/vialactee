@@ -29,7 +29,7 @@ from music.BeatStrengthSignal import BeatStrengthSignal
 from music.BrightnessSignal import BrightnessSignal
 from music.FullnessSignal import FullnessSignal
 from music.KickLevelSignal import KickLevelSignal
-from music.LoudnessSignal import LoudnessSignal; from music.SubLevelSignal import SubLevelSignal; from music.DrumsLevelSignal import DrumsLevelSignal; from music.BreakdownSignal import BreakdownSignal; from music.BassLevelSignal import BassLevelSignal
+from music.LoudnessSignal import LoudnessSignal; from music.SubLevelSignal import SubLevelSignal; from music.DrumsLevelSignal import DrumsLevelSignal; from music.BreakdownSignal import BreakdownSignal; from music.BassLevelSignal import BassLevelSignal; from music.OtherLevelSignal import OtherLevelSignal
 from music.RhythmConfig import RhythmConfig
 from music.StructuralNoveltyDetector import StructuralNoveltyDetector
 from music.TempoOctaveJudge import TempoOctaveJudge
@@ -112,7 +112,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self._band_kick: BandKickSignals = BandKickSignals(self.nb_bands, self.lookahead_seconds)   # MusicSignals.PRODUCED
         self._brightness: BrightnessSignal = BrightnessSignal(self.ingestion, self.lookahead_seconds)
         self._loudness: LoudnessSignal = LoudnessSignal(self.ingestion, self.lookahead_seconds); self._sub_level = SubLevelSignal(self.ingestion, self.lookahead_seconds); self._drums_level = DrumsLevelSignal(self.ingestion, self.lookahead_seconds)
-        self._fullness: FullnessSignal = FullnessSignal(self.ingestion, self.lookahead_seconds); self._kick_level = KickLevelSignal(self.lookahead_seconds); self._beat_strength = BeatStrengthSignal(self.lookahead_seconds); self._bar_position = BarPositionSignal(self.lookahead_seconds); self._breakdown = BreakdownSignal(self.lookahead_seconds); self._bass_level = BassLevelSignal(self.ingestion, self.lookahead_seconds)
+        self._fullness: FullnessSignal = FullnessSignal(self.ingestion, self.lookahead_seconds); self._kick_level = KickLevelSignal(self.lookahead_seconds); self._beat_strength = BeatStrengthSignal(self.lookahead_seconds); self._bar_position = BarPositionSignal(self.lookahead_seconds); self._breakdown = BreakdownSignal(self.lookahead_seconds); self._bass_level = BassLevelSignal(self.ingestion, self.lookahead_seconds); self._other_level = OtherLevelSignal(self.ingestion, self.lookahead_seconds)
         self._octave = TempoOctaveJudge(); self._beats = BeatPlanner(self.PLANNED_BEATS)   # half of a fast tempo (effective_bpm); the beats played
 
         # Causal exponential decay curve (applied ONCE to lookahead buffer)
@@ -196,7 +196,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         for buf in (self.prev_fft_band_values, self.diff_buffer, self.dE, self.band_flux, self.smoothed_flux, self.peak_times, self.band_flux_history, self.odf_buffer, self.kick_odf_buffer, self.band_flux_buffer, self._drum_flux_history, self._real_beat_history):
             buf.fill(0.0)
         self.peak_sensitivity.fill(1.8)
-        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset(); self._sub_level.reset(); self._drums_level.reset(); self._fullness.reset(); self._kick_level.reset(); self._beat_strength.reset(); self._bar_position.reset(); self._breakdown.reset(); self._bass_level.reset(); self._octave.reset(); self._beats.reset()
+        self._band_kick.reset(); self._brightness.reset(); self._loudness.reset(); self._sub_level.reset(); self._drums_level.reset(); self._fullness.reset(); self._kick_level.reset(); self._beat_strength.reset(); self._bar_position.reset(); self._breakdown.reset(); self._bass_level.reset(); self._other_level.reset(); self._octave.reset(); self._beats.reset()
         self.dynamic_squelch.fill(1.0)
         self.h_idx = self.h_count = self.band_flux_write_idx = self._drum_flux_idx = self._real_beat_idx = self._frames_processed = 0
         self.rolling_flux_baseline = self._live_rhythm_salience = self.phi_drum = 0.0
@@ -250,7 +250,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self._compute_rhythm_salience(fps_ratio)
         self._band_kick.update_from(self, current_time, dt)      # band levels, kick, kick_present, no_beat at speaker time
         self._brightness.update(current_time, dt, self.signals); self._loudness.update(current_time, dt, self.signals); self._sub_level.update(current_time, dt, self.signals); self._drums_level.update(current_time, dt, self.signals)
-        self._fullness.update(current_time, dt, self.signals); self._kick_level.update_from(self, current_time, dt); self._beat_strength.update(current_time, dt, self.dE, self.signals); self._bar_position.update_from(self, current_time, dt); self._breakdown.update(current_time, dt, self._band_kick, self.signals); self._bass_level.update(current_time, dt, self.signals)
+        self._fullness.update(current_time, dt, self.signals); self._kick_level.update_from(self, current_time, dt); self._beat_strength.update(current_time, dt, self.dE, self.signals); self._bar_position.update_from(self, current_time, dt); self._breakdown.update(current_time, dt, self._band_kick, self.signals); self._bass_level.update(current_time, dt, self.signals); self._other_level.update(current_time, dt, self.signals)
 
     def update(self, current_time: float, dt: float, fps_ratio: float) -> None:
         """Primary per-frame 60 FPS processing step with zero dynamic heap allocations."""
