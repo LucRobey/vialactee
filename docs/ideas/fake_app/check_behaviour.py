@@ -281,6 +281,12 @@ with sync_playwright() as p:
     ok('its strips end at universe 8, before the DMX node, and share no address', J("Math.max(...D.patch.map(f=>f.uni+(((f.ch-1)/3+f.px-1)/170|0)))") == 8 and J("Object.keys(overlaps()).length") == 0)
     ok('its scenes light every fixture once, obey their rules, name its own zones and use no effect written for another chandelier, 1000 draws each', J("allPlaces().every(([,,p])=>{if(!p.a)return p.layers.every(l=>grp(l.g)&&fits(l.fx=='AUTO'?l.now:l.fx));let q=null;for(let i=0;i<1000;i++){const l=drawLook(p,q);if(!l||!legal(p,l)||!(" + full + ")||l.parts.some(x=>!fits(x.fx)))return false;q=l}return true})"))
     ok('any chandelier fills its picture, centred', J("Object.keys(SEEDS).every(n=>{const p=ptsOf(shape(n)),c=document.createElement('canvas');Object.defineProperty(c,'clientWidth',{value:400});Object.defineProperty(c,'clientHeight',{value:200});paint(c,p.map(()=>[255,255,255]),p);const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,X=[],Y=[];for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4]>250){X.push(x);Y.push(y)}const k=c.width/400,a=Math.min(...X)/k,b=400-Math.max(...X)/k,h=(Math.max(...Y)-Math.min(...Y))/k;return Math.abs(a-b)<4&&(h>125||b<30)})"))
+    # what each effect reads in the music
+    ok('every effect says what it reads, with variables that have a meaning', J("FX.length==44&&FX.every(f=>{const k=Object.keys(READS[f.n]||{});return k.length&&k.every(x=>HEARS[x]&&READS[f.n][x].length&&(!HEARS[x][3]||HEARS[x][3] in TRUST))})&&Object.keys(READS).every(fxOf)"))
+    J("ALL();R.deep={};FAKE.run('sec','build');FAKE.run('edtab','effects');FAKE.run('eff','Band VU')"); names = "[...document.querySelectorAll('[data-s=reads] td:first-child')].map(x=>x.textContent).join()"
+    ok('the Effects page lists them', J(names) == 'no beat,kick,kick present,bass,mid,high,silence' and not pg.locator('[data-s=reads] code').count())
+    J("FAKE.run('eff','Rainbow')"); ok('another effect, another list', J(names) == 'spectrum,silence')
+    J("R.deep={build:1};FAKE.run('eff','Rainbow')"); ok('Deep settings adds the names of the engine', pg.locator('[data-s=reads] code').all_inner_texts() == ['asserved_fft_band', 'is_silent'])
     J("ALL();FAKE.run('theme','light');FAKE.run('lang','fr')"); pg.wait_for_timeout(200)
     ph = cx.new_page(); ph.set_viewport_size({'width': 390, 'height': 844})
     ph.on('pageerror', lambda x: e.append(str(x)))
