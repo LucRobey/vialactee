@@ -277,6 +277,23 @@ Live per-mode parameter tweaks (Mode Settings page, `set_mode_setting`) are pers
 ```
 * At startup the effective value of each setting is: the mode's declared default, overridden by `mode_settings`, then by any live edit in the running session. Values are validated and clamped by `Mode.normalize_setting_value`. See [`docs/architecture/core_orchestrator.md`](../architecture/core_orchestrator.md) (section 2).
 
+### Storage Places: `config/storage_places.json`
+
+A Storage Place says what may play, and where. The file is read at startup by [`core/StoragePlaces.py`](../../core/StoragePlaces.py). A place called `Free`, with no limits, always exists and is the one playing at startup, so it cannot be declared.
+
+```json
+{ "places": [ { "name": "Metronome Pillars", "layers": [
+  { "group": "pillars", "effect": "Metronome" },
+  { "group": "horizontals", "effect": "AUTO", "allowed": ["Rainbow", "Middle Bar"] } ] } ] }
+```
+
+* **`group`:** `all`, a zone of the coherence file, a segment tag (`tier:low`) or a segment id. The layers of a place must cover every segment exactly once.
+* **`effect`:** a name from `modes.json`, which then never changes, or `AUTO`, the default.
+* **`allowed`:** for `AUTO` only, the effects the draw may pick. Empty or absent means every per-segment effect.
+* Global modes fill the whole room: they need a single layer on `all`, and cannot share a list with the others.
+* Named effects do not count in `maxDifferentModes`. The limit rises to the number of `AUTO` layers when it is lower. A `forbid` rule steers the draw but cannot bring in an effect from outside the list.
+* A broken file is logged and leaves only `Free`. A place that cannot play is refused when it is started, with the reason.
+
 ---
 
 ## 9. Quick Configuration Recipes

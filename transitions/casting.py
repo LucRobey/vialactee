@@ -188,6 +188,19 @@ def cast_transition(
         if s.is_blocked:
             blocked_cast[sid] = cur
 
+    # Storage Place: named effects are pinned like blocked segments, but do not use up maxDifferentModes
+    fixed = policy.fixed or {}
+    held = {**fixed, **blocked_cast}
+
+    def counted(cast: Dict[str, str]) -> Set[str]:
+        return {m for s, m in cast.items() if s not in fixed}
+
+    def fallback_mode(fg: _FreeGroup, sid: str) -> str:
+        cur = active_by_id.get(sid, default_mode)
+        if policy.fixed is None or all(active_by_id.get(s) in fg.allowed_modes for s in fg.free_segments):
+            return cur
+        return max(fg.allowed_modes, key=lambda m: log_fit_scaled[m])  # a place never shows what it leaves out
+
     best_cast: Dict[str, str] = {}
     best_groupings: Dict[str, str] = {}
     best_groups: Tuple[Tuple[str, ...], ...] = ()
@@ -209,19 +222,19 @@ def cast_transition(
             rand,
             skip_whole=want_partial,
             active_by_id=active_by_id if want_partial else None,
-            blocked_cast=blocked_cast if want_partial else None,
+            blocked_cast=held if want_partial else None,
         )
 
         # Build free groups (excluding blocked segments)
         all_free_groups: List[_FreeGroup] = []
         for idx, (grp_segs, allowed) in enumerate(zip(raw_groups, raw_allowed)):
-            free_segs = tuple(s for s in grp_segs if s not in blocked_cast)
+            free_segs = tuple(s for s in grp_segs if s not in held)
             if free_segs:
                 all_free_groups.append(_FreeGroup(idx, free_segs, grp_segs, allowed))
 
         # Optional Partial Re-Roll (D2/D3): pin a subset of free groups to their current active mode
         # and retarget only 1-2 groups while preserving unison, maxDifferentModes, and forbid rules.
-        pinned_cast: Dict[str, str] = dict(blocked_cast)
+        pinned_cast: Dict[str, str] = dict(held)
         pinned_only_ids: Set[str] = set()
         free_groups = all_free_groups
         is_partial = False
@@ -234,8 +247,8 @@ def cast_transition(
             shuffled_fg = list(all_free_groups)
             rand.shuffle(shuffled_fg)
             retarget_set = {fg.index for fg in shuffled_fg[:k_reroll]}
-            cand_pinned = dict(blocked_cast)
-            cand_modes = set(cand_pinned.values())
+            cand_pinned = dict(held)
+            cand_modes = counted(cand_pinned)
             pin_ok = True
             for fg in all_free_groups:
                 if fg.index in retarget_set:
@@ -258,7 +271,7 @@ def cast_transition(
                 cand_modes.add(cur_m)
             if pin_ok:
                 pinned_cast = cand_pinned
-                pinned_only_ids = set(cand_pinned.keys()) - set(blocked_cast.keys())
+                pinned_only_ids = set(cand_pinned.keys()) - set(held.keys())
                 free_groups = [fg for fg in all_free_groups if fg.index in retarget_set]
                 is_partial = True
 
@@ -270,7 +283,7 @@ def cast_transition(
             group_modes.clear()
             fallback_group_indices.clear()
             partial_cast = dict(pinned_cast)
-            used_modes = set(partial_cast.values())
+            used_modes = counted(partial_cast)
             visit_order = list(free_groups)
             rand.shuffle(visit_order)
             dead_end = False
@@ -306,7 +319,7 @@ def cast_transition(
                     if init_try == 4:
                         fallback_group_indices.add(fg.index)
                         for s in fg.free_segments:
-                            partial_cast[s] = active_by_id.get(s, default_mode)
+                            partial_cast[s] = fallback_mode(fg, s)
                     else:
                         break
                 else:
@@ -325,7 +338,7 @@ def cast_transition(
         for fg in free_groups:
             if fg.index in fallback_group_indices:
                 for s in fg.free_segments:
-                    cast[s] = active_by_id.get(s, default_mode)
+                    cast[s] = fallback_mode(fg, s)
             else:
                 m = group_modes[fg.index]
                 for s in fg.free_segments:
@@ -339,7 +352,7 @@ def cast_transition(
                 rand.shuffle(sweep_groups)
                 for fg in sweep_groups:
                     cur_m = group_modes[fg.index]
-                    other_modes: Set[str] = set(pinned_cast.values())
+                    other_modes: Set[str] = counted(pinned_cast)
                     for other_fg in active_free_groups:
                         if other_fg.index != fg.index:
                             other_modes.add(group_modes[other_fg.index])
@@ -379,7 +392,7 @@ def cast_transition(
                     class_fgs = [fg for fg in active_free_groups if group_modes.get(fg.index) == class_mode]
                     if not class_fgs:
                         continue
-                    other_modes = set(pinned_cast.values())
+                    other_modes = counted(pinned_cast)
                     for other_fg in active_free_groups:
                         if group_modes[other_fg.index] != class_mode:
                             other_modes.add(group_modes[other_fg.index])
@@ -432,10 +445,12 @@ def cast_transition(
             list(best_fallbacks),
         )
 
-    fallback_set = set(best_fallbacks)
+    fallback_set = {s for s in best_fallbacks if best_cast[s] == active_by_id.get(s, default_mode)}
     orders_by_name: Dict[str, str] = {}
     for sid, mname in best_cast.items():
         if sid in blocked_cast or sid in fallback_set or sid in best_pinned_ids:
+            continue
+        if sid in fixed and active_by_id.get(sid) == mname:
             continue
         seg_name = policy.segment_id_to_name.get(sid, sid)
         orders_by_name[seg_name] = mname

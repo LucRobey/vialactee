@@ -98,6 +98,18 @@ class InstallationSnapshot:
 
 
 # =============================================================================
+# DOOR: LAYERS (in)
+# =============================================================================
+
+@dataclass(frozen=True)
+class LayerSpec:
+    """One layer of a Storage Place: the segments it covers and what may play there."""
+    segments: Tuple[str, ...]                      # segment ids
+    effect: str = ""                               # a named effect never changes; "" = AUTO
+    allowed: Tuple[str, ...] = ()                  # AUTO only: what the draw may pick; () = everything
+
+
+# =============================================================================
 # DOORS: ORDERS (out), ACKNOWLEDGEMENT (in), PALETTE REQUEST (out)
 # =============================================================================
 
@@ -225,6 +237,14 @@ class TransitionService:
             result[s.name] = chosen
         return result
 
+    def set_layers(self, layers: Tuple[LayerSpec, ...], start: bool = True) -> None:
+        """
+        Limit every later draw to these layers; () removes the limits. The layers must cover each
+        segment once. With `start`, the change to them is asked for at once, even while locked.
+        Raises PolicyError and keeps the previous layers when they cannot play.
+        """
+        raise NotImplementedError
+
     # --- inputs --------------------------------------------------------------
 
     def set_installation(self, installation: InstallationSnapshot) -> None:
@@ -337,6 +357,7 @@ __all__ = [
     "ModeProfile",
     "SegmentDescriptor",
     "InstallationSnapshot",
+    "LayerSpec",
     "SegmentOrder",
     "PaletteRequest",
     "TransitionOrders",

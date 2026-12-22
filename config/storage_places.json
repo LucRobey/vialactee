@@ -1,0 +1,23 @@
+{
+  "places": [
+    {
+      "name": "Four Effects",
+      "layers": [
+        { "group": "all", "effect": "AUTO", "allowed": ["Rainbow", "Shining Stars", "Middle Bar", "Extending Waves"] }
+      ]
+    },
+    {
+      "name": "Metronome Pillars",
+      "layers": [
+        { "group": "pillars", "effect": "Metronome" },
+        { "group": "horizontals", "effect": "AUTO", "allowed": ["Rainbow", "Shining Stars", "Middle Bar", "Extending Waves"] }
+      ]
+    },
+    {
+      "name": "Room Effects",
+      "layers": [
+        { "group": "all", "effect": "AUTO", "allowed": ["Bar Clock", "Mosaic", "Tableaux", "Negative Space"] }
+      ]
+    }
+  ]
+}

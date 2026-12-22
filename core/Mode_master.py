@@ -12,6 +12,7 @@ import core.Segment as Segment
 import music.api as Listener
 import core.TransitionBridge as TransitionBridge
 import core.PanelCommands as PanelCommands
+import core.StoragePlaces as StoragePlaces
 from config.room_bounds import compute_room_bounds
 from transitions.api import create_transition_service
 from mood.api import create_mood_service
@@ -63,6 +64,9 @@ class Mode_master:
         self._app_config_store = AppConfigStore(infos)
 
         self._room_bounds = compute_room_bounds(infos)
+
+        self._storage_places = StoragePlaces.load_places()
+        self._storage_place: str = StoragePlaces.FREE.name  # "" while a room effect picked by hand is playing
 
         self.initiate_segments()
         self.mode_settings_catalog = self._build_mode_settings_catalog()
@@ -275,6 +279,8 @@ class Mode_master:
             "availableModes": available_modes,
             "activeMood": self.mood.get_status().target_palette,
             "availableMoods": list(self.mood.get_status().available_palettes),
+            "storagePlace": self._storage_place,
+            "storagePlaces": list(self._storage_places),
             "segments": segments,
             "modeSettingsCatalog": list(self.mode_settings_catalog.values()),
             "modeSettings": self._get_effective_mode_settings(),

@@ -10,7 +10,7 @@ from dataclasses import replace
 import random
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from transitions.api import ModeProfile, MusicSnapshot, SegmentDescriptor, SegmentOrder
+from transitions.api import LayerSpec, ModeProfile, MusicSnapshot, SegmentDescriptor, SegmentOrder
 from transitions.casting import CastResult, cast_transition
 from transitions.catalog import TECHNIQUE_CONFIGS, set_transition_params
 from transitions.director import Transition_Director
@@ -20,6 +20,7 @@ from transitions.families import (
     is_staggerable,
     roll_transition_params,
 )
+from transitions.layers import apply_layers
 from transitions.memory import TransitionMemory
 from transitions.policy import CompiledPolicy, compile_policy, get_default_policy
 from transitions.stagger import (
@@ -72,7 +73,9 @@ class LocalTransitionManager:
         self.modes: Tuple[ModeProfile, ...] = tuple(modes)
         self._segments_by_name: Dict[str, SegmentDescriptor] = {}
         self._policy_raw: Optional[Dict[str, Any]] = policy_raw
-        self._compiled_policy: Optional[CompiledPolicy] = None
+        self._base_policy: Optional[CompiledPolicy] = None      # the rules file, compiled whole
+        self._compiled_policy: Optional[CompiledPolicy] = None  # the same, narrowed to the layers
+        self._layers: Tuple[LayerSpec, ...] = ()
         self.memory: TransitionMemory = TransitionMemory(depth=8)
         self.last_cast_result: Optional[CastResult] = None
 
@@ -94,7 +97,8 @@ class LocalTransitionManager:
     def _compile_active_policy(self) -> CompiledPolicy:
         """Compile active or default policy and sync memory depth."""
         raw = self._policy_raw if self._policy_raw is not None else get_default_policy(self.segments)
-        self._compiled_policy = compile_policy(raw, tuple(self.segments), self.modes)
+        self._base_policy = compile_policy(raw, tuple(self.segments), self.modes)
+        self._compiled_policy = apply_layers(self._base_policy, self._layers, self.segments)
         self.memory.set_depth(self._compiled_policy.settings.memory_depth)
         return self._compiled_policy
 
@@ -109,6 +113,13 @@ class LocalTransitionManager:
     def policy(self) -> Dict[str, Any]:
         """Return active raw policy or built-in default policy."""
         return self._policy_raw if self._policy_raw is not None else get_default_policy(self.segments)
+
+    def set_layers(self, layers: Sequence[LayerSpec]) -> None:
+        """Limit the draws to these layers. Raises PolicyError, changing nothing, if they cannot play."""
+        self.compiled_policy  # compiles the base on demand
+        self._compiled_policy = apply_layers(self._base_policy, layers, self.segments)
+        self._layers = tuple(layers)
+        self._pending_transition = None  # drawn under the previous layers
 
     def set_installation(
         self,

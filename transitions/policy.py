@@ -199,6 +199,7 @@ class CompiledPolicy:
     segment_tags: Dict[str, FrozenSet[str]]
     raw: Dict[str, Any] = field(default_factory=dict)
     whole: Optional[CompiledGrouping] = None  # optional cross-zone 'whole installation' grouping
+    fixed: Optional[Dict[str, str]] = None  # Storage Place: {segment id: named effect}; None = no place
     zone_names = property(lambda self: tuple(self.zones.keys()))
 
 
