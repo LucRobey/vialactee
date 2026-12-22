@@ -10,14 +10,15 @@ with sync_playwright() as p:
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('dialog',lambda d:d.dismiss())
     pg.goto(url,wait_until='domcontentloaded'); pg.wait_for_timeout(300)
     pages=[('view',v) for v in pg.evaluate('FAKE.views')]+[('win',w) for w in pg.evaluate('FAKE.windows')]
-    tabs={'Device Manager':['DMX Devices','Output','Input','Time Code'],'Remote Control':['Incoming','Outgoing','Activity','HTTP'],'Options':['Startup','General','User Interface','Previews','Performance']}
+    tabs={'Scene Editor':['scene','comp'],'Device Manager':['DMX Devices','Output','Input','Time Code'],'Remote Control':['Incoming','Outgoing','Activity','HTTP'],'Options':['Startup','General','User Interface','Previews','Performance']}
     jobs=[(k,n,t) for k,n in pages for t in tabs.get(n,[None])]+[('win','Patch Editor','DMX Map'),('main','',None),('menu','',None)]
     total=0;bad=[]
     for k,n,t in jobs[part::parts]:
         def go():
-            pg.evaluate("()=>{FAKE.reset();FAKE.R.play=false}")
+            pg.evaluate("()=>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;FAKE.reset();FAKE.R.play=false}")  # same looks each time, so the same controls
             if k in('view','win'): pg.evaluate("([k,n])=>FAKE.run(k,n)",[k,n])
-            if t: pg.evaluate("([w,t])=>FAKE.run('wtab',w,t)",['patch' if t=='DMX Map' else n,t])
+            if n=='Scene Editor': pg.evaluate("t=>FAKE.run('edtab',t)",t)
+            elif t: pg.evaluate("([w,t])=>FAKE.run('wtab',w,t)",['patch' if t=='DMX Map' else n,t])
         go()
         sel={'view':'#low','win':'#win','main':'.top','menu':'#menus'}[k]
         q=f"{sel} :is(button,select,input,[role=button]):not(:disabled)"

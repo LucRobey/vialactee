@@ -21,14 +21,15 @@ const points=()=>{
   :range(Math.ceil(f.px/5),i=>{const v=i*5/f.px,u=f.rev?1-v:v,x=f.dir=='h'?+f.x+i*5:+f.x,y=f.dir=='v'?f.y-i*5:+f.y;return{id:f.id,s,u,x,y,X:x/435,Y:y/245}}));
  ptIdx={};PTS.forEach((q,i)=>{ptIdx[q.id]??=i});
  R.frame=null;R.dframe={}};
-const palRGB=n=>{if(n=='Follow the music')n=D.moods[(R.phase/64|0)%4].a;return(D.pals.find(p=>p.n==n)||D.pals[0]).c.map(rgb)};
+const palRGB=n=>{if(!n||n=='Follow the music')n=D.moods[(R.phase/64|0)%4].a;return(D.pals.find(p=>p.n==n)||D.pals[0]).c.map(rgb)};
 const FILT={Red:c=>[c[0],0,0],Green:c=>[0,c[1],0],Blue:c=>[0,0,c[2]],Amber:c=>[c[0],c[1]*.6,0],'Black and white':c=>{const v=Math.max(...c);return[v,v,v]},Invert:c=>c.map(v=>255-v)};
 
 const picture=d=>{
  const p=deckPl(d);R.dframe??={};
  if(!p||R.dbo[d])return PTS.map(()=>[0,0,0]);
  if(R.dfrz[d]&&R.dframe[d])return R.dframe[d];
- const T=R.phase*p.speed*val('speedmaster',1),cs=palRGB(p.pal),solo=p.layers.some(l=>l.solo),fl=FILT[R.flt[d]];
+ const T=R.phase*p.speed*val('speedmaster',1),cs=palRGB(palOf(p)),solo=p.layers.some(l=>l.solo),fl=FILT[R.flt[d]];
+ if(p.a){const v=lookPx(p.look,T);return R.dframe[d]=v.map(c=>{c=sc(c,p.sub/255);return fl?fl(c):c})}
  const ls=p.layers.filter(l=>!l.mute&&(!solo||l.solo)).map(l=>({l,f:fxOf(l.fx=='AUTO'?l.now:l.fx),ids:new Set(grp(l.g)?.segs)})).filter(x=>x.f);
  return R.dframe[d]=PTS.map(q=>{
   let c=[0,0,0];
@@ -82,7 +83,7 @@ const LIVE={bpm:()=>R.bpm.toFixed(1),bar:()=>`beat ${sig.bar} of 4`,loud:()=>sig
  cue:()=>!R.auto&&secs(cueNow()?.dur)?R.prog*100:0,left:()=>{const s=secs(cueNow()?.dur);return R.auto||!cueNow()?'':s?mmss(s*(1-R.prog))+' left':'until Go'},
  clock:()=>now(),tlpos:()=>mmss(R.tl.pos),fps:()=>(+val('fps',30)-.1*Math.random()).toFixed(1),ms:()=>(11.2+Math.random()).toFixed(1)+' ms',cpu:()=>(30+Math.random()*4|0)+' %',mem:()=>'412 MB',temp:()=>(51+Math.random()*2).toFixed(0)+' °C',
  tcin:()=>val('tcsrc','Off')=='Off'?'no signal':now()+':'+String(Math.random()*25|0).padStart(2,'0'),
- next:()=>isAuto(deckPl(live()))?`New look within ${Math.max(0,(deckPl(live()).every-(R.nl||0))|0)} s`:'One look, no AUTO layer',
+ next:()=>isAuto(deckPl(live()))?`New look within ${Math.max(0,(deckPl(live()).every-(R.nl||0))|0)} s`:'One look, nothing changes by itself',
  cell:()=>{if(!R.cell)return'Click a channel.';const h=chan(R.uni,R.cell);return`Channel ${R.cell}: value ${chanVal(R.uni,R.cell)}. ${h?`Fixture ${h.f.id}, pixel ${h.p}, ${CHN[h.f.type][h.c]}.`:'No fixture.'}`},
  sigv:n=>{const s=SIGNALS.find(x=>x[0]==n);if(s[2]=='empty')return'—';
   const v={bpm:R.bpm.toFixed(1),beat:sig.kick?'beat':'·',kick:sig.kick?'kick':'·',bar_position:sig.bar,loudness:sig.loud.toFixed(2),band_bass:sig.bass.toFixed(2),band_mid:sig.mid.toFixed(2),band_high:sig.high.toFixed(2),kick_level:sig.bass.toFixed(2)}[n];
@@ -95,7 +96,8 @@ const step=t=>{
  let again=false;
  if(R.fade){const f=R.fade,k=clamp((t-f.t0)/f.t,0,1),w=live();R.xf=f.from+(f.to-f.from)*k;const e=$('#xf');if(e)e.value=R.xf;if(k==1){R.fade=null;again=true}if(w!=live())again=true}
  const p=deckPl(live());R.nl=(R.nl||0)+dt;
- if(isAuto(p)&&R.nl>p.every){R.nl=0;const a=p.layers.filter(l=>l.fx=='AUTO');p.part&&a.length>1?roll(p,a[Math.random()*a.length|0]):rollPlace(p);again=true}
+ const every={'Beat 1 of the bar':4,'Every 8 bars':32,'Every 16 bars':64}[p?.on1]||1,onBeat=slow||Math.floor(R.phase/every)!=Math.floor((R.phase-dt*R.bpm/60)/every);
+ if(isAuto(p)&&R.nl>p.every&&(!p.a||onBeat)){R.nl=0;if(p.a)rollScene(p);const a=p.layers.filter(l=>l.fx=='AUTO');p.part&&a.length>1?roll(p,a[Math.random()*a.length|0]):rollPlace(p);again=true}
  const cs=secs(cueNow()?.dur);
  if(R.play&&!R.auto&&cs){R.prog+=dt/cs;if(R.prog>=1){cue(R.cue+1);again=true}}
  if(R.tl.play&&D.tls.length){R.tl.pos+=dt;const L=D.tls[at('D.tls')],i=L.cues.findIndex(c=>R.tl.pos>=c.t&&R.tl.pos<+c.t+ +c.len);if(i>=0&&i!=R.tl.on){R.tl.on=i;const c=L.cues[i];R.play=false;R.auto=false;call(+c.st,+c.pl,c.ftm,c.ft);again=true}const h=$('#head');if(h)h.style.left=R.tl.pos*R.tl.zoom+'px'}
@@ -110,6 +112,7 @@ const step=t=>{
    c=sc(c,R.bo||om=='Off'?0:R.ms/255*lvl[q.id]);
    return R.ident==q.id?((t/250|0)%2?[255,255,255]:[0,0,0]):c})}
  paint($('#cA'),a);paint($('#cB'),b);paint($('#cO'),R.frame);paint($('#cBig'),R.big=='Output'?R.frame:R.big=='Deck A'?a:b);
- if($('#cE')){const f=fxOf(R.eff),cs2=palRGB(deckPl(live())?.pal);paint($('#cE'),PTS.map(q=>shade(f,cs2,q.s,q.u,q.X,q.Y,R.phase)))}
+ if($('#cE')){const f=fxOf(R.eff),cs2=palRGB(palOf(deckPl(live())));paint($('#cE'),PTS.map(q=>shade(f,cs2,q.s,q.u,q.X,q.Y,R.phase)))}
+ paintScene(t-tick>90);
  if(t-tick>90){tick=t;$$('[data-l]').forEach(e=>{const[k,x]=e.dataset.l.split('|'),v=LIVE[k](x);if(e.tagName=='I')e.style.width=v+'%';else if(e.textContent!=v)e.textContent=v});paintDmx($('#cD'))}
  if(again)background()};
