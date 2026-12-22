@@ -1,0 +1,115 @@
+'use strict';
+/* Simulated light. Three pictures: Deck A, Deck B, Output. */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),sc=(a,k)=>a.map(x=>x*k),hash=n=>{const s=Math.sin(n*91.7)*4375.5;return s-Math.floor(s)};
+const grad=(p,u)=>{u=((u%1)+1)%1*p.length;const i=u|0;return mix(p[i],p[(i+1)%p.length],u-i)};
+const shade=(f,p,s,u,X,Y,T)=>{const b=T%1,k=Math.exp(-4*b),n=Math.floor(T),lvl=.45+.4*k+.12*Math.sin(T*1.7+s);
+ switch(f.f){
+ case'field':return sc(grad(p,u*.6+X*.4+T*.06),.75+.2*k);
+ case'bar':return f.room?(u<lvl?grad(p,u*.7):[8,8,10]):(Math.abs(u-.5)*2<lvl?grad(p,Math.abs(u-.5)*1.4):[8,8,10]);
+ case'wave':{const r=Math.hypot(X-.55,Y-.5),d=Math.abs(r-b*.8);return sc(grad(p,n*.25),Math.max(.05,1-d*9)*(1-b*.5))}
+ case'head':{const h=(T*.25+s*.13)%1,d=(h-u+1)%1;return sc(grad(p,s*.25+n*.1),Math.max(.04,1-d*5))}
+ case'sparkle':{const q=hash(Math.floor(u*24)+s*50+n*7);return q>.72?sc(p[(q*40|0)%4],1-b*.6):sc(p[2],.1)}
+ default:return sc(p[(n+s)%4],(n+s)%2?k:.06)}};
+
+let PTS=[],psig='',ptIdx={};
+const points=()=>{
+ const s0=D.patch.map(f=>[f.id,f.px,f.dir,f.x,f.y,f.type,f.rev]).join();
+ if(s0==psig)return;
+ psig=s0;
+ PTS=D.patch.flatMap((f,s)=>f.type!='WS2812 strip'
+  ?[{id:f.id,s,u:.5,x:+f.x,y:+f.y,X:f.x/435,Y:f.y/245,big:true}]
+  :range(Math.ceil(f.px/5),i=>{const v=i*5/f.px,u=f.rev?1-v:v,x=f.dir=='h'?+f.x+i*5:+f.x,y=f.dir=='v'?f.y-i*5:+f.y;return{id:f.id,s,u,x,y,X:x/435,Y:y/245}}));
+ ptIdx={};PTS.forEach((q,i)=>{ptIdx[q.id]??=i});
+ R.frame=null;R.dframe={}};
+const palRGB=n=>{if(n=='Follow the music')n=D.moods[(R.phase/64|0)%4].a;return(D.pals.find(p=>p.n==n)||D.pals[0]).c.map(rgb)};
+const FILT={Red:c=>[c[0],0,0],Green:c=>[0,c[1],0],Blue:c=>[0,0,c[2]],Amber:c=>[c[0],c[1]*.6,0],'Black and white':c=>{const v=Math.max(...c);return[v,v,v]},Invert:c=>c.map(v=>255-v)};
+
+const picture=d=>{
+ const p=deckPl(d);R.dframe??={};
+ if(!p||R.dbo[d])return PTS.map(()=>[0,0,0]);
+ if(R.dfrz[d]&&R.dframe[d])return R.dframe[d];
+ const T=R.phase*p.speed*val('speedmaster',1),cs=palRGB(p.pal),solo=p.layers.some(l=>l.solo),fl=FILT[R.flt[d]];
+ const ls=p.layers.filter(l=>!l.mute&&(!solo||l.solo)).map(l=>({l,f:fxOf(l.fx=='AUTO'?l.now:l.fx),ids:new Set(grp(l.g)?.segs)})).filter(x=>x.f);
+ return R.dframe[d]=PTS.map(q=>{
+  let c=[0,0,0];
+  for(const{l,f,ids}of ls)if(ids.has(q.id)){
+   const v=sc(shade(f,cs,q.s,q.u,q.X,q.Y,T),l.sub/255);
+   c=l.mix=='Add'?c.map((x,i)=>Math.min(255,x+v[i])):l.mix=='Brightest wins'?c.map((x,i)=>Math.max(x,v[i])):v}
+  c=sc(c,p.sub/255);return fl?fl(c):c})};
+const cross=(k,q,x)=>{
+ if(/wipe left|silk/.test(k))return q.X<x*1.02?1:0;
+ if(/iris|box|explosion|supernova|spiral|ripple/.test(k))return Math.hypot(q.X-.5,q.Y-.5)<x*.75?1:0;
+ if(/gravity|rain|curtain/.test(k))return q.Y<x*1.02?1:0;
+ if(/dissolve|sparkle/.test(k))return hash(q.x*3+q.y)<x?1:0;
+ if(/flash|cut/.test(k))return x>.5?1:0;
+ return x};
+
+const sizes=new WeakMap();
+const fit=c=>{const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;let z=sizes.get(c);if(!z||z.w!=w||z.h!=h){z={w,h};c.width=w*r;c.height=h*r;sizes.set(c,z)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]};
+const paint=(c,px)=>{
+ if(!c||!px)return;
+ const[g,w,h]=fit(c),k=Math.min((w-30)/440,(h-34)/250),ox=(w-435*k)/2,oy=24+(h-34-245*k)/2,rad=clamp(k*3.4,1.6,7);
+ PTS.forEach((q,i)=>{const a=px[i]||[0,0,0];g.fillStyle=`rgb(${a.map(v=>clamp(v|0,22,255))})`;g.beginPath();g.arc(ox+q.x*k,oy+q.y*k,q.big?rad*3:rad,0,7);g.fill()});
+ if(val('names',false)){g.fillStyle='#fff';g.font='11px sans-serif';for(const id in ptIdx){const q=PTS[ptIdx[id]];g.fillText(id,Math.min(ox+q.x*k+5,w-22),oy+q.y*k-5)}}};
+
+/* what one DMX channel carries */
+const CHN={'WS2812 strip':['red','green','blue'],'RGB PAR':['red','green','blue'],'RGBW PAR':['dimmer','red','green','blue','white','strobe'],Dimmer:['dimmer']};
+const chan=(uni,ch)=>{
+ for(const f of D.patch){
+  if(!f.uni)continue;
+  if(f.type=='WS2812 strip'){const p=(uni-f.uni)*170+Math.floor((ch-1)/3)-(f.ch-1)/3;if(uni>=f.uni&&ch<=510&&p>=0&&p<f.px)return{f,p,c:(ch-1)%3}}
+  else if(f.uni==uni&&ch>=f.ch&&ch<f.ch+TYPES[f.type])return{f,p:0,c:ch-f.ch}}
+ return null};
+const chanVal=(uni,ch)=>{
+ const m=uni==+val('faduni',10)&&ch<17?+R.fad[ch]||0:0,h=chan(uni,ch);
+ if(!h||!R.frame)return m;
+ const a=R.frame[(ptIdx[h.f.id]??0)+Math.floor(h.p/5)]||[0,0,0],n=CHN[h.f.type][h.c],t=Math.max(...a);
+ let v={red:a[0],green:a[1],blue:a[2],dimmer:t,white:Math.min(...a),strobe:0}[n];
+ if(h.f.type=='RGBW PAR'&&t&&/red|green|blue/.test(n))v=v/t*255;
+ return Math.max(m,v|0)};
+const paintDmx=c=>{
+ if(!c)return;
+ const[g,w,h]=fit(c),cw=w/32,ch=h/16;g.font=`${Math.min(11,cw*.42)}px sans-serif`;g.textAlign='center';g.textBaseline='middle';
+ for(let i=0;i<512;i++){const x=i%32*cw,y=(i/32|0)*ch,v=chanVal(R.uni,i+1),used=chan(R.uni,i+1),on=R.cell==i+1;
+  g.fillStyle=on?'#fff':used||v?`rgb(34,${50+v*.5|0},${62+v*.6|0})`:'#1a1b1d';g.fillRect(x+.5,y+.5,cw-1,ch-1);
+  if(val('dmxview','Values')=='Values'&&(used||v)){g.fillStyle=on?'#000':'#fff';g.fillText(v,x+cw/2,y+ch/2)}}};
+
+/* fake music and fake health, shown by elements with data-l */
+const sig={};
+const music=()=>{const b=R.phase%1,k=Math.exp(-5*b),g=val('agc',true)?1:val('gain',45)/45,m=x=>clamp(x*g,0,1);
+ Object.assign(sig,{loud:m(.5+.3*k+.05*Math.sin(R.phase)),bass:m(.25+.65*k),mid:m(.4+.18*Math.sin(R.phase*2.1)),high:m(.25+.3*Math.exp(-8*((R.phase*2)%1))),kick:b<.15,bar:1+(R.phase|0)%4})};
+const LIVE={bpm:()=>R.bpm.toFixed(1),bar:()=>`beat ${sig.bar} of 4`,loud:()=>sig.loud*100,bass:()=>sig.bass*100,mid:()=>sig.mid*100,high:()=>sig.high*100,
+ cue:()=>!R.auto&&secs(cueNow()?.dur)?R.prog*100:0,left:()=>{const s=secs(cueNow()?.dur);return R.auto||!cueNow()?'':s?mmss(s*(1-R.prog))+' left':'until Go'},
+ clock:()=>now(),tlpos:()=>mmss(R.tl.pos),fps:()=>(+val('fps',30)-.1*Math.random()).toFixed(1),ms:()=>(11.2+Math.random()).toFixed(1)+' ms',cpu:()=>(30+Math.random()*4|0)+' %',mem:()=>'412 MB',temp:()=>(51+Math.random()*2).toFixed(0)+' °C',
+ tcin:()=>val('tcsrc','Off')=='Off'?'no signal':now()+':'+String(Math.random()*25|0).padStart(2,'0'),
+ next:()=>isAuto(deckPl(live()))?`New look within ${Math.max(0,(deckPl(live()).every-(R.nl||0))|0)} s`:'One look, no AUTO layer',
+ cell:()=>{if(!R.cell)return'Click a channel.';const h=chan(R.uni,R.cell);return`Channel ${R.cell}: value ${chanVal(R.uni,R.cell)}. ${h?`Fixture ${h.f.id}, pixel ${h.p}, ${CHN[h.f.type][h.c]}.`:'No fixture.'}`},
+ sigv:n=>{const s=SIGNALS.find(x=>x[0]==n);if(s[2]=='empty')return'—';
+  const v={bpm:R.bpm.toFixed(1),beat:sig.kick?'beat':'·',kick:sig.kick?'kick':'·',bar_position:sig.bar,loudness:sig.loud.toFixed(2),band_bass:sig.bass.toFixed(2),band_mid:sig.mid.toFixed(2),band_high:sig.high.toFixed(2),kick_level:sig.bass.toFixed(2)}[n];
+  return v??(s[1]=='value'?(.4+.1*Math.sin(R.phase/3)).toFixed(2):s[1]=='event'?'·':'no')}};
+
+let tlast=performance.now(),tick=0;
+const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const step=t=>{
+ const dt=clamp((t-tlast)/1000,0,.1);tlast=t;points();if(!slow)R.phase+=dt*R.bpm/60;music();
+ let again=false;
+ if(R.fade){const f=R.fade,k=clamp((t-f.t0)/f.t,0,1),w=live();R.xf=f.from+(f.to-f.from)*k;const e=$('#xf');if(e)e.value=R.xf;if(k==1){R.fade=null;again=true}if(w!=live())again=true}
+ const p=deckPl(live());R.nl=(R.nl||0)+dt;
+ if(isAuto(p)&&R.nl>p.every){R.nl=0;const a=p.layers.filter(l=>l.fx=='AUTO');p.part&&a.length>1?roll(p,a[Math.random()*a.length|0]):rollPlace(p);again=true}
+ const cs=secs(cueNow()?.dur);
+ if(R.play&&!R.auto&&cs){R.prog+=dt/cs;if(R.prog>=1){cue(R.cue+1);again=true}}
+ if(R.tl.play&&D.tls.length){R.tl.pos+=dt;const L=D.tls[at('D.tls')],i=L.cues.findIndex(c=>R.tl.pos>=c.t&&R.tl.pos<+c.t+ +c.len);if(i>=0&&i!=R.tl.on){R.tl.on=i;const c=L.cues[i];R.play=false;R.auto=false;call(+c.st,+c.pl,c.ftm,c.ft);again=true}const h=$('#head');if(h)h.style.left=R.tl.pos*R.tl.zoom+'px'}
+ const a=picture('A'),b=picture('B');
+ if(!R.frz||!R.frame){
+  const k=R.fade?.k||'',rev=R.fade&&R.fade.to<R.fade.from,solo=D.groups.some(g=>g.solo),blink=(t/80|0)%2,quiet=val('noflash',false),om=val('outmode','Show'),w=grp('Whole room'),lvl={};
+  D.patch.forEach(f=>{const gs=D.groups.filter(g=>!isRoom(g.n)&&g.segs.includes(f.id));lvl[f.id]=solo&&!D.groups.some(g=>g.solo&&g.segs.includes(f.id))?0:(gs.length?Math.min(...gs.map(g=>g.out?g.int:0)):255)/255*(w?(w.out?w.int/255:0):1)});
+  R.frame=PTS.map((q,i)=>{
+   let c=mix(a[i],b[i],rev?1-cross(k,q,1-R.xf):cross(k,q,R.xf));
+   if(om=='Plain light')c=[255,214,170];
+   if(R.hit&&!quiet)c=R.hit=='Strobe'?(blink?[255,255,255]:[0,0,0]):R.hit=='Colour'?rgb(val('hitcol','#ff0080')):R.hit=='Blinder'?[255,240,210]:[255,255,255];
+   c=sc(c,R.bo||om=='Off'?0:R.ms/255*lvl[q.id]);
+   return R.ident==q.id?((t/250|0)%2?[255,255,255]:[0,0,0]):c})}
+ paint($('#cA'),a);paint($('#cB'),b);paint($('#cO'),R.frame);paint($('#cBig'),R.big=='Output'?R.frame:R.big=='Deck A'?a:b);
+ if($('#cE')){const f=fxOf(R.eff),cs2=palRGB(deckPl(live())?.pal);paint($('#cE'),PTS.map(q=>shade(f,cs2,q.s,q.u,q.X,q.Y,R.phase)))}
+ if(t-tick>90){tick=t;$$('[data-l]').forEach(e=>{const[k,x]=e.dataset.l.split('|'),v=LIVE[k](x);if(e.tagName=='I')e.style.width=v+'%';else if(e.textContent!=v)e.textContent=v});paintDmx($('#cD'))}
+ if(again)background()};

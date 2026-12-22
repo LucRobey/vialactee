@@ -104,6 +104,7 @@ p,main li{max-width:70ch}main table{width:100%;border-collapse:collapse;font-siz
 <li><b>S2L and M2L are my sorting.</b> Effects led by level or spectrum are S2L. Effects led by beats or hits are M2L. That gives 23 and 21, from the tags in <code>config/modes.json</code>. MADRIX's own M2L reads notes, so the match is loose.</li>
 <li><b>Too close a copy.</b> Layout and common words are shared. The logo, icons and artwork here are ours and should stay so.</li></ul>
 <h2>Plan</h2>
+<p>Decided on 22 December, after step 1: a fake app with every page, button and feature comes first (<code>docs/ideas/fake_app/</code>). Steps 2 and later, and the four January needs, wait for the choices made in it.</p>
 <table class="stack"><thead><tr><th>Step</th><th>Built</th><th>Correct means</th></tr></thead><tbody>
 <tr><td>1</td><td>Built on 22 December in the engine: Storage Places with layers and AUTO, read from <code>config/storage_places.json</code>. Saving them from the app comes with step 2.</td><td>One hour of replay on a place that allows 4 effects never shows a fifth. A layer with a named effect never changes over 200 draws.</td></tr>
 <tr><td>2</td><td>Main window: Storage, one deck on stage, Go, New look, Master, Blackout</td><td>A click on a place is on stage within the fade time, and Blackout sends only zeros.</td></tr>
@@ -111,7 +112,7 @@ p,main li{max-width:70ch}main table{width:100%;border-collapse:collapse;font-siz
 <tr><td>4</td><td>Second deck: its own preview, and the crossfader</td><td>Frame time stays under the 20 ms alert already in the configuration, with both pictures running.</td></tr>
 <tr><td>5</td><td>Colors, Groups, Patch Editor, Device Manager</td><td>Agreed when we get there.</td></tr>
 <tr><td>Later</td><td>Timelines, Scheduling, Touch</td><td></td></tr></tbody></table>
-<p>Art-Net output, MIDI out, several universes and crash safety, asked for January, are not started, and still come before step 2 or beside it.</p>
+<p>Art-Net output, MIDI out, several universes and crash safety, asked for January, are not started.</p>
 <p class="dim">Sources: MADRIX 5.8 running on your computer (Layers, Cue Lists and Groups views, and the menus), and its user manual for Colors, Timelines, Scheduling, Touch and the operating modes. Previous version: docs/ideas/frontend_spec_v3.html.</p>
 </main>
 <script>{
