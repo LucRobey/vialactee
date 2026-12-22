@@ -3,7 +3,7 @@
 1. Compute tags (tier, half, pos) from fixture positions and compare them with the tags typed by hand.
 2. Give the real casting code invented chandeliers and count the draws it accepts.
 3. Count the room effects that recognise the 11 fixtures of the current chandelier by name.
-Run from the repository root:  python docs/ideas/roles/try_roles.py
+Run from the repository root:  python tools/try_roles.py
 """
 import json
 import pathlib
@@ -13,7 +13,7 @@ import statistics
 import sys
 import warnings
 
-ROOT = pathlib.Path(__file__).resolve().parents[3]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from transitions.api import LayerSpec, SegmentDescriptor  # noqa: E402
 from transitions.casting import cast_transition  # noqa: E402
