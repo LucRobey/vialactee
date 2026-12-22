@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vialactée front-end specification v3</title>
+<meta name="claude:search" content="Third proposal for the Vialactée lighting control interface, built around a list of scenes. A scene tells the algorithm what it may put on stage, with locks per zone. Mockups of the Live page with a playlist queue, the scene list, the scene editor, the composition editor and the effect values page, as dark control-desk screens inside a technical document. Also called a UI spec or screen design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a technical document in one column, with full-width dark desk mockups set into it. */
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --ink:#16191d; --muted:#586170; --line:#d3d8df;
+  --accent:#a85a06; --accent-soft:#fbead3; --new:#0a756a; --new-soft:#d9f2ee;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  /* mockups keep one dark look in both themes: control desks are dark */
+  --m-bg:#111317; --m-panel:#1b1e23; --m-panel2:#24282e; --m-line:#31363e; --m-ink:#dfe3e8; --m-dim:#8a929d;
+  --m-amber:#f0a23b; --m-a:#35c2d6; --m-b:#c58bff; --m-ok:#4cd08a; --m-red:#ff5252;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101216; --surface:#181b20; --ink:#e7e9ec; --muted:#9aa3ae; --line:#2b3038;
+    --accent:#f0a23b; --accent-soft:#3a2a12; --new:#45cdbb; --new-soft:#12332f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101216; --surface:#181b20; --ink:#e7e9ec; --muted:#9aa3ae; --line:#2b3038;
+  --accent:#f0a23b; --accent-soft:#3a2a12; --new:#45cdbb; --new-soft:#12332f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.doc{padding:44px 0 20px;border-bottom:1px solid var(--line)}
+h1{font:600 46px/1.05 var(--display);letter-spacing:.01em;margin:0 0 12px;text-wrap:balance}
+h2{font:600 30px/1.15 var(--display);margin:56px 0 8px;text-wrap:balance}
+h3{font:600 17px/1.3 var(--body);margin:26px 0 6px}
+p,li{max-width:70ch}
+p{margin:0 0 12px}
+.lede{font-size:18px;color:var(--muted);max-width:66ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font:400 13px var(--mono);color:var(--muted);margin-top:14px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font:400 .88em var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0}
+nav.toc a{font:500 13px var(--body);text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+nav.toc a:hover{border-color:var(--accent)}
+.chip{display:inline-block;font:500 11px var(--mono);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.chip.t{background:var(--accent-soft);color:var(--accent)}
+.chip.n{background:var(--new-soft);color:var(--new)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h3{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--body);color:var(--muted);white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td .mono,.mono{font-family:var(--mono);font-size:.92em}
+td small{color:var(--muted)}
+figure{margin:18px 0 8px}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.scroll{overflow-x:auto;border-radius:10px}
+ol.notes{padding-left:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:8px 26px;margin:14px 0 0}
+ol.notes li{counter-increment:n;position:relative;padding-left:32px;font-size:14.5px;line-height:1.5}
+ol.notes li::before{content:counter(n);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--m-amber);color:#1a1205;font:600 12px/21px var(--mono);text-align:center}
+ol.notes b{font-weight:600}
+ol.notes+p,ol.notes+h3{margin-top:22px}
+
+/* ---------- mockups ---------- */
+.screen{min-width:1060px;background:var(--m-bg);color:var(--m-ink);font:400 11.5px/1.35 var(--body);border:1px solid #000;border-radius:10px;overflow:hidden}
+.m-top{display:flex;align-items:center;gap:4px;background:#0b0c0f;border-bottom:1px solid var(--m-line);padding:6px 10px}
+.m-logo{font:600 15px var(--display);letter-spacing:.14em;color:var(--m-amber);margin-right:12px}
+.m-tab{padding:4px 10px;border-radius:4px;color:var(--m-dim);font-weight:500}
+.m-tab.on{background:var(--m-panel2);color:#fff;box-shadow:inset 0 -2px 0 var(--m-amber)}
+.m-sp{flex:1}
+.m-st{display:flex;align-items:center;gap:6px;font:500 10.5px var(--mono);color:var(--m-dim);background:var(--m-panel);border:1px solid var(--m-line);border-radius:4px;padding:3px 8px}
+.m-st b{color:var(--m-ink);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#3a4048;display:inline-block}
+.dot.ok{background:var(--m-ok)} .dot.am{background:var(--m-amber)} .dot.rd{background:var(--m-red)}
+.m-body{display:grid;gap:8px;padding:8px}
+.pn{position:relative;background:var(--m-panel);border:1px solid var(--m-line);border-radius:6px;padding:8px 10px;min-width:0}
+.pn>h4{margin:0 0 6px;font:600 10px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--m-dim);display:flex;justify-content:space-between;gap:8px}
+.pn>h4 span{letter-spacing:0;text-transform:none;font-weight:400}
+.pn.a{border-top:2px solid var(--m-a)} .pn.b{border-top:2px solid var(--m-b)} .pn.o{border-top:2px solid var(--m-amber)}
+.co{position:absolute;top:-9px;left:-9px;z-index:2;width:19px;height:19px;border-radius:50%;background:var(--m-amber);color:#1a1205;font:600 11px/19px var(--mono);text-align:center;box-shadow:0 0 0 2px var(--m-bg)}
+.pv{background:#07080a;border-radius:4px;padding:6px}
+.pv svg{display:block;width:100%;height:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--m-panel2);border:1px solid #3b414a;border-radius:4px;padding:4px 9px;font:500 11px var(--body);color:var(--m-ink)}
+.bt.on{background:var(--m-amber);border-color:var(--m-amber);color:#1a1205}
+.bt.big{padding:9px 0;font:600 14px var(--display);letter-spacing:.08em;flex:1}
+.bt.red{background:#4a1414;border-color:var(--m-red);color:#ffd4d4}
+.bt.ghost{border-style:dashed;color:var(--m-dim);background:transparent}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:11px}
+.kv dt{color:var(--m-dim)} .kv dd{margin:0;font-family:var(--mono);text-align:right}
+.sl{display:grid;grid-template-columns:1fr 54px;gap:1px 8px;align-items:center;margin:6px 0}
+.sl .lb{grid-column:1/-1;font-size:10.5px;color:var(--m-dim)}
+.sl .tr{height:6px;border-radius:3px;background:#0a0b0e;position:relative}
+.sl .tr i{position:absolute;inset:0 auto 0 0;width:calc(var(--v)*100%);background:var(--c,var(--m-amber));border-radius:3px}
+.sl .tr b{position:absolute;top:-3px;left:calc(var(--v)*100% - 5px);width:10px;height:12px;border-radius:2px;background:#eef1f5}
+.sl .vl{font:500 10.5px var(--mono);text-align:right}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:10.5px;color:var(--m-dim)}
+.dd{background:#0a0b0e;border:1px solid var(--m-line);border-radius:4px;padding:3px 8px;color:var(--m-ink);font:400 11px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dd::after{content:" \25BE";color:var(--m-dim)}
+.sw{display:inline-block;vertical-align:middle;width:28px;height:15px;border-radius:8px;background:#3a4048;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#cfd4da}
+.sw.on{background:var(--m-ok)} .sw.on::after{left:15px;background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tile{background:var(--m-panel2);border:1px solid #3b414a;border-radius:4px;padding:5px 6px 6px;font-size:10.5px;line-height:1.2;min-height:40px;position:relative;overflow:hidden}
+.tile::before{content:"";display:block;height:3px;border-radius:2px;margin-bottom:4px;background:var(--k,#555)}
+.tile.sel{border-color:var(--sel,var(--m-amber));box-shadow:inset 0 0 0 1px var(--sel,var(--m-amber));color:#fff}
+.tile.empty{border-style:dashed;color:var(--m-dim);background:transparent}
+.tile.empty::before{background:transparent}
+.xf{height:22px;border-radius:4px;background:linear-gradient(90deg,var(--m-a),#2a2e35 45%,#2a2e35 55%,var(--m-b));position:relative;margin:4px 0 2px}
+.xf b{position:absolute;top:-4px;left:38%;width:16px;height:30px;border-radius:3px;background:#eef1f5;border:1px solid #000}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pal div{border:1px solid #3b414a;border-radius:4px;padding:4px 6px;font-size:10.5px}
+.pal div.sel{border-color:var(--m-amber);color:#fff}
+.pal i{display:flex;height:9px;border-radius:2px;overflow:hidden;margin-top:3px}
+.pal i u{flex:1}
+.mt{display:grid;grid-template-columns:52px 1fr 30px;gap:6px;align-items:center;font-size:10.5px;margin:4px 0}
+.mt .tr{height:7px;background:#0a0b0e;border-radius:2px;overflow:hidden}
+.mt .tr i{display:block;height:100%;width:calc(var(--v)*100%);background:var(--c,var(--m-ok))}
+.mt span:last-child{font-family:var(--mono);text-align:right;color:var(--m-dim)}
+.lamps{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.lamp{font:500 10px var(--mono);padding:2px 6px;border-radius:3px;background:#0a0b0e;color:#5d6570;border:1px solid var(--m-line)}
+.lamp.on{background:#3a2a12;color:var(--m-amber);border-color:#7a5418}
+.mtab{width:100%;font-size:11px;line-height:1.3}
+.mtab th{position:static;background:transparent;color:var(--m-dim);font:600 9.5px var(--body);letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--m-line);padding:4px 6px}
+.mtab td{border-bottom:1px solid #262a30;padding:4px 6px;vertical-align:middle}
+.mtab tr.sel td{background:#2c2413;color:#fff}
+.mtab .mono{font-size:10.5px}
+.sq{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.umap{display:grid;gap:4px}
+.urow{display:grid;grid-template-columns:34px 1fr 70px;gap:8px;align-items:center;font:500 10.5px var(--mono)}
+.ubar{height:14px;background:#0a0b0e;border-radius:3px;display:flex;overflow:hidden}
+.ubar i{display:block;height:100%;border-right:1px solid #0a0b0e}
+.dmx{display:grid;grid-template-columns:repeat(32,1fr);gap:1px}
+.dmx i{aspect-ratio:1;background:rgba(240,162,59,var(--v));border-radius:1px}
+.lib{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.lib div{padding:3px 6px;border-radius:3px;background:var(--m-panel2);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib div.sel{background:var(--m-amber);color:#1a1205;font-weight:600}
+.lib h5{grid-column:1/-1;margin:6px 0 1px;font:600 9.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--m-dim)}
+.tg{font:500 10px var(--mono);padding:1px 6px;border-radius:3px;background:#0a0b0e;border:1px solid var(--m-line);color:var(--m-dim)}
+.tg.on{color:var(--m-amber);border-color:#7a5418}
+.dna{display:grid;grid-template-columns:70px 1fr;gap:4px 8px;font-size:10.5px;align-items:center}
+.dna .tr{height:6px;background:#0a0b0e;border-radius:3px;overflow:hidden}
+.dna .tr i{display:block;height:100%;width:calc(var(--v)*100%);background:var(--m-b)}
+.tile-h{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ht{background:var(--m-panel2);border-radius:4px;padding:6px 8px}
+.ht small{display:block;color:var(--m-dim);font-size:10px}
+.ht b{font:500 17px var(--mono)}
+.log{font:400 10.5px/1.5 var(--mono);color:var(--m-dim);background:#07080a;border-radius:4px;padding:6px 8px}
+.phone{width:300px;margin:0 auto;background:var(--m-bg);color:var(--m-ink);border:1px solid #000;border-radius:26px;padding:18px 16px 20px;font:400 13px/1.4 var(--body)}
+.phone h4{font:600 20px var(--display);letter-spacing:.06em;margin:0}
+.pw{display:flex;align-items:center;justify-content:space-between;background:var(--m-panel);border:1px solid var(--m-line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.pw .sw{width:46px;height:24px;border-radius:12px}.pw .sw::after{width:18px;height:18px;top:3px;left:3px}.pw .sw.on::after{left:25px}
+.amb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.amb div{border:1px solid #3b414a;border-radius:8px;padding:8px 6px;text-align:center;font-size:12px}
+.amb div.sel{border-color:var(--m-amber);background:#2c2413;color:#fff}
+.amb i{display:flex;height:8px;border-radius:2px;overflow:hidden;margin-bottom:5px}.amb i u{flex:1}
+.dnabar{display:inline-grid;grid-template-columns:repeat(4,9px);gap:2px;align-items:end;height:18px;vertical-align:middle}
+.dnabar i{background:var(--accent);border-radius:1px 1px 0 0;height:calc(var(--v)*100%)}
+.prm{display:block;margin-bottom:3px}
+.prm small{font-family:var(--mono)}
+footer{margin:60px 0 40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (max-width:520px){h1{font-size:36px}h2{font-size:26px}}
+/* ---- version 2 additions ---- */
+:root{--chg:#6a3cb5;--chg-soft:#ebe2fb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--chg:#c4a6ff;--chg-soft:#2a1f45}}
+:root[data-theme="dark"]{--chg:#c4a6ff;--chg-soft:#2a1f45}
+.chip.c{background:var(--chg-soft);color:var(--chg)}
+.screen{min-width:1120px}
+.m-tab,.m-st,.m-logo{white-space:nowrap}
+.pn h4.sub{margin:10px 0 4px;font:600 10px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--m-dim);display:flex;justify-content:space-between}
+.ly{display:grid;grid-template-columns:28px 12px 1fr 54px 40px;gap:6px;align-items:center;margin:4px 0;font-size:10.5px}
+.ly b{font:500 11px var(--mono);color:var(--m-dim)}
+.ly .mono{text-align:right}
+.bt.hit{flex:1;padding:8px 0;font:600 12px var(--display);letter-spacing:.07em;border-color:#7a5418;color:var(--m-amber)}
+.rng{display:grid;grid-template-columns:1fr 78px;gap:1px 8px;align-items:center;margin:6px 0}
+.rng .lb{grid-column:1/-1;font-size:10.5px;color:var(--m-dim)}
+.rng .tr{height:6px;border-radius:3px;background:#0a0b0e;position:relative}
+.rng .tr i{position:absolute;top:0;bottom:0;left:calc(var(--a)*100%);right:calc(100% - var(--b)*100%);background:var(--m-amber);border-radius:3px}
+.rng .tr b{position:absolute;top:-3px;width:10px;height:12px;border-radius:2px;background:#eef1f5}
+.rng .tr b:nth-of-type(1){left:calc(var(--a)*100% - 5px)} .rng .tr b:nth-of-type(2){left:calc(var(--b)*100% - 5px)}
+.rng .vl{font:500 10.5px var(--mono);text-align:right}
+.rm{font:500 9.5px var(--mono);color:var(--m-b);border:1px solid #4d3a6e;border-radius:3px;padding:0 4px;margin-left:6px}
+.slot{background:var(--m-panel2);border-radius:5px;padding:8px;display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:center;margin-bottom:6px}
+.slot i{grid-row:1/3;width:44px;height:44px;border-radius:4px;border:1px solid #000}
+.slot b{font-weight:600;font-size:12px} .slot span{font:400 10.5px var(--mono);color:var(--m-dim)}
+.lut{height:16px;border-radius:3px;margin:4px 0 8px}
+.glist div{display:flex;justify-content:space-between;padding:4px 7px;border-radius:3px;background:var(--m-panel2);margin-bottom:3px;font-size:11px}
+.glist div.sel{background:var(--m-amber);color:#1a1205;font-weight:600}
+.glist span{font-family:var(--mono);opacity:.75}
+.tl{display:grid;grid-template-columns:70px 1fr;gap:4px 8px;align-items:center;position:relative}
+.tl .nm{font:600 9.5px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--m-dim)}
+.lane{position:relative;background:#07080a;border-radius:3px;height:22px;overflow:hidden}
+.lane.wave{height:64px;display:flex;align-items:center;gap:1px;padding:0 1px}
+.lane.wave i{flex:1;background:#3d7f8c;border-radius:1px;height:calc(var(--v)*100%)}
+.lane .blk{position:absolute;top:2px;bottom:2px;border-radius:2px;font:500 10px/18px var(--body);padding:0 5px;color:#10131a;white-space:nowrap;overflow:hidden}
+.lane .tk{position:absolute;bottom:0;width:1px;height:8px;background:#5d6570}
+.lane .tk.d{height:16px;background:#cfd4da}
+.lane .cue{position:absolute;top:2px;bottom:2px;border-left:2px solid var(--m-amber);padding-left:4px;font:500 10px/18px var(--body);color:var(--m-amber);white-space:nowrap}
+.ph{position:absolute;top:0;bottom:0;width:1px;background:var(--m-red);z-index:3}
+.lat{display:grid;grid-template-columns:86px 1fr 50px;gap:5px 8px;align-items:center;font-size:10.5px}
+.lbar{display:flex;height:16px;background:#0a0b0e;border-radius:3px;overflow:hidden;position:relative}
+.lbar i{display:block;height:100%;font:500 9.5px/16px var(--mono);color:#10131a;text-align:center;overflow:hidden;border-right:1px solid #0a0b0e}
+.lbar u{position:absolute;top:0;bottom:0;left:45.45%;width:2px;background:var(--m-red)}
+#patchtab td:first-child,#patchtab td.mono,#patchtab td:nth-child(5){white-space:nowrap}
+.menu{background:var(--m-panel2);border:1px solid #3b414a;border-radius:6px;padding:4px;width:250px}
+.menu div{display:flex;justify-content:space-between;padding:4px 8px;border-radius:3px;font-size:11.5px}
+.menu div.sel{background:var(--m-amber);color:#1a1205}
+.menu hr{border:0;border-top:1px solid var(--m-line);margin:4px 0}
+.menu span{font-family:var(--mono);color:var(--m-dim);font-size:10.5px}
+.menu div.sel span{color:#1a1205}
+/* ---- additions for this document ---- */
+:root{--chg:#6a3cb5;--chg-soft:#ebe2fb;--bad:#a4262c;--bad-soft:#fbe3e4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--chg:#c4a6ff;--chg-soft:#2a1f45;--bad:#ff8a8a;--bad-soft:#3a1719}}
+:root[data-theme="dark"]{--chg:#c4a6ff;--chg-soft:#2a1f45;--bad:#ff8a8a;--bad-soft:#3a1719}
+.chip.c{background:var(--chg-soft);color:var(--chg)} .chip.b{background:var(--bad-soft);color:var(--bad)}
+.rng .tr{height:6px;border-radius:3px;background:#0a0b0e;position:relative;display:block}
+.rng .tr i{position:absolute;top:0;bottom:0;left:calc(var(--a)*100%);right:calc(100% - var(--b)*100%);background:var(--m-amber);border-radius:3px}
+.rng .tr b{position:absolute;top:-3px;width:10px;height:12px;border-radius:2px;background:#eef1f5}
+.rng .tr b:nth-of-type(1){left:calc(var(--a)*100% - 5px)} .rng .tr b:nth-of-type(2){left:calc(var(--b)*100% - 5px)}
+.rng,.sl{display:grid}
+.screen{min-width:0}
+.box{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 12px}
+.box>b{display:block;font:600 14px var(--body)} .box>small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}
+.box .n{float:right;font:500 11px var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:0 6px}
+.nest{display:grid;gap:8px;margin-top:8px}
+.nest.c2{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))} .nest.c3{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.box.in{background:var(--bg)} .box.new{border-color:var(--new)} .box.gone{border-style:dashed;opacity:.75}
+.flow{display:grid;gap:6px;counter-reset:f;margin:14px 0}
+.flow>div{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;background:var(--surface);padding:9px 12px;font-size:14px;line-height:1.45}
+.flow>div b{font:600 14px var(--body)} .flow>div span{color:var(--muted)}
+.flow>div.last{border-left-color:var(--new)}
+@media (max-width:700px){.flow>div{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;counter-reset:s}
+.steps>div{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 12px;font-size:13.5px;line-height:1.4;counter-increment:s}
+.steps>div::before{content:counter(s);display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--surface);font:600 12px/20px var(--mono);text-align:center;margin-bottom:6px}
+.steps>div b{display:block}
+pre.wire{font:400 11.5px/1.32 var(--mono);background:var(--m-bg);color:var(--m-ink);border-radius:8px;padding:12px;overflow-x:auto;margin:10px 0}
+.opt3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:14px 0}
+.opt3 .card h3{font:600 22px var(--display);margin:0 0 2px} .opt3 .card h3 small{font:400 13px var(--body);color:var(--muted)}
+.opt3 .card ul{padding-left:18px;margin:6px 0} .opt3 .card li{font-size:14px;margin-bottom:3px;max-width:none}
+.rank{counter-reset:r;list-style:none;padding:0;margin:12px 0;display:grid;gap:5px}
+.rank li{counter-increment:r;display:grid;grid-template-columns:30px 170px 1fr;gap:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:7px 10px;font-size:14px;max-width:none}
+.rank li::before{content:counter(r);font:600 13px var(--mono);color:var(--accent)}
+.rank li span{color:var(--muted)}
+@media (max-width:640px){.rank li{grid-template-columns:30px 1fr}.rank li span{grid-column:2}}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.big div{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px 14px}
+.big b{display:block;font:600 30px/1 var(--display);color:var(--accent)} .big span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block;margin-top:5px}
+td.o{color:var(--new);font-weight:600} td.h{color:var(--accent)} td.f{color:var(--bad);font-weight:600}
+.zrow{display:grid;grid-template-columns:86px 1fr 1fr 16px;gap:10px;align-items:center;padding:6px 8px;border-radius:4px;background:var(--m-panel2);margin-bottom:4px;font-size:12.5px}
+.zrow i{display:block;height:8px;border-radius:2px} .zrow span:nth-child(4){color:var(--m-dim)}
+.say{font-size:12.5px;color:var(--m-ink);margin:6px 2px 0}
+.say.dim{color:var(--m-dim)}
+.bt.xl{flex:1;padding:11px 0;font:600 14px var(--display);letter-spacing:.06em}
+.lbl{font-size:11px;color:var(--m-dim);width:62px;flex:none}
+.co.inl{position:static;box-shadow:none;flex:none;display:inline-block}
+/* ---- version 3 additions ---- */
+.chip.l{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.screen{min-width:1120px}
+.between{justify-content:space-between}
+.tg.a{color:var(--m-a);border-color:#1f5d68} .tg.f{color:var(--m-b);border-color:#4d3a6e} .tg.lt{border-style:dashed}
+.tbar{height:6px;border-radius:3px;background:#0a0b0e;margin:8px 0 3px;overflow:hidden}
+.tbar i{display:block;height:100%;width:calc(var(--v)*100%);background:var(--m-a)}
+.zrow{display:grid;grid-template-columns:86px 1fr 1.2fr;gap:10px;align-items:center;padding:5px 8px;border-radius:4px;background:var(--m-panel2);margin-top:4px;font-size:12px}
+.zrow i{display:block;height:8px;border-radius:2px}
+.say{font-size:12px;color:var(--m-dim);margin:6px 2px 0;max-width:none}
+.who{display:inline-flex;border:1px solid #3b414a;border-radius:6px;overflow:hidden}
+.who span{padding:9px 16px;font:600 13px var(--display);letter-spacing:.07em;color:var(--m-dim);background:var(--m-panel2);border-right:1px solid #3b414a}
+.who span:last-child{border-right:0}
+.who span.on{background:var(--m-amber);color:#1a1205}
+.bt.xl{flex:none;padding:9px 16px;font:600 13px var(--display);letter-spacing:.07em}
+.bt.off{opacity:.4}
+.bt.big{display:inline-flex;margin:0;grid-template-columns:none}
+.lbl2{font:600 10px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--m-dim)}
+.tiles.t8{grid-template-columns:repeat(9,1fr)}
+.tile.auto{border-style:dashed}
+.tile .k{position:absolute;right:5px;bottom:4px;font:500 9px var(--mono);color:var(--m-dim)}
+.tile.nx{box-shadow:inset 0 0 0 1px var(--m-b);border-color:var(--m-b)}
+.chk{display:grid;grid-template-columns:14px 1fr 70px 30px auto;gap:8px;align-items:center;padding:3px 4px;font-size:11px;border-radius:3px;color:var(--m-dim)}
+.chk.on{color:var(--m-ink)}
+.chk .cb{width:12px;height:12px;border-radius:2px;border:1px solid #4a515b;background:#0a0b0e}
+.chk.on .cb{background:var(--m-amber);border-color:var(--m-amber)}
+.chk .tr{height:5px;background:#0a0b0e;border-radius:3px;overflow:hidden}
+.chk .tr i{display:block;height:100%;width:calc(var(--v)*100%);background:#59616c}
+.chk.on .tr i{background:var(--m-b)}
+.chk .tg{font-size:9px}
+.seg{display:inline-flex;border:1px solid #3b414a;border-radius:4px;overflow:hidden}
+.seg span{padding:3px 9px;font-size:11px;background:var(--m-panel2);color:var(--m-dim);border-right:1px solid #3b414a}
+.seg span{white-space:nowrap}
+.seg span:last-child{border-right:0} .seg span.on{background:var(--m-amber);color:#1a1205;font-weight:600}
+.seg span.lt{font-style:italic;opacity:.6}
+.own{font:500 9.5px var(--mono);color:var(--m-a);border:1px solid #1f5d68;border-radius:3px;padding:0 4px;margin-left:6px}
+.sub2{display:flex;gap:4px;padding:6px 10px;background:#0f1114;border-bottom:1px solid var(--m-line)}
+.sub2 span{padding:3px 10px;border-radius:4px;color:var(--m-dim);font-size:11.5px}
+.sub2 span.on{background:var(--m-panel2);color:#fff}
+.mtab tr.now td{background:#10303a;color:#fff}
+.zrow{grid-template-columns:86px 1fr 1.2fr auto}
+.lk{font:500 10px var(--mono);padding:1px 7px;border-radius:3px;border:1px dashed #4a515b;color:var(--m-dim)}
+.lk.on{border-style:solid;border-color:var(--m-amber);color:var(--m-amber);background:#2c2413}
+.lrow{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;margin:5px 0;font-size:11.5px}
+.qr{display:grid;grid-template-columns:16px 1fr auto 78px 12px;gap:8px;align-items:center;padding:7px 8px;border-radius:4px;background:var(--m-panel2);margin-bottom:4px;font-size:12px}
+.qr.now{background:#10303a;color:#fff}
+.qr .h,.qr .x{color:#6b7480;font:500 11px var(--mono)}
+.qr .mono{text-align:right;color:var(--m-dim);font-size:10.5px}
+.qr.drag{background:#2c2413;outline:1px solid var(--m-amber);transform:translate(12px,-7px);position:relative;z-index:2}
+.pk{display:grid;grid-template-columns:16px 130px 78px 1fr auto;gap:10px;align-items:center;padding:7px 8px;border-radius:4px;margin-bottom:3px;font-size:12px;position:relative}
+.pk.hov{background:var(--m-panel2)} .pk .st{color:var(--m-amber)} .pk .st.no{color:#4a515b} .pk .ds{color:var(--m-dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cx{display:grid;grid-template-columns:14px 1fr;gap:1px 8px;padding:4px;font-size:11px;color:var(--m-dim)}
+.cx.on{color:var(--m-ink)} .cx small{grid-column:2;color:var(--m-dim);font-size:10.5px;line-height:1.35}
+.cx .cb{width:12px;height:12px;border-radius:2px;border:1px solid #4a515b;background:#0a0b0e;margin-top:2px}
+.cx.on .cb{background:var(--m-amber);border-color:var(--m-amber)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <h1>Vialactée front-end specification, version 3</h1>
+  <p class="lede">The app is built around a list of scenes. A scene tells the algorithm what it may put on stage. With one choice the scene is fixed. With several, the algorithm chooses. The Live page shows what is on stage now and lets you take control or hand it over at any moment.</p>
+  <div class="meta"><span>Proposal, 22 December 2026</span><span>Nothing on this page is built yet</span><span>Follows the core model study of the same day</span></div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#idea">The idea</a><a href="#words">Objects</a><a href="#live-page">Live</a><a href="#scenes-page">Scene list</a><a href="#automatic-scene">Scene editor</a><a href="#fixed-scene">Composition</a><a href="#setup-pages">Setup</a><a href="#rules">Rules</a><a href="#build-order">Build order</a>
+</nav>
+
+<main>
+
+<section id="idea">
+<h2>The idea</h2>
+<p>Three pages. <b>Live</b> runs the show. <b>Scenes</b> is where scenes are made and put in order. <b>Setup</b> holds everything that is set once: effect values, patch, devices, remote control, monitor.</p>
+<p>Three marks appear on this page. <span class="chip t">today</span> means the engine already does it. <span class="chip n">new</span> means a feature to add. <span class="chip l">later</span> means drawn here so its place is known, but not part of the first build.</p>
+<p>This version draws the pro edition, for an operator who is present. The bar edition is set aside for now.</p>
+
+<h3>Your decisions</h3>
+<div class="tw"><table>
+<thead><tr><th class="num">#</th><th>Decision</th><th>Where it shows</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Two words: a <b>scene</b> is an item of the list, a <b>look</b> is what is on stage at this instant.</td><td>Everywhere</td></tr>
+<tr><td class="num">2</td><td>Two different buttons: GO plays the next scene, ANOTHER LOOK asks the algorithm for a new look inside the same scene.</td><td><a href="#live-page">Live</a>, panel 4</td></tr>
+<tr><td class="num">3</td><td>Automatic scenes are built first. Fixed scenes come after.</td><td><a href="#build-order">Build order</a></td></tr>
+<tr><td class="num">4</td><td>The Live layout of version 2 stays. The two decks become Now and Next.</td><td><a href="#live-page">Live</a>, panels 1 and 2</td></tr>
+<tr><td class="num">5</td><td>Effects that keep their own colours stay available everywhere. They get palette support one by one.</td><td><a href="#automatic-scene">Scene editor</a>, panel 8</td></tr>
+<tr><td class="num">6</td><td>Scenes end on time or by hand for now. Ending on a music event, or on a musician's pedal, is kept for later.</td><td><a href="#scenes-page">Scene list</a>, panel 3</td></tr>
+<tr><td class="num">7</td><td>The list on the Live page works like the queue of a music player. It replaces the grid of scene tiles. Scenes are added through an "Add a scene" panel with favourites.</td><td><a href="#live-page">Live</a>, panel 3 and the panel below it</td></tr>
+<tr><td class="num">8</td><td>An automatic scene holds three lists: strip effects, room effects, and compositions built out of strip effects.</td><td><a href="#automatic-scene">Scene editor</a>, panels 3 to 6</td></tr>
+<tr><td class="num">9</td><td>"In charge" only controls the change from one scene to the next, whether the scenes are automatic or not. Inside an automatic scene the algorithm keeps changing the look in every position.</td><td><a href="#live-page">Live</a>, panel 4</td></tr>
+<tr><td class="num">10</td><td>One scene object, with a kind. Today's fixed scene is a scene with one item ticked. A later kind gets its own editor and sits in the same list.</td><td><a href="#words">Objects</a></td></tr>
+<tr><td class="num">11</td><td>A lock per zone, in the scene editor and on the Live page. A scene can hold some zones and leave the others to the algorithm.</td><td><a href="#automatic-scene">Scene editor</a>, panel 2. <a href="#live-page">Live</a>, panel 1</td></tr>
+<tr><td class="num">12</td><td>The pro edition comes first. The bar edition is set aside.</td><td>This whole page</td></tr>
+</tbody></table></div>
+
+<h3>What already exists in the engine</h3>
+<ul>
+<li>An automatic scene already exists in one form. The "Christmas only" switch lets the algorithm run freely among 14 effects. Version 3 turns that switch into scenes you name and configure.</li>
+<li>A fixed scene exists in pieces: you can pick an effect per segment and press HOLD. What is missing is a way to save it and get it back.</li>
+<li>A new show contains one automatic scene, "Free", where everything is allowed. That is exactly what the engine does today, so the app works before anyone creates anything.</li>
+</ul>
+</section>
+
+<section id="words">
+<h2>The objects</h2>
+<p>There is one scene object. A scene tells the algorithm what it may put on stage. Give it one choice and nothing can change: the app labels it "fixed". Give it several and the algorithm chooses: the app labels it "automatic". The label is computed, you never set it.</p>
+<div class="tw"><table>
+<thead><tr><th>Object</th><th>Definition</th><th>Contains</th><th>Lives in</th></tr></thead>
+<tbody>
+<tr><td><b>Scene</b></td><td>A named item you can put in the list. It has a kind. Today there is one kind, drawn on this page. A later kind, such as a timeline on a known track, gets its own editor and sits in the same list.</td><td>Three lists it may use, the locks, colours, allowed transitions, how often to change</td><td>The show</td></tr>
+<tr><td><b>The three lists</b></td><td>What the scene may put on stage: strip effects, room effects, compositions.</td><td>Ticked items</td><td>The scene</td></tr>
+<tr><td><b>Lock</b></td><td>A zone held on one effect. The algorithm never changes a locked zone.</td><td>A zone and an effect</td><td>The scene if set in the editor. The stage if set on the Live page.</td></tr>
+<tr><td><b>Composition</b></td><td>An arrangement you built: one strip effect per zone, with optional own values.</td><td>One placement per zone</td><td>The show</td></tr>
+<tr><td><b>Scene list</b></td><td>Scenes in order. Each entry says how it ends and how it comes in.</td><td>Entries: scene, end rule, transition</td><td>The show</td></tr>
+<tr><td><b>Look</b></td><td>What is on stage right now: which effect on which zone.</td><td>One placement per zone</td><td>The stage</td></tr>
+<tr><td><b>In charge</b></td><td>Who starts the next scene: the list, you, or the "Free" scene.</td><td>One of three positions</td><td>The stage</td></tr>
+<tr><td><b>Zone</b></td><td>A named part of the room that plays one effect together.</td><td>Fixtures</td><td>The venue, set by the installer</td></tr>
+<tr><td><b>Effect</b></td><td>A program that turns music and colours into light. A strip effect runs on one zone, a room effect draws one picture on everything.</td><td>Parameters</td><td>The software catalogue</td></tr>
+</tbody></table></div>
+<div class="nest c3">
+  <div class="box"><b>Show</b><small>The file you save.</small>
+    <div class="nest"><div class="box in"><span class="n">1 or more</span><b>Scene list</b><div class="nest"><div class="box"><span class="n">1 or more</span><b>Entry</b><small>A scene, an end rule, a transition in.</small></div></div></div>
+    <div class="box in"><span class="n">1 or more</span><b>Scene</b><small>"Free" always exists.</small><div class="nest"><div class="box"><b>Three lists</b></div><div class="box"><span class="n">0 or more</span><b>Lock</b></div></div></div>
+    <div class="box in"><span class="n">0 or more</span><b>Composition</b></div>
+    <div class="box in"><b>Effect values</b><small>The show's value of each parameter.</small></div></div>
+  </div>
+  <div class="box new"><b>Stage</b><small>Live. One of each.</small>
+    <div class="nest"><div class="box in"><b>Scene on stage</b></div><div class="box in"><b>Look on stage</b><small>Made by the algorithm from the scene.</small></div><div class="box in"><span class="n">0 or more</span><b>Lock set by hand</b><small>Not saved.</small></div><div class="box in"><b>Next scene</b></div><div class="box in"><b>In charge</b></div></div>
+  </div>
+  <div class="box"><b>Venue and engine</b><small>Set once, or not edited at all.</small>
+    <div class="nest"><div class="box in"><b>Zones and fixtures</b></div><div class="box in"><b>Catalogue of effects</b></div><div class="box in"><b>Music signals</b></div><div class="box in"><b>The algorithm</b><small>Reads the scene on stage, its locks and the music. Makes looks.</small></div></div>
+  </div>
+</div>
+<h3>When the app says "fixed"</h3>
+<div class="tw"><table>
+<thead><tr><th>The scene has</th><th>Label</th><th>What happens on stage</th></tr></thead>
+<tbody>
+<tr><td>One room effect ticked, nothing else</td><td>fixed</td><td>That room effect, for as long as the entry lasts</td></tr>
+<tr><td>One composition ticked, nothing else</td><td>fixed</td><td>That composition</td></tr>
+<tr><td>Every zone locked</td><td>fixed</td><td>The locked effects</td></tr>
+<tr><td>Some zones locked</td><td>automatic, with the number of locked zones</td><td>The locked zones stay, the algorithm changes the others</td></tr>
+<tr><td>Several items ticked, no lock</td><td>automatic</td><td>The algorithm changes the look as often as the scene allows</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= LIVE ================= -->
+<section id="live-page">
+<h2>Live</h2>
+<p>The top row answers three questions: what is on stage, what comes next, and what is queued after that. The amber bar under it says who is in charge. Everything below is for acting.</p>
+<figure>
+<div class="scroll"><div class="screen">
+  <div data-top="Live"></div>
+  <div class="m-body" style="grid-template-columns:1.3fr 1fr 1fr">
+    <div class="pn o"><span class="co">1</span><h4>Now <span>scene 4 of 8</span></h4>
+      <div class="pv" data-chand="bars"></div>
+      <div class="row between" style="margin-top:8px"><b style="font-size:15px">Friday groove</b><span class="tg a">automatic</span></div>
+      <div class="tbar"><i style="--v:.553"></i></div>
+      <div class="row between mono" style="color:var(--m-dim);font-size:10.5px"><span>2:46</span><span>ends after 5:00</span></div>
+      <div class="zrow"><span>Pillars</span><span><i style="background:linear-gradient(90deg,#ff1e00,#ff8c00,#ffd700)"></i></span><span>Power Bar</span><span class="lk">lock</span></div>
+      <div class="zrow"><span>Horizontals</span><span><i style="background:repeating-linear-gradient(90deg,#fff0c8 0 3px,#2a1c10 3px 14px)"></i></span><span>Shining Stars</span><span class="lk on">locked</span></div>
+      <p class="say">Horizontals locked by you 0:20 ago. A new look on the pillars within 0:42.</p>
+      <div class="row" style="margin-top:6px"><span class="bt">Lock all</span><span class="bt">Open all</span></div>
+    </div>
+    <div class="pn b"><span class="co">2</span><h4>Next <span>first in the list</span></h4>
+      <div class="pv" data-chand="ripple"></div>
+      <div class="row between" style="margin-top:8px"><b style="font-size:15px">Band intro</b><span class="tg f">fixed</span></div>
+      <dl class="kv" style="margin-top:8px"><dt>Starts</dt><dd>in 2:14, or on GO</dd><dt>Comes in with</dt><dd>Iris open, 1.8 s</dd><dt>Ends</dt><dd>by hand</dd><dt>Colours</dt><dd>Cyberpunk</dd></dl>
+      <div class="row" style="margin-top:10px"><span class="bt">Skip it</span></div>
+    </div>
+    <div class="pn"><span class="co">3</span><h4>List: Friday night <span class="bt on" style="padding:2px 9px;letter-spacing:0;text-transform:none">+ Add a scene</span></h4>
+      <div class="q" id="queue"></div>
+      <p class="say">Drag a row to change the order. 3 scenes already played.</p>
+    </div>
+
+    <div class="pn o" style="grid-column:1/-1"><span class="co">4</span>
+      <div class="row" style="flex-wrap:nowrap;gap:10px"><span class="lbl2">In charge</span><span class="who"><span class="on">THE LIST</span><span>YOU</span><span>AUTOMATIC</span></span><span class="m-sp"></span><span class="bt xl on">GO: next scene</span><span class="bt xl">ANOTHER LOOK</span><span class="bt xl">NOT THIS</span><span class="bt xl">SAVE AS SCENE</span></div>
+    </div>
+
+    <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr 1fr .9fr;gap:8px">
+      <div class="pn"><span class="co">5</span><h4>Tempo <span class="dd">Audio analysis</span></h4>
+        <div class="row between"><span style="font:500 22px var(--mono)">126.0 <small style="font-size:10px;color:var(--m-dim)">BPM</small></span><span class="row"><span class="dot am"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+        <div class="row" style="margin:8px 0;flex-wrap:nowrap"><span class="bt big">TAP</span><span class="bt big">÷2</span><span class="bt big">×2</span><span class="bt big">RESYNC</span></div>
+        <div class="mt"><span>Loudness</span><span class="tr"><i style="--v:.72"></i></span><span></span></div>
+        <div class="mt"><span>Bass</span><span class="tr"><i style="--v:.81;--c:#ff5a5a"></i></span><span></span></div>
+        <div class="lamps"><span class="lamp on">kick</span><span class="lamp">no beat</span><span class="lamp">silence</span></div>
+      </div>
+      <div class="pn o"><span class="co">6</span><h4>Master and output</h4>
+        <div data-sl="Master|30|0|100| %"></div>
+        <div class="opt"><span>Output</span><span class="seg"><span class="on">Show</span><span>Plain light</span><span>Off</span></span></div>
+        <div class="opt"><span>No flashing</span><span class="sw"></span></div>
+        <div class="row" style="margin-top:8px;flex-wrap:nowrap"><span class="bt red big">BLACKOUT</span></div>
+      </div>
+      <div class="pn"><span class="co">7</span><h4>Colours <span>now: Solar Ember</span></h4>
+        <div class="opt"><span>Decided by</span><span class="seg"><span class="on">The scene</span><span>You</span></span></div>
+        <div class="pal" data-pal></div>
+      </div>
+      <div class="pn"><span class="co">8</span><h4>Hits, while held</h4>
+        <div class="row" style="flex-wrap:nowrap;margin-bottom:6px"><span class="bt hit">STROBE</span><span class="bt hit">FLASH</span></div>
+        <div class="row" style="flex-wrap:nowrap"><span class="bt hit">BLINDER</span><span class="bt hit">COLOUR</span></div>
+        <p class="say">On top of any scene. Released when the button is.</p>
+      </div>
+    </div>
+  </div>
+</div></div>
+<figcaption>Live page. The previews draw the real geometry of the chandelier. Scene names, times and meter values are examples. Master 30 % is the value in the configuration today. The row "Pillars up" is drawn while it is being dragged.</figcaption>
+</figure>
+<ol class="notes">
+<li><b>Now.</b> The frame that is sent. Under it, the scene, its kind, and how far it is toward its end. Then the look: one line per zone. For an automatic scene the last line says when the algorithm will change the look at the latest. Each zone line has a lock. A locked zone keeps its effect until you open the lock, and "Lock all" holds the whole look. <span class="chip n">new</span> for the preview on a web page. The zone lines are data the engine has. <span class="chip t">today</span></li>
+<li><b>Next.</b> The first scene of the list, with a picture if it is fixed. If it is automatic, this panel shows its settings instead, since the algorithm has not drawn anything yet. <span class="chip n">new</span></li>
+<li><b>List.</b> It works like the queue of a music player. The scene on stage is at the top, then what follows, in order. Drag a row by its handle to move it. The cross removes a row. "Add a scene" opens the panel drawn below. This is the same list as on the Scenes page, so a change made here is a change to the list. <span class="chip n">new</span></li>
+<li><b>In charge.</b> Three positions, described below. Then four buttons. GO plays the next scene now. ANOTHER LOOK only lights during an automatic scene. NOT THIS removes the effect you point at from this scene and changes at once. SAVE AS SCENE saves the look on stage as a composition, and creates a scene that ticks only that composition. <span class="chip t">today</span> for GO and ANOTHER LOOK, which are today's GO in two situations. The others are <span class="chip n">new</span>.</li>
+<li><b>Tempo.</b> Tap, half, double and resync correct the beat by hand. <span class="chip n">new</span></li>
+<li><b>Master and output.</b> Plain light is the work light. "No flashing" removes flashing effects from every automatic scene while it is on. BLACKOUT acts last, after everything. <span class="chip n">new</span> except the master.</li>
+<li><b>Colours.</b> The scene decides by default. Picking a palette here puts the selector on "You" until you give it back. <span class="chip t">today</span> for picking a palette.</li>
+<li><b>Hits.</b> Played by hand over any scene. <span class="chip l">later</span></li>
+</ol>
+
+<h3>Add a scene</h3>
+<p>This panel opens over the list. It replaces the grid of scene tiles of the first drawing: the list is the only place where scenes are lined up, and this is the only way to put one in.</p>
+<figure>
+<div class="scroll"><div class="screen" style="min-width:600px;max-width:680px;margin:0 auto">
+  <div class="m-top"><span style="font:600 14px var(--display);letter-spacing:.06em;color:#fff">ADD A SCENE</span><span class="m-sp"></span><span class="dd" style="min-width:190px;color:var(--m-dim)">Search a scene</span><span class="bt">Close</span></div>
+  <div class="sub2"><span class="on">Favourites</span><span>Automatic</span><span>Fixed</span><span>Played tonight</span><span>All</span></div>
+  <div class="m-body" style="grid-template-columns:1fr">
+    <div class="pn"><span class="co">1</span><div id="picker"></div></div>
+    <div class="pn"><span class="co">3</span><div class="row"><span class="bt">+ New scene</span><span class="bt">+ New composition</span><span class="m-sp"></span><span class="say" style="margin:0">A new scene opens in its editor, then comes back here.</span></div></div>
+  </div>
+</div></div>
+<figcaption>The "Add a scene" panel, on its Favourites tab. All scenes are examples.</figcaption>
+</figure>
+<ol class="notes">
+<li><b>The scenes.</b> One row per scene, with its kind and one line that says what it is. The star marks a favourite. The tabs filter by kind, by what already played tonight, or show everything. <span class="chip n">new</span></li>
+<li><b>Three ways to add.</b> "Play now" puts the scene on stage at once and moves "In charge" to You. "Play next" puts it first in the list. "Add to the end" puts it last. The buttons appear on the row under the pointer, drawn here on the second row.</li>
+<li><b>Create.</b> A scene that does not exist yet can be made from here without leaving the show.</li>
+</ol>
+
+<h3>The three positions of "In charge"</h3>
+<p>"In charge" only decides who starts the next scene. It never stops the algorithm inside an automatic scene.</p>
+<div class="cols">
+  <div class="card"><h3>The list</h3><p>Scenes follow each other by their end rules. Inside an automatic scene the algorithm changes the look by itself. GO jumps to the next entry early.</p></div>
+  <div class="card"><h3>You</h3><p>No scene starts unless you ask. The list waits at its place. GO plays what is in Next. Inside an automatic scene the algorithm keeps changing the look by itself, as in the two other positions.</p></div>
+  <div class="card"><h3>Automatic</h3><p>"You do whatever you want." The "Free" scene runs until you say otherwise. The list waits at its place.</p></div>
+</div>
+<p>"Play now" in the Add panel moves the selector to "You". Pressing "The list" resumes where it stopped. So control can be taken or given back in one press, at any moment, and the screen always says who has it.</p>
+</section>
+
+<!-- ================= SCENES ================= -->
+<section id="scenes-page">
+<h2>Scene list</h2>
+<p>The page where the evening is organised. On the left, the scenes that exist. In the middle, the order they play in. On the right, how the selected entry ends and comes in.</p>
+<figure>
+<div class="scroll"><div class="screen">
+  <div data-top="Scenes"></div>
+  <div class="m-body" style="grid-template-columns:.85fr 2fr 1fr">
+    <div class="pn"><span class="co">1</span><h4>Scenes <span class="bt ghost" style="padding:0 6px">+ new</span></h4>
+      <div class="glist" id="autolist"></div>
+      <h4 class="sub">Compositions <span class="bt ghost" style="padding:0 6px">+ new</span></h4>
+      <div class="glist" id="fixlist"></div>
+      <div class="row" style="margin-top:8px"><span class="bt">Save the stage as a scene</span></div>
+    </div>
+    <div class="pn"><span class="co">2</span><h4>List: Friday night <span class="row"><span class="bt on">Play</span><span class="bt">Stop</span><span class="bt">Loop</span><span class="bt">+ List</span></span></h4>
+      <table class="mtab" id="biglist"></table>
+      <p class="say">Drag a scene from the left into the list. Drag a row to reorder. The Live page shows this same list from the scene on stage onward.</p>
+    </div>
+    <div class="pn"><span class="co">3</span><h4>Selected entry <span>4</span></h4>
+      <div class="opt"><span>Scene</span><span class="dd">Friday groove</span></div>
+      <h4 class="sub">It ends</h4>
+      <div class="chk"><span class="cb"></span><span>by hand, on GO</span></div>
+      <div class="chk on"><span class="cb"></span><span>after a duration</span></div>
+      <div data-sl="Duration|5|1|60| min"></div>
+      <div class="chk"><span class="cb"></span><span>at a clock time</span></div>
+      <div class="chk"><span class="cb"></span><span>after a number of bars</span></div>
+      <div class="chk"><span class="cb"></span><span>on a pedal or a button</span><span></span><span></span><span class="tg lt">later</span></div>
+      <div class="chk"><span class="cb"></span><span>on a drop or a new section</span><span></span><span></span><span class="tg lt">later</span></div>
+      <h4 class="sub">It comes in with</h4>
+      <div class="opt"><span>Transition</span><span class="dd">The engine chooses</span></div>
+      <div class="opt"><span>Start on the next bar</span><span class="sw on"></span></div>
+    </div>
+  </div>
+</div></div>
+<figcaption>Scene list page. Every scene and entry shown is an example. The names of effects, palettes and transitions are real.</figcaption>
+</figure>
+<ol class="notes">
+<li><b>Scenes and compositions.</b> The number at the right of a scene is how many items it may use. A scene with one item reads "fixed". Compositions are listed below, since scenes use them. "Save the stage as a scene" is the quick way to make a fixed scene: let a scene run, and keep a look you like. <span class="chip n">new</span></li>
+<li><b>The list.</b> One row per entry: the scene, its kind, how it ends, how it comes in. The same scene can appear several times. Several lists can exist, one per kind of evening. <span class="chip n">new</span></li>
+<li><b>The entry.</b> The end rule belongs to the entry, not to the scene, so "Friday groove" can last 5 minutes here and an hour elsewhere. The first four rules need no music analysis. The last two are drawn so their place is known. A pedal would let a musician change the scene from the stage. <span class="chip n">new</span> and <span class="chip l">later</span></li>
+</ol>
+</section>
+
+<!-- ================= AUTOMATIC ================= -->
+<section id="automatic-scene">
+<h2>Scene editor</h2>
+<p>One editor for every scene. It says what the algorithm may put on stage: three lists of items it may use, and the zones it must leave alone. The scene "Friday groove" is open below.</p>
+<figure>
+<div class="scroll"><div class="screen">
+  <div data-top="Scenes"></div>
+  <div class="sub2"><span>Scene list</span><span class="on">Scene: Friday groove</span><span class="tg a" style="align-self:center">automatic</span><span class="m-sp"></span><span class="bt">Duplicate</span><span class="bt">Try it in Next</span><span class="bt on">Save</span></div>
+  <div class="m-body" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="pn" style="grid-column:1/3"><span class="co">1</span><h4>Quick filters</h4>
+      <div class="row" style="flex-wrap:nowrap;gap:18px">
+        <span class="rng" style="flex:1;margin:0"><span class="lb">Energy, calm to party</span><span class="tr" style="--a:.3;--b:.8"><i></i><b></b><b></b></span><span class="vl">0.30 to 0.80</span></span>
+        <span class="opt" style="margin:0;gap:10px"><span>Flashing effects</span><span class="sw"></span></span>
+      </div>
+      <p class="say" id="poolsum"></p>
+    </div>
+    <div class="pn"><span class="co">2</span><h4>Zones <span>lock a zone to fix its effect</span></h4>
+      <div class="lrow"><span>Pillars</span><span class="dd" style="color:var(--m-dim)">the algorithm chooses</span><span class="lk">lock</span></div>
+      <div class="lrow"><span>Top bars</span><span class="dd" style="color:var(--m-dim)">the algorithm chooses</span><span class="lk">lock</span></div>
+      <div class="lrow"><span>Rungs</span><span class="dd" style="color:var(--m-dim)">the algorithm chooses</span><span class="lk">lock</span></div>
+    </div>
+    <div class="pn"><span class="co">3</span><h4>Strip effects <span id="fxcount"></span></h4>
+      <div id="fxlist"></div>
+      <p class="say">The algorithm mixes them freely over the free zones.</p>
+    </div>
+    <div class="pn"><span class="co">4</span><h4>Room effects <span id="rxcount"></span></h4>
+      <div id="rxlist"></div>
+    </div>
+    <div style="display:grid;gap:8px;align-content:start">
+      <div class="pn"><span class="co">5</span><h4>Compositions <span id="cxcount"></span></h4>
+        <div id="cxlist"></div>
+        <div class="row" style="margin-top:8px"><span class="bt">+ Compose one</span><span class="bt">Save the stage as one</span></div>
+      </div>
+      <div class="pn"><span class="co">6</span><h4>What a look can be</h4>
+        <div data-sl="A free mix of strip effects|50|0|100| %"></div>
+        <div data-sl="One room effect|30|0|100| %"></div>
+        <div data-sl="One composition|20|0|100| %"></div>
+        <p class="say">The share of each kind over an evening. Set one to zero to leave that kind out.</p>
+      </div>
+    </div>
+    <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr 1.4fr .8fr;gap:8px">
+      <div class="pn"><span class="co">7</span><h4>Changes of look</h4>
+        <div data-sl="Time between changes|80|10|300| s"></div>
+        <div class="opt"><span>Different effects at once, at most</span><span class="mono">3</span></div>
+        <div class="opt"><span>Sometimes change only part of the room</span><span class="sw on"></span></div>
+        <div class="opt"><span>Also change on a drop</span><span class="tg lt">later</span></div>
+        <div class="opt"><span>Also change on a new section</span><span class="tg lt">later</span></div>
+        <div class="opt"><span>Also change on a pedal</span><span class="tg lt">later</span></div>
+      </div>
+      <div class="pn"><span class="co">8</span><h4>Colours</h4>
+        <div class="opt"><span>Decided by</span><span class="seg"><span>The music</span><span class="on">These palettes</span></span></div>
+        <div class="pal" id="pal3"></div>
+      </div>
+      <div class="pn"><span class="co">9</span><h4>Transitions it may use <span id="trcount"></span></h4>
+        <div class="row" id="trlist" style="gap:4px"></div>
+        <div class="opt" style="margin-top:8px"><span>No transition, cut on the beat</span><span class="sw"></span></div>
+      </div>
+      <div class="pn"><span class="co">10</span><h4>Fine settings</h4>
+        <dl class="kv"><dt>How strongly the music leads</dt><dd>1.55</dd><dt>Looks remembered</dt><dd>9</dd><dt>Penalty for a repeat</dt><dd>3.8</dd><dt>Free choice, ignoring the rules</dt><dd>8 %</dd><dt>Part-of-the-room changes</dt><dd>30 %</dd></dl>
+      </div>
+    </div>
+  </div>
+</div></div>
+<figcaption>Scene editor. The effects, their energy values and the transitions are the real ones. The values in panels 7 and 10 are the ones in the configuration files today. The scene, its compositions and the three shares in panel 6 are examples.</figcaption>
+</figure>
+<ol class="notes">
+<li><b>Quick filters.</b> The energy range and the flashing switch tick the boxes of the two effect lists below. Any box can still be ticked or unticked by hand.</li>
+<li><b>Zones.</b> One row per zone. A free zone is left to the algorithm. Pressing "lock" on a row asks for an effect and fixes that zone on it, for this scene. <span class="chip n">new</span> The engine has a flag per segment that the algorithm already respects, but no command sets it. <span class="chip t">today</span> in part.</li>
+<li><b>Strip effects.</b> The effects that run on one zone. When the algorithm draws a free mix, it picks among the ticked ones for each free zone, as it does today. <span class="chip t">today</span> for the draw, <span class="chip n">new</span> for the list per scene.</li>
+<li><b>Room effects.</b> The effects that draw one picture on the whole room. <span class="chip n">new</span> Today the algorithm uses either the strip effects or the room effects, and a person switches between the two.</li>
+<li><b>Compositions.</b> A composition says which strip effect goes on which zone. It appears on stage as a whole, like a room effect, but it is made of strip effects you arranged. "Compose one" opens the composition editor. <span class="chip n">new</span></li>
+<li><b>What a look can be.</b> At each change the algorithm first draws the kind of the next look with these shares, then the look itself. <span class="chip n">new</span></li>
+<li><b>Changes of look.</b> How often, how many different effects at once, and whether the algorithm may change only one or two zones. Those three are today's settings <code>auto_transition_time</code>, <code>maxDifferentModes</code> and <code>partialRerollProb</code>, which become settings of the scene. <span class="chip t">today</span> as global values, <span class="chip n">new</span> per scene. The three music causes are for <span class="chip l">later</span>.</li>
+<li><b>Colours.</b> Either the music picks the palette, as today, or the scene allows one or several palettes. Effects that keep their own colours stay available. They will follow the palette as each one is updated.</li>
+<li><b>Transitions.</b> Which transitions the algorithm may draw between two looks. All on by default. <span class="chip n">new</span></li>
+<li><b>Fine settings.</b> The numbers of the choice formula, from <code>config/coherence_full.json</code>. Hidden by default. <span class="chip t">today</span> as global values.</li>
+</ol>
+
+<h3>What a lock does</h3>
+<div class="tw"><table>
+<thead><tr><th>Zone</th><th>In the scene "Pillars steady"</th><th>What happens on stage</th></tr></thead>
+<tbody>
+<tr><td>Pillars</td><td>Locked on Power Bar</td><td>Power Bar, for the whole scene</td></tr>
+<tr><td>Top bars</td><td>Free</td><td rowspan="2">The algorithm changes them, picking among the ticked strip effects</td></tr>
+<tr><td>Rungs</td><td>Free</td></tr>
+</tbody></table></div>
+<ul>
+<li>A room effect and a composition cover every zone. While a zone is locked, the algorithm draws only free mixes on the other zones.</li>
+<li>The limit "different effects at once, at most 3" counts the free zones only. Today the engine also counts the held ones, which would leave the algorithm almost nothing to choose. This has to change with the lock.</li>
+<li>The same lock exists on the Live page, on each zone line under Now. Set there, it is not saved in the scene.</li>
+</ul>
+</section>
+
+<!-- ================= FIXED ================= -->
+<section id="fixed-scene">
+<h2>Composition editor</h2>
+<p>A composition is one picture made of strip effects: which effect on which zone, with which values. Tick it alone in a scene and that scene is fixed. Tick it among other items and the algorithm may pick it for a while.</p>
+<figure>
+<div class="scroll"><div class="screen">
+  <div data-top="Scenes"></div>
+  <div class="sub2"><span>Scene list</span><span class="on">Composition: Pillars up</span><span class="m-sp"></span><span class="bt">Take what is on stage</span><span class="bt">Try it in Next</span><span class="bt on">Save</span></div>
+  <div class="m-body" style="grid-template-columns:1fr 1.25fr 1fr">
+    <div class="pn"><span class="co">1</span><h4>Picture <span>click a zone</span></h4><div class="pv" data-chand="modes"></div>
+      <dl class="kv" style="margin-top:8px"><dt>Ticked in the scenes</dt><dd>Pillars up, Friday groove</dd><dt>Energy, from its effects</dt><dd>0.67</dd></dl>
+    </div>
+    <div class="pn"><span class="co">2</span><h4>Zones</h4>
+      <table class="mtab">
+        <tr><th>Zone</th><th>Fixtures</th><th>Effect</th><th>Direction</th><th>Values</th></tr>
+        <tr class="sel"><td>Pillars</td><td class="mono">v1 v2 v3 v4</td><td><span class="dd">Power Bar</span></td><td>up</td><td>the show's</td></tr>
+        <tr><td>Top bars</td><td class="mono">h00 h20 h30</td><td><span class="dd">Chromatic Chaser</span></td><td>right</td><td><span class="own">2 own</span></td></tr>
+        <tr><td>Rungs</td><td class="mono">h10 h11 h31 h32</td><td><span class="dd">Middle Bar</span></td><td>right</td><td>the show's</td></tr>
+      </table>
+      <div class="row" style="margin-top:8px"><span class="bt">Split a zone</span><span class="bt">Same effect everywhere</span></div>
+      <p class="say">A zone can be split along the cuts the installer listed, here the horizontals into top bars and rungs.</p>
+    </div>
+    <div class="pn"><span class="co">3</span><h4>Chromatic Chaser <span>in this composition</span></h4>
+      <div class="sl"><span class="lb">Travel speed<span class="own">own</span></span><span class="tr" style="--v:.1"><i></i><b></b></span><span class="vl">1.0</span></div>
+      <div class="sl"><span class="lb">Trail fade<span class="own">own</span></span><span class="tr" style="--v:.39"><i></i><b></b></span><span class="vl">0.20</span></div>
+      <div class="opt"><span>Bounce at edges</span><span class="sw on"></span></div>
+      <p class="say">Show values: travel speed 2.0, trail fade 0.05. A value marked "own" belongs to this composition only. The others follow the show.</p>
+      <div class="row" style="margin-top:8px"><span class="bt">Back to the show's values</span></div>
+    </div>
+  </div>
+</div></div>
+<figcaption>Composition editor. The composition is an example. The three parameters of Chromatic Chaser and their show values are the real defaults. The energy is the mean of the three effects weighted by their number of LEDs.</figcaption>
+</figure>
+<ol class="notes">
+<li><b>Picture.</b> The arrangement, drawn on the room. "Take what is on stage" copies the current look, which is the easy way to start. The energy lets the quick filters of a scene tick a composition as they tick an effect. <span class="chip n">new</span></li>
+<li><b>Zones.</b> One row per zone. The last column says whether this composition uses the show's values or some of its own. <span class="chip n">new</span> Picking an effect per segment exists. <span class="chip t">today</span></li>
+<li><b>Values in this composition.</b> Moving a control here makes that value the composition's own. Everything untouched keeps following the show. <span class="chip n">new</span> Today a value is shared by every place the effect appears.</li>
+</ol>
+<p>The colours are not part of a composition. They belong to the scene that uses it, so the same composition can appear in a warm scene and in a cold one.</p>
+<p>Your rules file already has the seed of this. <code>config/coherence_full.json</code> contains a rule named <code>example-recipe</code>, switched off, that says: Power Bar on one pillar and Shining Stars on the next go well together. A composition is that idea made complete and given a name.</p>
+</section>
+
+<!-- ================= SETUP ================= -->
+<section id="setup-pages">
+<h2>Setup</h2>
+<p>Everything that is set once and then left alone. Five pages: Effects, Patch, Devices, Remote, Monitor. Patch, Devices and Monitor keep their drawings from version 2. Effects is redrawn here because it answers the question of where a value lives.</p>
+<figure>
+<div class="scroll"><div class="screen">
+  <div data-top="Setup"></div>
+  <div class="sub2"><span class="on">Effects</span><span>Patch</span><span>Devices</span><span>Remote</span><span>Monitor</span></div>
+  <div class="m-body" style="grid-template-columns:1.15fr 1.2fr .95fr">
+    <div class="pn"><span class="co">1</span><h4>Catalogue <span>44 effects</span></h4><div class="lib" id="lib"></div></div>
+    <div class="pn"><span class="co">2</span><h4>Impact Shockwave <span>strip effect</span></h4>
+      <div class="pv" data-chand="shock"></div>
+      <div class="dna" style="margin-top:8px"><span>Energy</span><span class="tr"><i style="--v:.9"></i></span><span>Punch</span><span class="tr"><i style="--v:.95"></i></span><span>Rhythm</span><span class="tr"><i style="--v:.85"></i></span><span>Detail</span><span class="tr"><i style="--v:.6"></i></span></div>
+      <dl class="kv" style="margin-top:8px"><dt>Ticked in the scenes</dt><dd>Free, Peak</dd><dt>Used in compositions</dt><dd>none</dd><dt>Follows the palette</dt><dd>yes</dd><dt>Flashes</dt><dd>no</dd></dl>
+    </div>
+    <div class="pn"><span class="co">3</span><h4>Show values <span>6</span></h4>
+      <div id="shockparams"></div>
+      <p class="say">These are the values of this show. Every scene uses them, except where a composition set its own.</p>
+      <div class="row" style="margin-top:8px"><span class="bt">Back to factory values</span></div>
+    </div>
+  </div>
+</div></div>
+<figcaption>Setup, Effects page. The six parameters, their ranges and defaults are the real ones. "Used by" lines are examples.</figcaption>
+</figure>
+<ol class="notes">
+<li><b>Catalogue.</b> The 44 effects of <code>config/modes.json</code>. <span class="chip t">today</span></li>
+<li><b>Effect card.</b> The energy value is what the "calm to party" filter of a scene works on. "Used by" tells you which scenes a change will reach. <span class="chip n">new</span> for the last four lines.</li>
+<li><b>Show values.</b> One value per parameter for the whole show. This is what the engine has today. <span class="chip t">today</span></li>
+</ol>
+<h3>Remote, for later</h3>
+<p>The Remote page links a controller, a console or a pedal to any control of the Live page. This is where the musician's pedal goes.</p>
+<div class="tw"><table>
+<thead><tr><th>Example of a source</th><th>What it does</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>A foot pedal on stage</td><td>GO: next scene</td><td><span class="chip l">later</span></td></tr>
+<tr><td>A second pedal</td><td>ANOTHER LOOK</td><td><span class="chip l">later</span></td></tr>
+<tr><td>A button of a pad controller</td><td>Moves "In charge" to Automatic, and back</td><td><span class="chip l">later</span></td></tr>
+<tr><td>A fader of the console</td><td>Master</td><td><span class="chip l">later</span></td></tr>
+<tr><td>Vialactée to the console</td><td>Sends the tempo, and a message at each scene change</td><td><span class="chip n">new</span>, asked for January</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= RULES ================= -->
+<section id="rules">
+<h2>The rules</h2>
+<h3>Who decides what is on stage</h3>
+<ol class="rank">
+<li><b>Blackout, Off, venue limits</b><span>Always obeyed.</span></li>
+<li><b>You, by hand</b><span>Any pick is obeyed at once and moves "In charge" to You.</span></li>
+<li><b>A lock on a zone</b><span>Nothing automatic changes that zone, whatever the scene.</span></li>
+<li><b>"In charge"</b><span>Decides who starts the next scene: the list, you, or the "Free" scene. It does not touch the look inside a scene.</span></li>
+<li><b>The scene on stage</b><span>The algorithm, inside the scene's lists and settings. With one item ticked, that item.</span></li>
+</ol>
+<h3>Where a parameter value comes from</h3>
+<ol class="rank">
+<li><b>The composition</b><span>If it set its own value for this parameter.</span></li>
+<li><b>The show</b><span>The value on the Setup, Effects page.</span></li>
+<li><b>The factory</b><span>The default written in the effect.</span></li>
+</ol>
+<p>Strip effects and room effects drawn by an automatic scene use the show's values. A composition brings its own values with it.</p>
+<h3>What each button does, by situation</h3>
+<div class="tw"><table>
+<thead><tr><th>Button</th><th>Scene labelled fixed</th><th>Scene labelled automatic</th></tr></thead>
+<tbody>
+<tr><td>GO</td><td>Plays the next scene</td><td>Plays the next scene</td></tr>
+<tr><td>ANOTHER LOOK</td><td>Greyed out</td><td>The algorithm makes a new look now</td></tr>
+<tr><td>NOT THIS</td><td>Greyed out</td><td>Unticks the effect you point at in this scene, and makes a new look</td></tr>
+<tr><td>SAVE AS SCENE</td><td>Greyed out, the look is already saved</td><td>Saves the look as a composition, and creates a scene that ticks only it</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= BUILD ================= -->
+<section id="build-order">
+<h2>Build order</h2>
+<p>Automatic scenes first, as you decided. Each step ends with a check.</p>
+<div class="tw"><table>
+<thead><tr><th class="num">Step</th><th>What gets built</th><th>Check</th><th>Engine work</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Scenes as named lists of allowed strip effects, with their settings. "Free" and "Christmas" are the first two.</td><td>With a scene that allows 4 effects, one hour of replay never shows a fifth.</td><td>The filter has to go inside the caster. Filtering the pool the simple way stops the rules file from loading.</td></tr>
+<tr><td class="num">2</td><td>Live page, top half: Now, the "In charge" selector, GO and ANOTHER LOOK.</td><td>Control is taken and given back in one press, ten times in a row, with no change of scene nobody asked for.</td><td>Small. HOLD and GO exist.</td></tr>
+<tr><td class="num">3</td><td>The list as a queue, with end rules by hand, by duration and by clock time. Next, and the "Add a scene" panel.</td><td>A list of three timed entries plays through, each change within one second of its time. A row dragged during a scene does not disturb the scene on stage.</td><td>Medium. A new small scheduler above the director.</td></tr>
+<tr><td class="num">4</td><td>Locks per zone, in the scene editor and on the Live page.</td><td>With the pillars locked, 200 changes in a replay never touch the pillars, and the free zones still use up to 3 different effects.</td><td>Small to medium. The flag exists and the caster respects it. A command must set it, and the limit of 3 must count free zones only.</td></tr>
+<tr><td class="num">5</td><td>Scene editor: colours, transitions, changes of look.</td><td>Each setting is proven by a replay that counts what was drawn.</td><td>Medium. Today's global settings become settings of the scene.</td></tr>
+<tr><td class="num">6</td><td>Room effects and strip effects in the same scene, with the shares of "What a look can be".</td><td>Over 500 changes in a replay, the share of each kind is within 5 points of its setting.</td><td>Medium to large. Today the two pools are separate and a person switches. The algorithm needs a first draw of the kind.</td></tr>
+<tr><td class="num">7</td><td>Compositions, starting with "Save as scene".</td><td>A saved composition shows the same effects on the same zones after a restart. Ticked in a scene, it appears in a replay exactly as saved. Unticked, it never appears.</td><td>Large. The engine has no object for a look today.</td></tr>
+<tr><td class="num">8</td><td>Own values in a composition.</td><td>Two compositions with the same effect and different values play one after the other.</td><td>Medium. A change from an effect to itself is refused today.</td></tr>
+<tr><td class="num">9</td><td>Remote and pedal. End rules on music events.</td><td>The false alarm count of each detector on your truth tracks, before any is offered.</td><td>Depends on the music lab.</td></tr>
+</tbody></table></div>
+<p>The four things asked for January are not in this table: Art-Net output, MIDI out, several universes, and safety on a crash. They come before or beside step 1.</p>
+
+<h3>Open questions</h3>
+<ul>
+<li>While a zone is locked, room effects and compositions are left out, since they cover every zone. Is that right for you, or should a room effect play on the free zones only?</li>
+<li>Does a lock set on the Live page end when the scene ends, or stay until you open it?</li>
+<li>Fixed scenes are quick to build before step 7 in two cases: one room effect ticked, or every zone locked. Is that enough for the January session?</li>
+</ul>
+</section>
+
+</main>
+<footer>Earlier documents: <code>docs/ideas/core_model.html</code> for the study behind this version, <code>docs/ideas/frontend_spec_v2.html</code> for the drawings of Patch, Devices and Monitor, which still stand. MADRIX is named as a reference for layout conventions only.</footer>
+</div>
+
+<script>
+/* ---------- real data, read from the repository on 2026-12-21 ---------- */
+// id, LEDs, orientation, x, y (simulator), colour, output
+const SEG=[['v4',173,'v',431,204,'#3264ff',1],['h32',48,'h',383,85,'#ff3232',1],['h31',48,'h',383,171,'#ff00ff',1],['h30',47,'h',383,1,'#969696',1],['v3',173,'v',383,245,'#00ffff',1],['h20',91,'h',292,16,'#96ff96',1],['h00',205,'h',0,16,'#3c5cff',1],
+['v2',173,'v',292,245,'#00ff00',2],['h11',87,'h',205,73,'#ff9664',2],['h10',86,'h',205,189,'#9632c8',2],['v1',173,'v',205,188,'#ffff00',2]];
+const PAL={'Cyberpunk':['#00f0ff','#ff0080','#3c00b4','#0064ff'],'Solar Ember':['#ff1e00','#ff8c00','#ffd700','#fff0c8'],'Deep Ocean':['#00c8b4','#00ff96','#0050c8','#0a1450'],'Ethereal':['#b482ff','#82ffc8','#ffb4a0','#dce6ff'],'Neon Acid':['#39ff14','#e6ff00','#b400ff','#ff10f0'],'Monochrome Chrome':['#ffffff','#b4becd','#464b55','#c8e6ff']};
+const TECH=[['explosion',2.4],['transient_blip',2.4],['supernova',3.4],['spiral',3.2],['tesla_arc',2.8],['box_wipe',2.2],['weird_glitch',2.2],['shatter_ice',3.2],['liquid_geyser',3.4],['pendulum_sweep',3.2],['gravity_drop',2.8],['vertical_wipe',2.0],['directional_wipe',2.0],['wipe_left_to_right',2.2],['wipe_right_to_left',2.2],['zipper_merge',2.8],['collider',3.0],['fuse_detonate',3.0],['silk_wipe',1.8],['silk_wipe_reverse',1.8],['iris_open',1.8],['iris_close',1.8],['prism_sweep',2.0],['ember_dissolve',2.2],['luma_melt',2.0],['breath_dip',2.4],['fade_in_out',2.0],['smooth_cosine_crossfade',2.0],['fade_to_black',2.0],['cosine_fade',2.0],['global_change',2.0],['flash_cut',0.8],['staccato_shutter',1.2],['transformer_cut',1.4]];
+const N=(k,l,d,min,max,st)=>({k,l,d,min,max,st}), L=(k,l,d,o)=>({k,l,d,o}), B=(k,l,d)=>({k,l,d,b:1});
+const LOOK=d=>L('look','Fixture look',d,['Snap','Neon Tube','Rise','Flash','Steady']);
+const BANDS=Array.from({length:16},(_,i)=>'Band '+(i+1));
+// name, group, family, lead, second, form, origin, axis, colour, layer, dna, settings
+const MODES=[
+['Rainbow','std','','spectrum','none','field','global','','own hue','bed',[.35,.10,.20,.30],[N('smoothRatio','Smoothing',.5,0,1,.05),N('intensityBase','Base intensity',.1,0,1,.05),N('intensityMultiplier','Intensity boost',.9,0,2,.05)]],
+['Bary Rainbow','std','','spectrum','beat','field','center','','own hue','bed',[.40,.15,.30,.35],[]],
+['Middle Bar','std','','beat','spectrum','bar','center','horizontal','palette','pulse',[.55,.60,.50,.30],[]],
+['Shining Stars','std','','transient','spectrum','sparkle','scatter','','palette','accent',[.30,.20,.25,.40],[N('threshold','Activation threshold',10,1,100,1),N('fade_ratio','Star fade speed',.1,.02,.5,.02),N('sub_segment_size','Constellation spacing',40,5,100,5)]],
+['Proportion Rainbow','std','','spectrum','none','field','global','','own hue','bed',[.45,.25,.35,.40],[]],
+['Opposite Sides','std','','spectrum','transient','bar','center','horizontal','palette','meter',[.65,.55,.65,.45],[N('sparkCount','Spark count',5,0,12,1)]],
+['Hyper Strobe','std','','transient','none','flash','global','','palette','accent',[.95,.95,.85,.40],[N('fluxThreshold','Trigger threshold',.7,0,1,.05),N('decayRatio','Decay',.3,.01,1,.05),L('listenBand','Trigger band','Band 2',BANDS)]],
+['Chromatic Chaser','std','','beat','level','head','sweep','','palette','pulse',[.70,.60,.80,.50],[N('speed','Travel speed',2,.2,8,.2),N('fadeRatio','Trail fade',.05,.01,.5,.01),B('bounceEnabled','Bounce at edges',true)]],
+['Metronome','std','','beat','none','flash','global','','palette','pulse',[.65,.85,.95,.30],[N('brightnessMultiplier','Brightness',1,.2,2,.1),B('alternateSubBeats','Alternate sub-beats',true),L('accentColor','Accent colour','Blue',['Blue','Purple','Red','Green'])]],
+['Coloured Middle Wave','std','','spectrum','beat','wave','center','horizontal','palette','meter',[.60,.55,.60,.50],[]],
+['Impact Shockwave','std','','beat','level','wave','center','','palette','accent',[.90,.95,.85,.60],[L('color_mode','Colour mode','Vibrant Rainbow Cycle',['Vibrant Rainbow Cycle','Hyper Neon Palette','Single Hue']),N('color_saturation','Colour saturation',1,.5,1,.05),N('base_hue','Base hue',.55,0,1,.05),N('wave_width','Wavefront width',2.2,.5,4,.2),B('enable_ghost_ripples','Ghost ripples in breakdowns',true),N('damping','Wave damping',.02,.005,.15,.005)]],
+['Power Bar','std','','level','beat','bar','bottom','vertical','palette','meter',[.70,.75,.60,.35],[]],
+['Extending Waves','std','','spectrum','transient','wave','center','horizontal','own hue','meter',[.60,.50,.60,.50],[]],
+['Monolithic Beat Blast','glob','field','beat','transient','wave','center','','palette','pulse',[.90,.95,.95,.25],[N('wave_speed','Shockwave speed',1,.5,2.5,.1),N('wave_width','Wavefront thickness',.08,.04,.2,.02)]],
+['Architectural VU Equalizer','glob','field','level','spectrum','bar','bottom','vertical','own hue','meter',[.75,.80,.65,.20],[N('gain','Meter sensitivity',1,.5,2,.1),N('decay_rate','Ballistic gravity falloff',6,2,12,.5)]],
+['Concentric Radial Ripple','glob','field','beat','level','wave','center','','own hue','pulse',[.80,.85,.90,.30],[N('ring_speed','Propagation velocity',1.2,.5,2.5,.1)]],
+['Horizon Scanning Blade','glob','field','beat','transient','head','sweep','','own hue','pulse',[.85,.80,.90,.25],[N('sweep_speed','Rotation speed',1,.2,3,.1),N('blade_width','Blade thickness',.15,.05,.4,.05)]],
+['Spectral Avalanche','glob','field','spectrum','beat','wave','global','vertical','palette','meter',[.80,.75,.70,.35],[N('gravity','Downward flow speed',1,.5,2.5,.1)]],
+['Tableaux','glob','cast','beat','level','flash','global','','palette','pulse',[.55,.60,.70,.20],[LOOK('Neon Tube'),N('bars_per_pose','Bars per pose',1,1,4,1)]],
+['Bar Clock','glob','cast','beat','transient','bar','sweep','','palette','pulse',[.60,.70,.95,.30],[LOOK('Snap'),B('show_rungs','Count bars on rungs',true)]],
+['Construction','glob','cast','beat','transient','bar','center','','palette','meter',[.65,.65,.85,.25],[LOOK('Neon Tube'),N('blackout_steps','Blackout beats',1,0,4,1)]],
+['Flip-Flop','glob','cast','beat','transient','flash','global','','palette','pulse',[.75,.85,.95,.20],[LOOK('Snap'),B('checker','Checkerboard, alternate pairs',true)]],
+['Negative Space','glob','cast','transient','level','flash','global','','palette','accent',[.85,.90,.75,.25],[LOOK('Snap'),N('cut_beats','Cut length in beats',1,.25,2,.25)]],
+['Mosaic','glob','cast','beat','none','field','scatter','','palette','bed',[.30,.25,.85,.10],[LOOK('Steady')]],
+['Stalagmites','glob','ensemble','transient','spectrum','bar','global','vertical','own hue','pulse',[.75,.90,.80,.45],[N('gain','Hit sensitivity',1,.5,2,.1),N('fall_rate','Bar fall speed',4.5,2,12,.5),N('smoothness','Smoothness',.5,0,1,.05),N('sparkle_density','Canopy sparkle density',.3,.1,.8,.05),B('mood_palette','Use mood palette',false)]],
+['Beat Blast Kick','glob','field','transient','spectrum','wave','center','','palette','pulse',[.85,.95,.90,.30],[N('wave_speed','Shockwave speed',1,.5,2.5,.1),N('wave_width','Wavefront thickness',.08,.04,.2,.02)]],
+['Ripple Kick','glob','field','transient','spectrum','wave','center','','own hue','pulse',[.75,.85,.90,.30],[N('ring_speed','Propagation velocity',1.2,.5,2.5,.1)]],
+['Band VU','glob','field','spectrum','transient','bar','bottom','vertical','own hue','meter',[.70,.80,.70,.35],[]],
+['Avalanche Bands','glob','field','transient','spectrum','wave','global','vertical','palette','meter',[.70,.75,.70,.35],[N('gravity','Downward flow speed',1,.5,2.5,.1)]],
+...[['Christmas Street','ensemble','transient','beat','bar','bottom','pulse','Candy canes climb the inner pillars on the kick. A garland swaps on the beat.'],['Santa Train','field','level','none','head','sweep','bed','A train with a headlight and coloured wagons rides around the room.'],['Santa Sleigh','field','level','none','head','sweep','bed','Rudolph leads the sleigh. A gift falls at each pillar.'],['Grinch','field','level','none','head','sweep','bed','A green thief steals every bulb, then the lights come back.'],['Snowball Fight','field','level','none','head','global','bed','Red pillars against green pillars.'],['Snow Globe','field','level','none','field','global','bed','Snow falls and piles up, then someone shakes the globe.'],['Christmas Trees','field','level','none','bar','bottom','bed','Four trees grow, dress up, get a star.'],['Fireplace','field','level','none','field','bottom','bed','Flames on the pillars, higher when the music is loud.'],['Northern Lights','field','level','none','wave','global','bed','Green and violet curtains with shooting stars.'],['Advent Calendar','field','level','none','field','scatter','bed','24 windows that open up to today\'s date.'],['Christmas Stars','field','transient','spectrum','sparkle','scatter','accent','Each note lights stars: red bass, green middle, white treble.'],['Christmas Tree Meter','field','level','beat','bar','bottom','meter','Trees rise with the music under a white star.'],['Candles','field','level','none','field','sweep','bed','Eleven candles are lit one by one and blown out.'],['Rudolph','field','level','none','head','sweep','bed','One red nose wanders in the dark.'],['Christmas Party','field','level','none','field','global','bed','The fourteen others in turn, 32 s each. Picked by hand only.']].map(x=>[x[0],'xmas',x[1],x[2],x[3],x[4],x[5],'','own hue',x[6],[.6,.45,.5,.35],[],x[7]])
+];
+const SIG=[['beat','pulse','event',1],['bpm','pulse','value',1],['no_beat','pulse','state',1],['bar_position','pulse','state',1],['beats_per_bar','pulse','value',0],['beat_strength','pulse','state',1],['kick','drums','event',1],['snare','drums','event',0],['hat','drums','event',0],['tom','drums','event',0],['cymbal','drums','event',0],['kick_present','drums','state',1],['kick_level','drums','value',1],['drop','moments','event',1],['section_change','moments','event',1],['breakdown','moments','state',0],['buildup','moments','state',1],['riser','moments','state',0],['silence','moments','state',1],['bass_present','players','state',0],['drums_present','players','state',0],['vocal_present','players','state',0],['other_present','players','state',0],['bass_level','players','value',0],['drums_level','players','value',0],['vocal_level','players','value',0],['other_level','players','value',0],['layers','players','value',0],['loudness','sound','value',1],['band_sub','sound','value',0],['band_bass','sound','value',1],['band_mid','sound','value',1],['band_high','sound','value',1],['brightness','sound','value',1],['fullness','sound','value',1],['chord','harmony','state',0]];
+
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const TABS=['Live','Scenes','Setup'];
+$$('[data-top]').forEach(e=>{e.className='m-top';e.innerHTML='<span class="m-logo">VIALACTÉE</span>'+TABS.map(t=>`<span class="m-tab${t===e.dataset.top?' on':''}">${t}</span>`).join('')+'<span class="m-sp"></span><span class="m-st">Show <b>Luciole test</b> saved</span><span class="m-st"><b>22:14</b></span><span class="m-st"><span class="dot am"></span><b>126.0</b> BPM</span><span class="m-st"><span class="dot ok"></span>Output <b>10 univ</b></span>';});
+const fmt=v=>Number.isInteger(v)?String(v):String(+v.toFixed(3));
+function slider(label,val,min,max,unit=''){const v=Math.max(0,Math.min(1,(val-min)/(max-min)));return `<div class="sl"><span class="lb">${label}</span><span class="tr" style="--v:${v.toFixed(3)}"><i></i><b></b></span><span class="vl">${fmt(val)}${unit}</span></div>`;}
+$$('[data-sl]').forEach(e=>{const [l,v,a,b,u]=e.dataset.sl.split('|');e.outerHTML=slider(l,+v,+a,+b,u||'');});
+function control(s){ if(s.b) return `<div class="opt"><span>${s.l}</span><span class="sw${s.d?' on':''}"></span></div>`; if(s.o) return `<div class="opt"><span>${s.l}</span><span class="dd">${s.d}</span></div>`; return slider(s.l,s.d,s.min,s.max);}
+
+function seg(s,stroke,extra=''){const [id,n,o,x,y]=s,x2=o==='h'?x+n-1:x,y2=o==='v'?y-(n-1):y;return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="3.6" stroke-linecap="round" ${extra}/>`;}
+const MODECOL={'Power Bar':'#35c2d6','Middle Bar':'#f0a23b','Chromatic Chaser':'#c58bff','Opposite Sides':'#4cd08a','Shining Stars':'#ff7a9c','Extending Waves':'#ffd84a'};
+const ASSIGN={v1:'Power Bar',v2:'Power Bar',v3:'Power Bar',v4:'Power Bar',h00:'Chromatic Chaser',h20:'Chromatic Chaser',h30:'Chromatic Chaser',h10:'Middle Bar',h11:'Middle Bar',h31:'Middle Bar',h32:'Middle Bar'};
+let uid=0;
+function look(kind,u){
+  let d='',b='';
+  if(kind==='ripple'){d=`<radialGradient id="g${u}" gradientUnits="userSpaceOnUse" cx="250" cy="125" r="64" spreadMethod="repeat"><stop offset="0" stop-color="#062028"/><stop offset=".5" stop-color="#1fd0ee"/><stop offset=".62" stop-color="#d8fbff"/><stop offset=".8" stop-color="#0d5566"/><stop offset="1" stop-color="#062028"/></radialGradient>`;b=SEG.map(s=>seg(s,`url(#g${u})`)).join('');}
+  else if(kind==='bars'){const H={v1:.78,v2:.5,v3:.92,v4:.62};
+    SEG.forEach((s,i)=>{ if(s[2]==='v'){const y0=s[4],y1=s[4]-(s[1]-1),h=H[s[0]];d+=`<linearGradient id="g${u}_${i}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${y1}"><stop offset="0" stop-color="#ff1e00"/><stop offset="${(h*.6).toFixed(2)}" stop-color="#ff8c00"/><stop offset="${h}" stop-color="#ffd700"/><stop offset="${h+.01}" stop-color="#1a1410"/><stop offset="1" stop-color="#1a1410"/></linearGradient>`;b+=seg(s,`url(#g${u}_${i})`);}
+      else b+=seg(s,'#2a1c10')+seg(s,'#fff0c8',`stroke-dasharray="1 ${9+i*2}" stroke-dashoffset="${i*3}"`);});}
+  else if(kind==='shock'){SEG.forEach((s,i)=>{const [id,n,o,x,y]=s,cx=o==='h'?x+n/2:x,cy=o==='v'?y-n/2:y,r=n*(.18+.07*(i%4));d+=`<radialGradient id="g${u}_${i}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${r}" spreadMethod="pad"><stop offset="0" stop-color="#1a0b2e"/><stop offset=".62" stop-color="#3c00b4"/><stop offset=".8" stop-color="#ff0080"/><stop offset=".9" stop-color="#b9f7ff"/><stop offset="1" stop-color="#0b0c10"/></radialGradient>`;b+=seg(s,`url(#g${u}_${i})`);});}
+  else if(kind==='modes'){b=SEG.map(s=>seg(s,MODECOL[ASSIGN[s[0]]],'')).join('')+labels('#cfd4da');}
+  else if(kind==='patch'){b=SEG.map(s=>seg(s,s[5],'')).join('')+labels('#cfd4da');}
+  return {d,b};
+}
+function labels(c){return SEG.map(s=>{const [id,n,o,x,y]=s;const tx=o==='h'?x+n/2:x+9,ty=o==='h'?y+19:y-n/2;return `<text x="${tx}" y="${ty}" fill="${c}" font-family="IBM Plex Mono,monospace" font-size="15" text-anchor="${o==='h'?'middle':'start'}">${id}</text>`;}).join('');}
+function chand(kind){const u=++uid;let d='',b='';
+  if(kind==='wipe'){const A=look('ripple',u+'a'),Bk=look('bars',u+'b'),cut=176;d=A.d+Bk.d+`<clipPath id="ca${u}"><rect x="${cut}" y="-20" width="400" height="300"/></clipPath><clipPath id="cb${u}"><rect x="-20" y="-20" width="${cut+20}" height="300"/></clipPath>`;b=`<g clip-path="url(#ca${u})">${A.b}</g><g clip-path="url(#cb${u})">${Bk.b}</g><line x1="${cut}" y1="-6" x2="${cut}" y2="252" stroke="#f0a23b" stroke-width="1" stroke-dasharray="3 3"/>`;}
+  else {const k=look(kind,u);d=k.d;b=k.b;}
+  return `<svg viewBox="-10 -10 482 268" role="img" aria-label="Chandelier preview"><defs>${d}</defs>${b}</svg>`;}
+$$('[data-chand]').forEach(e=>e.innerHTML=chand(e.dataset.chand));
+
+
+
+/* ---------- scenes of the example show ---------- */
+const std=MODES.filter(x=>x[1]==='std'), glob=MODES.filter(x=>x[1]==='glob'), xmas=MODES.filter(x=>x[1]==='xmas');
+const inWin=(x,lo,hi,flash)=>x[10][0]>=lo&&x[10][0]<=hi&&(flash||x[5]!=='flash');
+const COMP=[['Pillars up','Pillars: Power Bar. Top bars: Chromatic Chaser. Rungs: Middle Bar.',1],['Bars and stars','Pillars: Power Bar. Horizontals: Shining Stars.',1],['Chase the room','Pillars: Chromatic Chaser. Horizontals: Extending Waves.',0]];
+const okS=std.map(x=>inWin(x,.3,.8,false)), okR=glob.map(x=>inWin(x,.3,.8,false));
+const nS=okS.filter(Boolean).length, nR=okR.filter(Boolean).length, nC=COMP.filter(c=>c[2]).length;
+const AUTO=[['Free','everything allowed','all'],['Warm-up','calm strip effects',std.filter(x=>inWin(x,0,.5,false)).length],['Friday groove','strip effects, room effects, compositions',nS+nR+nC],['Peak','room effects, party',glob.filter(x=>inWin(x,.7,1,true)).length],['Christmas','the Christmas effects',xmas.filter(x=>x[0]!=='Christmas Party').length]];
+const FIX=[['Opening blue','Mosaic, Deep Ocean'],['Pillars up','3 zones'],['Bars and stars','2 zones'],['Band intro','Concentric Radial Ripple']];
+const SCN=AUTO.map(a=>[a[0],a[2]]).concat([['Opening blue','fixed'],['Pillars up','fixed'],['Band intro','fixed']]);
+$('#autolist').innerHTML=SCN.map(a=>`<div class="${a[0]==='Friday groove'?'sel':''}">${a[0]} <span>${a[1]}</span></div>`).join('');
+$('#fixlist').innerHTML=COMP.map(a=>`<div>${a[0]}</div>`).join('');
+const LIST=[['Opening blue','f','at 21:00','Fade in and out, 2.0 s'],['Warm-up','a','after 45 min','the engine chooses'],['Pillars up','f','by hand','Wipe left to right, 2.2 s'],['Friday groove','a','after 5 min','the engine chooses'],['Band intro','f','by hand','Iris open, 1.8 s'],['Peak','a','at 01:30','Flash cut, 0.8 s'],['Pillars up','f','after 3 min','Silk wipe, 1.8 s'],['Free','a','by hand','the engine chooses']];
+const kind=k=>k==='a'?'<span class="tg a">automatic</span>':'<span class="tg f">fixed</span>';
+$('#biglist').innerHTML='<tr><th>#</th><th>Scene</th><th>Kind</th><th>Ends</th><th>Comes in with</th></tr>'+LIST.map((r,i)=>`<tr class="${i===3?'sel':''}"><td class="mono">${i+1}</td><td>${r[0]}</td><td>${kind(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+const Q=[['Friday groove','a','2:14 left','now'],['Band intro','f','by hand'],['Pillars up','f','3 min','drag'],['Peak','a','until 01:30'],['Free','a','by hand']];
+$('#queue').innerHTML=Q.map(r=>`<div class="qr ${r[3]||''}"><span class="h">${r[3]==='now'?'&#9654;':'::'}</span><span>${r[0]}</span>${kind(r[1])}<span class="mono">${r[2]}</span><span class="x">${r[3]==='now'?'':'&times;'}</span></div>`).join('');
+const PICK=[['Free','a','Everything allowed',1],['Friday groove','a',`${nS} strip effects, ${nR} room effects, ${nC} compositions`,1],['Band intro','f','Concentric Radial Ripple, Cyberpunk',1],['Pillars up','f','Power Bar, Chromatic Chaser, Middle Bar',1],['Warm-up','a','4 calm strip effects',1]];
+$('#picker').innerHTML=PICK.map((r,i)=>`<div class="pk${i===1?' hov':''}"><span class="st">&#9733;</span><b>${r[0]}</b>${kind(r[1])}<span class="ds">${r[2]}</span><span class="row" style="flex-wrap:nowrap;position:relative">${i===1?'<span class="co">2</span><span class="bt">Play now</span><span class="bt on">Play next</span><span class="bt">Add to the end</span>':''}</span></div>`).join('');
+
+/* ---------- palettes ---------- */
+const sw=c=>'<i>'+c.map(x=>`<u style="background:${x}"></u>`).join('')+'</i>';
+$('[data-pal]').innerHTML=Object.entries(PAL).map(([n,c])=>`<div class="${n==='Solar Ember'?'sel':''}">${n}${sw(c)}</div>`).join('');
+$('#pal3').innerHTML=Object.entries(PAL).map(([n,c])=>`<div class="${n==='Solar Ember'||n==='Cyberpunk'?'sel':''}">${n}${sw(c)}</div>`).join('');
+
+/* ---------- automatic scene editor ---------- */
+const row=(x,on)=>`<div class="chk${on?' on':''}"><span class="cb"></span><span>${x[0]}</span><span class="tr"><i style="--v:${x[10][0]}"></i></span><span class="mono">${x[10][0].toFixed(2)}</span>${x[5]==='flash'?'<span class="tg">flashes</span>':'<span></span>'}</div>`;
+$('#fxlist').innerHTML=std.map((x,i)=>row(x,okS[i])).join('');
+$('#rxlist').innerHTML=glob.map((x,i)=>row(x,okR[i])).join('');
+$('#cxlist').innerHTML=COMP.map(c=>`<div class="cx${c[2]?' on':''}"><span class="cb"></span><span>${c[0]}</span><small>${c[1]}</small></div>`).join('');
+$('#fxcount').textContent=nS+' of '+std.length;
+$('#rxcount').textContent=nR+' of '+glob.length;
+$('#cxcount').textContent=nC+' of '+COMP.length;
+$('#poolsum').textContent=`May use ${nS} strip effects, ${nR} room effects and ${nC} compositions.`;
+const TOFF=new Set(['explosion','transient_blip','supernova','flash_cut','staccato_shutter','weird_glitch','tesla_arc']);
+$('#trlist').innerHTML=TECH.map(t=>`<span class="tg${TOFF.has(t[0])?'':' on'}">${t[0].replace(/_/g,' ')}</span>`).join('');
+$('#trcount').textContent=(TECH.length-TOFF.size)+' of '+TECH.length;
+
+/* ---------- setup, effects ---------- */
+$('#lib').innerHTML='<h5>Strip effects, 13</h5>'+std.map(x=>`<div class="${x[0]==='Impact Shockwave'?'sel':''}">${x[0]}</div>`).join('')+'<h5>Room effects, 16</h5>'+glob.map(x=>`<div>${x[0]}</div>`).join('')+'<h5>Christmas, 15</h5>'+xmas.slice(0,4).map(x=>`<div>${x[0]}</div>`).join('')+'<div style="color:var(--m-dim);background:transparent">11 more</div>';
+$('#shockparams').innerHTML=MODES.find(x=>x[0]==='Impact Shockwave')[11].map(control).join('');
+</script>
+</body>
+</html>
