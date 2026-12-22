@@ -1,0 +1,14 @@
+01 beats 703 soft 124 | soft beats 0.62 -> 0.34 | hard beats 1.00 -> 1.00 | at 1: 77% -> 77% | at 0: 0% -> 6% | truth at 1 78%
+03 beats 404 soft 37 | soft beats 0.61 -> 0.43 | hard beats 0.98 -> 0.96 | at 1: 58% -> 57% | at 0: 1% -> 3% | truth at 1 81%
+05 beats 722 soft 42 | soft beats 0.47 -> 0.14 | hard beats 0.99 -> 0.98 | at 1: 74% -> 73% | at 0: 0% -> 2% | truth at 1 88%
+07 beats 557 soft 75 | soft beats 0.45 -> 0.15 | hard beats 0.99 -> 0.97 | at 1: 49% -> 49% | at 0: 0% -> 8% | truth at 1 58%
+09 beats 437 soft 26 | soft beats 0.49 -> 0.23 | hard beats 0.99 -> 0.99 | at 1: 74% -> 73% | at 0: 1% -> 3% | truth at 1 84%
+11 beats 310 soft 110 | soft beats 0.55 -> 0.28 | hard beats 0.99 -> 0.98 | at 1: 16% -> 16% | at 0: 2% -> 14% | truth at 1 16%
+13 beats 368 soft 0 | soft beats - -> - | hard beats 0.99 -> 0.97 | at 1: 79% -> 79% | at 0: 0% -> 0% | truth at 1 99%
+15 beats 297 soft 70 | soft beats 0.48 -> 0.11 | hard beats 1.00 -> 1.00 | at 1: 75% -> 75% | at 0: 0% -> 13% | truth at 1 75%
+17 beats 354 soft 31 | soft beats 0.55 -> 0.24 | hard beats 0.98 -> 0.96 | at 1: 66% -> 66% | at 0: 1% -> 5% | truth at 1 83%
+   beat 70.44 s truth 0.00 production 0.596 candidate 0.238 level under loud hits -9.9 dB
+   beat 107.26 s truth 0.00 production 0.953 candidate 0.911 level under loud hits -3.8 dB
+   beat 42.75 s truth 1.00 production 0.891 candidate 0.794 level under loud hits -4.9 dB
+   beat 38.63 s truth 1.00 production 1.000 candidate 1.000 level under loud hits -3.0 dB
+19 beats 754 soft 21 | soft beats 0.49 -> 0.14 | hard beats 1.00 -> 1.00 | at 1: 90% -> 90% | at 0: 0% -> 2% | truth at 1 93%

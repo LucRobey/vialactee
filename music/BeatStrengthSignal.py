@@ -18,7 +18,9 @@ How, everything in dB:
   constant of FORGET_S. ref: the REF_Q-th percentile of that histogram, the level of the song's loud hits; it is read
   when an entry reaches the speakers, so it already holds the look-ahead.
 - m(e): the largest x within WIN ticks either side of the entry e reaching the speakers.
-- value = clip((m(e) - ref - FLOOR_DB) / (FULL_DB - FLOOR_DB), 0, 1).
+- value = clip((m(e) - ref - FLOOR_DB) / (FULL_DB - FLOOR_DB), 0, 1): 0 at 12 dB under the reference, 1 at 3 dB under.
+  The zero was at 20 dB under until run 2026-12-22_beat_strength_map (work list M22, owner approved 2026-12-22): soft
+  beats read too high. 77.0 -> 78.5 on the open tracks, 78.5 -> 80.7 on the check tracks.
 - Speaker time: an entry is valued when it is closest to look-ahead old and the WIN entries after it are known.
 
 The reference runs on from one song to the next (it fades); only a reset empties it.
@@ -37,7 +39,7 @@ HOLD_S: float = 0.5         # h: the largest x over this long, for the reference
 REF_Q: float = 95.0         # the reference is this percentile of the heard h...
 FORGET_S: float = 60.0      # ...each count fading with this time constant
 WIN: int = 4                # m: the largest x within this many ticks (60 a second: 67 ms) either side
-FLOOR_DB: float = -20.0     # this far under the reference reads 0
+FLOOR_DB: float = -12.0     # this far under the reference reads 0 (-20 until 2026-12-22)
 FULL_DB: float = -3.0       # this far under the reference reads 1
 LO_DB, BIN_DB, N_BINS = -60.0, 0.5, 200     # histogram: 0.5 dB bins from -60 dB to +40 dB
 

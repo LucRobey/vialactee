@@ -3,7 +3,7 @@ tests/test_beat_strength_signal.py
 music/BeatStrengthSignal.py: the `beat_strength` slot (docs/contracts/music_analyzer_contract.md section 6).
 
 Driven with scripted band rises, so the rule is checked without any audio: the slot waits for the speakers, a hit as
-loud as the song's loud hits reads 1, a hit 20 dB under them reads 0 and one 10 dB under reads in between, the value
+loud as the song's loud hits reads 1, a hit 13 dB or more under them reads 0 and one 7 dB under reads in between, the value
 comes out at speaker time and stays in 0..1, a reset forgets everything, and a tick allocates nothing (AXIOM-02).
 """
 import tracemalloc
@@ -41,12 +41,12 @@ class TestBeatStrengthSignal(unittest.TestCase):
         self.assertIsNotNone(seen[LEAD + 1])
 
     def test_loud_soft_and_middle_hits(self):
-        # steady loud hits every 15 ticks; at 300 a soft one (20 dB under), at 330 a middle one (10 dB under)
-        seen, _, _ = _run(8.0, hits={300: 10.0 / 4, 330: 100.0 / 4})
+        # steady loud hits every 15 ticks; at 300 a soft one (13 dB under), at 330 a middle one (7 dB under)
+        seen, _, _ = _run(8.0, hits={300: 50.0 / 4, 330: 200.0 / 4})
         v = np.array([np.nan if x is None else x for x in seen])
         self.assertEqual(v[270 + LEAD], 1.0)                       # a loud hit, at speaker time
-        self.assertEqual(v[300 + LEAD], 0.0)                       # 20 dB under the loud hits
-        self.assertAlmostEqual(v[330 + LEAD], 10.0 / 17.0, delta=0.05)   # 10 dB under: (−10 + 20) / 17
+        self.assertEqual(v[300 + LEAD], 0.0)                       # 13 dB under the loud hits
+        self.assertAlmostEqual(v[330 + LEAD], 5.0 / 9.0, delta=0.06)     # 7 dB under: (-7 + 12) / 9
         self.assertLess(v[270 + LEAD + 7], 0.05)                   # nothing within 67 ms: no drum hit there
 
     def test_values_stay_between_zero_and_one(self):

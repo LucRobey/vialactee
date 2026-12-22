@@ -7,7 +7,7 @@
  "idea": "M16",
  "candidate": "DecayBeatStrengthAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-08",
@@ -36,6 +36,10 @@
   "verdict": "propose",
   "summary": "beat_strength counts fully only the low rise that dies away within 100 ms; a held bass or guitar note counts half: +0.7 on the open and on the check songs"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-22",
+  "decision": "refused",
+  "note": "Owner, 2026-12-22: 'yes', answering whether 2026-12-22_beat_strength_map should go into the main analyser and replace this proposal"
+ },
  "findings": true
 }

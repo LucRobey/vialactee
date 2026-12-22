@@ -9,9 +9,11 @@ on reset, and a tick allocates nothing (AXIOM-02).
 """
 import tracemalloc
 import unittest
+from unittest import mock
 
 import numpy as np
 
+from music.BarPositionSignal import W_HABIT as HABIT_WEIGHT
 from music.BarPositionSignal import BarPositionSignal
 from music.MusicSignals import MusicSignals
 
@@ -81,6 +83,25 @@ class TestBarPositionSignal(unittest.TestCase):
         sig.clear()
         seen, _, _ = _run(0.5, bp=bp, sig=sig, start=300)
         self.assertTrue(all(v is None for v in seen))
+
+    def test_the_habit_carries_the_count_through_a_misleading_passage(self):
+        """Four bars whose snare falls on 1 and 3 while the bars go on: the count holds with the habit, not without."""
+        def right(weight):
+            bp, sig, ok = BarPositionSignal(LOOKAHEAD), MusicSignals(), []
+            with mock.patch("music.BarPositionSignal.W_HABIT", weight):
+                for k in range(72 * FPS):
+                    rises, levels = _inputs(k)
+                    if 120 <= k // EVERY < 136:
+                        rises, _ = _inputs(k + EVERY)
+                    bp.update(k / FPS, 1.0 / FPS, rises, levels, k % EVERY == 0, (k % EVERY) / EVERY, 120.0, sig)
+                    if k >= 61 * FPS and k % EVERY == 0:
+                        ok.append(sig.bar_position == ((k - LEAD) // EVERY) % 4 + 1)
+            return float(np.mean(ok)), bp
+        with_habit, bp = right(HABIT_WEIGHT)
+        self.assertGreater(with_habit, right(0.0)[0])
+        self.assertGreater(float(np.abs(bp._H).max()), 0.0)
+        bp.reset()
+        self.assertEqual(float(np.abs(bp._H).max()), 0.0)
 
     def test_doubled_beats_counted_in_eights(self):
         """Our beats every 15 ticks (twice the music's): with `half` set, each position spans two of them."""

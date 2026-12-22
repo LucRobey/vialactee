@@ -1,0 +1,11 @@
+01 exact 90.2 replay 90.2 same 1.0000 beats 740 half 0.01 steps [1, 3, 731, 5] no look-ahead 84.6
+03 exact 55.1 replay 55.1 same 1.0000 beats 432 half 0.23 steps [1, 24, 395, 12] no look-ahead 48.7
+05 exact 59.2 replay 59.2 same 1.0000 beats 730 half 0.14 steps [1, 0, 729, 0] no look-ahead 56.0
+07 exact 24.6 replay 24.6 same 1.0000 beats 358 half 0.13 steps [1, 6, 345, 6] no look-ahead 24.3
+09 exact 87.6 replay 87.6 same 1.0000 beats 444 half 0.00 steps [1, 0, 443, 0] no look-ahead 85.6
+11 exact 97.1 replay 97.1 same 1.0000 beats 362 half 0.08 steps [1, 1, 357, 3] no look-ahead 94.2
+13 exact 100.0 replay 100.0 same 1.0000 beats 397 half 0.02 steps [1, 4, 389, 3] no look-ahead 100.0
+15 exact 66.0 replay 66.0 same 1.0000 beats 450 half 0.02 steps [1, 0, 449, 0] no look-ahead 64.3
+17 exact 44.3 replay 44.3 same 1.0000 beats 462 half 0.03 steps [1, 2, 456, 3] no look-ahead 40.7
+19 exact 86.3 replay 86.3 same 1.0000 beats 891 half 0.05 steps [2, 15, 872, 2] no look-ahead 86.6
+mean 71.0578968885856 68.51157778807641

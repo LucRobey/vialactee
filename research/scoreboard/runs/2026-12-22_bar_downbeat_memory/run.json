@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-22_bar_downbeat_memory",
+ "started": "2026-12-22",
+ "signals": [
+  "bar_position"
+ ],
+ "idea": "M30",
+ "candidate": "HabitBarAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-22",
+   "candidate": "HabitBarAudioAnalyzer",
+   "open": {
+    "bar_position": 0.72767
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-22",
+  "candidate": "HabitBarAudioAnalyzer",
+  "signals": {
+   "bar_position": {
+    "production": 0.8170999999999999,
+    "candidate": 0.82409,
+    "open": 0.72767
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-22",
+  "verdict": "propose",
+  "summary": "bar_position keeps a memory of about 16 bars, so unclear passages move the count less: +1.7 on the open and +0.7 on the check songs"
+ },
+ "decision": {
+  "date": "2026-12-22",
+  "decision": "approved",
+  "note": "Owner, 2026-12-22: 'yes', answering whether the 16-bar memory should go into the main analyser"
+ },
+ "findings": true
+}

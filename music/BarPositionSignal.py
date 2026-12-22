@@ -25,7 +25,10 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
 - A four-state tracker (log scores S): at each beat, the position moves on by one (by none when the beat came after
   under 0.7 of the usual interval, by two after over 1.6), with a 1% chance of jumping anywhere; then S += e.
 - Looking ahead: the beats the flywheel predicts within the look-ahead already heard add half their evidence, each
-  shifted by its distance in beats. Position = the best of S + look-ahead.
+  shifted by its distance in beats. Position = the best of S + look-ahead + W_HABIT * H.
+- The habit H (run 2026-12-22_bar_downbeat_memory, work list M30, owner approved 2026-12-22): the mean evidence of each
+  position, fading over HABIT_BEATS beats and moved on with the count. S forgets anything older than a few beats, so the
+  count changed its mind in passages with unclear drums; H reads no future audio.
 - The position switches EARLY_TICKS ticks before the beat, at the tick it will play. Since 2026-12-04 the beats
   counted are the planned ones of music/BeatPlanner.py, with their phase and tempo (`BeatPlanner.phase_and_bpm`).
 - Beats at double speed (run 2026-12-04_bar_on_planned_beats, work list M19, owner approved 2026-12-05): an
@@ -38,8 +41,8 @@ Scores (run 2026-12-04_bar_position): the right number on 49.8% of the checked t
 65.9% of the check tracks (a random choice: 25%). On the planned beats with the eight-beat count (run
 2026-12-04_bar_on_planned_beats): 65.3% open, 71.5% check (57.7% and 62.0% without it). With the
 change of notes (run 2026-12-09_bar_profile, work list M28, owner approved 2026-12-09): 67.6% -> 71.1% open, 72.4% ->
-81.7% check; the drums look the same on beats 1 and 3, the chords do not. Raspberry Pi cost not
-measured.
+81.7% check; the drums look the same on beats 1 and 3, the chords do not. With the habit: 72.8% open, 82.4% check.
+Raspberry Pi cost not measured.
 
 Real-time (AXIOM-02): fixed-size rings and vectors created in __init__, updated in place; scalar maths per tick, a few
 small vector operations per beat.
@@ -63,6 +66,8 @@ EPS: float = 0.01           # chance per beat that the count jumped (a slip of o
 Z_TAU: float = 64.0         # running mean and spread over about this many beats
 INSERT_R, SKIP_R = 0.7, 1.6  # a beat this much closer or farther than usual moves the count by 0 or 2
 W_AHEAD: float = 0.5        # weight of each predicted beat ahead
+HABIT_BEATS: float = 64.0   # the habit fades with this time constant, in beats (16 bars)
+W_HABIT: float = 8.0        # its weight: a habit of 1 counts as much as 8 of evidence
 EARLY_TICKS: int = 3        # switch to the new position this many ticks before the beat
 NEAR: int = 3               # onset levels: largest within this many ticks either side
 N_GAPS: int = 8             # the usual beat interval: median of the last 8 gaps
@@ -127,6 +132,8 @@ class BarPositionSignal:
         self._S8 = np.zeros(8, dtype=np.float64)            # the eight-beat count (two of our beats per position)
         self._tmp8 = np.zeros(8, dtype=np.float64)
         self._look8 = np.zeros(8, dtype=np.float64)
+        self._H = np.zeros(4, dtype=np.float64)             # the habit, for each count
+        self._H8 = np.zeros(8, dtype=np.float64)
         self.half = False                                   # our beats run at double speed: show the eight-beat count
         self._feat = np.zeros(4, dtype=np.float64)          # low, mid, high, chg of one beat
         self._z = (_RunZ(), _RunZ(), _RunZ(), _RunZ())
@@ -148,6 +155,8 @@ class BarPositionSignal:
     def _new_count(self) -> None:
         self._S.fill(0.0)
         self._S8.fill(0.0)
+        self._H.fill(0.0)
+        self._H8.fill(0.0)
         self._ngaps = 0
         self._last = None           # speaker time of the latest beat counted
         self._pos = 0
@@ -258,6 +267,8 @@ class BarPositionSignal:
             step = 0 if r < INSERT_R else (2 if r > SKIP_R else 1)
             self._move(S, self._tmp, step)
             self._move(S8, self._tmp8, step)
+            self._fade(self._H, self._tmp, step)
+            self._fade(self._H8, self._tmp8, step)
         a = self._speaker_entry(now) + int(round(ahead_s * FPS))
         if self._features(a, h):
             for i in range(4):
@@ -270,6 +281,9 @@ class BarPositionSignal:
             for p in range(4):
                 S8[2 * p] += self._e[p]                     # odd states: a beat between two true beats, no evidence
             np.maximum(S8, S8.max() - CAP_S, out=S8)
+            for p in range(4):
+                self._H[p] += self._e[p] / HABIT_BEATS
+                self._H8[2 * p] += self._e[p] / HABIT_BEATS
         # Both counts are updated on every beat; only the one shown reads the beats ahead. In the eight-beat count a
         # beat k steps ahead lands on state (p + k) % 8, which carries evidence only when it is even (a true beat).
         n = 8 if self.half else 4
@@ -287,6 +301,9 @@ class BarPositionSignal:
                 elif q % 2 == 0:
                     look[p] += W_AHEAD * self._e[q // 2]
         np.add(S8 if self.half else S, look, out=look)
+        H, w = (self._H8, 2.0 * W_HABIT) if self.half else (self._H, W_HABIT)     # in eights a position is fed every other beat
+        for p in range(n):
+            look[p] += w * H[p]
         self._pos = int(np.argmax(look)) // 2 + 1 if self.half else int(np.argmax(look)) + 1
         self._last = t_beat
 
@@ -300,6 +317,14 @@ class BarPositionSignal:
         np.add(tmp, math.log(1.0 - EPS), out=tmp)
         np.logaddexp(tmp, math.log(EPS / (n - 1)) + total, out=S)
         S -= S.max()
+
+    @staticmethod
+    def _fade(H: np.ndarray, tmp: np.ndarray, step: int) -> None:
+        """The habit moves on by `step` positions and fades."""
+        n = len(H)
+        for p in range(n):
+            tmp[p] = H[(p - step) % n]
+        np.multiply(tmp, 1.0 - 1.0 / HABIT_BEATS, out=H)
 
     # ------------------------------------------------------------------ per tick
 

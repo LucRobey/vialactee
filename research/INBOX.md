@@ -1,15 +1,12 @@
 # Waiting for you
 
-Built 2026-12-10 by `python -m research.inbox`. Do not edit by hand.
+Built 2026-12-22 by `python -m research.inbox`. Do not edit by hand.
 
-**1 proposal(s) to answer, 12 clip(s) to watch.**
+**0 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-- **beat_strength** (run `2026-12-08_beat_strength_decay`, 2026-12-08): beat_strength counts fully only the low rise that dies away within 100 ms; a held bass or guitar note counts half: +0.7 on the open and on the check songs
-  - On the tracks nobody tuned on: beat_strength 79 (today 79).
-  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-08_beat_strength_decay/PROPOSAL.md), then answer yes or no.
-  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-08_beat_strength_decay/FINDINGS.md).
+Nothing is waiting.
 
 ## Choreography lab: clips waiting for your choice
 
@@ -49,10 +46,9 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 ## Recently closed
 
+- `2026-12-22_beat_strength_map` (beat_strength): approved by you on 2026-12-22
+- `2026-12-22_bar_downbeat_memory` (bar_position): approved by you on 2026-12-22
 - `2026-12-09_subbeat_comb` (bpm): dropped by the lab: A tempo comb that counts half-beat hits for the tempo instead of against it: 77 -> 86 on the open songs but 90 -> 71 on the check songs (reported raw it loses the halving of doubled slow songs; Nightcall 100 -> 0); beats unchanged
 - `2026-12-09_slow_beats` (beat): approved by you on 2026-12-09
-- `2026-12-09_beat_misses` (beat): approved by you on 2026-12-09
-- `2026-12-09_beat_confidence` (beat): dropped by the lab: A beat confidence from the measured accent profile tells false beats from hits no better than production's own peak test (pooled 0.73 vs 0.75) and dropping low-confidence beats loses F1 at every threshold (93.6 -> 93.3 at best); no candidate built
-- `2026-12-09_bar_profile` (bar_position): approved by you on 2026-12-09
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).
