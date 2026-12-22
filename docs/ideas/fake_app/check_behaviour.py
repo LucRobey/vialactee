@@ -3,7 +3,9 @@ import pathlib
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge')
-    pg = b.new_page(viewport={'width': 1440, 'height': 1000})
+    cx = b.new_context(viewport={'width': 1440, 'height': 1000})
+    cx.route('**/fonts.googleapis.com/**', lambda r: r.abort())  # a slow font server must not fail the check
+    pg = cx.new_page()
     e = []
     pg.on('pageerror', lambda x: e.append(str(x)))
     url = pathlib.Path(__file__).with_name('index.html').resolve().as_uri()
@@ -11,6 +13,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
     pg.set_default_timeout(5000)
     J = pg.evaluate
+    J("FAKE.reset()")  # closes the choice of a chandelier, tested further down
     C = pg.click
 
     def ok(n, v):
@@ -51,32 +54,50 @@ with sync_playwright() as p:
     ok('cut 0 5 0 0 always halves the standing fixtures', J("draws(a=>{a.cuts.Standing=[0,5,0,0];a.shares={mix:100,room:0,comp:0}}).every(([l])=>l.parts.filter(x=>x.g=='Standing').length==2)"))
     ok('every look contains a sparkle', J("draws(a=>{a.must='f:sparkle';a.shares={mix:100,room:0,comp:0}}).every(([l])=>l&&fxs(l).some(n=>fxOf(n).f=='sparkle'))"))
     ok('impossible settings give no look, not a wrong one', J("draws(a=>{a.strip={Rainbow:1};a.must='x:Power Bar';a.shares={mix:100,room:0,comp:0}},20).every(([l])=>l===null)"))
-    # one scene, five chandeliers
+    # one setup, one chandelier
+    J("""()=>{window.legal=(p,l)=>{const a=p.a,set=new Set(l.parts.map(x=>x.fx)),locks=new Set(Object.values(a.locks));return l.parts.length>0&&a.rules.every(r=>ruleFactor(r,l.parts,null)>0)&&(!a.must||l.parts.some(x=>isSubj(a.must,x.fx)))&&(l.kind!='mix'||set.size<=Math.max(p.max||3,locks.size+(l.parts.some(x=>!x.lock)?1:0)))&&(l.kind!='mix'||a.twice!='Never'||l.parts.every(x=>x.lock||l.parts.every(y=>y.lock||y.g==x.g||y.fx!=x.fx)))};
+      window.placesOf=()=>allPlaces().map(([,,p])=>p.n).join()}""")
+    first = cx.new_page()
+    first.on('pageerror', lambda x: e.append(str(x)))
+    first.goto(url, wait_until='domcontentloaded'); first.wait_for_timeout(300)
+    ok('the app opens on the choice of a chandelier', first.locator('.ch').count() == 3 and first.locator('.win').is_visible())
+    first.click('.ch [data-a="openSetup|Small chandelier"]')
+    ok('opening one shows its name and only its scenes', 'Small chandelier' in first.locator('#bar').inner_text() and first.evaluate("allPlaces().map(([,,p])=>p.n).join()") == 'Quiet,Middle leads,Three waves' and first.locator('#dA .occ, #dA .on small').count() >= 3)
+    first.close()
     J("FAKE.reset()")
-    want = {"Today's chandelier": (4, 3, 4), 'Ladder': (0, 2, 5), 'Curtain': (9, 0, 0), 'Three frames': (6, 1, 5), 'Star': (2, 0, 6)}
-    got = {n: tuple(v) for n, v in J("Object.fromEntries(D.rooms.map((r,i)=>[r.n,onRoom(i,()=>zonesOf(D.st[1][3].a.parts).map(z=>z.segs.length))]))").items()}
-    ok(f'roles give standing, top, the rest as in tools/try_roles.py: {got}', got == want)
-    ok('every fixture is in exactly one part, on every chandelier and for every scene', J("D.rooms.every((r,i)=>onRoom(i,()=>allPlaces().every(([,,p])=>!p.a||zonesOf(p.a.parts).flatMap(z=>z.segs).sort().join()==allIds().sort().join())))"))
     full = "l.parts.flatMap(x=>x.ids).sort().join()==allIds().sort().join()"
-    ok('every draw lights every fixture once and obeys the scene, 5 chandeliers, 1000 draws each', J("(()=>{const p=D.st[1][3];return D.rooms.every((r,i)=>onRoom(i,()=>{let q=null;for(let k=0;k<1000;k++){const l=drawLook(p,q);if(!l||!legal(p,l)||!(" + full + "))return false;q=l}return true}))})()"))
-    ok('the carried look obeys the scene too, 300 looks on each', J("(()=>{const p=JSON.parse(JSON.stringify(D.st[1][3]));p.a.must='f:sparkle';p.a.twice='Never';for(let k=0;k<300;k++){p.look=drawLook(p);for(let i=0;i<5;i++)if(!onRoom(i,()=>{const l=lookHere(p);return l&&legal(p,l)&&" + full + "}))return false}return true})()"))
-    ok('locked roles stay locked everywhere', J("(()=>{const p=D.st[1][7];return D.rooms.every((r,i)=>onRoom(i,()=>{for(let k=0;k<200;k++)if(drawLook(p).parts.some(x=>x.g!=REST&&x.fx!=p.a.locks[x.g]))return false;return true}))})()"))
-    J("FAKE.run('edit','1','7')")
-    ok('the builder warns that Rising lines has one look on the curtain', 'Only 1 look here' in pg.locator('.cry button').nth(2).inner_text() and 'Only' not in pg.locator('.cry button').nth(0).inner_text())
-    before = J("JSON.stringify([D.st[1][7].a,D.st[1][3].a,D.patch])")
-    C('.cry button:nth-child(5)')
-    ok('hanging the star changes the fixtures and not the scene', J("D.patch.length==8&&JSON.stringify([D.st[1][7].a,D.st[1][3].a])") == before.split(',[{"id":"v4"')[0] + ']')
-    C('.cry button:nth-child(1)'); ok('and back again', J("JSON.stringify([D.st[1][7].a,D.st[1][3].a,D.patch])") == before)
-    J("FAKE.reset();FAKE.run('win','Patch Editor')")
-    J("(()=>{const i=D.groups.findIndex(g=>g.n=='Top');FAKE.run('gseg',i,'h11')})()")
-    ok('a role corrected by hand holds, and only on this chandelier', J("grp('Top').segs.includes('h11')&&zones(D.st[1][3].a)[1].segs.length==4&&onRoom(1,()=>grp('Top').segs.length==2)"))
-    J("FAKE.run('roomto',2);FAKE.run('roomto',0)"); ok('the correction survives a change of chandelier', J("grp('Top').segs.includes('h11')"))
-    J("(()=>{FAKE.run('add','D.groups');const i=at('D.groups');FAKE.run('gseg',i,'v1');FAKE.run('roomto',3)})()")
-    ok('a group made by hand is empty on another chandelier', J("grp('Group').segs.length") == 0)
-    J("FAKE.run('undo')"); ok('undo hangs the first chandelier again', J("D.room==0&&D.patch.length==11&&grp('Group').segs.join()=='v1'"))
-    J("FAKE.reset();FAKE.run('rnew')"); ok('a new chandelier is empty and breaks nothing', J("D.patch.length") == 0)
-    J("FAKE.run('win','Add Fixtures')"); C('[data-a=fx1]'); ok('its fixtures get roles at once', J("grp('Lying').segs.length") == 4)
-    J("FAKE.run('edit','1','3')"); J("FAKE.run('rrem')"); ok('remove brings five chandeliers back', J("D.rooms.length==5&&D.patch.length>0"))
+    for n, k in (('Big chandelier', 11), ('Small chandelier', 3), ('Three frames (example)', 12)):
+        J("n=>FAKE.run('openSetup',n)", n)
+        ok(f'{n}: every automatic scene lights each of the {k} fixtures once and obeys its rules, 1000 draws each', J("D.patch.length") == k and J("allPlaces().filter(([,,p])=>p.a).every(([,,p])=>{let q=null;for(let i=0;i<1000;i++){const l=drawLook(p,q);if(!l||!legal(p,l)||!(" + full + "))return false;q=l}return true})"))
+        ok(f'{n}: its scenes, layers and compositions name only its own groups', J("(()=>{const g=new Set([...D.groups.map(x=>x.n),REST,'anywhere']);return allPlaces().every(([,,p])=>(p.a?[...p.a.parts,...Object.keys(p.a.locks),...Object.values(p.a.no).flat(),...p.a.rules.flatMap(r=>[r.ata,r.atb])]:p.layers.map(l=>l.g)).every(x=>g.has(x)))&&D.comps.every(c=>c.parts.every(x=>g.has(x.g)))})()"))
+    J("FAKE.reset()"); a = J("json()"); J("FAKE.run('pp')")
+    J("FAKE.run('openSetup','Small chandelier')"); ok('opening another chandelier stops the Cue List', J("R.play") is False)
+    J("FAKE.run('np')"); s = J("json()")
+    J("FAKE.run('openSetup','Big chandelier')"); ok('a scene added on the small one changes nothing on the big one', J("json()") == a)
+    J("FAKE.run('undo')"); ok('undo never crosses to another chandelier', J("D.name") == 'Big chandelier' and J("json()") == a)
+    J("FAKE.run('openSetup','Small chandelier')"); ok('the small one kept its new scene, without saving', J("json()") == s)
+    # groups
+    J("FAKE.reset();FAKE.run('win','New Setup')"); pg.fill('[data-n=setup]', 'Hall'); pg.keyboard.press('Tab'); C('[data-a=newSetup]')
+    ok('a new chandelier is empty and opens its Patch Editor', J("D.name+D.patch.length+allPlaces().length+R.win") == 'Hall00Patch Editor')
+    J("""()=>{D.patch=shape('Big chandelier');FAKE.run('say','')}"""); got = J("Object.fromEntries(suggested().map(s=>[s.n,s.segs.length]))")
+    ok(f'groups suggested from the positions, as in tools/try_roles.py: {got}', got['Standing'] == 4 and got['Top'] == 3 and got['Lying'] == 7 and got['Outer'] == 2)
+    ok('a suggestion is not a group until it is taken', J("D.groups.length") == 1)
+    C('[data-a="gsug|standing"]'); ok('taking one makes a group, used by new scenes', J("D.groups[0].n+D.groups[0].segs.length+STD().join()") == 'Standing4Standing,The rest' and J("!suggested().some(s=>s.k=='standing')"))
+    J("(()=>{const f=D.patch.find(f=>f.id=='v1');f.ang=0;FAKE.run('say','')})()"); ok('moving a fixture does not change a group', J("D.groups[0].segs.length") == 4)
+    J("FAKE.run('gseg',0,'v1')"); ok('a click takes a fixture out', J("grp('Standing').segs.join()") == 'v4,v3,v2')
+    J("FAKE.run('win','Patch Editor')"); pg.fill('[data-k="D.name"]', 'Small chandelier'); pg.keyboard.press('Tab'); ok('two chandeliers cannot share a name', J("D.name") == 'Hall')
+    pg.fill('[data-k="D.name"]', 'Town hall'); pg.keyboard.press('Tab'); ok('a renamed chandelier appears once', J("names().filter(n=>/hall/i.test(n)).join()") == 'Town hall')
+    J("FAKE.reset();(()=>{R.sel['D.groups']=D.groups.findIndex(g=>g.n=='Lying');FAKE.run('rem','D.groups')})()"); ok('removing a group removes its layers and parts', J("D.st[1][2].layers.map(l=>l.g).join()") == 'Standing')
+    # copy a scene
+    J("FAKE.reset();FAKE.run('openSetup','Three frames (example)');FAKE.run('win','Copy a Scene')")
+    can = J("Object.fromEntries(Object.values(lib('Big chandelier').st).flatMap(s=>Object.values(s)).map(p=>[p.n,!!portable(p,lib('Big chandelier')).kinds]))")
+    ok(f'only simple scenes can be copied: {[n for n, v in can.items() if v]}', [n for n, v in can.items() if v] == ['Opening blue', 'Warm-up', 'Band intro', 'Christmas', 'Snow'])
+    ok('the others say why', 'uses the group "Top" of that chandelier' in pg.locator('.win tr', has_text='Rising bars').inner_text() and pg.locator('.win tr', has_text='Rising bars').locator('button').is_disabled())
+    C('[data-a="copyScene|Big chandelier|1|2"]')
+    ok('a vertical and horizontal scene finds the same strips here', J("edP().n+'|'+edP().layers.map(l=>l.g+grp(l.g).segs.length).join()") == 'Warm-up|Lying6,Standing6' and J("R.sec") == 'build')
+    J("(()=>{edP().layers[0].sub=7;FAKE.run('say','')})()"); ok('the copy is separate', J("lib('Big chandelier').st[1][2].layers[0].sub") == 255)
+    J("FAKE.run('copyScene','Big chandelier','2','1')"); ok('a room scene is copied and plays', J("edP().n+edP().look.kind") == 'Christmasroom')
+    J("FAKE.run('openSetup','Small chandelier');FAKE.run('win','Copy a Scene')"); ok('no lying strip, no copy', J("portable(lib('Big chandelier').st[1][2],lib('Big chandelier')).why") == 'needs lying strips, and there is none here')
     J("FAKE.reset();FAKE.run('edit','1','3')"); pg.select_option('[data-part="1"]', 'Low')
     ok('a part changes role and its settings follow', J("D.st[1][3].a.parts.join()=='Standing,Low,The rest'&&D.st[1][3].a.rules[0].atb=='Low'&&D.st[1][3].a.no['Middle Bar'].join()=='Low'"))
     C('[data-a=padd]'); ok('a part is added before The rest', J("D.st[1][3].a.parts.length==4&&D.st[1][3].a.parts.at(-1)=='The rest'"))
@@ -113,7 +134,7 @@ with sync_playwright() as p:
     pg.fill('[data-n=setup]', 'Test A'); pg.keyboard.press('Tab'); C('[data-a=saveAs]'); J("FAKE.run('newSetup')")
     ok('New Setup is empty', J("D.patch.length+Object.keys(D.st[1]).length") == 0)
     pg.wait_for_timeout(200)
-    J("FAKE.run('openSetup','Test A')")
+    J("FAKE.run('openSetup','Big chandelier');FAKE.run('openSetup','Test A')")
     ok('saved setup comes back', J("D.patch.length") == 11 and J("D.name") == 'Test A')
     J("FAKE.reset();FAKE.run('view','Timelines')")
     loc = pg.locator('[data-drag$="cues.1"]'); loc.scroll_into_view_if_needed(); x = loc.bounding_box()
@@ -134,7 +155,7 @@ with sync_playwright() as p:
     ok('menu opens', pg.locator('#pop').is_visible())
     C('#pop button:nth-child(5)'); ok('Clear empties the place', J("!D.st[1][3]"))
     J("FAKE.reset();FAKE.run('theme','light');FAKE.run('lang','fr')"); pg.wait_for_timeout(200)
-    ph = b.new_page(viewport={'width': 390, 'height': 844})
+    ph = cx.new_page(); ph.set_viewport_size({'width': 390, 'height': 844})
     ph.on('pageerror', lambda x: e.append(str(x)))
     ph.goto(url, wait_until='domcontentloaded'); ph.wait_for_timeout(600)
     print('phone, extra width of page and window:', ph.evaluate("[document.documentElement.scrollWidth-innerWidth,document.querySelector('.wc').scrollWidth-document.querySelector('.wc').clientWidth]"))

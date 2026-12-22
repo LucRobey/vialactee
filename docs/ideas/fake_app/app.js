@@ -2,7 +2,7 @@
 /* Feature list, drawing, events, start. */
 /* page, how to open it, then features: name and state. t = the engine does it today, n = to build, l = proposed for later */
 const FEATS=[
-['Chandeliers','win|Patch Editor',{'Several chandeliers in one setup':'n','Roles worked out from the positions':'n','Correct a role by hand':'n','Scenes that name roles, not fixtures':'t','See a scene on every chandelier':'n','Warn when a scene loses its choices':'n','Slanted strips':'n','The 7 room effects tied to today\'s chandelier':'n'}],
+['Chandeliers','win|Open Setup',{'One setup is one chandelier, with its own scenes':'n','Choose the chandelier when the app opens':'n','Name the groups of each chandelier':'n','Groups suggested from the positions':'n','Copy a simple scene from another chandelier':'n'}],
 ['Scene Editor','edit',{'Accept or refuse each effect':'t','Chance of each effect':'n','Accept an effect on some zones only':'n','Quick filters: energy, flashing, what it follows':'n','Lock an effect on a zone':'t','Combination rules inside a look':'t','Combination rules from one look to the next':'n','Every look must contain an effect':'n','How each zone is cut':'t','Share of mixes, room effects and compositions':'n','Changes of look, on a beat or a bar':'n','Several color lists per scene':'n','Transitions allowed per scene':'n','Try 200 changes before it plays':'n','Fix on this look':'n'}],
 ['Compositions','edcomp',{'One effect per zone or per fixture':'n','Take what is on stage':'n','Own values per composition':'n'}],
 ['Decks A and B','view|Playing now',{'Storage grid, 256 places in 256 Storages':'n','Start a Storage Place by name':'t','See a deck before it goes on stage':'n','New look':'t','Keep look, as a new place':'n','Description':'n','Copy, paste, swap, clear a place':'n','SUB and Speed of a place':'n','Color Filter, Freeze and Blackout per deck':'n'}],
@@ -43,7 +43,7 @@ const draw=()=>{
  const sc=Object.fromEntries($$('[data-s]').map(e=>[e.dataset.s,[e.scrollTop,e.scrollLeft]])),wb=$('.win .wc')?.scrollTop;
  document.documentElement.classList.toggle('light',R.theme=='light');document.documentElement.lang=R.lang;
  const st=$('#app').style;st.setProperty('--ph',val('ph',190)+'px');st.setProperty('--gc',val('grid','8'));st.setProperty('--gr',val('rows',4));
- if(R.op&&R.sec=='build')R.sec='list';syncRoles();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();
+ if(R.op&&R.sec=='build')R.sec='list';syncRoom();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();
  const pg=$('.page'),same=R.shown==R.sec;(R.py??={})[R.shown]=pg.scrollTop;R.shown=R.sec;
  $('#app').className=R.sec;$('#list').hidden=R.sec!='list';$('#sec').hidden=R.sec=='list';$('#sec').innerHTML=R.sec=='build'?scenePage():R.sec=='music'?musicPage():'';
  for(const id of['dA','out','dB','low'])$('#'+id).innerHTML='';
@@ -101,12 +101,12 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.k){let v=typed(t);const k=pathOf(d.k),old=get(k),m=k.match(/^D\.(pals|groups|comps)\.(\d+)\.n$/);
   if(m&&m[1]=='groups'&&(isRoom(old)||isRoom(v)||v==REST||v=='anywhere')){say('"Whole room" and "The rest" are kept names.','Warning');return redraw()}
   if(m&&(!v||D[m[1]].some((x,i)=>i!=m[2]&&x.n==v))){say('This name is empty or already used.','Warning');return redraw()}
-  if(/^D\.patch\.\d+\.id$/.test(k)){if(!v||D.patch.some(f=>f.id==v)){say('This name is empty or already used.','Warning');return redraw()}D.groups.forEach(g=>{g.segs=g.segs.map(s=>s==old?v:s);if(g.fix&&old in g.fix){g.fix[v]=g.fix[old];delete g.fix[old]}});renameIn('groups',old,v)}
+  if(/^D\.patch\.\d+\.id$/.test(k)){if(!v||D.patch.some(f=>f.id==v)){say('This name is empty or already used.','Warning');return redraw()}D.groups.forEach(g=>{g.segs=g.segs.map(s=>s==old?v:s);});renameIn('groups',old,v)}
   const g=k.match(/^D\.st\.(\d+)\.(\d+)\.layers\.(\d+)\.g$/);
   if(g){const p=place(g[1],g[2]),l=p.layers[g[3]];if(isRoom(v)!=isRoom(l.g)){l.fx='AUTO';l.allow=isRoom(v)?[...ROOM]:[...STRIP]}l.g=v;roll(p,l)}
   const s=k.match(/^R\.dk\.([AB])\.st$/);
   if(s){const o=R.dk[other(s[1])];let pl=1;while(o.st==+v&&o.pl==pl)pl++;setDeck(s[1],v,pl)}
-  else if(k=='D.room')A.roomto(v);
+  else if(k=='D.name'){v=v.trim();if(!v||names().some(n=>n!=old&&n==v)){say('This name is empty or already used.','Warning');return redraw()}const s=stored();if(s[old]){delete s[old];try{localStorage.fakeSetups=JSON.stringify(s)}catch{}}delete LIB[old];GONE.add(old);D.name=v;if(s)store(v)}
   else if(k=='R.list'){R.list=+v;R.cue=0;R.prog=0;R.play=false}
   else if(!g)put(k,v);
   
@@ -139,7 +139,7 @@ document.addEventListener('keyup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$
 
 const start=()=>{R.cue=3};/* the example is loaded and waits for Run */
 /* used by the click-through check */
-window.FAKE={windows:Object.keys(W),views:VIEWS,sections:['list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{R=freshR();psig='';loadD(example());start();said=0;render()},get R(){return R},get D(){return D}};
-loadD(example());start();if(innerWidth<760)R.win='Touch';
+window.FAKE={windows:Object.keys(W),views:VIEWS,sections:['list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};GONE=new Set();R=freshR();psig='';loadD(example());start();said=0;render()},get R(){return R},get D(){return D}};
+loadD(example());start();R.win='Open Setup';/* first: which chandelier? */
 render();
 const loop=t=>{step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);

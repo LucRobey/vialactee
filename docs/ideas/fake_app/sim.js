@@ -22,7 +22,6 @@ const points=()=>{
  psig=s0;PTS=ptsOf(D.patch);
  ptIdx={};PTS.forEach((q,i)=>{ptIdx[q.id]??=i});
  R.frame=null;R.dframe={}};
-const roomPts={},ptsRoom=i=>{const p=i==D.room?D.patch:D.rooms[i].patch,k=patchSig(p);if(roomPts[i]?.k!=k)roomPts[i]={k,v:ptsOf(p)};return roomPts[i].v};
 const palRGB=n=>{if(!n||n=='Follow the music')n=D.moods[(R.phase/64|0)%4].a;return(D.pals.find(p=>p.n==n)||D.pals[0]).c.map(rgb)};
 const FILT={Red:c=>[c[0],0,0],Green:c=>[0,c[1],0],Blue:c=>[0,0,c[2]],Amber:c=>[c[0],c[1]*.6,0],'Black and white':c=>{const v=Math.max(...c);return[v,v,v]},Invert:c=>c.map(v=>255-v)};
 

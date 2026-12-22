@@ -7,6 +7,7 @@ FP="""()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script,canv
 part,parts=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,1)  # "0 4" runs the first of four parts
 with sync_playwright() as p:
     b=p.chromium.launch(channel='msedge'); pg=b.new_page(viewport={'width':1440,'height':900})
+    pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())  # a slow font server must not fail the check
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('dialog',lambda d:d.dismiss())
     pg.goto(url,wait_until='domcontentloaded'); pg.wait_for_timeout(300)
     pages=[('view',v) for v in pg.evaluate('FAKE.views')]+[('win',w) for w in pg.evaluate('FAKE.windows')]+[('sec','build'),('sec','music')]
