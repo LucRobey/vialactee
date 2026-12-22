@@ -50,12 +50,13 @@ const cross=(k,q,x)=>{
  if(/flash|cut/.test(k))return x>.5?1:0;
  return x};
 
+const UNLIT={v:22};/* how grey an unlit tube is drawn */
 const sizes=new WeakMap();
 const fit=c=>{const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;let z=sizes.get(c);if(!z||z.w!=w||z.h!=h){z={w,h};c.width=w*r;c.height=h*r;sizes.set(c,z)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]};
 const paint=(c,px,pts=PTS)=>{
  if(!c||!px)return;
  const[g,w,h]=fit(c),k=Math.min((w-30)/440,(h-34)/250),ox=(w-435*k)/2,oy=24+(h-34-245*k)/2,rad=clamp(k*3.4,1.6,7);
- pts.forEach((q,i)=>{const a=px[i]||[0,0,0];g.fillStyle=`rgb(${a.map(v=>clamp(v|0,22,255))})`;g.beginPath();g.arc(ox+q.x*k,oy+q.y*k,q.big?rad*3:rad,0,7);g.fill()});
+ pts.forEach((q,i)=>{const a=px[i]||[0,0,0];g.fillStyle=`rgb(${a.map(v=>clamp(v|0,UNLIT.v,255))})`;g.beginPath();g.arc(ox+q.x*k,oy+q.y*k,q.big?rad*3:rad,0,7);g.fill()});
  if(pts==PTS&&val('names',false)){g.fillStyle='#fff';g.font='11px sans-serif';for(const id in ptIdx){const q=PTS[ptIdx[id]];g.fillText(id,Math.min(ox+q.x*k+5,w-22),oy+q.y*k-5)}}};
 
 /* what one DMX channel carries */

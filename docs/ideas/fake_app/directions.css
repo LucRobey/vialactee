@@ -1,0 +1,41 @@
+/* Samples for a choice, not part of the app. style.css stays as it is. */
+#dirs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 16px;background:#e9eaeb;color:#17181a;font:500 14px/1.35 "IBM Plex Sans","Segoe UI",sans-serif}#dirs button{background:none;color:#17181a;border:1px solid #17181a;min-height:36px;padding:4px 14px;font-size:15px;border-radius:0}#dirs button[aria-pressed=true]{background:#17181a;color:#fff}#dirs span{margin-left:8px}
+.logo svg,#show .nowp svg{display:none}
+[data-dir=obs]{--bg:#17191d;--ink:#ede8dc;--dim:#a8a79f;--line:#33373e;--p:#17191d;--k:#101216;--b:#22252b;--bh:#2d3138;--bl:#4a4f58;--sel:#8fb3c9;--seli:#0d1318;--occ:#1d2026;--occl:#3b414a;--red:#e5484d;--live:#f2b84b;--livei:#1d1400;--tab:"Barlow Condensed","Arial Narrow",sans-serif}
+[data-dir=gel]{--bg:#15130f;--ink:#f1e9d8;--dim:#b3a994;--line:#3d372c;--p:#25211a;--k:#15130f;--b:#383227;--bh:#4a4233;--bl:#6b6150;--sel:#d98a5b;--seli:#1d0f06;--occ:#1c1914;--occl:#4d4536;--red:#d23c32;--live:#c8f03c;--livei:#161c00;--tab:Archivo,"Arial Narrow",sans-serif}
+[data-dir=obs] body{font-family:"IBM Plex Sans","Segoe UI",sans-serif}[data-dir=gel] :is(body,button,select,input){font-family:"Atkinson Hyperlegible","Segoe UI",sans-serif}
+:is([data-dir=obs],[data-dir=gel]){
+ .tag i.live,[data-live="1"] .st .on{background:var(--live)!important;color:var(--livei)!important;border-color:var(--live)!important}
+ .oth{outline:0}[data-live=""] .oth::after{content:"on stage";position:absolute;right:8px;bottom:10px;font-size:12px;color:var(--live)}[data-live="1"] .oth::after{content:"next";position:absolute;right:8px;bottom:10px;font-size:12px;color:var(--sel)}
+ input[type=range],input[type=checkbox]{accent-color:var(--ink)}.bar i{background:var(--ink)}
+ .sec{background:none!important;color:var(--dim)!important;border:0;border-bottom:3px solid transparent!important;border-radius:0;padding:3px 14px}.sec.on{color:var(--ink)!important;border-bottom-color:var(--ink)!important}.sec b{font:600 21px/1 var(--tab)}
+ .pri{border-color:var(--ink);box-shadow:none}#out [data-a="fade|auto"],.mid [data-a=go],.mid [data-a=back],.mid [data-a=pp]{min-height:46px;font-size:16px}#out [data-a="fade|auto"]{background:var(--ink);color:var(--bg)}
+ .mid [data-a=pp].on,#show [data-a=pp].on{background:var(--live)!important;color:var(--livei)!important;border-color:var(--live)!important}
+ .wait{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}.mid [data-a=pp].wait,#show [data-a=pp].wait{background:none!important;color:var(--ink)!important}.wt{color:var(--ink)}
+ .nm{font:600 28px/1.1 var(--tab);min-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag{font-weight:500}
+ .st.sim button{position:relative;height:62px;padding:6px 8px 12px;font-size:14px}.st.sim{max-height:none}.st.sim small{font-size:12px}
+ .gels{display:flex;height:8px;margin:4px 0 8px}.gels i{flex:1}.gels.free i{background:repeating-linear-gradient(90deg,var(--bl) 0 3px,transparent 3px 7px)}
+ .st .gels{position:absolute;left:0;right:0;bottom:0;margin:0;height:5px}
+ #show .nowp b{color:var(--live)}.dark #show .nowp b{color:#fff}
+ /* the cue list moves up into the empty room of the middle column */
+ #list:has(.low.ez){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:8px 12px}#list:has(.low.ez) :is(.top,.low){display:contents}
+ #list:has(.low.ez){#dA{grid-area:1/1/3/2}#out{grid-area:1/2}#dB{grid-area:1/3/3/4}.mid{grid-area:2/2/4/3;align-self:start}.one:first-child{grid-area:3/1}.one:last-child{grid-area:3/3}}
+}
+/* Observatoire: hairlines, the drawing of the chandelier as sign */
+[data-dir=obs]{
+ .pn{border-top:1px solid var(--bl);border-radius:0;padding:10px 4px}.top,.low{gap:20px}#list:has(.low.ez){column-gap:20px}#app{padding-inline:20px}button,select,input{border-radius:2px}
+ .pv{border-radius:0;background:#050506 radial-gradient(circle at 50% 50%,#ede8dc12 0 1px,transparent 1.5px) 0 0/40px 40px}
+ .logo{display:flex;align-items:center;justify-content:center;gap:14px;font-size:30px;font-weight:500;letter-spacing:.02em}.logo svg{display:block;height:44px;width:78px}.logo svg path{stroke:var(--ink);stroke-width:5}
+ #show .nowp svg{display:inline-block;height:26px;width:46px;vertical-align:middle;margin-right:8px}#show .nowp svg path{stroke:var(--live);stroke-width:12}.dark #show .nowp svg path{stroke:#fff}
+}
+/* Gélatine: tape labels, gels as large as the names */
+[data-dir=gel]{
+ .pn{border-radius:3px}button,select,input{border-radius:3px}
+ .logo{font:800 26px/1.2 Archivo,sans-serif;font-stretch:75%;letter-spacing:0;text-align:left}
+ .nm{flex:0 1 auto!important;background:#e8dcc0;color:#1a1712;font-weight:700;font-size:23px;line-height:34px;padding:0 18px 0 14px;clip-path:polygon(0 0,100% 0,98.5% 25%,100% 50%,98.5% 75%,100% 100%,0 100%,1.5% 75%,0 50%,1.5% 25%)}.sec b{font-size:18px;font-stretch:85%}
+ [data-live="1"] .nm{background:var(--live);color:var(--livei)}.nm+button{margin-left:auto}
+ .last{margin-top:6px}.gels{height:26px;gap:3px}.gels i{border-radius:1px;box-shadow:inset 0 0 0 1px #ffffff26,inset 0 9px 0 #ffffff1c}
+ .st.sim button{height:74px;padding:22px 8px 6px;border-color:var(--occl)}.st .gels{top:0;bottom:auto;height:16px;gap:1px}.st .oth::after{bottom:6px!important}
+ .pv{box-shadow:0 0 0 1px var(--line)}
+}
+@media(max-width:700px){#dirs span{margin:0;flex-basis:100%}}
