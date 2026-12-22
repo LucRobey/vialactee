@@ -1,0 +1,22 @@
+open 01 agree % 17 candidate, band_bass, second tool [51.5 41.4 96.6] lag ms -100.0
+open 03 agree % 90 candidate, band_bass, second tool [78.9 66.1 96.7] lag ms 0.0
+open 05 agree % 80 candidate, band_bass, second tool [74.6 49.7 97.7] lag ms 50.0
+open 07 agree % 30 candidate, band_bass, second tool [ 3.9 -3.6 26.7] lag ms -800.0
+open 09 agree % 85 candidate, band_bass, second tool [72.6 49.8 96.7] lag ms 0.0
+open 11 agree % 63 candidate, band_bass, second tool [74.8 35.4 98.8] lag ms 0.0
+open 13 agree % 56 candidate, band_bass, second tool [70.4 63.6 98.4] lag ms 0.0
+open 15 agree % 65 candidate, band_bass, second tool [73.8 44.  87. ] lag ms 50.0
+open 17 agree % 42 candidate, band_bass, second tool [61.2 57.8 93.7] lag ms 0.0
+open 19 agree % 79 candidate, band_bass, second tool [64.8 63.6 95.4] lag ms 150.0
+open mean of 9 songs [63.9 47.4 87.9]
+check 02 agree % 75 candidate, band_bass, second tool [82.2 63.1 97. ] lag ms 0.0
+check 04 agree % 78 candidate, band_bass, second tool [93.1 78.3 98. ] lag ms -50.0
+check 06 agree % 52 candidate, band_bass, second tool [72.5 61.1 97.8] lag ms 0.0
+check 08 agree % 68 candidate, band_bass, second tool [85.6 83.2 95.2] lag ms 0.0
+check 10 agree % 70 candidate, band_bass, second tool [87.2 77.9 98.9] lag ms 100.0
+check 12 agree % 70 candidate, band_bass, second tool [69.1 38.8 96.5] lag ms 0.0
+check 14 agree % 93 candidate, band_bass, second tool [80.6 34.7 94.8] lag ms -100.0
+check 16 agree % 26 candidate, band_bass, second tool [86.4 68.  97.4] lag ms 50.0
+check 18 agree % 46 candidate, band_bass, second tool [71.1 52.3 98.2] lag ms -800.0
+check 20 agree % 81 candidate, band_bass, second tool [68.8 66.6 97.8] lag ms 0.0
+check mean of 10 songs [79.7 62.4 97.2]

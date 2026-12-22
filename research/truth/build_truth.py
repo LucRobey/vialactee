@@ -130,7 +130,8 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
     stem_dir = OUT / "stems" / tid
     stem_paths = {s: str(stem_dir / f"{s}.wav") for s in STEMS if (stem_dir / f"{s}.wav").exists()}
     umx_drums = OUT / "stems_umx" / tid / "drums.wav"            # second separation model (run_openunmix.py)
-    curves, regs, info = measures.measure_track(str(audio), stem_paths, str(umx_drums) if umx_drums.exists() else None)
+    curves, regs, info = measures.measure_track(str(audio), stem_paths, str(umx_drums) if umx_drums.exists() else None,
+                                                {s: str(umx_drums.with_name(f"{s}.wav")) for s in STEMS[1:] if s in stem_paths and umx_drums.with_name(f"{s}.wav").exists()})
     hand = hand_all.get(tid)
 
     # --- beats, no-beat stretches, tempo, bars ---------------------------------------------------------
@@ -241,11 +242,11 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
         "sections": {"level": "M1", "boundaries": [], "items": []},     # filled just below, from the measurements
         "sections_old_rule": {"level": "W", "boundaries": (_load(OUT / "sections" / f"{tid}.json") or {}).get("boundaries", [])},
         "curves": {"file": f"{tid}.curves.npz", "hz": measures.CURVE_HZ, "names": sorted(curves),
-                   "level": "X for mix curves, M1 for stem curves; kick_db is M2 where kick_agree is 1, stem_drums_db where drums_agree is 1 "
-                            "(Demucs and Open-Unmix drum stems within 6 dB of their usual gap)" if "kick_agree" in curves
+                   "level": "X for mix curves, M1 for stem curves; kick_db is M2 where kick_agree is 1, stem_<family>_db where <family>_agree is 1 "
+                            "(Demucs and Open-Unmix stems within 6 dB of their usual gap)" if "kick_agree" in curves
                             else "X for mix curves, M1 for stem curves",
                    "kick_level_agreement": info.get("kick_level_agreement"),
-                   "drums_level_agreement": info.get("drums_level_agreement")},
+                   **{f"{s}_level_agreement": info.get(f"{s}_level_agreement") for s in STEMS}},
     }
     changes = section_changes(beats, curves, measures.CURVE_HZ, info["duration"])
     truth["sections"]["items"] = [{**c, "level": "M1"} for c in changes]

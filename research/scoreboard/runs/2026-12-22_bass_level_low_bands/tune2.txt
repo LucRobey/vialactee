@@ -1,0 +1,48 @@
+band centres, Hz: [  97.  183.  277.  382.  498.  626.  768.  925. 1099. 1292. 1506. 1742.]
+                                                             mean  |  03   05   07   09   11   13   15   17   19
+bins 4..19, smallest of 4, smoothed 0 s (dB)                  59.6 |   80   70    1   65   68   64   69   58   62
+bins 4..19, smallest of 4, smoothed 0.05 s (dB)               61.6 |   82   73    1   69   72   68   70   58   61
+bins 4..19, smallest of 4, smoothed 0.1 s (dB)                62.2 |   83   74    1   70   75   71   69   58   60
+bins 4..19, smallest of 4, smoothed 0.2 s (dB)                61.8 |   82   74    3   72   76   67   67   58   57
+bins 4..19, smallest of 6, smoothed 0 s (dB)                  60.1 |   80   72    3   61   68   67   74   54   60
+bins 4..19, smallest of 6, smoothed 0.05 s (dB)               62.2 |   82   75    3   65   73   69   75   56   62
+bins 4..19, smallest of 6, smoothed 0.1 s (dB)                63.0 |   83   76    4   68   75   71   74   56   61
+bins 4..19, smallest of 6, smoothed 0.2 s (dB)                62.5 |   83   76    7   69   76   67   71   55   59
+bins 4..19, smallest of 8, smoothed 0 s (dB)                  59.1 |   77   73    5   58   68   66   77   49   59
+bins 4..19, smallest of 8, smoothed 0.05 s (dB)               61.6 |   80   75    5   62   72   70   77   51   62
+bins 4..19, smallest of 8, smoothed 0.1 s (dB)                62.3 |   82   76    7   64   74   70   76   51   61
+bins 4..19, smallest of 8, smoothed 0.2 s (dB)                62.3 |   82   77   10   66   75   66   74   51   60
+bins 4..19, smallest of 4, smoothed 0.05 s (power)            60.1 |   81   67   -1   72   72   65   69   60   56
+bins 4..19, smallest of 4, smoothed 0.1 s (power)             59.2 |   79   64   -2   74   75   64   67   60   51
+bins 4..19, smallest of 4, smoothed 0.2 s (power)             57.7 |   77   61   -1   76   76   61   65   57   48
+bins 4..19, smallest of 6, smoothed 0.05 s (power)            62.5 |   81   73    2   69   74   72   74   60   57
+bins 4..19, smallest of 6, smoothed 0.1 s (power)             62.7 |   81   72    2   73   77   74   73   59   53
+bins 4..19, smallest of 6, smoothed 0.2 s (power)             61.2 |   79   71    3   73   78   71   70   56   49
+bins 4..19, smallest of 8, smoothed 0.05 s (power)            62.8 |   81   76    4   66   74   76   77   54   57
+bins 4..19, smallest of 8, smoothed 0.1 s (power)             63.7 |   82   77    5   68   78   80   76   53   54
+bins 4..19, smallest of 8, smoothed 0.2 s (power)             62.9 |   81   76    7   71   79   76   73   53   51
+bins 3..13, smallest of 6, smoothed 0.1                       63.4 |   72   77    8   71   82   72   74   59   56
+bins 4..11, smallest of 6, smoothed 0.1                       61.0 |   57   75    9   64   80   71   75   61   57
+bins 4..13, smallest of 6, smoothed 0.1                       63.7 |   73   77    8   71   82   72   75   58   58
+bins 4..15, smallest of 6, smoothed 0.1                       63.7 |   78   77    7   71   78   72   74   57   59
+bins 4..23, smallest of 6, smoothed 0.1                       61.5 |   83   69   -1   65   73   71   72   57   64
+bins 5..15, smallest of 6, smoothed 0.1                       64.7 |   80   77    7   71   77   72   75   58   64
+... bins 4..19 on a scale 30..70                              59.6 |   80   67    0   63   72   63   73   56   63
+... bins 4..19 on a scale 35..70                              52.2 |   73   47    1   52   63   49   68   49   67
+... bins 4..19 on a scale 40..70                              35.2 |   58   14    7   31   40   21   51   29   64
+... bins 4..19 on a scale 40..75                              35.2 |   58   14    7   31   40   21   51   29   64
+... bins 4..19 on a scale 45..75                               nan |   27    2  nan    4    6  nan   17   -3   28
+... bins 4..19 on a scale 50..75                               nan |  nan  nan  nan  nan  nan  nan  nan  nan  nan
+... bins 4..19 on a scale 45..70                               nan |   27    2  nan    4    6  nan   17   -3   28
+... bins 4..19 on a scale 50..80                               nan |  nan  nan  nan  nan  nan  nan  nan  nan  nan
+low minus 0.2 x level of bands 5..12                          61.1 |   79   75    5   64   76   71   75   54   52
+low minus 0.35 x level of bands 5..12                         57.7 |   70   71    5   59   76   68   74   51   44
+low minus 0.5 x level of bands 5..12                          52.9 |   60   65    5   53   74   63   73   47   37
+low minus 0.7 x level of bands 5..12                          45.8 |   45   54    5   45   71   53   70   41   29
+low minus 1 x level of bands 5..12                            35.6 |   29   36    4   35   63   37   64   32   20
+low minus 0.2 x level of bands 9..32                          60.9 |   79   74    3   64   76   72   75   51   54
+low minus 0.35 x level of bands 9..32                         57.2 |   71   71    2   59   76   69   74   46   47
+low minus 0.5 x level of bands 9..32                          52.3 |   61   64    1   54   75   63   72   40   41
+what the features could give: least squares fitted on the other songs, tested on the one left out
+fitted mix of 12 features                                     62.4 |   66   71    6   64   77   77   58   68   74
+weights [ 0.17  0.04  0.27  0.31  0.19  0.17  0.18  0.07 -0.1   0.04 -0.07  0.07]

@@ -1,0 +1,11 @@
+bins 5..15, smallest of 1, smoothed 0        best  56.6  no lag allowed  50.8 {'lag_ms': [0.0, 50.0, -800.0, 0.0, 0.0, 0.0, 100.0, 0.0, 150.0]}
+bins 5..15, smallest of 3, smoothed 0        best  60.3  no lag allowed  54.2 {'lag_ms': [0.0, 50.0, -800.0, 0.0, 0.0, 0.0, 100.0, 50.0, 150.0]}
+bins 5..15, smallest of 4, smoothed 0        best  61.3  no lag allowed  54.4 {'lag_ms': [0.0, 50.0, -750.0, 0.0, 0.0, 50.0, 50.0, 50.0, 150.0]}
+bins 5..15, smallest of 6, smoothed 0        best  62.0  no lag allowed  54.2 {'lag_ms': [50.0, 100.0, -750.0, 50.0, 50.0, 50.0, 50.0, 50.0, 200.0]}
+bins 5..15, smallest of 3, smoothed 0.05     best  62.9  no lag allowed  53.1 {'lag_ms': [50.0, 100.0, -750.0, 50.0, 50.0, 50.0, 100.0, 50.0, 200.0]}
+bins 5..15, smallest of 4, smoothed 0.05     best  63.8  no lag allowed  53.2 {'lag_ms': [50.0, 100.0, -750.0, 50.0, 50.0, 50.0, 100.0, 100.0, 200.0]}
+bins 5..15, smallest of 4, smoothed 0.1      best  64.3  no lag allowed  52.8 {'lag_ms': [100.0, 150.0, -1000.0, 100.0, 50.0, 100.0, 100.0, 100.0, 200.0]}
+bins 5..15, smallest of 6, smoothed 0.05     best  63.8  no lag allowed  51.9 {'lag_ms': [100.0, 100.0, -750.0, 50.0, 50.0, 100.0, 100.0, 100.0, 200.0]}
+bins 5..15, smallest of 6, smoothed 0.1      best  64.7  no lag allowed  51.1 {'lag_ms': [100.0, 150.0, -1000.0, 100.0, 100.0, 100.0, 150.0, 100.0, 250.0]}
+bins 5..15, smallest of 1, smoothed 0.1      best  60.6  no lag allowed  52.4 {'lag_ms': [50.0, 100.0, -750.0, 50.0, 50.0, 50.0, 100.0, 100.0, 200.0]}
+band 1, smallest of 6, smoothed .1           best  62.6  no lag allowed  51.8 {'lag_ms': [100.0, 150.0, -550.0, 100.0, 100.0, 100.0, 50.0, 100.0, 250.0]}

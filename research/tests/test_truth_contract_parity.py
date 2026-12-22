@@ -26,6 +26,12 @@ NOT_MIRRORED = {
     "curves.kick_agree": "where the two kick levels agree: level of evidence for curves.kick_db, not music",
     "curves.stem_drums_db_2": "second separation model's drum level, the check of curves.stem_drums_db (level of evidence)",
     "curves.drums_agree": "where the two drum levels agree: level of evidence for curves.stem_drums_db, not music",
+    "curves.stem_bass_db_2": "second separation model's level, the check of curves.stem_bass_db (level of evidence)",
+    "curves.bass_agree": "where the two levels agree: level of evidence for curves.stem_bass_db, not music",
+    "curves.stem_vocals_db_2": "second separation model's level, the check of curves.stem_vocals_db (level of evidence)",
+    "curves.vocals_agree": "where the two levels agree: level of evidence for curves.stem_vocals_db, not music",
+    "curves.stem_other_db_2": "second separation model's level, the check of curves.stem_other_db (level of evidence)",
+    "curves.other_agree": "where the two levels agree: level of evidence for curves.stem_other_db, not music",
 }
 
 

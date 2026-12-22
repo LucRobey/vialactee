@@ -83,7 +83,8 @@ that holds two models.
   is measured by two separation models; it is graded as checked only on the moments where they agree
   (`curves.kick_agree`), and only on a track where they agree on at least a quarter of the audible time
   (`scoreboard.AGREED_CURVES`, `AGREED_MIN_SHARE`). 18 of the 20 tracks pass; Sugar and Sucker for Pain do not. Since 2026-12-22 the level of the whole drum stem
-  (`curves.stem_drums_db`) is graded the same way, with `curves.drums_agree`.
+  (`curves.stem_drums_db`) is graded the same way, with `curves.drums_agree`, and so are the bass, the voice and the other instruments
+  (`curves.stem_bass_db`, `stem_vocals_db`, `stem_other_db`).
 - A truth curve has 20 values a second and a run 60: each truth value is compared with the mean of the three frames
   around its instant (the one before, the one at it, the one after). Until 2026-11-29 it was the frame at the instant
   and the two after it, which favoured a signal 17 ms late; level scores in the records of earlier runs were made that

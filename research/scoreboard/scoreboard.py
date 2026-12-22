@@ -40,7 +40,8 @@ HIT_TOL = 0.05
 EXACT_CURVES = {"loud_db", "sub_db", "bass_db", "mid_db", "high_db", "bright_oct", "fullness"}
 # Stem curves measured by two separation models: graded as checked only where they agree (research/truth/measures.py,
 # kick_agreement), and only on a track where they agree on at least AGREED_MIN_SHARE of the audible time.
-AGREED_CURVES = {"kick_db": "kick_agree", "stem_drums_db": "drums_agree"}
+AGREED_CURVES = {"kick_db": "kick_agree", "stem_drums_db": "drums_agree", "stem_bass_db": "bass_agree",
+                 "stem_vocals_db": "vocals_agree", "stem_other_db": "other_agree"}
 AGREED_MIN_SHARE = 0.25
 SILENT_DB = -50.0
 NAN = float("nan")

@@ -224,12 +224,15 @@ def kick_agreement(kick_a: np.ndarray, kick_b: np.ndarray, mix_db: np.ndarray) -
 
 
 def measure_track(mix_path: str, stem_paths: Dict[str, str],
-                  second_drums: Optional[str] = None) -> Tuple[Dict[str, np.ndarray], Dict[str, list], Dict]:
+                  second_drums: Optional[str] = None,
+                  second_stems: Optional[Dict[str, str]] = None) -> Tuple[Dict[str, np.ndarray], Dict[str, list], Dict]:
     """All direct measurements for one track. Returns (curves, regions, info).
 
     second_drums: the drum stem of a second separation model (Open-Unmix, analyzer_trials/run_openunmix.py). With it,
     `kick_db_2` is the same kick-band level on that stem and `kick_agree` marks where the two agree (kick_agreement);
-    `stem_drums_db_2` and `drums_agree` are the same for the level of the whole drum stem (added 2026-12-22)."""
+    `stem_drums_db_2` and `drums_agree` are the same for the level of the whole drum stem (added 2026-12-22).
+    second_stems: the bass, vocals and other stems of that second model (run_openunmix.py --all). Each gives
+    `stem_<name>_db_2` and `<name>_agree`, by the same rule (added 2026-12-22)."""
     y, sr = load_mono(mix_path)
     power, freqs = spectra(y, sr)
     n = power.shape[0]
@@ -284,5 +287,16 @@ def measure_track(mix_path: str, stem_paths: Dict[str, str],
         info["drums_level_agreement"] = {
             "second_model": "Open-Unmix umxhq (drums)", "usual_gap_db": round(gap, 2),
             "agreed_share": round(float(curves["drums_agree"][audible].mean()) if audible.any() else 0.0, 3)}
+        del ps
+    for name, path in (second_stems or {}).items():
+        ys, srs = load_mono(path)
+        ps, fs = spectra(ys, srs)
+        ps = ps[:n] if ps.shape[0] >= n else np.pad(ps, ((0, n - ps.shape[0]), (0, 0)))
+        curves[f"stem_{name}_db_2"] = band_db(ps, fs, 0.0, srs)
+        curves[f"{name}_agree"], gap = kick_agreement(curves[f"stem_{name}_db"], curves[f"stem_{name}_db_2"], mix_db)
+        audible = mix_db > SILENCE_DB
+        info[f"{name}_level_agreement"] = {
+            "second_model": f"Open-Unmix umxhq ({name})", "usual_gap_db": round(gap, 2),
+            "agreed_share": round(float(curves[f"{name}_agree"][audible].mean()) if audible.any() else 0.0, 3)}
         del ps
     return curves, regs, info
