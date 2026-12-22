@@ -6,7 +6,7 @@ const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i)),clamp=(v,a,b)=>Math.m
 const FX=FXRAW.map(([n,l,f,room,e],i)=>({n,l,f,room:!!room,e,xmas:i>=29,flash:f=='flash',c:l=='level'||l=='spectrum'?'S2L':'M2L'}));
 const fxOf=n=>FX.find(x=>x.n==n),STRIP=FX.filter(x=>!x.room).map(x=>x.n),ROOM=FX.filter(x=>x.room&&!x.xmas).map(x=>x.n),XMAS=FX.filter(x=>x.xmas).map(x=>x.n);
 const FADES='smooth cosine crossfade,cosine fade,fade in out,fade to black,breath dip,global change,wipe left to right,wipe right to left,vertical wipe,directional wipe,silk wipe,silk wipe reverse,prism sweep,pendulum sweep,iris open,iris close,box wipe,spiral,ember dissolve,luma melt,zipper merge,collider,fuse detonate,liquid geyser,gravity drop,shatter ice,flash cut,staccato shutter,transformer cut,explosion,supernova,tesla arc,transient blip,weird glitch'.split(',');
-const CHOOSE='The engine chooses',VIEWS=['Layers','Colors','Groups','Cue Lists','Timelines'];
+const CHOOSE='The engine chooses',VIEWS=['Playing now','Cue Lists','Groups','Timelines'];
 const TYPES={'WS2812 strip':3,'RGB PAR':3,'RGBW PAR':6,'Dimmer':1};
 const ACTS=['Go','Back','Play/Pause','New look','Autopilot','Blackout','Freeze','Master','Tap','Strobe','Storage Place on Deck A','Storage Place on Deck B','Cue List > Play'];
 const EVENTS=['Drop','Section change','Kick','Snare','Beat 1 of the bar','Build-up starts','Silence','Storage Place change','Tempo, all the time'];
@@ -15,28 +15,48 @@ const EVENTS=['Drop','Section change','Kick','Snare','Beat 1 of the bar','Build-
 const Ly=(g,fx,allow)=>({g,fx,allow:allow||(g=='Whole room'?[...ROOM]:[...STRIP]),sub:255,mix:'Normal',mute:false,solo:false,p:{},now:null});
 const Pl=(n,pal,layers)=>({n,pal,layers,sub:255,speed:1,every:80,max:3,part:true,emin:0,emax:1,noflash:false,fades:[]});
 const Cue=(n,pl,dur='',ft=CHOOSE,t=2,st=1)=>({n,dur,st,pl,ft,t});
-const Z=['Pillars','Top bars','Rungs'];
-const SEG=[['v4',173,'v',431,204,1],['h32',48,'h',383,85,1],['h31',48,'h',383,171,1],['h30',47,'h',383,1,1],['v3',173,'v',383,245,1],['h20',91,'h',292,16,1],['h00',205,'h',0,16,1],['v2',173,'v',292,245,2],['h11',87,'h',205,73,2],['h10',86,'h',205,189,2],['v1',173,'v',205,188,2]];
-const chandelier=()=>SEG.map(([id,px,dir,x,y,out])=>({id,type:'WS2812 strip',px,dir,x,y,out,uni:0,ch:0,rev:false}));
+/* chandeliers. A fixture starts at x,y (y grows downward) and runs along its angle: 0 to the right, 90 up */
+const REST='The rest',STD=()=>[...['standing','top'].map(r=>D?.groups.find(g=>g.role==r)?.n).filter(Boolean),REST];
+const SHAPES={
+ "Today's chandelier":[['v4',173,90,431,204,1],['h32',48,0,383,85,1],['h31',48,0,383,171,1],['h30',47,0,383,1,1],['v3',173,90,383,245,1],['h20',91,0,292,16,1],['h00',205,0,0,16,1],['v2',173,90,292,245,2],['h11',87,0,205,73,2],['h10',86,0,205,189,2],['v1',173,90,205,188,2]],
+ 'Ladder':range(7,i=>['b'+(i+1),260,0,60+50*(i%2),8+38*i,1]),
+ 'Curtain':range(9,i=>['d'+(i+1),110+60*(i%3),90,20+49*i,115+60*(i%3),1]),
+ 'Three frames':[[10,70,110],[150,20,150],[330,90,95]].flatMap(([x,y,w],i)=>[['t',0,x,y],['b',0,x,y+w],['l',90,x,y+w],['r',90,x+w,y+w]].map(([k,a,X,Y])=>[k+(i+1),w,a,X,Y,i+1])),
+ 'Star':range(8,i=>{const a=i*45,c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return['r'+(i+1),108,a,Math.round(217+12*c),Math.round(122-12*s),1]})};
+const shape=n=>address((SHAPES[n]||SHAPES["Today's chandelier"]).map(([id,px,ang,x,y,out])=>({id,type:'WS2812 strip',px,ang,x,y,out,uni:0,ch:0,rev:false})));
+const endOf=f=>f.type=='WS2812 strip'?[+f.x+f.px*Math.cos(f.ang*Math.PI/180),+f.y-f.px*Math.sin(f.ang*Math.PI/180)]:[+f.x,+f.y];
+/* what each fixture is, worked out from positions only: the same rule as tools/try_roles.py */
+const rolesOf=patch=>{const g=patch.map(f=>{const[a,b]=endOf(f);return{id:f.id,mx:(+f.x+a)/2,my:(+f.y+b)/2,lo:Math.min(f.y,b),hi:Math.max(f.y,b),up:f.type=='WS2812 strip'&&Math.abs(Math.sin(f.ang*Math.PI/180))>.8}}),out={};if(!g.length)return out;
+ const xs=g.map(q=>q.mx).sort((a,b)=>a-b),n=xs.length,cut=n%2?xs[n>>1]:(xs[n/2-1]+xs[n/2])/2,top=Math.min(...g.map(q=>q.lo)),low=Math.max(...g.map(q=>q.hi)),st=g.filter(q=>q.up).sort((a,b)=>a.mx-b.mx);
+ g.forEach(q=>{const s=out[q.id]=new Set(['all',q.up?'standing':'lying',q.mx<cut?'left':'right']);if(q.up)s.add(q==st[0]||q==st.at(-1)?'outer':'inner');else{const h=(q.my-top)/Math.max(1,low-top);s.add(h<.25?'top':h<.6?'middle':'low')}});return out};
+/* roles are groups that fill themselves. g.fix holds the corrections made by hand, for one chandelier */
+const syncRoles=()=>{const r=rolesOf(D.patch);D.groups.forEach(g=>{if(g.role)g.segs=D.patch.map(f=>f.id).filter(id=>g.fix?.[id]??r[id].has(g.role))})};
+const gkey=g=>g.role||g.id,newId=()=>'g'+Math.random().toString(36).slice(2,9);
+const setSegs=r=>{D.groups.forEach(g=>{g.fix=r.fix?.[gkey(g)]||{};if(!g.role)g.segs=r.hand?.[gkey(g)]||[]});syncRoles()};
+/* run something as if another chandelier of the setup were hanging, then put everything back */
+const onRoom=(i,fn)=>{if(i==D.room)return fn();const P=D.patch,c=D.room,S=D.groups.map(g=>[g.segs,g.fix]);D.patch=D.rooms[i].patch;D.room=i;setSegs(D.rooms[i]);try{return fn()}finally{D.patch=P;D.room=c;D.groups.forEach((g,k)=>{[g.segs,g.fix]=S[k]})}};
+const allIds=()=>D.patch.map(f=>f.id);
+/* the parts of a scene, in order: each takes its fixtures among those still free, "The rest" takes what is left */
+const zonesOf=names=>{const left=new Set(allIds());return names.map(n=>{const segs=(n==REST?[...left]:grp(n)?.segs||(left.has(n)?[n]:[])).filter(id=>left.has(id));segs.forEach(id=>left.delete(id));return{n,segs}})};
 const PALS=()=>[['Cyberpunk','#00f0ff','#ff0080','#3c00b4','#0064ff'],['Solar Ember','#ff1e00','#ff8c00','#ffd700','#fff0c8'],['Deep Ocean','#00c8b4','#00ff96','#0050c8','#0a1450'],['Ethereal','#b482ff','#82ffc8','#ffb4a0','#dce6ff'],['Neon Acid','#39ff14','#e6ff00','#b400ff','#ff10f0'],['Monochrome Chrome','#ffffff','#b4becd','#464b55','#c8e6ff']].map(([n,...c])=>({n,c}));
-const GROUPS=()=>[['Pillars',['v1','v2','v3','v4'],'#22b8e6'],['Top bars',['h00','h20','h30'],'#ff8c00'],['Rungs',['h10','h11','h31','h32'],'#b482ff'],['Whole room',SEG.map(s=>s[0]),'#b4e61e']].map(([n,segs,col])=>({n,segs,col,int:255,out:true,solo:false}));
+const GROUPS=()=>[['Standing','standing','#22b8e6'],['Top','top','#ff8c00'],['Middle','middle','#b482ff'],['Low','low','#ff5fa2'],['Lying','lying','#d8a657'],['Left','left','#5fd38d'],['Right','right','#7aa2ff'],['Outer','outer','#e6ff00'],['Inner','inner','#00c8b4'],['Whole room','all','#b4e61e']].map(([n,role,col])=>({n,role,segs:[],fix:{},col,int:255,out:true,solo:false}));
 const example=()=>{const X=exScenes();return{name:'Luciole test',comps:exComps(),
- st:{1:{1:Pl('Opening blue','Deep Ocean',[Ly('Whole room','Mosaic')]),2:Pl('Warm-up','Ethereal',Z.map(g=>Ly(g,'AUTO',['Rainbow','Bary Rainbow','Shining Stars','Proportion Rainbow']))),3:X.groove,4:Pl('Pillars up','Cyberpunk',[Ly('Pillars','Power Bar'),Ly('Top bars','Chromatic Chaser'),Ly('Rungs','Middle Bar')]),5:Pl('Band intro','Cyberpunk',[Ly('Whole room','Concentric Radial Ripple')]),6:X.peak,8:X.free},
+ st:{1:{1:Pl('Opening blue','Deep Ocean',[Ly('Whole room','Mosaic')]),2:Pl('Warm-up','Ethereal',['Lying','Top','Standing'].map(g=>Ly(g,'AUTO',['Rainbow','Bary Rainbow','Shining Stars','Proportion Rainbow']))),3:X.groove,4:Pl('Rising bars','Cyberpunk',[Ly('Lying','Middle Bar'),Ly('Top','Chromatic Chaser'),Ly('Standing','Power Bar')]),5:Pl('Band intro','Cyberpunk',[Ly('Whole room','Concentric Radial Ripple')]),6:X.peak,7:X.lines,8:X.free},
   2:{1:X.xmas,2:Pl('Snow','Ethereal',[Ly('Whole room','Snow Globe')])}},
- lists:[{n:'Friday night',loop:true,shuffle:false,cues:[Cue('Opening blue',1,'','fade to black'),Cue('Warm-up',2,'45:00'),Cue('Pillars up',4,'','wipe left to right',2.2),Cue('Friday groove',3,'05:00'),Cue('Band intro',5,'','iris open',1.8),Cue('Peak',6,'','flash cut',.8),Cue('Free',8)]},{n:'Christmas evening',loop:true,shuffle:false,cues:[Cue('Christmas',1,'30:00',CHOOSE,2,2),Cue('Snow',2,'10:00','ember dissolve',3,2)]}],
+ lists:[{n:'Friday night',loop:true,shuffle:false,cues:[Cue('Opening blue',1,'','fade to black'),Cue('Warm-up',2,'45:00'),Cue('Rising bars',4,'','wipe left to right',2.2),Cue('Friday groove',3,'05:00'),Cue('Band intro',5,'','iris open',1.8),Cue('Peak',6,'','flash cut',.8),Cue('Free',8)]},{n:'Christmas evening',loop:true,shuffle:false,cues:[Cue('Christmas',1,'30:00',CHOOSE,2,2),Cue('Snow',2,'10:00','ember dissolve',3,2)]}],
  tls:[{n:'Third song',tempo:126,audio:[{n:'03 Third song.wav',t:0,len:238}],cues:[{st:1,pl:1,t:0,len:30,ft:'fade to black',ftm:2},{st:1,pl:4,t:34,len:56,ft:CHOOSE,ftm:2},{st:1,pl:6,t:92,len:40,ft:'flash cut',ftm:.5},{st:1,pl:3,t:136,len:90,ft:CHOOSE,ftm:2}],marks:[{t:32,n:'Verse'},{t:92,n:'Drop'},{t:134,n:'Break'}]}],
- pals:PALS(),groups:GROUPS(),patch:address(chandelier()),
+ pals:PALS(),groups:GROUPS(),room:0,rooms:Object.keys(SHAPES).map((n,i)=>({n,patch:i?shape(n):null})),patch:shape("Today's chandelier"),
  moods:[['Calm','Deep Ocean','Ethereal',3],['Groove','Cyberpunk','Monochrome Chrome',3],['Build-up','Solar Ember','Solar Ember',2],['Drop','Neon Acid','Neon Acid',.8]].map(([n,a,b,t])=>({n,a,b,t})),
  dev:[['DiGidot C4','Art-Net node, 4 pixel outputs','2.0.0.10','1 to 9',true],['DMX node','Art-Net node, 2 DMX ports','2.0.0.11','10',true],['Simulator','Built-in preview','this computer','all',true],['ESP32 chandelier','UDP link of today','192.168.0.x','none',false]].map(([n,type,ip,uni,on])=>({n,type,ip,uni,on})),
  rin:[['MIDI CC 7','Pad controller','Master',''],['MIDI note 36','Pad controller','Go',''],['MIDI note 39','Pad controller','Tap',''],['MIDI note 41','Foot pedal','New look',''],['OSC /vialactee/place','Lighting console','Storage Place on Deck B','4']].map(([rx,from,ac,av])=>({on:true,rx,from,ac,av})),
  rout:[['Drop','MIDI note 60, ch 1','Lighting console'],['Section change','OSC /cue/next','Lighting console'],['Beat 1 of the bar','MIDI note 36, ch 1','Media server'],['Storage Place change','MIDI program = place number','Lighting console'],['Tempo, all the time','MIDI clock','Lighting console']].map(([ev,tx,to])=>({on:true,ev,tx,to})),
  o:{}}};
-const empty=()=>({name:'New Setup',comps:[],st:{1:{}},lists:[{n:'Cue List',loop:true,shuffle:false,cues:[]}],tls:[],pals:PALS(),groups:[],patch:[],moods:example().moods,dev:[],rin:[],rout:[],o:{}});
+const empty=()=>({name:'New Setup',comps:[],st:{1:{}},lists:[{n:'Cue List',loop:true,shuffle:false,cues:[]}],tls:[],pals:PALS(),groups:GROUPS(),room:0,rooms:[{n:'Chandelier 1',patch:null}],patch:[],moods:example().moods,dev:[],rin:[],rout:[],o:{}});
 /* 170 RGB pixels per universe, each output starts on a new universe */
 function address(p){let uni=1;for(const o of[...new Set(p.map(f=>f.out))].sort((a,b)=>a-b)){let k=0,dm=0;for(const f of p.filter(f=>f.out==o)){if(f.type=='WS2812 strip'){f.uni=uni+(k/170|0);f.ch=k%170*3+1;k+=f.px}else{const n=TYPES[f.type];const base=Math.ceil(k/170);if(dm%512+n>512)dm=(Math.floor(dm/512)+1)*512;f.uni=uni+base+(dm/512|0);f.ch=dm%512+1;dm+=n}}uni+=Math.max(1,Math.ceil(k/170)+Math.ceil(dm/512))}return p}
 
 let D,R;
-const freshR=()=>({dk:{A:{st:1,pl:3,tab:0},B:{st:1,pl:5,tab:0}},xf:0,fade:null,list:0,cue:3,play:false,auto:false,bpm:126,phase:0,frz:false,bo:false,hit:'',op:false,view:'Layers',win:'',sel:{},clip:null,prog:.55,ms:255,dfrz:{},dbo:{},flt:{},ident:'',tab:{},tl:{play:false,pos:40,zoom:4,on:-1},act:[],log:[],q:'',lang:'en',theme:'dark',learn:-1,name:{},big:'Output',eff:'Impact Shockwave',uni:1,cell:0,fad:{},snap:{},asm:false,qf:{lo:0,hi:1,flash:true}});
+const freshR=()=>({dk:{A:{st:1,pl:3,tab:0},B:{st:1,pl:5,tab:0}},xf:0,fade:null,list:0,cue:3,play:false,auto:false,bpm:126,phase:0,frz:false,bo:false,hit:'',op:false,sec:'list',view:'Playing now',win:'',sel:{},clip:null,prog:.55,ms:255,dfrz:{},dbo:{},flt:{},ident:'',tab:{},tl:{play:false,pos:40,zoom:4,on:-1},act:[],log:[],q:'',lang:'en',theme:'dark',learn:-1,name:{},big:'Output',eff:'Impact Shockwave',uni:1,cell:0,fad:{},snap:{},asm:false,qf:{lo:0,hi:1,flash:true}});
 R=freshR();
 const now=()=>new Date().toTimeString().slice(0,8);
 const log=(kind,m)=>{R.log.unshift({t:now(),kind,m});R.log.length=Math.min(R.log.length,200)};
@@ -49,9 +69,9 @@ const put=(p,v)=>{const a=p.split('.'),k=a.pop();get(a.join('.'))[k]=v};
 const val=(k,d)=>D.o[k]===undefined?d:D.o[k];
 const json=()=>JSON.stringify(D,(k,v)=>k=='now'||k=='look'||k=='hist'?undefined:v);
 let last,undo=[],redo=[];
-const commit=()=>{const j=json();if(j!=last){undo.push(last);if(undo.length>60)undo.shift();redo=[];last=j}};
-const swap=(a,b)=>{if(!a.length)return false;b.push(last);last=a.pop();D=JSON.parse(last);rollAll();return true};
-const loadD=d=>{D=d;D.comps??=[];last=json();undo=[];redo=[];Object.assign(R,{dk:freshR().dk,cue:0,list:0,sel:{},snap:{},xf:0,fade:null,prog:0});rollAll()};
+const commit=()=>{syncRoles();const j=json();if(j!=last){undo.push(last);if(undo.length>60)undo.shift();redo=[];last=j}};
+const swap=(a,b)=>{if(!a.length)return false;b.push(last);last=a.pop();D=JSON.parse(last);syncRoles();rollAll();return true};
+const loadD=d=>{D=d;D.comps??=[];if(!D.rooms){D.patch.forEach(f=>f.ang??=f.dir=='v'?90:0);D.rooms=[{n:'Chandelier 1',patch:null}];D.room=0}allPlaces().forEach(([,,p])=>{if(p.a)p.a.parts??=[...D.groups.filter(g=>!isRoom(g.n)).map(g=>g.n),REST]});syncRoles();last=json();undo=[];redo=[];Object.assign(R,{dk:freshR().dk,cue:0,list:0,sel:{},snap:{},xf:0,fade:null,prog:0});rollAll()};
 
 /* places and looks */
 const place=(st,pl)=>D.st[st]?.[pl],deckPl=d=>place(R.dk[d].st,R.dk[d].pl),other=d=>d=='A'?'B':'A',live=()=>R.xf<.5?'A':'B';
@@ -74,6 +94,8 @@ const setDeck=(d,st,pl)=>{leave(d);R.dk[d]={st:+st,pl:+pl,tab:0};keep(d);act('ou
 const fadeTo=(to,t=val('ftime',2),k=val('ftype',CHOOSE))=>{const f=deckPl(to?'B':'A')?.fades,pool=f?.length?f:FADES;R.fade={from:R.xf,to,t0:performance.now(),t:Math.max(.01,+t)*1000,k:k==CHOOSE?pool[Math.random()*pool.length|0]:k}};
 const call=(st,pl,t,k)=>{const l=live();if(R.dk[l].st==st&&R.dk[l].pl==pl)return;const d=other(l);setDeck(d,st,pl);fadeTo(d=='A'?0:1,t,k)};
 const cue=i=>{const c=list().cues,n=c.length;if(!n)return say('This Cue List is empty. Add a cue first.','Warning');if(i>=n&&!list().loop)return R.play=false,say('End of the Cue List.');R.cue=list().shuffle&&i>R.cue&&n>1?(R.cue+1+Math.random()*(n-1)|0)%n:(i+n)%n;R.prog=0;R.auto=false;const q=c[R.cue];call(q.st,q.pl,q.t,q.ft);say(`Cue ${R.cue+1}: ${q.n}`)};
+/* these MADRIX windows are pages of a section here */
+const PAGE={'Scene Editor':['edit'],Effects:['edtab','effects'],'Audio Performance':['sec','music'],'Music Signals':['sec','music']};
 const HIT={Strobe:1,Flash:1,Blinder:1,Colour:1};
 const doAct=(ac,av)=>{const i=ac.indexOf('Storage Place on Deck ');if(i==0)setDeck(ac.at(-1),R.dk[ac.at(-1)].st,clamp(+av||1,1,256));else if(ac=='Master'){R.ms=clamp(+av||0,0,255)}else if(ac=='Cue List > Play'){const k=D.lists.findIndex(l=>l.n==av);if(k<0)return say(`No Cue List named "${av}".`,'Warning');R.list=k;R.play=true;cue(0)}else if(ac=='Strobe'){R.hit='Strobe';setTimeout(()=>R.hit='',600)}else({Go:()=>A.go(),Back:()=>A.back(),'Play/Pause':()=>A.pp(),'New look':()=>deckPl(live())?.onped===false?0:A.look(live()),Autopilot:()=>A.auto(),Blackout:()=>A.flag('bo'),Freeze:()=>A.flag('frz'),Tap:()=>A.tap()})[ac]();say(`Done: ${ac}${av?' '+av:''}`)};
 const fire=ev=>{act('in',`Music event: ${ev}`);D.rout.filter(r=>r.on&&r.ev==ev).forEach(r=>act('out',`${ev}: ${r.tx} to ${r.to}`))};
@@ -95,19 +117,19 @@ const cuesPath=()=>`D.lists.${R.list}.cues`;
 const tools=(p,...more)=>{const i=at(p),n=(get(p)||[]).length,x=i<0?'disabled':'';return row(B('+ Add','add|'+p),B('Remove','rem|'+p,x),B('Duplicate','dup|'+p,x),B('▲','mv|'+p+'|-1',`title="Position Up" ${i<1?'disabled':''}`),B('▼','mv|'+p+'|1',`title="Position Down" ${i<0||i>n-2?'disabled':''}`),...more)};
 const pickRow=(p,i,cells,cls='')=>`<tr data-row="${p}|${i}" class="${at(p)==i?'sel':''} ${cls}"><td>${B(i+1,`sel|${p}|${i}`,`title="Select row ${i+1}"`)}</td>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
 const uniq=(a,n)=>{let k=1,m=n;while(a.some(x=>x.n==m))m=`${n} ${++k}`;return m};
-const NEW=p=>{const a=get(p);if(p=='D.lists')return{n:uniq(a,'Cue List'),loop:true,shuffle:false,cues:[]};if(p=='D.tls')return{n:uniq(a,'Timeline'),tempo:120,audio:[],cues:[],marks:[]};if(p=='D.pals')return{n:uniq(a,'New colors'),c:['#ff0000','#00ff00','#0000ff','#ffffff']};if(p=='D.groups')return{n:uniq(a,'Group'),segs:[],col:'#ffffff',int:255,out:true,solo:false};if(p=='D.comps')return{n:uniq(a,'Composition'),parts:zones().map((g,i)=>({g:g.n,fx:STRIP[i%STRIP.length],rev:false,p:{}}))};if(/rules$/.test(p))return{on:true,a:'x:'+STRIP[0],ata:'anywhere',v:'Never',b:'x:'+STRIP[1],atb:'anywhere',when:'same'};if(p=='D.dev')return{n:'New device',type:'Art-Net node',ip:'2.0.0.12',uni:'11',on:true};if(p=='D.rin')return{on:true,rx:'press Learn',from:'any',ac:'Go',av:''};if(p=='D.rout')return{on:true,ev:'Drop',tx:'MIDI note 61, ch 1',to:'Lighting console'};if(/cues$/.test(p)&&p.startsWith('D.lists')){const d=live(),q=deckPl(d);return Cue(q?.n||'Place '+R.dk[d].pl,R.dk[d].pl,'',CHOOSE,2,R.dk[d].st)}if(/audio$/.test(p))return{n:`Song ${a.length+1}.wav`,t:Math.round(R.tl.pos),len:180};if(/marks$/.test(p))return{t:Math.round(R.tl.pos),n:'Marker '+(a.length+1)};return{st:1,pl:1,t:Math.round(R.tl.pos),len:20,ft:CHOOSE,ftm:2}};
+const NEW=p=>{const a=get(p);if(p=='D.lists')return{n:uniq(a,'Cue List'),loop:true,shuffle:false,cues:[]};if(p=='D.tls')return{n:uniq(a,'Timeline'),tempo:120,audio:[],cues:[],marks:[]};if(p=='D.pals')return{n:uniq(a,'New colors'),c:['#ff0000','#00ff00','#0000ff','#ffffff']};if(p=='D.groups')return{n:uniq(a,'Group'),id:newId(),segs:[],col:'#ffffff',int:255,out:true,solo:false};if(p=='D.comps')return{n:uniq(a,'Composition'),parts:STD().map((g,i)=>({g,fx:STRIP[i%STRIP.length],rev:false,p:{}}))};if(/rules$/.test(p))return{on:true,a:'x:'+STRIP[0],ata:'anywhere',v:'Never',b:'x:'+STRIP[1],atb:'anywhere',when:'same'};if(p=='D.dev')return{n:'New device',type:'Art-Net node',ip:'2.0.0.12',uni:'11',on:true};if(p=='D.rin')return{on:true,rx:'press Learn',from:'any',ac:'Go',av:''};if(p=='D.rout')return{on:true,ev:'Drop',tx:'MIDI note 61, ch 1',to:'Lighting console'};if(/cues$/.test(p)&&p.startsWith('D.lists')){const d=live(),q=deckPl(d);return Cue(q?.n||'Place '+R.dk[d].pl,R.dk[d].pl,'',CHOOSE,2,R.dk[d].st)}if(/audio$/.test(p))return{n:`Song ${a.length+1}.wav`,t:Math.round(R.tl.pos),len:180};if(/marks$/.test(p))return{t:Math.round(R.tl.pos),n:'Marker '+(a.length+1)};return{st:1,pl:1,t:Math.round(R.tl.pos),len:20,ft:CHOOSE,ftm:2}};
 const LAST={'D.lists':'Cue List','D.pals':'Global Color List'};
 const refs=(what,from,to)=>{renameIn(what,from,to);Object.values(D.st).forEach(s=>Object.values(s).forEach(p=>{if(what=='pals'&&p.pal==from)p.pal=to;if(what=='groups')p.layers.forEach(l=>{if(l.g==from)l.g=to})}))};
 
 const free=st=>range(256,i=>i+1).filter(i=>!place(st,i));
 
 const A={
- say:m=>say(m),win:(w,...a)=>{R.win=w;R.warg=a;R.name={}},close:()=>{R.win='';R.learn=-1},view:v=>{R.view=v;R.win='';R.op=false},pop:()=>{},
+ say:m=>say(m),win:(w,...a)=>{if(PAGE[w])return A[PAGE[w][0]](PAGE[w][1]);R.win=w;R.warg=a;R.name={}},close:()=>{R.win='';R.learn=-1},view:v=>{if(v=='Colors')return A.edtab('colors');R.view=v;R.win='';R.sec='list';R.op=false},sec:s=>{if(R.op&&s=='build')return say('Scenes are made in Programmer. Press Operator to switch.','Warning');R.sec=s;R.win=''},pop:()=>{},
  undo:()=>say(swap(undo,redo)?'Undone.':'Nothing to undo.'),redo:()=>say(swap(redo,undo)?'Done again.':'Nothing to redo.'),
  sel:(p,i)=>{R.sel[p]=+i;if(p=='D.lists'&&R.list!=+i){R.list=+i;R.cue=0;R.prog=0;R.play=false}},
  add:p=>{const a=get(p),i=at(p)+1,cu=cueNow();a.splice(i,0,NEW(p));R.sel[p]=i;if(p==cuesPath()&&cu)R.cue=a.indexOf(cu);if(p=='D.lists')A.sel(p,i);say('Added.')},
- dup:p=>{const a=get(p),i=at(p),cu=cueNow(),c=JSON.parse(JSON.stringify(a[i]));if(LAST[p]||p=='D.groups'||p=='D.comps')c.n=uniq(a,c.n);a.splice(i+1,0,c);R.sel[p]=i+1;if(p==cuesPath())R.cue=a.indexOf(cu);if(p=='D.lists')A.sel(p,i+1);say('Duplicated.')},
- rem:p=>{const a=get(p),i=at(p),cu=cueNow();if(p=='D.groups'&&isRoom(a[i].n))return say('"Whole room" stays: room effects need it.','Warning');if(LAST[p]&&a.length<2)return say(`A setup keeps at least one ${LAST[p]}.`,'Warning');const[x]=a.splice(i,1);if(p==cuesPath())R.cue=Math.max(0,a.includes(cu)?a.indexOf(cu):Math.min(R.cue,a.length-1));if(p=='D.lists'){R.list=0;R.cue=0;R.sel[p]=0}if(p=='D.pals')refs('pals',x.n,a[0].n);say('Removed. Undo brings it back.')},
+ dup:p=>{const a=get(p),i=at(p),cu=cueNow(),c=JSON.parse(JSON.stringify(a[i]));if(LAST[p]||p=='D.groups'||p=='D.comps')c.n=uniq(a,c.n);if(p=='D.groups'){delete c.role;c.id=newId();c.fix={}}a.splice(i+1,0,c);R.sel[p]=i+1;if(p==cuesPath())R.cue=a.indexOf(cu);if(p=='D.lists')A.sel(p,i+1);say('Duplicated.')},
+ rem:p=>{const a=get(p),i=at(p),cu=cueNow();if(p=='D.groups'&&a[i].role)return say('Roles stay: scenes use them. Untick its fixtures if it is wrong here.','Warning');if(p=='D.groups')allPlaces().forEach(([,,q])=>q.a&&dropPart(q.a,a[i].n));if(LAST[p]&&a.length<2)return say(`A setup keeps at least one ${LAST[p]}.`,'Warning');const[x]=a.splice(i,1);if(p==cuesPath())R.cue=Math.max(0,a.includes(cu)?a.indexOf(cu):Math.min(R.cue,a.length-1));if(p=='D.lists'){R.list=0;R.cue=0;R.sel[p]=0}if(p=='D.pals')refs('pals',x.n,a[0].n);say('Removed. Undo brings it back.')},
  mv:(p,k)=>{const a=get(p),i=at(p),j=i+ +k,cu=cueNow(),li=list();[a[i],a[j]]=[a[j],a[i]];R.sel[p]=j;if(p==cuesPath())R.cue=a.indexOf(cu);if(p=='D.lists')R.list=a.indexOf(li);say('Moved.')},
  clear:p=>{const a=get(p);a.length=0;if(p==cuesPath())R.cue=0;say('Cleared. Undo brings it back.')},
  /* decks */
@@ -137,7 +159,7 @@ const A={
  bpm:k=>{R.bpm=clamp(R.bpm*k,30,300);say(`Tempo ${R.bpm.toFixed(1)}`)},resync:()=>{R.phase=0;say('This is beat 1.')},
  tap:()=>{const n=performance.now();R.taps=(R.taps||[]).filter(t=>n-t<3000).concat(n);if(R.taps.length>2){R.bpm=clamp(60000*(R.taps.length-1)/(n-R.taps[0]),30,300);say(`Tempo ${R.bpm.toFixed(1)}`)}else say(`Tap ${3-R.taps.length} more.`)},
  allgroups:()=>{D.groups.forEach(g=>Object.assign(g,{int:255,out:true,solo:false}));say('All groups at full.')},
- gseg:(i,id)=>{const g=D.groups[i];g.segs=g.segs.includes(id)?g.segs.filter(x=>x!=id):[...g.segs,id];say(`${g.n}: ${g.segs.length} fixtures`)},
+ gseg:(i,id)=>{const g=D.groups[i];if(g.role=='all')return say('"Whole room" always holds every fixture.','Warning');if(g.role){const v=!g.segs.includes(id);g.fix??={};if(rolesOf(D.patch)[id].has(g.role)==v)delete g.fix[id];else g.fix[id]=v;syncRoles();return say(`${id} is ${v?'':'not '}${g.n}${id in g.fix?', corrected by hand':', as its position says'}.`)}g.segs=g.segs.includes(id)?g.segs.filter(x=>x!=id):[...g.segs,id];say(`${g.n}: ${g.segs.length} fixtures`)},
  mood:n=>{const m=D.moods[n],d=live();setPal(own(d),m.a);say(`${m.n}: ${m.a} on Deck ${d}`)},
  /* files */
  menuSave:()=>{store(D.name);say(`Setup "${D.name}" saved in this browser.`)},
@@ -148,12 +170,18 @@ const A={
  theme:t=>{R.theme=t;say(`Theme: ${t}`)},lang:l=>{R.lang=l;say(l=='fr'?'Langue : français, pour les noms principaux.':'Language: English')},full:()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{});say('Full Screen. Press Esc to leave it.')},
  big:k=>{R.big=k;R.win='Preview'},
  /* patch */
- fx1:()=>{const g=n=>$(`[data-n=${n}]`)?.value,type=g('ftype'),k=clamp(+g('fcount')||1,1,60);const ns=type=='WS2812 strip'?'strip':'par';for(let i=0;i<k;i++){let n=1;while(D.patch.some(f=>f.id==ns+n))n++;D.patch.push({id:ns+n,type,px:type=='WS2812 strip'?clamp(+g('fpx')||60,1,600):1,dir:g('fdir')||'h',x:20+(i*45)%400,y:225-(i*45/400|0)*20,out:clamp(+g('fout')||3,1,8),uni:0,ch:0,rev:false})}if(val('autoaddr',true))address(D.patch);R.sel['D.patch']=D.patch.length-1;R.win='Patch Editor';say(`${k} fixture${k>1?'s':''} added.`)},
+ fx1:()=>{const g=n=>$(`[data-n=${n}]`)?.value,type=g('ftype'),k=clamp(+g('fcount')||1,1,60);const ns=type=='WS2812 strip'?'strip':'par';for(let i=0;i<k;i++){let n=1;while(D.patch.some(f=>f.id==ns+n))n++;D.patch.push({id:ns+n,type,px:type=='WS2812 strip'?clamp(+g('fpx')||60,1,600):1,ang:+g('fdir')||0,x:20+(i*45)%400,y:225-(i*45/400|0)*20,out:clamp(+g('fout')||3,1,8),uni:0,ch:0,rev:false})}if(val('autoaddr',true))address(D.patch);R.sel['D.patch']=D.patch.length-1;R.win='Patch Editor';say(`${k} fixture${k>1?'s':''} added.`)},
  frem:()=>{const f=D.patch[at('D.patch')];D.patch.splice(at('D.patch'),1);D.groups.forEach(g=>g.segs=g.segs.filter(s=>s!=f.id));if(val('autoaddr',true))address(D.patch);say(`${f.id} removed.`)},
  faddr:()=>{address(D.patch);say('Addresses written again: 170 pixels per universe, each output on a new universe.')},
- room:()=>{D.patch=address(chandelier());D.groups=GROUPS();say('Chandelier with 11 fixtures and 4 groups.')},
+ room:()=>{const n=D.rooms[D.room].n;D.patch=shape(n);D.groups.forEach(g=>g.fix={});syncRoles();R.sel['D.patch']=0;say(`${SHAPES[n]?n:"Today's chandelier"}: ${D.patch.length} fixtures.`)},
+ /* chandeliers: scenes stay, the fixtures change */
+ roomto:i=>{i=+i;if(i==D.room)return;const o=D.rooms[D.room];Object.assign(o,{patch:D.patch,fix:{},hand:{}});D.groups.forEach(g=>{o.fix[gkey(g)]=g.fix||{};if(!g.role)o.hand[gkey(g)]=g.segs});const r=D.rooms[i];D.patch=r.patch;r.patch=null;D.room=i;setSegs(r);allPlaces().forEach(([,,p])=>{if(p.a)p.look=lookHere(p)});R.sel['D.patch']=0;R.ident='';say(`${r.n}: ${D.patch.length} fixtures. The scenes are the same.`)},
+ rnew:()=>{D.rooms.push({n:uniq(D.rooms,'New chandelier'),patch:[]});A.roomto(D.rooms.length-1);say('New chandelier. Add its fixtures: the roles fill themselves.')},
+ rdup:()=>{const r={n:uniq(D.rooms,D.rooms[D.room].n+' copy'),patch:JSON.parse(JSON.stringify(D.patch)),fix:{},hand:{}};D.groups.forEach(g=>{r.fix[gkey(g)]={...g.fix};if(!g.role)r.hand[gkey(g)]=[...g.segs]});D.rooms.push(r);A.roomto(D.rooms.length-1)},
+ rrem:()=>{if(D.rooms.length<2)return say('A setup keeps at least one chandelier.','Warning');const i=D.room,n=D.rooms[i].n;A.roomto(i?0:1);D.rooms.splice(i,1);if(D.room>i)D.room--;say(`${n} removed. Undo brings it back.`)},
+ rshow:n=>{R.rshow=R.rshow==n?'':n},
  ident:id=>{R.ident=R.ident==id?'':id;say(R.ident?`${id} blinks on the Preview Output.`:'Identify off.')},
- fgroup:()=>{const f=D.patch[at('D.patch')];D.groups.push({n:uniq(D.groups,'Group'),segs:f?[f.id]:[],col:'#ffffff',int:255,out:true,solo:false});R.sel['D.groups']=D.groups.length-1;A.view('Groups');say('Group created. Tick its fixtures.')},
+ fgroup:()=>{const f=D.patch[at('D.patch')];D.groups.push({n:uniq(D.groups,'Group'),id:newId(),segs:f?[f.id]:[],col:'#ffffff',int:255,out:true,solo:false});R.sel['D.groups']=D.groups.length-1;A.view('Groups');say('Group created. Tick its fixtures.')},
  /* devices, remote */
  search:()=>{const n=D.dev.some(d=>d.ip=='2.0.0.21');if(!n)D.dev.push({n:'Found node',type:'Art-Net node, 8 outputs',ip:'2.0.0.21',uni:'not set',on:false});say(n?'No new device answered.':'One new device answered: 2.0.0.21')},
  devtest:i=>say(`${D.dev[i].n}: ${D.dev[i].on?'answered in 0.4 ms':'does not answer'}`,D.dev[i].on?'Info':'Warning'),
@@ -164,7 +192,7 @@ const A={
  evt:e=>{fire(e);if(e=='Drop'){R.hit='Flash';setTimeout(()=>R.hit='',250)}const q=deckPl(live());if((e=='Drop'&&q?.ondrop)||(e=='Section change'&&q?.onsec))rollPlace(q);if(e=='Beat 1 of the bar')R.phase=0;say(`Trigger sent: ${e}`)},
  restart:w=>say(`${w} restarted. The lights kept their last picture for 2 seconds.`),
  /* tools */
- wtab:(w,t)=>{R.tab[w]=t},eff:n=>{R.eff=n},effto:d=>{if(deckPl(d)?.a)return say(`Deck ${d} plays a full scene. Tick the effect in the Scene Editor.`,'Warning');const f=fxOf(R.eff),l=lay(d);if(f.room){own(d).layers=[Object.assign(l,{g:'Whole room',fx:f.n})];R.dk[d].tab=0}else{if(isRoom(l.g)){l.g=D.groups.find(g=>!isRoom(g.n))?.n||l.g}l.fx=f.n}say(`${f.n} on Deck ${d}, ${lay(d).g}.`)},
+ wtab:(w,t)=>{R.tab[w]=t},eff:n=>{R.eff=n},effto:d=>{if(deckPl(d)?.a)return say(`Deck ${d} plays a full scene. Tick the effect in the Scene Builder.`,'Warning');const f=fxOf(R.eff),l=lay(d);if(f.room){own(d).layers=[Object.assign(l,{g:'Whole room',fx:f.n})];R.dk[d].tab=0}else{if(isRoom(l.g)){l.g=D.groups.find(g=>!isRoom(g.n))?.n||l.g}l.fx=f.n}say(`${f.n} on Deck ${d}, ${lay(d).g}.`)},
  effdef:()=>{Object.keys(D.o).filter(k=>k.startsWith('eff_'+R.eff+'_')).forEach(k=>delete D.o[k]);say(`${R.eff}: factory values.`)},
  uni:k=>{R.uni=clamp(R.uni+ +k,1,64);R.cell=0},cell:()=>{},fad0:k=>{for(let i=1;i<17;i++)R.fad[i]=+k;say(`16 faders at ${k}.`)},
  logc:()=>{R.log=[];R.msg='Logfile cleared.'},pal:n=>{setPal(own(live()),n);say(`${n} on Deck ${live()}`)},

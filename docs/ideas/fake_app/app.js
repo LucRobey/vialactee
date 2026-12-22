@@ -2,21 +2,22 @@
 /* Feature list, drawing, events, start. */
 /* page, how to open it, then features: name and state. t = the engine does it today, n = to build, l = proposed for later */
 const FEATS=[
+['Chandeliers','win|Patch Editor',{'Several chandeliers in one setup':'n','Roles worked out from the positions':'n','Correct a role by hand':'n','Scenes that name roles, not fixtures':'t','See a scene on every chandelier':'n','Warn when a scene loses its choices':'n','Slanted strips':'n','The 7 room effects tied to today\'s chandelier':'n'}],
 ['Scene Editor','edit',{'Accept or refuse each effect':'t','Chance of each effect':'n','Accept an effect on some zones only':'n','Quick filters: energy, flashing, what it follows':'n','Lock an effect on a zone':'t','Combination rules inside a look':'t','Combination rules from one look to the next':'n','Every look must contain an effect':'n','How each zone is cut':'t','Share of mixes, room effects and compositions':'n','Changes of look, on a beat or a bar':'n','Several color lists per scene':'n','Transitions allowed per scene':'n','Try 200 changes before it plays':'n','Fix on this look':'n'}],
 ['Compositions','edcomp',{'One effect per zone or per fixture':'n','Take what is on stage':'n','Own values per composition':'n'}],
-['Decks A and B','view|Layers',{'Storage grid, 256 places in 256 Storages':'n','Start a Storage Place by name':'t','See a deck before it goes on stage':'n','New look':'t','Keep look, as a new place':'n','Description':'n','Copy, paste, swap, clear a place':'n','SUB and Speed of a place':'n','Color Filter, Freeze and Blackout per deck':'n'}],
-['Output and crossfader','view|Layers',{'Preview Output, in the app':'n','Crossfader by hand':'n','Auto Fade, with fade types':'t','Choice of the fade type and its time':'n','Programmer and Operator':'n'}],
-['Tempo','view|Layers',{'Tempo shown':'t','Tap, half, double, resync':'n'}],
-['Cue transport','view|Layers',{'Go, Back, Play/Pause':'n','Autopilot':'t','Master':'t','Audio Input Level':'t','AGC, automatic gain':'n','Freeze the output':'n','Blackout':'n','Strobe, Flash, Blinder, Colour, while held':'n','Plain light':'n','No flashing':'n'}],
-['Layers','view|Layers',{'One effect per group':'t','AUTO, with ticked effects':'t','Not this':'n','Room effects in a layer':'t','Several layers on the same fixtures, Mix Mode':'n','SUB, Mute and Solo per layer':'n','Settings of an effect':'t','Own settings per layer':'n','Color List per place':'n'}],
+['Decks A and B','view|Playing now',{'Storage grid, 256 places in 256 Storages':'n','Start a Storage Place by name':'t','See a deck before it goes on stage':'n','New look':'t','Keep look, as a new place':'n','Description':'n','Copy, paste, swap, clear a place':'n','SUB and Speed of a place':'n','Color Filter, Freeze and Blackout per deck':'n'}],
+['Output and crossfader','view|Playing now',{'Preview Output, in the app':'n','Crossfader by hand':'n','Auto Fade, with fade types':'t','Choice of the fade type and its time':'n','Programmer and Operator':'n'}],
+['Tempo','view|Playing now',{'Tempo shown':'t','Tap, half, double, resync':'n'}],
+['Cue transport','view|Playing now',{'Go, Back, Play/Pause':'n','Autopilot':'t','Master':'t','Audio Input Level':'t','AGC, automatic gain':'n','Freeze the output':'n','Blackout':'n','Strobe, Flash, Blinder, Colour, while held':'n','Plain light':'n','No flashing':'n'}],
+['Layers','edit|1|4',{'One effect per group':'t','AUTO, with ticked effects':'t','Not this':'n','Room effects in a layer':'t','Several layers on the same fixtures, Mix Mode':'n','SUB, Mute and Solo per layer':'n','Settings of an effect':'t','Own settings per layer':'n','Color List per place':'n'}],
 ['Storage Place settings','win|Storage Place|A',{'How often the look changes':'t','Different effects at once':'t','Those settings per place':'n','Energy range and no flashing':'n','Fades allowed':'n','Fine settings of the choice':'t'}],
 ['Cue Lists','view|Cue Lists',{'Several lists, reorder, duplicate':'n','End by Go or by duration':'n','Loop and Shuffle':'n','Runs only when you press Run':'n'}],
-['Colors','view|Colors',{'Six color lists':'t','Make and edit color lists':'n','Colors that follow the music':'t','Edit which colors go with which music':'n'}],
+['Colors','edtab|colors',{'Six color lists':'t','Make and edit color lists':'n','Colors that follow the music':'t','Edit which colors go with which music':'n'}],
 ['Groups','view|Groups',{'Groups of fixtures':'t','Make groups in the app':'n','Intensity, output and solo per group':'n'}],
 ['Timelines','view|Timelines',{'Audio, markers and cue segments':'l','Analyse a song before the show':'l','Follow or send time code':'l'}],
 ['Patch Editor','win|Patch Editor',{'Chandelier geometry':'t','Move, add and remove fixtures':'n','PAR and dimmer lamps':'n','Automatic addresses':'n','Identify':'n','Import and export a fixture list':'l'}],
 ['Device Manager','win|Device Manager',{'ESP32 link':'t','Art-Net output, several universes':'n','sACN output':'l','Search the network':'n','Gamma, dithering, power limit':'n','DMX, OSC and MIDI input':'l'}],
-['Audio Performance','win|Audio Performance',{'Live analysis':'t','Choice of the audio input':'n','Tempo from MIDI clock or Ableton Link':'l','Delay correction':'n'}],
+['Music Analyser','sec|music',{'Live analysis':'t','See the last seconds':'n','How far each signal can be trusted':'n','Choice of the audio input':'n','Tempo from MIDI clock or Ableton Link':'l','Delay correction':'n'}],
 ['Remote Control','win|Remote Control',{'MIDI and OSC sent on music events':'n','Controllers and pedals':'l','Learn':'l','Control from a phone':'t'}],
 ['Backup System','win|Backup System',{'Restart buttons':'t','Restart by itself after a crash':'n','Replace an effect that fails':'n','Second computer':'l'}],
 ['Options','win|Options',{'Startup choices':'n','Light and dark theme':'n','English and French':'n','Size of the grid and previews':'n'}],
@@ -34,7 +35,7 @@ ${H('Left out of the fake app, though MADRIX has them')}<p>Matrix Generator, mer
 <label class="f"><span>What is missing?</span><input data-rev="note" value="${esc(REV.note||'')}"></label>${row(B('Copy my answers','copyrev','class="on"'))}${R.rev?`<textarea readonly rows="5" aria-label="Your answers">${esc(revText())}</textarea>`:''}`};
 
 /* drawing */
-const mark=e=>e&&['a','k','t','n','fx','al','pf','rev','name','lock','cut','ed'].map(k=>e.dataset?.[k]!==undefined?`[data-${k}="${CSS.escape(e.dataset[k])}"]`:'').find(Boolean);
+const mark=e=>e&&['a','k','t','n','fx','al','pf','rev','name','lock','cut','ed','part'].map(k=>e.dataset?.[k]!==undefined?`[data-${k}="${CSS.escape(e.dataset[k])}"]`:'').find(Boolean);
 let busy=false;
 const render=()=>{if(busy)return;busy=true;try{draw()}finally{busy=false}};
 const draw=()=>{
@@ -42,11 +43,16 @@ const draw=()=>{
  const sc=Object.fromEntries($$('[data-s]').map(e=>[e.dataset.s,[e.scrollTop,e.scrollLeft]])),wb=$('.win .wc')?.scrollTop;
  document.documentElement.classList.toggle('light',R.theme=='light');document.documentElement.lang=R.lang;
  const st=$('#app').style;st.setProperty('--ph',val('ph',190)+'px');st.setProperty('--gc',val('grid','8'));st.setProperty('--gr',val('rows',4));
- $('#menus').innerHTML=nav();$('#dA').innerHTML=deckEl('A');$('#out').innerHTML=outEl();$('#dB').innerHTML=deckEl('B');
+ if(R.op&&R.sec=='build')R.sec='list';syncRoles();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();
+ const pg=$('.page'),same=R.shown==R.sec;(R.py??={})[R.shown]=pg.scrollTop;R.shown=R.sec;
+ $('#app').className=R.sec;$('#list').hidden=R.sec!='list';$('#sec').hidden=R.sec=='list';$('#sec').innerHTML=R.sec=='build'?scenePage():R.sec=='music'?musicPage():'';
+ for(const id of['dA','out','dB','low'])$('#'+id).innerHTML='';
+ if(R.sec=='list'){$('#dA').innerHTML=deckEl('A');$('#out').innerHTML=outEl();$('#dB').innerHTML=deckEl('B');
  const v=R.op?'Groups':R.view,[l,r]=V[v]().split('<!--mid-->');
- $('#low').className=r?'low sym':'low';$('#low').innerHTML=`<div class="one">${l}</div><div class="mid">${midEl()}</div>${r?`<div class="one">${r}</div>`:''}`;
+ $('#low').className=r?'low sym':'low';$('#low').innerHTML=`<div class="one">${l}</div><div class="mid">${midEl()}</div>${r?`<div class="one">${r}</div>`:''}`}
+ pg.scrollTop=R.py[R.sec]||0;
  $('#win').hidden=!R.win;$('#app').inert=!!R.win;
- $('#win').innerHTML=R.win?`<div class="win ${R.win=='Scene Editor'?'full':''} ${/^(New Setup|Save Setup As|Import|Export|About|Add Fixtures|Keyboard)/.test(R.win)?'small':''}" role="dialog" aria-modal="true" aria-label="${R.win}"><header><b>${R.win}</b>${B('Close','close','title="Esc"')}</header><div class="wc">${W[R.win](...(R.warg||[]))}</div></div>`:'';
+ $('#win').innerHTML=R.win?`<div class="win ${/^(New Setup|Save Setup As|Import|Export|About|Add Fixtures|Keyboard)/.test(R.win)?'small':''}" role="dialog" aria-modal="true" aria-label="${R.win}"><header><b>${R.win}</b>${B('Close','close','title="Esc"')}</header><div class="wc">${W[R.win](...(R.warg||[]))}</div></div>`:'';
  $('#msg').textContent=R.msg||'Ready. The lights, the music and the devices are simulated.';$('#cnt').textContent=said?`${said} messages`:'';
  $('#pop').innerHTML=R.pop?R.pop.map(([t,a,on])=>B(t,a,on?'class="on"':'')).join(''):'';$('#pop').hidden=!R.pop;if(R.pop&&R.at){const w=250,h=R.pop.length*34+12;$('#pop').style.left=clamp(R.at[0],4,innerWidth-w)+'px';$('#pop').style.top=clamp(R.at[1],4,Math.max(4,innerHeight-h))+'px'}
  $$('[data-n]').forEach(e=>{if(R.name[e.dataset.n]!==undefined)e.value=R.name[e.dataset.n]});
@@ -93,13 +99,14 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.al){const[k,n]=d.al.split('|'),l=lay(k);l.allow=t.checked?[...l.allow,n]:l.allow.filter(x=>x!=n);if(!l.allow.includes(l.now))roll(own(k),l);say(`${n}: ${t.checked?'allowed':'not allowed'}`)}
  if(d.pf){const[k,n]=d.pf.split('|'),p=own(k);p.fades=t.checked?[...p.fades,n]:p.fades.filter(x=>x!=n);say(`${n}: ${t.checked?'allowed':'not allowed'}`)}
  if(d.k){let v=typed(t);const k=pathOf(d.k),old=get(k),m=k.match(/^D\.(pals|groups|comps)\.(\d+)\.n$/);
-  if(m&&isRoom(old)&&m[1]=='groups'){say('"Whole room" keeps its name: room effects need it.','Warning');return redraw()}
+  if(m&&m[1]=='groups'&&(isRoom(old)||isRoom(v)||v==REST||v=='anywhere')){say('"Whole room" and "The rest" are kept names.','Warning');return redraw()}
   if(m&&(!v||D[m[1]].some((x,i)=>i!=m[2]&&x.n==v))){say('This name is empty or already used.','Warning');return redraw()}
-  if(/^D\.patch\.\d+\.id$/.test(k)){if(!v||D.patch.some(f=>f.id==v)){say('This name is empty or already used.','Warning');return redraw()}D.groups.forEach(g=>g.segs=g.segs.map(s=>s==old?v:s))}
+  if(/^D\.patch\.\d+\.id$/.test(k)){if(!v||D.patch.some(f=>f.id==v)){say('This name is empty or already used.','Warning');return redraw()}D.groups.forEach(g=>{g.segs=g.segs.map(s=>s==old?v:s);if(g.fix&&old in g.fix){g.fix[v]=g.fix[old];delete g.fix[old]}});renameIn('groups',old,v)}
   const g=k.match(/^D\.st\.(\d+)\.(\d+)\.layers\.(\d+)\.g$/);
   if(g){const p=place(g[1],g[2]),l=p.layers[g[3]];if(isRoom(v)!=isRoom(l.g)){l.fx='AUTO';l.allow=isRoom(v)?[...ROOM]:[...STRIP]}l.g=v;roll(p,l)}
   const s=k.match(/^R\.dk\.([AB])\.st$/);
   if(s){const o=R.dk[other(s[1])];let pl=1;while(o.st==+v&&o.pl==pl)pl++;setDeck(s[1],v,pl)}
+  else if(k=='D.room')A.roomto(v);
   else if(k=='R.list'){R.list=+v;R.cue=0;R.prog=0;R.play=false}
   else if(!g)put(k,v);
   
@@ -125,13 +132,14 @@ document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&!e.shiftKey){const k=e.key.toLowerCase();if(k=='s')a='menuSave';if(!inText&&k=='z')a='undo';if(!inText&&k=='y')a='redo'}
  if(e.key.toLowerCase()=='n'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='np';
  if(e.key.toLowerCase()=='e'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='edit';
- if(e.key==' '&&!inText&&!R.win&&!e.target.closest?.('button'))a='go';
+ if(/^[123]$/.test(e.key)&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|'+['list','build','music'][e.key-1];
+ if(e.key==' '&&!inText&&!R.win&&R.sec=='list'&&!e.target.closest?.('button'))a='go';
  if(!a)return;e.preventDefault();const[n,...x]=a.split('|');A[n](...x);commit();render()});
 document.addEventListener('keyup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}});
 
 const start=()=>{R.cue=3};/* the example is loaded and waits for Run */
 /* used by the click-through check */
-window.FAKE={windows:Object.keys(W),views:VIEWS,run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{R=freshR();psig='';loadD(example());start();said=0;render()},get R(){return R},get D(){return D}};
+window.FAKE={windows:Object.keys(W),views:VIEWS,sections:['list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{R=freshR();psig='';loadD(example());start();said=0;render()},get R(){return R},get D(){return D}};
 loadD(example());start();if(innerWidth<760)R.win='Touch';
 render();
 const loop=t=>{step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);

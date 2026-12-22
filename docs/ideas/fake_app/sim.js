@@ -12,15 +12,17 @@ const shade=(f,p,s,u,X,Y,T)=>{const b=T%1,k=Math.exp(-4*b),n=Math.floor(T),lvl=.
  default:return sc(p[(n+s)%4],(n+s)%2?k:.06)}};
 
 let PTS=[],psig='',ptIdx={};
-const points=()=>{
- const s0=D.patch.map(f=>[f.id,f.px,f.dir,f.x,f.y,f.type,f.rev]).join();
- if(s0==psig)return;
- psig=s0;
- PTS=D.patch.flatMap((f,s)=>f.type!='WS2812 strip'
+const patchSig=p=>p.map(f=>[f.id,f.px,f.ang,f.x,f.y,f.type,f.rev]).join();
+const ptsOf=patch=>patch.flatMap((f,s)=>f.type!='WS2812 strip'
   ?[{id:f.id,s,u:.5,x:+f.x,y:+f.y,X:f.x/435,Y:f.y/245,big:true}]
-  :range(Math.ceil(f.px/5),i=>{const v=i*5/f.px,u=f.rev?1-v:v,x=f.dir=='h'?+f.x+i*5:+f.x,y=f.dir=='v'?f.y-i*5:+f.y;return{id:f.id,s,u,x,y,X:x/435,Y:y/245}}));
+  :range(Math.ceil(f.px/5),i=>{const v=i*5/f.px,u=f.rev?1-v:v,a=f.ang*Math.PI/180,x=+f.x+i*5*Math.cos(a),y=+f.y-i*5*Math.sin(a);return{id:f.id,s,u,x,y,X:x/435,Y:y/245}}));
+const points=()=>{
+ const s0=patchSig(D.patch);
+ if(s0==psig)return;
+ psig=s0;PTS=ptsOf(D.patch);
  ptIdx={};PTS.forEach((q,i)=>{ptIdx[q.id]??=i});
  R.frame=null;R.dframe={}};
+const roomPts={},ptsRoom=i=>{const p=i==D.room?D.patch:D.rooms[i].patch,k=patchSig(p);if(roomPts[i]?.k!=k)roomPts[i]={k,v:ptsOf(p)};return roomPts[i].v};
 const palRGB=n=>{if(!n||n=='Follow the music')n=D.moods[(R.phase/64|0)%4].a;return(D.pals.find(p=>p.n==n)||D.pals[0]).c.map(rgb)};
 const FILT={Red:c=>[c[0],0,0],Green:c=>[0,c[1],0],Blue:c=>[0,0,c[2]],Amber:c=>[c[0],c[1]*.6,0],'Black and white':c=>{const v=Math.max(...c);return[v,v,v]},Invert:c=>c.map(v=>255-v)};
 
@@ -47,11 +49,11 @@ const cross=(k,q,x)=>{
 
 const sizes=new WeakMap();
 const fit=c=>{const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;let z=sizes.get(c);if(!z||z.w!=w||z.h!=h){z={w,h};c.width=w*r;c.height=h*r;sizes.set(c,z)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]};
-const paint=(c,px)=>{
+const paint=(c,px,pts=PTS)=>{
  if(!c||!px)return;
  const[g,w,h]=fit(c),k=Math.min((w-30)/440,(h-34)/250),ox=(w-435*k)/2,oy=24+(h-34-245*k)/2,rad=clamp(k*3.4,1.6,7);
- PTS.forEach((q,i)=>{const a=px[i]||[0,0,0];g.fillStyle=`rgb(${a.map(v=>clamp(v|0,22,255))})`;g.beginPath();g.arc(ox+q.x*k,oy+q.y*k,q.big?rad*3:rad,0,7);g.fill()});
- if(val('names',false)){g.fillStyle='#fff';g.font='11px sans-serif';for(const id in ptIdx){const q=PTS[ptIdx[id]];g.fillText(id,Math.min(ox+q.x*k+5,w-22),oy+q.y*k-5)}}};
+ pts.forEach((q,i)=>{const a=px[i]||[0,0,0];g.fillStyle=`rgb(${a.map(v=>clamp(v|0,22,255))})`;g.beginPath();g.arc(ox+q.x*k,oy+q.y*k,q.big?rad*3:rad,0,7);g.fill()});
+ if(pts==PTS&&val('names',false)){g.fillStyle='#fff';g.font='11px sans-serif';for(const id in ptIdx){const q=PTS[ptIdx[id]];g.fillText(id,Math.min(ox+q.x*k+5,w-22),oy+q.y*k-5)}}};
 
 /* what one DMX channel carries */
 const CHN={'WS2812 strip':['red','green','blue'],'RGB PAR':['red','green','blue'],'RGBW PAR':['dimmer','red','green','blue','white','strobe'],Dimmer:['dimmer']};
@@ -75,6 +77,15 @@ const paintDmx=c=>{
   g.fillStyle=on?'#fff':used||v?`rgb(34,${50+v*.5|0},${62+v*.6|0})`:'#1a1b1d';g.fillRect(x+.5,y+.5,cw-1,ch-1);
   if(val('dmxview','Values')=='Values'&&(used||v)){g.fillStyle=on?'#000':'#fff';g.fillText(v,x+cw/2,y+ch/2)}}};
 
+/* the last 12 seconds of what the analyser hears */
+const TR=[];const trace=dt=>{const l=TR.at(-1);TR.push({t:(l?.t||0)+dt,loud:sig.loud,bass:sig.bass,high:sig.high,beat:Math.floor(R.phase)!=(l?.n??-1),bar:sig.bar==1,n:Math.floor(R.phase)});while(TR.at(-1).t-TR[0].t>12)TR.shift()};
+const LINES=[['loud','Loudness','#f2f3f4'],['bass','Bass','#ff9d2e'],['high','High','#3cc8f5']];
+const paintTrace=c=>{if(!c||TR.length<2)return;const[g,w,h]=fit(c),W=w-74,t1=TR.at(-1).t,X=t=>W-(t1-t)/12*W,Y=v=>h-22-v*(h-34);g.font='12px sans-serif';g.textBaseline='middle';
+ TR.forEach(q=>{if(q.beat){g.fillStyle=q.bar?'#b4e61e':'#55595e';g.fillRect(X(q.t),q.bar?6:16,q.bar?2:1,h-(q.bar?28:38))}});
+ const ys=[];LINES.forEach(([k,n,col])=>{g.strokeStyle=col;g.lineWidth=2;g.beginPath();TR.forEach((q,i)=>g[i?'lineTo':'moveTo'](X(q.t),Y(q[k])));g.stroke();ys.push([Y(TR.at(-1)[k]),n,col])});
+ ys.sort((a,b)=>a[0]-b[0]);ys.forEach((q,i)=>{if(i)q[0]=Math.max(q[0],ys[i-1][0]+15)});const over=Math.max(0,ys.at(-1)[0]-(h-28));ys.forEach(([y,n,col])=>{g.fillStyle=col;g.fillText(n,W+8,y-over)});
+ g.fillStyle='#a9adb2';for(let s=0;s<=12;s+=3)g.fillText(s?`${s} s ago`:'now',Math.max(2,W-s/12*W-(s?18:24)),h-9)};
+
 /* fake music and fake health, shown by elements with data-l */
 const sig={};
 const music=()=>{const b=R.phase%1,k=Math.exp(-5*b),g=val('agc',true)?1:val('gain',45)/45,m=x=>clamp(x*g,0,1);
@@ -92,7 +103,7 @@ const LIVE={bpm:()=>R.bpm.toFixed(1),bar:()=>`beat ${sig.bar} of 4`,loud:()=>sig
 let tlast=performance.now(),tick=0;
 const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const step=t=>{
- const dt=clamp((t-tlast)/1000,0,.1);tlast=t;points();if(!slow)R.phase+=dt*R.bpm/60;music();
+ const dt=clamp((t-tlast)/1000,0,.1);tlast=t;points();if(!slow)R.phase+=dt*R.bpm/60;music();trace(dt);
  let again=false;
  if(R.fade){const f=R.fade,k=clamp((t-f.t0)/f.t,0,1),w=live();R.xf=f.from+(f.to-f.from)*k;const e=$('#xf');if(e)e.value=R.xf;if(k==1){R.fade=null;again=true}if(w!=live())again=true}
  const p=deckPl(live());R.nl=(R.nl||0)+dt;
@@ -113,6 +124,6 @@ const step=t=>{
    return R.ident==q.id?((t/250|0)%2?[255,255,255]:[0,0,0]):c})}
  paint($('#cA'),a);paint($('#cB'),b);paint($('#cO'),R.frame);paint($('#cBig'),R.big=='Output'?R.frame:R.big=='Deck A'?a:b);
  if($('#cE')){const f=fxOf(R.eff),cs2=palRGB(palOf(deckPl(live())));paint($('#cE'),PTS.map(q=>shade(f,cs2,q.s,q.u,q.X,q.Y,R.phase)))}
- paintScene(t-tick>90);
+ paintScene(t-tick>90);paintTrace($('#cM'));
  if(t-tick>90){tick=t;$$('[data-l]').forEach(e=>{const[k,x]=e.dataset.l.split('|'),v=LIVE[k](x);if(e.tagName=='I')e.style.width=v+'%';else if(e.textContent!=v)e.textContent=v});paintDmx($('#cD'))}
  if(again)background()};

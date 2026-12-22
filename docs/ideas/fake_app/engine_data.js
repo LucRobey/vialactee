@@ -103,3 +103,5 @@ const SIGNALS=[["beat","event","bridged","A main beat falls on this frame: the p
 ["brightness","value","produced","Whether the sound is dark (0) or bright (1): where its weight sits between low and high frequencies, on a fixed scale from 100 Hz (0) to 3.2 kHz (1)"],
 ["fullness","value","produced","How much of the frequency range is busy: low when the music is sparse, high when everything plays."],
 ["chord","state","empty","The chord being played."]];
+/* score of each signal, 0 to 100, on the 20 songs of the scoreboard of 10 December 2026. research/scoreboard/STATUS.md, column Production */
+const TRUST={beat:95,bpm:84,no_beat:91,bar_position:76,beat_strength:78,kick:84,kick_present:92,kick_level:68,drop:5,section_change:0,silence:98,loudness:95,band_bass:83,band_mid:89,band_high:93,brightness:95,fullness:90};
