@@ -50,13 +50,21 @@ const cross=(k,q,x)=>{
  if(/flash|cut/.test(k))return x>.5?1:0;
  return x};
 
-const UNLIT={v:22};/* how grey an unlit tube is drawn */
+const glowed=new WeakMap(),GLOW=document.createElement('canvas'),UNLIT=54;/* how grey an unlit tube is drawn */
+/* the box around the fixtures, so that any chandelier fills its picture */
+const boxes=new WeakMap(),boxOf=pts=>{let b=boxes.get(pts);if(!b){const X=pts.map(q=>q.x),Y=pts.map(q=>q.y),x=Math.min(...X),y=Math.min(...Y);boxes.set(pts,b={x,y,w:Math.max(60,Math.max(...X)-x),h:Math.max(60,Math.max(...Y)-y)})}return b};
 const sizes=new WeakMap();
 const fit=c=>{const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;let z=sizes.get(c);if(!z||z.w!=w||z.h!=h){z={w,h};c.width=w*r;c.height=h*r;sizes.set(c,z)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]};
 const paint=(c,px,pts=PTS)=>{
  if(!c||!px)return;
- const[g,w,h]=fit(c),k=Math.min((w-30)/440,(h-34)/250),ox=(w-435*k)/2,oy=24+(h-34-245*k)/2,rad=clamp(k*3.4,1.6,7);
- pts.forEach((q,i)=>{const a=px[i]||[0,0,0];g.fillStyle=`rgb(${a.map(v=>clamp(v|0,UNLIT.v,255))})`;g.beginPath();g.arc(ox+q.x*k,oy+q.y*k,q.big?rad*3:rad,0,7);g.fill()});
+ if(!pts.length)return void fit(c);
+ const[g,w,h]=fit(c),B=boxOf(pts),big=h>120,top=big?40:10,k=Math.min((w-36)/B.w,(h-top-(big?18:10))/B.h,3),ox=(w-B.w*k)/2-B.x*k,oy=top+(h-top-(big?18:10)-B.h*k)/2-B.y*k,rad=clamp(k*3,1.4,6);
+ const dot=(q,col)=>{g.fillStyle=col;g.beginPath();g.arc(ox+q.x*k,oy+q.y*k,q.big?rad*3:rad,0,7);g.fill()},off=[];
+ pts.forEach((q,i)=>{const a=px[i]||[0,0,0];Math.max(...a)>UNLIT?dot(q,`rgb(${a.map(v=>clamp(v|0,0,255))})`):off.push(q)});
+ /* the glow is the lit tubes drawn very small, then stretched back over themselves. The unlit ones go behind */
+ const t=performance.now(),again=t-(glowed.get(c)||-9)<5;/* not twice for one screen frame: a long run without a pause would fill the memory of the browser */
+ if(big&&!again&&off.length<pts.length){glowed.set(c,t);const m=GLOW,s=Math.max(3,rad*1.6),W=m.width=Math.ceil(w/s),H=m.height=Math.ceil(h/s),n=m.getContext('2d');n.imageSmoothingQuality='high';n.drawImage(c,0,0,W,H);g.globalCompositeOperation='lighter';g.imageSmoothingQuality='high';g.drawImage(m,0,0,W*s,H*s);g.globalAlpha=.6;g.drawImage(m,-s,-s,W*s+2*s,H*s+2*s);g.globalAlpha=1}
+ g.globalCompositeOperation='destination-over';off.forEach(q=>dot(q,`rgb(${UNLIT},${UNLIT+1},${UNLIT+4})`));g.globalCompositeOperation='source-over';
  if(pts==PTS&&val('names',false)){g.fillStyle='#fff';g.font='11px sans-serif';for(const id in ptIdx){const q=PTS[ptIdx[id]];g.fillText(id,Math.min(ox+q.x*k+5,w-22),oy+q.y*k-5)}}};
 
 /* what one DMX channel carries */

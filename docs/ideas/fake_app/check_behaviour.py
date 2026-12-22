@@ -13,6 +13,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
     pg.set_default_timeout(5000)
     J = pg.evaluate
+    J("()=>{FAKE.first='Big chandelier'}")  # most checks know its fixtures by name; the one the app opens on is checked at the end
     J("()=>{window.ALL=()=>{FAKE.reset();R.deep={chan:true,list:true,build:true};render()}}")  # a fresh start with the deep settings shown
     J("ALL()")  # closes the choice of a chandelier, tested further down
     C = lambda q: pg.click(q + ':visible')  # the closed menus hold the same actions
@@ -63,7 +64,8 @@ with sync_playwright() as p:
     first = cx.new_page()
     first.on('pageerror', lambda x: e.append(str(x)))
     first.goto(url, wait_until='domcontentloaded'); first.wait_for_timeout(300)
-    ok('the app opens on the choice of a chandelier', first.locator('.ch').count() == 3 and first.locator('.win').is_visible())
+    ok('the app opens on the choice of a chandelier', first.locator('.ch').count() == 4 and first.locator('.win').is_visible())
+    first_name = first.evaluate("D.name")
     first.click('.ch [data-a="openSetup|Small chandelier"]')
     ok('opening one shows its name and only its scenes', 'Small chandelier' in first.locator('#bar').inner_text() and first.evaluate("allPlaces().map(([,,p])=>p.n).join()") == 'Quiet,Middle leads,Three waves' and first.locator('#dA .occ, #dA .on small').count() >= 3)
     first.close()
@@ -96,6 +98,7 @@ with sync_playwright() as p:
     can = J("Object.fromEntries(Object.values(lib('Big chandelier').st).flatMap(s=>Object.values(s)).map(p=>[p.n,!!portable(p,lib('Big chandelier')).kinds]))")
     ok(f'only simple scenes can be copied: {[n for n, v in can.items() if v]}', [n for n, v in can.items() if v] == ['Opening blue', 'Warm-up', 'Band intro', 'Christmas', 'Snow'])
     ok('the others say why', 'uses the zone "Top" of that chandelier' in pg.locator('.win tr', has_text='Rising bars').inner_text() and pg.locator('.win tr', has_text='Rising bars').locator('button').is_disabled())
+    J("R.cpf=names().filter(n=>n!=D.name).indexOf('Big chandelier');FAKE.run('say','')")
     C('[data-a="copyScene|Big chandelier|1|2"]')
     ok('a vertical and horizontal scene finds the same strips here', J("edP().n+'|'+edP().layers.map(l=>l.g+grp(l.g).segs.length).join()") == 'Warm-up|Lying6,Standing6' and J("R.sec") == 'build')
     J("(()=>{edP().layers[0].sub=7;FAKE.run('say','')})()"); ok('the copy is separate', J("lib('Big chandelier').st[1][2].layers[0].sub") == 255)
@@ -200,8 +203,8 @@ with sync_playwright() as p:
     J("(()=>{edP().noflash=true;const p=R.ed;setDeck('B',p.st,p.pl);fadeTo(1,1,'flash cut')})()"); ok('a sharp transition into a No flash scene becomes smooth', J("R.fade.k") == 'smooth cosine crossfade')
     J("FAKE.run('newSetup')"); C('[data-a="sec|build"]'); pg.locator('#sec [data-a=np]').first.click()
     ok('the first scene of a new chandelier is not on stage', J("!!edP()&&deckPl('A')===undefined&&deckPl('B')===undefined"))
-    J("FAKE.reset();FAKE.run('chan','fixtures')"); x = pg.locator('[data-drag="D.patch.6"]').bounding_box()
-    pg.mouse.move(x['x'] + 50, x['y'] + x['height'] / 3); pg.mouse.down(); pg.mouse.move(x['x'] + 90, x['y'] + 90, steps=5); pg.mouse.up(); pg.wait_for_timeout(60)
+    J("FAKE.reset();FAKE.run('chan','fixtures')"); x = pg.locator('[data-drag="D.patch.6"] rect:not(.hal)').first.bounding_box()
+    pg.mouse.move(x['x'] + 50, x['y'] + x['height'] / 2); pg.mouse.down(); pg.mouse.move(x['x'] + 90, x['y'] + 90, steps=5); pg.mouse.up(); pg.wait_for_timeout(60)
     ok('a dragged fixture is the selected one', J("at('D.patch')") == 6)
     ok('the examples have no shared address', J("names().every(n=>!Object.keys(overlaps(lib(n).patch)).length)"))
     J("(()=>{const f=D.patch[3],g=D.patch[0];f.uni=g.uni;f.ch=g.ch+30;FAKE.run('say','')})()")
@@ -259,8 +262,8 @@ with sync_playwright() as p:
     J("R.tl.pos=43.9;FAKE.run('tlp')"); pg.wait_for_timeout(500)
     ok('timeline starts the place under the line', J("[R.dk.A.pl,R.dk.B.pl].includes(4)"))
     J("ALL();FAKE.run('chan','fixtures')")
-    x = pg.locator('[data-drag="D.patch.6"]').bounding_box()
-    pg.mouse.move(x['x'] + 50, x['y'] + x['height'] / 3); pg.mouse.down(); pg.mouse.move(x['x'] + 50, x['y'] + 90, steps=5); pg.mouse.up(); pg.wait_for_timeout(60)
+    x = pg.locator('[data-drag="D.patch.6"] rect:not(.hal)').first.bounding_box()
+    pg.mouse.move(x['x'] + 50, x['y'] + x['height'] / 2); pg.mouse.down(); pg.mouse.move(x['x'] + 50, x['y'] + 90, steps=5); pg.mouse.up(); pg.wait_for_timeout(60)
     ok('drag moves a fixture', J("D.patch[6].y") > 30)
     J("ALL()"); i = pg.locator('[data-name=A]'); i.click(); i.fill('Half typ'); J("background()"); pg.wait_for_timeout(50)
     ok('typing survives a change of look', i.input_value() == 'Half typ')
@@ -270,6 +273,14 @@ with sync_playwright() as p:
     J("ALL()"); C('[data-a="more|A"]')
     ok('menu opens', pg.locator('#pop').is_visible())
     C('#pop button:nth-child(5)'); ok('Clear empties the place', J("!D.st[1][3]"))
+    # the chandelier the app opens on: made up, no room of anyone
+    J("FAKE.first='Classic chandelier';ALL()")
+    ok('the app opens on the classic chandelier', J("D.name") == 'Classic chandelier' and J("Object.keys(SEEDS)[0]") == 'Classic chandelier' and first_name == 'Classic chandelier')
+    ok('it is the same on both sides of x = 218', J("(()=>{const k=(a,b)=>[a,b].map(p=>p.map(v=>Math.round(v)).join()).sort().join(' '),s=D.patch.map(f=>k([+f.x,+f.y],endOf(f))).sort(),m=D.patch.map(f=>{const e=endOf(f);return k([436-f.x,+f.y],[436-e[0],e[1]])}).sort();return s.join('|')==m.join('|')})()"))
+    ok('its left and right zones hold as many fixtures', J("grp('Left').segs.length==grp('Right').segs.length&&grp('Left').segs.length*2==D.patch.length"))
+    ok('its strips end at universe 8, before the DMX node, and share no address', J("Math.max(...D.patch.map(f=>f.uni+(((f.ch-1)/3+f.px-1)/170|0)))") == 8 and J("Object.keys(overlaps()).length") == 0)
+    ok('its scenes light every fixture once, obey their rules, name its own zones and use no effect written for another chandelier, 1000 draws each', J("allPlaces().every(([,,p])=>{if(!p.a)return p.layers.every(l=>grp(l.g)&&fits(l.fx=='AUTO'?l.now:l.fx));let q=null;for(let i=0;i<1000;i++){const l=drawLook(p,q);if(!l||!legal(p,l)||!(" + full + ")||l.parts.some(x=>!fits(x.fx)))return false;q=l}return true})"))
+    ok('any chandelier fills its picture, centred', J("Object.keys(SEEDS).every(n=>{const p=ptsOf(shape(n)),c=document.createElement('canvas');Object.defineProperty(c,'clientWidth',{value:400});Object.defineProperty(c,'clientHeight',{value:200});paint(c,p.map(()=>[255,255,255]),p);const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,X=[],Y=[];for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4]>250){X.push(x);Y.push(y)}const k=c.width/400,a=Math.min(...X)/k,b=400-Math.max(...X)/k,h=(Math.max(...Y)-Math.min(...Y))/k;return Math.abs(a-b)<4&&(h>125||b<30)})"))
     J("ALL();FAKE.run('theme','light');FAKE.run('lang','fr')"); pg.wait_for_timeout(200)
     ph = cx.new_page(); ph.set_viewport_size({'width': 390, 'height': 844})
     ph.on('pageerror', lambda x: e.append(str(x)))

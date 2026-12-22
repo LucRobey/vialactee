@@ -146,7 +146,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}});
 
 /* used by the click-through check */
-window.FAKE={windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};GONE=new Set();R=freshR();psig='';loadD(example());said=0;render()},get R(){return R},get D(){return D}};
+window.FAKE={first:'Classic chandelier',windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};GONE=new Set();R=freshR();psig='';loadD(SEEDS[FAKE.first]());said=0;render()},get R(){return R},get D(){return D}};
 loadD(example());R.win='Open Setup';/* first: which chandelier? */
 render();
 const loop=t=>{step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);

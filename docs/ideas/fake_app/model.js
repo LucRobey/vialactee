@@ -19,6 +19,8 @@ const Cue=(n,pl,dur='',ft=SMOOTH,t=2,st=1)=>({n,dur,st,pl,ft,t});
    A fixture starts at x,y (y grows downward) and runs along its angle: 0 to the right, 90 up. */
 const REST='The rest',STD=()=>[...(D?.groups||[]).filter(g=>g.part).map(g=>g.n),REST];/* the parts a new scene starts with */
 const SHAPES={
+ /* the first one shown: made up, the same on both sides, a double stem, three tiers and hanging tubes. Its bars start at the middle, so a chase opens outward */
+ 'Classic chandelier':[-1,1].flatMap((d,i)=>[['T',150,0,30],['M',98,0,100],['B',48,0,170]].map(([k,px,x,y])=>[k+(i+1),px,d<0?180:0,218,y,i+1]).concat([['A',80,150,112],['B',80,98,182],['C',75,48,247],['stem',138,9,170]].map(([k,px,x,y],j)=>[j==3?'C'+(i+1):'S'+(d<0?j+1:6-j),px,90,218+d*x,y,i+1]))),
  'Big chandelier':[['v4',173,90,431,204,1],['h32',48,0,383,85,1],['h31',48,0,383,171,1],['h30',47,0,383,1,1],['v3',173,90,383,245,1],['h20',91,0,292,16,1],['h00',205,0,0,16,1],['v2',173,90,292,245,2],['h11',87,0,205,73,2],['h10',86,0,205,189,2],['v1',173,90,205,188,2]],
  'Small chandelier':[['s2',108,90,255,210,1],['s1',49,90,175,210,1],['s3',92,90,335,210,1]],
  'Three frames (example)':[[10,70,110],[150,20,150],[330,90,95]].flatMap(([x,y,w],i)=>[['t',0,x,y],['b',0,x,y+w],['l',90,x,y+w],['r',90,x+w,y+w]].map(([k,a,X,Y])=>[k+(i+1),w,a,X,Y,i+1]))};
@@ -39,8 +41,8 @@ const allIds=()=>D.patch.map(f=>f.id);
 /* the parts of a scene, in order: each takes its fixtures among those still free, "The rest" takes what is left */
 const zonesOf=names=>{const left=new Set(allIds());return names.map(n=>{const segs=(n==REST?[...left]:grp(n)?.segs||(left.has(n)?[n]:[])).filter(id=>left.has(id));segs.forEach(id=>left.delete(id));return{n,segs}})};
 const PALS=()=>[['Cyberpunk','#00f0ff','#ff0080','#3c00b4','#0064ff'],['Solar Ember','#ff1e00','#ff8c00','#ffd700','#fff0c8'],['Deep Ocean','#00c8b4','#00ff96','#0050c8','#0a1450'],['Ethereal','#b482ff','#82ffc8','#ffb4a0','#dce6ff'],['Neon Acid','#39ff14','#e6ff00','#b400ff','#ff10f0'],['Monochrome Chrome','#ffffff','#b4becd','#464b55','#c8e6ff']].map(([n,...c])=>({n,c}));
-const example=()=>{const X=exScenes(),patch=shape('Big chandelier');return{name:'Big chandelier',comps:exComps(),
- st:{1:{1:Pl('Opening blue','Deep Ocean',[Ly('Whole room','Mosaic')]),2:Pl('Warm-up','Ethereal',['Lying','Standing'].map(g=>Ly(g,'AUTO',['Rainbow','Bary Rainbow','Shining Stars','Proportion Rainbow']))),3:X.groove,4:Pl('Rising bars','Cyberpunk',[Ly('Lying','Middle Bar'),Ly('Top','Chromatic Chaser'),Ly('Standing','Power Bar')]),5:Pl('Band intro','Cyberpunk',[Ly('Whole room','Concentric Radial Ripple')]),6:X.peak,7:X.lines,8:X.free},
+const example=(name='Classic chandelier')=>{const X=exScenes(),patch=shape(name);if(name!='Big chandelier')Object.values(X).forEach(p=>TIED.forEach(n=>delete p.a.room[n]));/* those effects are written for the fixtures of that one */return{name,comps:exComps(),
+ st:{1:{1:Pl('Opening blue','Deep Ocean',name=='Big chandelier'?[Ly('Whole room','Mosaic')]:[Ly('Lying','Rainbow'),Ly('Standing','Bary Rainbow')]),2:Pl('Warm-up','Ethereal',['Lying','Standing'].map(g=>Ly(g,'AUTO',['Rainbow','Bary Rainbow','Shining Stars','Proportion Rainbow']))),3:X.groove,4:Pl('Rising bars','Cyberpunk',[Ly('Lying','Middle Bar'),Ly('Top','Chromatic Chaser'),Ly('Standing','Power Bar')]),5:Pl('Band intro','Cyberpunk',[Ly('Whole room','Concentric Radial Ripple')]),6:X.peak,7:X.lines,8:X.free},
   2:{1:X.xmas,2:Pl('Snow','Ethereal',[Ly('Whole room','Snow Globe')])}},
  lists:[{n:'Friday night',loop:true,shuffle:false,cues:[Cue('Opening blue',1,'','fade to black'),Cue('Warm-up',2,'45:00'),Cue('Rising bars',4,'','wipe left to right',2.2),Cue('Friday groove',3,'05:00'),Cue('Band intro',5,'','iris open',1.8),Cue('Peak',6,'','flash cut',.8),Cue('Free',8)]},{n:'Christmas evening',loop:true,shuffle:false,cues:[Cue('Christmas',1,'30:00',CHOOSE,2,2),Cue('Snow',2,'10:00','ember dissolve',3,2)]}],
  tls:[{n:'Third song',tempo:126,audio:[{n:'03 Third song.wav',t:0,len:238}],cues:[{st:1,pl:1,t:0,len:30,ft:'fade to black',ftm:2},{st:1,pl:4,t:34,len:56,ft:CHOOSE,ftm:2},{st:1,pl:6,t:92,len:40,ft:'flash cut',ftm:.5},{st:1,pl:3,t:136,len:90,ft:CHOOSE,ftm:2}],marks:[{t:32,n:'Verse'},{t:92,n:'Drop'},{t:134,n:'Break'}]}],
@@ -51,7 +53,7 @@ const example=()=>{const X=exScenes(),patch=shape('Big chandelier');return{name:
  rout:[['Drop','MIDI note 60, ch 1','Lighting console'],['Section change','OSC /cue/next','Lighting console'],['Beat 1 of the bar','MIDI note 36, ch 1','Media server'],['Storage Place change','MIDI program = place number','Lighting console'],['Tempo, all the time','MIDI clock','Lighting console']].map(([ev,tx,to])=>({on:true,ev,tx,to})),
  o:{}}};
 const empty=(name='New Setup',patch=[],groups=[])=>({name,comps:[],st:{1:{}},lists:[{n:'Cue List',loop:true,shuffle:false,cues:[]}],tls:[],pals:PALS(),groups:[...groups,ROOM_(patch)],patch,moods:example().moods,dev:[],rin:[],rout:[],o:{}});
-/* the two other examples. Their scenes and groups are their own: nothing is shared with the big chandelier */
+/* the smaller examples. Their scenes and groups are their own: nothing is shared with another chandelier */
 const exSmall=()=>{const n='Small chandelier',d=empty(n,shape(n),[Gr('Middle strip',['s2'],'#ff8c00',true),Gr('Sides',['s1','s3'],'#22b8e6',true)]),bars=['Power Bar','Middle Bar','Chromatic Chaser','Extending Waves'];
  d.st[1]={1:Sc('Quiet','Ethereal',{every:60},{strip:chances(['Rainbow','Shining Stars','Bary Rainbow']),room:{},shares:{mix:100,room:0,comp:0},parts:['Middle strip','Sides',REST]}),2:Sc('Middle leads','Cyberpunk',{every:40},{strip:chances(bars),room:{},shares:{mix:100,room:0,comp:0},parts:['Middle strip','Sides',REST],locks:{'Middle strip':'Power Bar'}}),3:Pl('Three waves','Deep Ocean',[Ly('Whole room','Concentric Radial Ripple')])};
  d.lists[0]={n:'Evening',loop:true,shuffle:false,cues:[Cue('Quiet',1,'20:00'),Cue('Middle leads',2,'10:00')]};return d};
@@ -59,7 +61,7 @@ const exFrames=()=>{const n='Three frames (example)',F=[1,2,3].map(i=>'Frame '+i
  d.comps=[{n:'Big frame alone',parts:F.map((g,i)=>({g,fx:i==1?'Power Bar':'Shining Stars',rev:false,p:{}}))},RuleSet('Frames always differ',[],'Never')];
  d.st[1]={1:Sc('One effect per frame','Solar Ember',{every:60},{strip:chances(['Rainbow','Middle Bar','Shining Stars','Opposite Sides','Extending Waves']),room:{},shares:{mix:100,room:0,comp:0},parts:[...F,REST],comps:['Frames always differ']}),2:Sc('Big frame leads','Neon Acid',{every:40},{strip:chances(['Power Bar','Chromatic Chaser','Middle Bar','Shining Stars']),room:{},comps:['Big frame alone'],shares:{mix:70,room:0,comp:30},parts:['Frame 2','Frame 1','Frame 3',REST]})};
  d.lists[0]={n:'Evening',loop:true,shuffle:false,cues:[Cue('One effect per frame',1,'20:00'),Cue('Big frame leads',2,'10:00')]};return d};
-const SEEDS={'Big chandelier':example,'Small chandelier':exSmall,'Three frames (example)':exFrames};
+const SEEDS={'Classic chandelier':()=>example(),'Big chandelier':()=>example('Big chandelier'),'Small chandelier':exSmall,'Three frames (example)':exFrames};
 /* 170 RGB pixels per universe, each output starts on a new universe */
 function address(p){let uni=1;for(const o of[...new Set(p.map(f=>f.out))].sort((a,b)=>a-b)){let k=0,dm=0;for(const f of p.filter(f=>f.out==o)){if(f.type=='WS2812 strip'){f.uni=uni+(k/170|0);f.ch=k%170*3+1;k+=f.px}else{const n=TYPES[f.type];const base=Math.ceil(k/170);if(dm%512+n>512)dm=(Math.floor(dm/512)+1)*512;f.uni=uni+base+(dm/512|0);f.ch=dm%512+1;dm+=n}}uni+=Math.max(1,Math.ceil(k/170)+Math.ceil(dm/512))}return p}
 
