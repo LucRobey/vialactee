@@ -44,7 +44,7 @@ DROP_MIN_JUMP_DB = 3.0   # a kick return with at least this jump in loudness is 
 FORMAT = 1
 PIPELINE = "auto-draft 0.1"
 STEMS = ("drums", "bass", "vocals", "other")
-KICK_AGREE = 0.8   # share of a kick stretch that the second method must cover to call it agreed
+KICK_AGREE = 0.8   # share of a kick stretch that the second method must cover to call it agreed (and of a breakdown it must leave free of kicks)
 KICK_MATCH_S = 0.07   # a trained-model kick and a measured low-band peak this close are the same kick
 HIT_MATCH_S = 0.05
 ON_BEAT_S = 0.06
@@ -214,7 +214,7 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
             "beat_confirmed": [{**b, "level": "A", "source": "owner"} for b in (hand or {}).get("beat_present", [])],
             "silence": plain("silence", "X", "mix level"),
             "kick_present": kick_regs,
-            "breakdown": [{**r, "level": "M1", "source": "kick leaves and returns"} for r in regs.get("breakdown", [])],
+            "breakdown": breakdown_levels(regs.get("breakdown", []), second),
             "bass_present": plain("bass_present", "M1", "bass stem level"),
             "drums_present": plain("drums_present", "M1", "drum stem level"),
             "vocal_present": plain("vocals_present", "M1", "vocal stem level against the mix"),
@@ -260,6 +260,16 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
     (TRACKS_DIR / f"{tid}.json").write_text(json.dumps(truth, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     np.savez_compressed(TRACKS_DIR / f"{tid}.curves.npz", **{k: v.astype(np.float32) for k, v in curves.items()})
     return truth
+
+
+def breakdown_levels(breaks: List[dict], second: List[List[float]]) -> List[dict]:
+    """Level of each breakdown (measured on the drum stem): M2 when the trained drum model, on the mix, is without a kick
+    stretch over KICK_AGREE of it too, else M1. `second`: the kick stretches of that model."""
+    out = []
+    for r in breaks:
+        free = 1.0 - measures.coverage([r["start"], r["end"]], second)
+        out.append({**r, "level": "M2" if free >= KICK_AGREE else "M1", "source": "kick leaves and returns", "second_method": round(free, 2)})
+    return out
 
 
 def main() -> None:

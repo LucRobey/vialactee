@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-22_breakdown_kick_gap",
+ "started": "2026-12-22",
+ "signals": [
+  "breakdown"
+ ],
+ "idea": "M35",
+ "candidate": "BreakdownAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-22",
+   "candidate": "BreakdownAudioAnalyzer",
+   "open": {
+    "breakdown": 0.9306166666666668
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-22",
+  "candidate": "BreakdownAudioAnalyzer",
+  "signals": {
+   "breakdown": {
+    "production": null,
+    "candidate": 0.852,
+    "open": 0.9306166666666668
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-22",
+  "verdict": "propose",
+  "summary": "breakdown from the gap between steady kicks: 93.1 open, 85.2 check; gate passed; as good as 'kick_present is off' on the check songs with fewer false alarms; misses Pumped Up Kicks"
+ },
+ "decision": {
+  "date": "2026-12-22",
+  "decision": "approved",
+  "note": "owner, 2026-12-22: yes to the main analyser, commit and push to main"
+ },
+ "findings": true
+}

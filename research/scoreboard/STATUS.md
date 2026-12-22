@@ -21,7 +21,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `kick_level` | produced | 68 | checked | 1 | 68 (`2026-12-02_kick_level_envelope`) |
 | `drop` | bridged | 5 | one tool only | - | - |
 | `section_change` | bridged | 0 | one tool only | - | - |
-| `breakdown` | empty | - | - | - | - |
+| `breakdown` | produced | 89 | checked | 1 | 85 (`2026-12-22_breakdown_kick_gap`) |
 | `buildup` | bridged | - | - | - | - |
 | `riser` | empty | - | - | - | - |
 | `silence` | bridged | 98 | checked | - | - |
@@ -48,6 +48,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-22_drums_level_rises` | drums_level, drums_present | DrumsLevelAudioAnalyzer | drums_level 75, drums_present 77 | drums_level 78, drums_present 72 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether drums_level should go into the main analyser, then be committed and pushed to main with band_sub and the truth update; drums_present stays empty |
+| `2026-12-22_breakdown_kick_gap` | breakdown | BreakdownAudioAnalyzer | breakdown 93 | breakdown 85 | decided | approved by the owner 2026-12-22. owner, 2026-12-22: yes to the main analyser, commit and push to main |
 | `2026-12-22_beat_strength_map` | beat_strength | MapBeatStrengthAudioAnalyzer | beat_strength 78 | beat_strength 81 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether this change should go into the main analyser and replace the 8 December proposal |
 | `2026-12-22_bar_snare_without_low` | bar_position | SnareBarAudioAnalyzer | bar_position 75 | bar_position 85 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether this fix should go into the main analyser, then be committed and pushed to main |
 | `2026-12-22_bar_downbeat_memory` | bar_position | HabitBarAudioAnalyzer | bar_position 73 | bar_position 82 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether the 16-bar memory should go into the main analyser |

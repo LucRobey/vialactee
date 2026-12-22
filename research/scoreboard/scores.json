@@ -140,10 +140,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9245,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -428,7 +435,7 @@
       }
      }
     },
-    "frame_ms": 20.3953
+    "frame_ms": 1.6501
    },
    "02": {
     "signals": {
@@ -567,10 +574,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9772,
+      "all": 0.9772,
+      "detail": {
+       "balanced": 0.9772,
+       "when_on": 0.9727,
+       "when_off": 0.9817,
+       "share_on_truth": 0.0671,
+       "edge_delay_s": -0.1667,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -855,7 +869,7 @@
       }
      }
     },
-    "frame_ms": 18.5577
+    "frame_ms": 1.6939
    },
    "03": {
     "signals": {
@@ -994,10 +1008,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9787,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -1282,7 +1303,7 @@
       }
      }
     },
-    "frame_ms": 27.4097
+    "frame_ms": 1.6767
    },
    "04": {
     "signals": {
@@ -1421,10 +1442,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9499,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -1709,7 +1737,7 @@
       }
      }
     },
-    "frame_ms": 29.922
+    "frame_ms": 1.7293
    },
    "05": {
     "signals": {
@@ -1848,10 +1876,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9996,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -2136,7 +2171,7 @@
       }
      }
     },
-    "frame_ms": 24.6787
+    "frame_ms": 2.0226
    },
    "06": {
     "signals": {
@@ -2275,10 +2310,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8583,
+      "all": 0.8583,
+      "detail": {
+       "balanced": 0.8583,
+       "when_on": 0.9259,
+       "when_off": 0.7907,
+       "share_on_truth": 0.1016,
+       "edge_delay_s": -0.0333,
+       "edges_found": 3
+      }
      },
      "buildup": {
       "produced": true,
@@ -2563,7 +2605,7 @@
       }
      }
     },
-    "frame_ms": 20.4139
+    "frame_ms": 1.9688
    },
    "07": {
     "signals": {
@@ -2702,10 +2744,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8823,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -2990,7 +3039,7 @@
       }
      }
     },
-    "frame_ms": 28.8205
+    "frame_ms": 1.713
    },
    "08": {
     "signals": {
@@ -3129,10 +3178,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.4935,
+      "all": 0.4935,
+      "detail": {
+       "balanced": 0.4935,
+       "when_on": 0.0,
+       "when_off": 0.987,
+       "share_on_truth": 0.0618,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -3417,7 +3473,7 @@
       }
      }
     },
-    "frame_ms": 29.6333
+    "frame_ms": 1.4968
    },
    "09": {
     "signals": {
@@ -3556,10 +3612,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8717,
+      "all": 0.8717,
+      "detail": {
+       "balanced": 0.8717,
+       "when_on": 0.7565,
+       "when_off": 0.9869,
+       "share_on_truth": 0.0376,
+       "edge_delay_s": -1.3417,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -3844,7 +3907,7 @@
       }
      }
     },
-    "frame_ms": 27.7089
+    "frame_ms": 1.8353
    },
    "10": {
     "signals": {
@@ -3983,10 +4046,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9584,
+      "all": 0.9584,
+      "detail": {
+       "balanced": 0.9584,
+       "when_on": 0.9977,
+       "when_off": 0.9191,
+       "share_on_truth": 0.2013,
+       "edge_delay_s": -0.2,
+       "edges_found": 6
+      }
      },
      "buildup": {
       "produced": true,
@@ -4271,7 +4341,7 @@
       }
      }
     },
-    "frame_ms": 32.2727
+    "frame_ms": 1.8518
    },
    "11": {
     "signals": {
@@ -4410,10 +4480,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7835,
+      "all": 0.7835,
+      "detail": {
+       "balanced": 0.7835,
+       "when_on": 0.6074,
+       "when_off": 0.9596,
+       "share_on_truth": 0.2727,
+       "edge_delay_s": -0.3583,
+       "edges_found": 4
+      }
      },
      "buildup": {
       "produced": true,
@@ -4698,7 +4775,7 @@
       }
      }
     },
-    "frame_ms": 0.7427
+    "frame_ms": 1.4773
    },
    "12": {
     "signals": {
@@ -4837,10 +4914,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9891,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -5125,7 +5209,7 @@
       }
      }
     },
-    "frame_ms": 0.7033
+    "frame_ms": 1.3267
    },
    "13": {
     "signals": {
@@ -5264,10 +5348,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9723,
+      "all": 0.9723,
+      "detail": {
+       "balanced": 0.9723,
+       "when_on": 0.9612,
+       "when_off": 0.9833,
+       "share_on_truth": 0.0401,
+       "edge_delay_s": -0.4833,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -5552,7 +5643,7 @@
       }
      }
     },
-    "frame_ms": 0.7437
+    "frame_ms": 1.3258
    },
    "14": {
     "signals": {
@@ -5691,10 +5782,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9896,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -5979,7 +6077,7 @@
       }
      }
     },
-    "frame_ms": 0.7012
+    "frame_ms": 1.3236
    },
    "15": {
     "signals": {
@@ -6118,10 +6216,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9735,
+      "all": 0.9735,
+      "detail": {
+       "balanced": 0.9735,
+       "when_on": 1.0,
+       "when_off": 0.9471,
+       "share_on_truth": 0.1413,
+       "edge_delay_s": 0.75,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -6406,7 +6511,7 @@
       }
      }
     },
-    "frame_ms": 0.7206
+    "frame_ms": 1.0947
    },
    "16": {
     "signals": {
@@ -6545,10 +6650,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8774,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -6833,7 +6945,7 @@
       }
      }
     },
-    "frame_ms": 0.7173
+    "frame_ms": 1.07
    },
    "17": {
     "signals": {
@@ -6972,10 +7084,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9866,
+      "all": 0.9866,
+      "detail": {
+       "balanced": 0.9866,
+       "when_on": 0.9958,
+       "when_off": 0.9773,
+       "share_on_truth": 0.117,
+       "edge_delay_s": -0.2083,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -7260,7 +7379,7 @@
       }
      }
     },
-    "frame_ms": 0.7218
+    "frame_ms": 1.2964
    },
    "18": {
     "signals": {
@@ -7399,10 +7518,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9896,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -7687,7 +7813,7 @@
       }
      }
     },
-    "frame_ms": 0.7295
+    "frame_ms": 1.1718
    },
    "19": {
     "signals": {
@@ -7826,10 +7952,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.9961,
+      "detail": {
+       "balanced": 0.9961,
+       "when_on": 0.9962,
+       "when_off": 0.996,
+       "share_on_truth": 0.1649,
+       "edge_delay_s": -0.05,
+       "edges_found": 6
+      }
      },
      "buildup": {
       "produced": true,
@@ -8114,7 +8247,7 @@
       }
      }
     },
-    "frame_ms": 0.7657
+    "frame_ms": 1.1856
    },
    "20": {
     "signals": {
@@ -8253,10 +8386,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9726,
+      "all": 0.9726,
+      "detail": {
+       "balanced": 0.9726,
+       "when_on": 0.9584,
+       "when_off": 0.9869,
+       "share_on_truth": 0.1467,
+       "edge_delay_s": -0.0333,
+       "edges_found": 4
+      }
      },
      "buildup": {
       "produced": true,
@@ -8541,7 +8681,7 @@
       }
      }
     },
-    "frame_ms": 0.7009
+    "frame_ms": 1.3731
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -8682,10 +8822,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9245,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -8970,7 +9117,7 @@
       }
      }
     },
-    "frame_ms": 0.76
+    "frame_ms": 1.1803
    },
    "02": {
     "signals": {
@@ -9109,10 +9256,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9772,
+      "all": 0.9772,
+      "detail": {
+       "balanced": 0.9772,
+       "when_on": 0.9727,
+       "when_off": 0.9817,
+       "share_on_truth": 0.0671,
+       "edge_delay_s": -0.1667,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -9397,7 +9551,7 @@
       }
      }
     },
-    "frame_ms": 0.7546
+    "frame_ms": 1.2902
    },
    "03": {
     "signals": {
@@ -9536,10 +9690,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9787,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -9824,7 +9985,7 @@
       }
      }
     },
-    "frame_ms": 0.7568
+    "frame_ms": 1.1337
    },
    "04": {
     "signals": {
@@ -9963,10 +10124,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9499,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -10251,7 +10419,7 @@
       }
      }
     },
-    "frame_ms": 0.7271
+    "frame_ms": 1.3409
    },
    "05": {
     "signals": {
@@ -10390,10 +10558,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9996,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -10678,7 +10853,7 @@
       }
      }
     },
-    "frame_ms": 0.7534
+    "frame_ms": 1.3911
    },
    "06": {
     "signals": {
@@ -10817,10 +10992,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8583,
+      "all": 0.8583,
+      "detail": {
+       "balanced": 0.8583,
+       "when_on": 0.9259,
+       "when_off": 0.7907,
+       "share_on_truth": 0.1016,
+       "edge_delay_s": -0.0333,
+       "edges_found": 3
+      }
      },
      "buildup": {
       "produced": true,
@@ -11105,7 +11287,7 @@
       }
      }
     },
-    "frame_ms": 0.7866
+    "frame_ms": 1.2186
    },
    "07": {
     "signals": {
@@ -11244,10 +11426,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8823,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -11532,7 +11721,7 @@
       }
      }
     },
-    "frame_ms": 0.7808
+    "frame_ms": 1.2925
    },
    "08": {
     "signals": {
@@ -11671,10 +11860,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.4935,
+      "all": 0.4935,
+      "detail": {
+       "balanced": 0.4935,
+       "when_on": 0.0,
+       "when_off": 0.987,
+       "share_on_truth": 0.0618,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -11959,7 +12155,7 @@
       }
      }
     },
-    "frame_ms": 0.8529
+    "frame_ms": 1.338
    },
    "09": {
     "signals": {
@@ -12098,10 +12294,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8717,
+      "all": 0.8717,
+      "detail": {
+       "balanced": 0.8717,
+       "when_on": 0.7565,
+       "when_off": 0.9869,
+       "share_on_truth": 0.0376,
+       "edge_delay_s": -1.3417,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -12386,7 +12589,7 @@
       }
      }
     },
-    "frame_ms": 0.8289
+    "frame_ms": 1.2248
    },
    "10": {
     "signals": {
@@ -12525,10 +12728,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9584,
+      "all": 0.9584,
+      "detail": {
+       "balanced": 0.9584,
+       "when_on": 0.9977,
+       "when_off": 0.9191,
+       "share_on_truth": 0.2013,
+       "edge_delay_s": -0.2,
+       "edges_found": 6
+      }
      },
      "buildup": {
       "produced": true,
@@ -12813,7 +13023,7 @@
       }
      }
     },
-    "frame_ms": 0.8163
+    "frame_ms": 1.2825
    },
    "11": {
     "signals": {
@@ -12952,10 +13162,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7835,
+      "all": 0.7835,
+      "detail": {
+       "balanced": 0.7835,
+       "when_on": 0.6074,
+       "when_off": 0.9596,
+       "share_on_truth": 0.2727,
+       "edge_delay_s": -0.3583,
+       "edges_found": 4
+      }
      },
      "buildup": {
       "produced": true,
@@ -13240,7 +13457,7 @@
       }
      }
     },
-    "frame_ms": 0.846
+    "frame_ms": 1.3089
    },
    "12": {
     "signals": {
@@ -13379,10 +13596,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9891,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -13667,7 +13891,7 @@
       }
      }
     },
-    "frame_ms": 0.7806
+    "frame_ms": 1.1605
    },
    "13": {
     "signals": {
@@ -13806,10 +14030,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9723,
+      "all": 0.9723,
+      "detail": {
+       "balanced": 0.9723,
+       "when_on": 0.9612,
+       "when_off": 0.9833,
+       "share_on_truth": 0.0401,
+       "edge_delay_s": -0.4833,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -14094,7 +14325,7 @@
       }
      }
     },
-    "frame_ms": 0.8082
+    "frame_ms": 1.22
    },
    "14": {
     "signals": {
@@ -14233,10 +14464,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9896,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -14521,7 +14759,7 @@
       }
      }
     },
-    "frame_ms": 0.7783
+    "frame_ms": 1.2302
    },
    "15": {
     "signals": {
@@ -14660,10 +14898,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9735,
+      "all": 0.9735,
+      "detail": {
+       "balanced": 0.9735,
+       "when_on": 1.0,
+       "when_off": 0.9471,
+       "share_on_truth": 0.1413,
+       "edge_delay_s": 0.75,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -14948,7 +15193,7 @@
       }
      }
     },
-    "frame_ms": 0.8132
+    "frame_ms": 1.2814
    },
    "16": {
     "signals": {
@@ -15087,10 +15332,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.8774,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -15375,7 +15627,7 @@
       }
      }
     },
-    "frame_ms": 0.734
+    "frame_ms": 1.2691
    },
    "17": {
     "signals": {
@@ -15514,10 +15766,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9866,
+      "all": 0.9866,
+      "detail": {
+       "balanced": 0.9866,
+       "when_on": 0.9958,
+       "when_off": 0.9773,
+       "share_on_truth": 0.117,
+       "edge_delay_s": -0.2083,
+       "edges_found": 2
+      }
      },
      "buildup": {
       "produced": true,
@@ -15802,7 +16061,7 @@
       }
      }
     },
-    "frame_ms": 0.7349
+    "frame_ms": 1.2636
    },
    "18": {
     "signals": {
@@ -15941,10 +16200,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "balanced": null,
+       "when_on": null,
+       "when_off": 0.9896,
+       "share_on_truth": 0.0,
+       "edge_delay_s": null,
+       "edges_found": 0
+      }
      },
      "buildup": {
       "produced": true,
@@ -16229,7 +16495,7 @@
       }
      }
     },
-    "frame_ms": 0.5944
+    "frame_ms": 1.2715
    },
    "19": {
     "signals": {
@@ -16368,10 +16634,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.9961,
+      "detail": {
+       "balanced": 0.9961,
+       "when_on": 0.9962,
+       "when_off": 0.996,
+       "share_on_truth": 0.1649,
+       "edge_delay_s": -0.05,
+       "edges_found": 6
+      }
      },
      "buildup": {
       "produced": true,
@@ -16656,7 +16929,7 @@
       }
      }
     },
-    "frame_ms": 0.512
+    "frame_ms": 1.1897
    },
    "20": {
     "signals": {
@@ -16795,10 +17068,17 @@
       }
      },
      "breakdown": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9726,
+      "all": 0.9726,
+      "detail": {
+       "balanced": 0.9726,
+       "when_on": 0.9584,
+       "when_off": 0.9869,
+       "share_on_truth": 0.1467,
+       "edge_delay_s": -0.0333,
+       "edges_found": 4
+      }
      },
      "buildup": {
       "produced": true,
@@ -17083,7 +17363,7 @@
       }
      }
     },
-    "frame_ms": 0.5367
+    "frame_ms": 1.184
    }
   }
  },

@@ -1,0 +1,11 @@
+02 candidate, stand-in [97.7 97.2]
+06 candidate, stand-in [85.8 82.9]
+08 candidate, stand-in [49.3 57.9]
+10 candidate, stand-in [95.8 95. ]
+20 candidate, stand-in [97.3 96.6]
+mean [85.2 85.9] wrongly on, % of the song [5. 8.]
+Pumped Up Kicks 192-207 s: kicks heard 17 strength 0.83 song 0.9 times [194.28 194.7  195.4  195.83 196.57 197.27 197.98 198.45 198.68 199.88
+ 200.57 201.03]
+176 191 {'kick_db': -21.7, 'stem_drums_db': -18.8, 'stem_bass_db': -18.0, 'loud_db': -14.3, 'sub_db': -26.1}
+192.5 206 {'kick_db': -71.6, 'stem_drums_db': -48.3, 'stem_bass_db': -56.1, 'loud_db': -15.8, 'sub_db': -51.5}
+208 222 {'kick_db': -22.0, 'stem_drums_db': -19.7, 'stem_bass_db': -18.9, 'loud_db': -13.9, 'sub_db': -27.1}
