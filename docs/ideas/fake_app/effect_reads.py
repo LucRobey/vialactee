@@ -11,10 +11,8 @@ Four passes: a clear beat, a doubtful beat, and both with the Rise look of the c
 import sys,os,random,json,collections
 root=sys.argv[1];os.chdir(root);sys.path.insert(0,root)
 import numpy as np
-from types import SimpleNamespace as NS
-from utils import heard
 from core.Mode_master import Mode_master
-from music.MusicSignals import MusicSignals,FIELDS
+from music.api import MusicSignals
 FPS=30;SECS=36
 def truth(f,weak=False):
     """values of every variable at frame f: 0-10 s groove, 10-13 build-up, drop at 13, 13-22 full, 22-27 beat without kick, 27-31 no beat, 31-32 silence gap, 32-36 low"""
@@ -35,7 +33,7 @@ def truth(f,weak=False):
     C=dict(energy=e,power=e,tension=(t-10)/3 if build else .1,novelty=.2,salience=sal,beat_trust=trust,scene='BUILDUP' if build else 'DROP_IMPACT' if drop else 'GROOVE' if t<26 else 'CHILL',
       drop_progress=max(0,1-(t-13)/1.5) if drop else 0.,drop_countdown=max(0,13-t) if build else 0.,spectral_tilt=.5*np.sin(t),vertical_center=.5+.3*np.sin(t),salience_gradient=.1*np.sin(t),power_gradient=.1*np.cos(t),
       is_locked=trust>.5,is_syncopated=False,is_real_beat=real,is_silent=silent,is_drop_impact=f==390,is_drop_imminent=12<=t<13,is_structural_cut=f==390,is_rhythmic=not nobeat,is_ambient=t>=26,is_in_pocket=13<=t<22,is_buildup=build,is_power_high=e>.6,live_power=e,live_salience=.8,scene_blend=1.0)
-    G={n:None for n in FIELDS}
+    G={n:None for n in MusicSignals.__slots__}
     G.update(beat=isb,bpm=120.,no_beat=nobeat,bar_position=int(beats)%4+1,beat_strength=.7,kick=.8 if kick else 0.,kick_present=not kickless,kick_level=e*max(0,1-ph*3),drop=f==390,section_change=f==390,buildup=build,silence=silent,
       loudness=e,band_sub=e*.8,band_bass=e*(1-ph),band_mid=e*.6,band_high=e*(.5+.4*np.sin(5*t)),brightness=.5+.3*np.sin(t),fullness=e*.8,drums_level=e*max(0,1-ph*3),bass_level=e*.7,breakdown=22<=t<26)
     return L,C,G
