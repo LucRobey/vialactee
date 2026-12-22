@@ -25,7 +25,8 @@ with sync_playwright() as p:
     C('[data-a="flag|bo"]'); pg.wait_for_timeout(100)
     ok('blackout sends zeros', J("Math.max(...R.frame.flat())") == 0)
     J("ALL()"); C('[data-a="go"]'); pg.wait_for_timeout(200)
-    ok('Go plays the next cue', J("R.cue") == 4)
+    ok('the first Go plays cue 1', J("R.cue+deckPl(R.fade.to?'B':'A').n") == '0Opening blue')
+    C('[data-a="go"]'); ok('the next Go plays cue 2', J("R.cue") == 1)
     J("ALL()")
     ok('AUTO: 2000 draws stay inside the ticks', J("(()=>{const p=D.st[1][2],s=new Set();for(let i=0;i<2000;i++){rollPlace(p);p.layers.forEach(l=>s.add(l.now))}return [...s].every(n=>['Rainbow','Bary Rainbow','Shining Stars','Proportion Rainbow'].includes(n))&&s.size==4})()"))
     J("setDeck('A',1,2);FAKE.run('edit','1','2')"); pg.select_option('[data-fx=E]', 'Power Bar')
@@ -33,8 +34,8 @@ with sync_playwright() as p:
     C('[data-a=undo]'); ok('undo gives AUTO back', J("lay('E').fx") == 'AUTO')
     C('[data-a=redo]'); ok('redo', J("lay('E').fx") == 'Power Bar')
     J("ALL()"); ok('nothing runs before Run', J("R.play") is False)
-    J("(()=>{for(let i=0;i<9000;i++){tlast=0;step(100)}})()"); ok('15 minutes without Run stay on the same cue', J("R.cue") == 3)
-    J("ALL()"); C('#low [data-a=pp]'); J("(()=>{for(let i=0;i<3100;i++){tlast=0;step(100)}})()"); ok('after Run, the 5 minute cue moves on', J("R.cue") == 4)
+    J("(()=>{for(let i=0;i<9000;i++){tlast=0;step(100)}})()"); ok('15 minutes without Run stay on the same cue', J("R.cue") == 0)
+    J("ALL();FAKE.run('goto',3)"); J("(()=>{for(let i=0;i<3100;i++){tlast=0;step(100)}})()"); ok('after Run, the 5 minute cue moves on', J("R.cue") == 4)
     ok('no scheduling left', J("!FAKE.views.includes('Scheduling')&&!('sch' in D)&&D.lists.every(l=>l.cues.every(c=>!('tc' in c)&&!('date' in c)))"))
     # scenes: every test draws many looks and looks for one that breaks the setting
     J("""()=>{window.draws=(f,n=1500)=>{ALL();const p=D.st[1][8];f(p.a,p);let prev=null,h=[],out=[];for(let i=0;i<n;i++){const l=drawLook(p,prev,h);out.push([l,prev]);if(l)prev=l}return out};
@@ -111,12 +112,12 @@ with sync_playwright() as p:
     deepq = '[data-a^="flt|"],[data-a^="dflag|"],[data-a^="more|"],[data-a^="keepLook"],[data-a=mode],.stsel,[data-hit],[data-a^="np"],[data-a^="edit|"],[data-fx]'
     ok('Scene List: decks show the 10 scenes, no empty place, and nothing deep', J("document.querySelectorAll('#dB .st button').length") == 10 and J("q=>document.querySelectorAll('#list :is('+q+')').length", deepq) == 0)
     last = J("[...document.querySelectorAll('#dA .last .f>span')].map(e=>e.textContent).join()")
-    ok(f'the last parameters are {last}', last == 'Brightness,Speed,Colours')
+    ok(f'the last parameters are {last}', last == 'Brightness,Speed,Colours tonight')
     C('#dB [data-a="pl|B|1|2"]'); ok('a scene of another Storage starts by its name', J("deckPl('B').n") == 'Christmas')
     J("FAKE.reset()"); a = J("JSON.stringify(D.st[1][3].a)"); J("render()"); pg.select_option('[data-cl=A]', 'Ethereal')
-    ok('colours for tonight win on stage, the recipe stays the same', J("palOf(deckPl('A'))") == 'Ethereal' and J("JSON.stringify(D.st[1][3].a)") == a)
+    ok('colours for tonight win on stage, the recipe stays the same', J("clOf('A')") == 'Ethereal' and J("JSON.stringify(D.st[1][3].a)") == a)
     b4 = J("JSON.stringify(placePx(D.st[1][3],3,'Ethereal'))"); ok('and the lights really change', b4 != J("JSON.stringify(placePx(D.st[1][3],3))"))
-    pg.select_option('[data-cl=A]', ''); ok('As the scene says gives them back', J("!('cl' in D.st[1][3])"))
+    pg.select_option('[data-cl=A]', ''); ok('As the scene says gives them back', J("clOf('A')") == '')
     J("(()=>{R.deep.list=true;render()})()"); C('[data-a="dflag|dbo|A"]'); C('[data-a=deep]')
     ok('hiding the deep settings says what still acts', 'Still on: Blackout on Deck A' in pg.locator('#bar').inner_text() and J("R.dbo.A") is True)
     for s, sel in (('chan', '#sec'), ('build', '#sec')):
@@ -163,6 +164,62 @@ with sync_playwright() as p:
     J("FAKE.run('chan','fixtures')"); C('[data-a=deep]'); ok('and are there when asked for', pg.locator('#sec [data-k$=".uni"]').count() == 1)
     J("FAKE.reset()"); C('[data-a="view|Cue Lists"]'); pg.select_option('[data-cs="D.lists.0.cues.0"]', '2|1')
     ok('a cue is chosen by the name of its scene', J("(c=>[c.st,c.pl,c.n].join())(D.lists[0].cues[0])") == '2,1,Christmas')
+    # what the first-time testers found (2026-12-22)
+    run = "(n=>{for(let i=0;i<n;i++){tlast=0;step(100)}})"
+    J("FAKE.reset()"); n = J("(()=>{const s=new Set();for(let i=0;i<400;i++){fadeTo(1);s.add(R.fade.k)}return [...s].join()})()")
+    ok(f'Auto Fade is always the smooth one unless told otherwise: {n}', n == 'smooth cosine crossfade')
+    pg.select_option('#out [data-k=ftype]', 'Any soft one')
+    ok('Any soft one never takes a sharp transition, 2000 draws', J("(()=>{const s=new Set();for(let i=0;i<2000;i++){fadeTo(1);s.add(R.fade.k)}return s.size>10&&![...s].some(k=>SHARP.test(k))})()"))
+    J("FAKE.reset()"); n0 = J("json()"); pg.select_option('[data-cl=A]', 'Ethereal')
+    ok('colours for tonight are not in the setup, so not saved', J("json()") == n0 and J("clOf('B')") == '')
+    C('[data-cla=A]'); ok('one tick puts them on every scene', J("clOf('A')+clOf('B')") == 'EtherealEthereal' and J("json()") == n0)
+    C('[data-a=clreset]'); ok('one button gives every scene its colours back', J("clOf('A')+clOf('B')") == '')
+    J("FAKE.reset()"); C('#low [data-a=pp]')
+    ok('Run starts at cue 1 and says it waits for Go', J("R.cue") == 0 and 'Waiting for you: press Go' in pg.locator('#low .mid').inner_text() and 'Waiting' in pg.locator('#show').inner_text())
+    for k in ('frz', 'bo'):
+        J("k=>{FAKE.reset();FAKE.run('goto',3);R.fade=null;R.xf=R.dk.A.pl==3?0:1;deckPl(live()).every=5;FAKE.run('flag',k)}", k)
+        a = J("[R.cue,R.prog,sig2(deckPl(live()).look)].join()"); J(run + "(4000)")
+        ok(f'{"Freeze" if k == "frz" else "Blackout"}: 400 s later, same cue, same time left, same look', J("[R.cue,R.prog,sig2(deckPl(live()).look)].join()") == a)
+        J("k=>FAKE.run('flag',k)", k); J(run + "(200)"); ok('  and changes start again after it', J("[R.cue,R.prog,sig2(deckPl(live()).look)].join()") != a)
+    pg.set_viewport_size({'width': 1440, 'height': 900}); spots = set()
+    for s in ('chan', 'list', 'build', 'music'):
+        for d in ('true', 'false'):
+            for v in (['Playing now', 'Cue Lists'] if s == 'list' else ['']):
+                J("([s,d,v])=>{FAKE.reset();R.deep={chan:d,list:d,build:d};if(v)FAKE.run('view',v);FAKE.run('sec',s)}", [s, d == 'true', v])
+                q = pg.locator('[data-a="flag|bo"]'); x = q.bounding_box(); m = pg.locator('#msf').bounding_box(); spots.add((round(x['x']), round(x['y']), q.count(), x['y'] + x['height'] <= 900 and m['y'] + m['height'] <= 900))
+    ok(f'one Blackout, same place and on screen on every page at 1440 x 900: {spots}', len(spots) == 1 and list(spots)[0][2:] == (1, True))
+    J("FAKE.reset();FAKE.run('win','Options')"); C('#show [data-a="flag|bo"]'); ok('Blackout works with a window open, and the bottom line says it', J("R.bo") is True and 'lights are off' in pg.locator('#show').inner_text())
+    pg.set_viewport_size({'width': 1440, 'height': 1000})
+    fl = "looks=>looks.some(l=>l&&l.parts.some(x=>fxOf(x.fx).flash))"
+    J("FAKE.reset()"); C('[data-a="sec|build"]'); C('[data-a=np]'); C('[data-a="epreset|Calm"]')
+    many = "(()=>{const p=edP(),o=[];for(let i=0;i<2000;i++)o.push(drawLook(p,null));return(" + fl + ")(o)})()"
+    ok('Calm: 2000 looks without a flashing effect, no sharp transition', J(many) is False and J("fadesOf(edP()).some(f=>SHARP.test(f))") is False)
+    C('[data-a="epreset|Party"]'); ok('Party after No flash: still no flash', J(many) is False and J("Object.keys(edP().a.strip).includes('Hyper Strobe')"))
+    J("edP().a.locks.Top='Hyper Strobe';edP().a.comps=[]"); ok('a locked flashing effect stays out too', J(many) is False)
+    C('[data-a=enofl]'); J("edP().a.locks={}"); ok('without No flash they come again', J(many) is True)
+    J("(()=>{edP().noflash=true;const p=R.ed;setDeck('B',p.st,p.pl);fadeTo(1,1,'flash cut')})()"); ok('a sharp transition into a No flash scene becomes smooth', J("R.fade.k") == 'smooth cosine crossfade')
+    J("FAKE.run('newSetup')"); C('[data-a="sec|build"]'); pg.locator('#sec [data-a=np]').first.click()
+    ok('the first scene of a new chandelier is not on stage', J("!!edP()&&deckPl('A')===undefined&&deckPl('B')===undefined"))
+    J("FAKE.reset();FAKE.run('chan','fixtures')"); x = pg.locator('[data-drag="D.patch.6"]').bounding_box()
+    pg.mouse.move(x['x'] + 50, x['y'] + x['height'] / 3); pg.mouse.down(); pg.mouse.move(x['x'] + 90, x['y'] + 90, steps=5); pg.mouse.up(); pg.wait_for_timeout(60)
+    ok('a dragged fixture is the selected one', J("at('D.patch')") == 6)
+    ok('the examples have no shared address', J("names().every(n=>!Object.keys(overlaps(lib(n).patch)).length)"))
+    J("(()=>{const f=D.patch[3],g=D.patch[0];f.uni=g.uni;f.ch=g.ch+30;FAKE.run('say','')})()")
+    ok('two fixtures on the same addresses are named and red', 'Same addresses' in pg.locator('#sec').inner_text() and pg.locator('.fix.bad').count() >= 2)
+    C('#sec .err [data-a=faddr]'); ok('one button repairs them', pg.locator('.fix.bad').count() == 0)
+    J("FAKE.reset();FAKE.run('view','Cue Lists')")
+    for a, w in (('10', '10:00'), ('0:30', '00:30'), ('90 s', '01:30'), ('soon', '01:30'), ('', '')):
+        q = pg.locator('[data-k="D.lists.0.cues.0.dur"]'); q.fill(a); pg.keyboard.press('Tab'); pg.wait_for_timeout(30)
+        ok(f'duration "{a}" gives "{w}"', J("D.lists[0].cues[0].dur") == w)
+    # nothing under the pointer moves when the page is scrolled to its end
+    pg.set_viewport_size({'width': 1440, 'height': 900}); worst = 0
+    for d in (True, False):
+        for q in ('sel|D.lists.0.cues|2', 'dup|D.lists.0.cues', 'rem|D.lists.0.cues', 'goto|', 'go', 'back', 'pp', 'flag|frz', 'auto', 'fade|auto', 'pl|B|1', 'add|D.lists.0.cues'):
+            J("d=>{FAKE.reset();R.deep={list:d};FAKE.run('view','Cue Lists');document.querySelector('.page').scrollTop=1e5}", d)
+            z = J("q=>{const e=[...document.querySelectorAll('#list [data-a^=\"'+q+'\"]')].find(e=>e.offsetParent);if(!e)return null;const f=()=>document.querySelector('.split .tools,.split table').getBoundingClientRect().top,a=f();e.click();return[f()-a,q]}", q)
+            if z and abs(z[0]) > abs(worst): worst = z[0]; print('   moved', d, z)
+    ok(f'cue editor scrolled to its end: a click moves it by {worst} px at most', abs(worst) < 2)
+    pg.set_viewport_size({'width': 1440, 'height': 1000})
     # the page itself
     J("ALL()"); C('[data-a="sec|build"]'); C('[data-a=np]')
     ok('Build a new scene opens a new automatic scene, stage unchanged', J("R.sec=='build'&&!R.win&&R.ed.pl==9&&sceneLabel(D.st[1][9])=='automatic'&&[live(),R.dk.A.pl,R.dk.B.pl].join()=='A,3,5'"))

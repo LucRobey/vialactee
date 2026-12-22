@@ -36,7 +36,7 @@ ${H('Left out of the fake app, though MADRIX has them')}<p>Matrix Generator, mer
 <label class="f"><span>What is missing?</span><input data-rev="note" value="${esc(REV.note||'')}"></label>${row(B('Copy my answers','copyrev','class="on"'))}${R.rev?`<textarea readonly rows="5" aria-label="Your answers">${esc(revText())}</textarea>`:''}`};
 
 /* drawing */
-const mark=e=>e&&['a','k','t','n','fx','al','pf','rev','name','lock','cut','ed','part','cl','cs'].map(k=>e.dataset?.[k]!==undefined?`[data-${k}="${CSS.escape(e.dataset[k])}"]`:'').find(Boolean);
+const mark=e=>e?.id=='msf'?'#msf':e&&['a','k','t','n','fx','al','pf','rev','name','lock','cut','ed','part','cl','cla','cs'].map(k=>e.dataset?.[k]!==undefined?`[data-${k}="${CSS.escape(e.dataset[k])}"]`:'').find(Boolean);
 let busy=false;
 const render=()=>{if(busy)return;busy=true;try{draw()}finally{busy=false}};
 const draw=()=>{
@@ -44,14 +44,16 @@ const draw=()=>{
  const sc=Object.fromEntries($$('[data-s]').map(e=>[e.dataset.s,[e.scrollTop,e.scrollLeft]])),wb=$('.win .wc')?.scrollTop;
  document.documentElement.classList.toggle('light',R.theme=='light');document.documentElement.lang=R.lang;
  const st=$('#app').style;st.setProperty('--ph',val('ph',190)+'px');st.setProperty('--gc',val('grid','8'));st.setProperty('--gr',val('rows',4));
- if(R.op&&R.sec=='build')R.sec='list';syncRoom();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();
+ if(R.op&&R.sec=='build')R.sec='list';syncRoom();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();$('#show').innerHTML=showEl();document.body.classList.toggle('dark',R.bo||!!R.dbo[live()]);
  const pg=$('.page'),same=R.shown==R.sec;(R.py??={})[R.shown]=pg.scrollTop;R.shown=R.sec;
  $('#app').className=R.sec;$('#list').hidden=R.sec!='list';$('#sec').hidden=R.sec=='list';$('#sec').innerHTML=R.sec=='chan'?chanPage():R.sec=='build'?scenePage():R.sec=='music'?musicPage():'';
  for(const id of['dA','out','dB','low'])$('#'+id).innerHTML='';
  if(R.sec=='list'){$('#dA').innerHTML=deckEl('A');$('#out').innerHTML=outEl();$('#dB').innerHTML=deckEl('B');
  const v=R.view,[l,r]=V[v]().split('<!--mid-->');
  $('#low').className=(r?'low sym':'low')+(r&&!deep()?' ez':'');$('#low').innerHTML=`<div class="one">${l}</div><div class="mid">${midEl()}</div>${r?`<div class="one">${r}</div>`:''}`}
- pg.scrollTop=R.py[R.sec]||0;
+ /* a page that gets shorter while it is scrolled to its end would jump under the pointer: keep the room it had */
+ const ap=$('#app'),key=[R.sec,R.view,R.edtab,R.cbo,deep(),D.name].join(),want=R.py[R.sec]||0;ap.style.paddingBottom='';pg.scrollTop=want;
+ if(R.key==key&&want-pg.scrollTop>1){ap.style.paddingBottom=10+want-pg.scrollTop+'px';pg.scrollTop=want}R.key=key;
  $('#win').hidden=!R.win;$('#app').inert=!!R.win;
  $('#win').innerHTML=R.win?`<div class="win ${/^(New Setup|Save Setup As|Import|Export|About|Add Fixtures|Keyboard)/.test(R.win)?'small':''}" role="dialog" aria-modal="true" aria-label="${R.win}"><header><b>${R.win}</b>${B('Close','close','title="Esc"')}</header><div class="wc">${W[R.win](...(R.warg||[]))}</div></div>`:'';
  $('#msg').textContent=R.msg||'Ready. The lights, the music and the devices are simulated.';$('#cnt').textContent=said?`${said} messages`:'';
@@ -89,13 +91,14 @@ document.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-a^="
 const typed=e=>e.type=='checkbox'?e.checked:e.type=='number'||e.type=='range'?+e.value:e.value;
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id=='xf'){R.fade=null;const w=live();R.xf=+t.value;if(w!=live())redraw();return}
- if(t.type=='range'&&t.dataset.k){put(pathOf(t.dataset.k),+t.value);const o=t.parentElement.querySelector('output');if(o)o.textContent=t.value+(t.dataset.u||'')}});
+ if(t.type=='range'&&t.dataset.k){put(pathOf(t.dataset.k),+t.value);const o=t.parentElement.querySelector('output');if(o)o.textContent=t.value+(t.dataset.u||'');if(t.dataset.k=='R.ms')$$('[data-k="R.ms"]').forEach(q=>{if(q!=t){q.value=t.value;const z=q.parentElement.querySelector('output');if(z)z.textContent=t.value}})}});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  opened=false;if(d.n!==undefined){R.name[d.n]=t.value;return}
  if(t.type=='number'&&t.value===''){return redraw()}
  if(t.type=='number'){if(t.min!==''&&+t.value<+t.min)t.value=t.min;if(t.max!==''&&+t.value>+t.max)t.value=t.max}
  if(d.rev!==undefined){REV[d.rev]=t.value;try{localStorage.fakeReview=JSON.stringify(REV)}catch{}say(`${d.rev}: ${t.value||'no choice'}`);return redraw()}
- if(d.cl){const p=deckPl(d.cl);if(t.value)p.cl=t.value;else delete p.cl;say(`Colours: ${t.value||'as the scene says'}`)}
+ if(d.cl){setPal(d.cl,t.value);say(`Colours tonight${R.clAll?', every scene':`, ${deckPl(d.cl).n}`}: ${t.value||'as the scene says'}`)}
+ if(d.cla){const c=clOf(d.cla);R.clAll='';setPal(d.cla,c,t.checked);say(t.checked?`${c} on every scene, for tonight.`:`${c} on ${deckPl(d.cla).n} only, for tonight.`)}
  if(d.cs){const[s,n]=t.value.split('|').map(Number),c=get(d.cs);if(n)Object.assign(c,{st:s,pl:n,n:place(s,n).n});say(`Cue: ${c.n}`)}
  if(d.name){own(d.name).n=t.value;say(`Description: ${t.value}`)}
  if(d.fx){const l=lay(d.fx);l.fx=t.value;l.p={};if(l.fx=='AUTO')roll(own(d.fx),l);say(`Deck ${d.fx}, ${l.g}: ${l.fx||'no effect'}`)}
@@ -110,13 +113,15 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   const s=k.match(/^R\.dk\.([AB])\.st$/);
   if(s){const o=R.dk[other(s[1])];let pl=1;while(o.st==+v&&o.pl==pl)pl++;setDeck(s[1],v,pl)}
   else if(k=='D.name'){v=v.trim();if(!v||names().some(n=>n!=old&&n==v)){say('This name is empty or already used.','Warning');return redraw()}const s=stored();if(s[old]){delete s[old];try{localStorage.fakeSetups=JSON.stringify(s)}catch{}}delete LIB[old];GONE.add(old);D.name=v;if(s)store(v)}
-  else if(k=='R.list'){R.list=+v;R.cue=0;R.prog=0;R.play=false}
+  else if(k=='R.list'){R.list=+v;R.cue=0;R.beg=false;R.prog=0;R.play=false}
+  else if(/\.dur$/.test(k)){const x=readDur(v);if(x===null){say('Write a duration as minutes:seconds, for example 5:00 or 0:30.','Warning');return redraw()}put(k,v=x)}
   else if(!g)put(k,v);
+  if(k=='D.o.noflash')noFlashNow();
   
   if(m)refs(m[1],old,v);
   if(/^D\.patch\.\d+\.(px|out|type)$/.test(k)&&val('autoaddr',true))address(D.patch);
   if(/^D\.st\..*\.(emin|emax|noflash)$/.test(k))rollPlace(get(k.split('.').slice(0,4).join('.')));
-  say(`${t.closest('label')?.innerText.split('\n')[0].trim()||t.title||t.getAttribute('aria-label')||'Value'}: ${v===true?'on':v===false?'off':v}`)}
+  say(`${t.closest('label')?.innerText.split('\n')[0].trim()||t.title||t.getAttribute('aria-label')||'Value'}: ${v===true?'on':v===false?'off':v===''&&/\.dur$/.test(k)?'until Go':v}`)}
  commit();redraw()});
 /* drag in the Timeline and on the Chandelier page */
 document.addEventListener('pointerdown',e=>{
@@ -124,7 +129,7 @@ document.addEventListener('pointerdown',e=>{
  const r=e.target.closest('#ruler');if(r){R.tl.pos=Math.max(0,(e.clientX-r.getBoundingClientRect().left)/R.tl.zoom);R.tl.on=-1;$('#head').style.left=R.tl.pos*R.tl.zoom+'px';return}
  const t=e.target.closest('[data-drag]');if(!t)return;const o=get(t.dataset.drag),m=$('#map'),k=t.dataset.xy?1/m.getScreenCTM().a:1/R.tl.zoom;drag={t,o,k,x:e.clientX,y:e.clientY,x0:t.dataset.xy?+o.x:+o.t,y0:+o.y}});
 addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)*drag.k,dy=(e.clientY-drag.y)*drag.k;if(!moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;moved=true;if(drag.t.dataset.xy){drag.o.x=Math.round(drag.x0+dx);drag.o.y=Math.round(drag.y0+dy);drag.t.setAttribute('transform',`translate(${drag.o.x-drag.x0} ${drag.o.y-drag.y0})`)}else{drag.o.t=Math.max(0,Math.round((drag.x0+dx)*10)/10);drag.t.style.left=drag.o.t*R.tl.zoom+'px'}});
-addEventListener('pointerup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}if(drag){drag=null;if(moved){say('Moved.');commit();setTimeout(()=>{moved=false;render()},0)}}});
+addEventListener('pointerup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}if(drag){const{t,o}=drag;drag=null;if(moved){const[a,...x]=(t.dataset.a||'').split('|');A[a]?.(...x);say(t.dataset.xy?`${o.id} moved. It is the selected fixture.`:'Moved.');commit();setTimeout(()=>{moved=false;render()},0)}}});
 const KEYS={F1:'win|User Manual',F3:'chan|fixtures',F4:'win|Device Manager',F7:'view|Cue Lists',F8:'win|Touch',F10:'view|Timelines',F11:'full'};
 document.addEventListener('keydown',e=>{
  const inText=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName),h=e.target.closest?.('[data-hit]');
@@ -140,9 +145,8 @@ document.addEventListener('keydown',e=>{
  if(!a)return;e.preventDefault();const[n,...x]=a.split('|');A[n](...x);commit();render()});
 document.addEventListener('keyup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}});
 
-const start=()=>{R.cue=3};/* the example is loaded and waits for Run */
 /* used by the click-through check */
-window.FAKE={windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};GONE=new Set();R=freshR();psig='';loadD(example());start();said=0;render()},get R(){return R},get D(){return D}};
-loadD(example());start();R.win='Open Setup';/* first: which chandelier? */
+window.FAKE={windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};GONE=new Set();R=freshR();psig='';loadD(example());said=0;render()},get R(){return R},get D(){return D}};
+loadD(example());R.win='Open Setup';/* first: which chandelier? */
 render();
 const loop=t=>{step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);

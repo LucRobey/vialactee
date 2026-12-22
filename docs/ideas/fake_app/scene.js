@@ -12,7 +12,7 @@ const zones=a=>zonesOf(a.parts).filter(z=>z.segs.length);
 const TIED=['Bar Clock','Construction','Flip-Flop','Mosaic','Negative Space','Stalagmites','Tableaux'];/* effects written for the 11 fixtures of the big chandelier */
 const fits=n=>!TIED.includes(n)||SHAPES['Big chandelier'].every(([id])=>D.patch.some(f=>f.id==id));
 const chances=(names,c=1)=>Object.fromEntries(names.map(n=>[n,c]));
-const PRESET={Everything:()=>true,Calm:x=>x.e<=.55,Party:x=>x.e>=.7,'No flash':x=>!x.flash,'Christmas':x=>x.xmas,Nothing:()=>false};
+const PRESET={Everything:()=>true,Calm:x=>x.e<=.55&&!x.flash,Party:x=>x.e>=.7,'Christmas':x=>x.xmas,Nothing:()=>false};
 const recipe=(preset='Everything')=>{const t=PRESET[preset],x=preset=='Christmas';return{parts:STD(),strip:chances(FX.filter(f=>!f.room&&!x&&t(f)).map(f=>f.n)),room:chances(FX.filter(f=>f.room&&(x||!f.xmas)&&t(f)).map(f=>f.n)),comps:[],shares:{mix:x?0:60,room:x?100:40,comp:0},no:{},locks:{},cuts:{},palmode:'music',pals:[D?.pals?.[0]?.n||'Cyberpunk']}};
 const cutsOf=(a,g)=>a.cuts[g]||[3,2,2,1];
 const compOf=n=>D.comps.find(c=>c.n==n),compParts=c=>{const z=zonesOf(c.parts.map(x=>x.g));return c.parts.map((x,i)=>({g:x.g,ids:z[i].segs,fx:x.fx,rev:x.rev})).filter(x=>x.fx&&x.ids.length)};
@@ -25,6 +25,10 @@ const ruleZones=(c,r)=>c.rules.forEach(q=>{q.ata=r(q.ata);q.atb=r(q.atb)});
 const usedBy=c=>allPlaces().map(x=>x[2]).filter(p=>p.a?.comps.includes(c.n));
 const okIn=(a,n,g)=>a.strip[n]&&!a.no[n]?.includes(g);
 
+/* what a scene may really use: with No flash, flashing effects and saved looks that hold one stay out. The ticks are kept */
+const live_a=p=>{const a=p.a;if(!quiet(p))return a;const ok=n=>!fxOf(n)?.flash,f=o=>Object.fromEntries(Object.entries(o).filter(([n])=>ok(n)));return{...a,strip:f(a.strip),room:f(a.room),locks:Object.fromEntries(Object.entries(a.locks).filter(([,n])=>ok(n))),comps:a.comps.filter(n=>!compOf(n)?.parts?.some(x=>!ok(x.fx)))}};
+const flashing=p=>p?.a?!!p.look?.parts.some(x=>fxOf(x.fx)?.flash):!!p?.layers.some(l=>l.fx=='AUTO'&&fxOf(l.now)?.flash);
+const noFlashNow=()=>allPlaces().forEach(([,,p])=>{if(quiet(p)&&flashing(p)){if(!rollPlace(p)&&p.a)p.look=null}});
 const pickW=(items,w)=>{let s=0;const c=items.map(x=>s+=Math.max(0,w(x)));if(!s)return null;const r=Math.random()*s;return items[c.findIndex(v=>v>r)]};
 const divide=(segs,k)=>{const xs=segs.map(id=>D.patch.find(f=>f.id==id)).filter(Boolean).sort((a,b)=>a.x-b.x||a.y-b.y).map(f=>f.id),n=xs.length;if(k==0||n<2)return[xs];if(k==1)return[xs.slice(0,Math.ceil(n/2)),xs.slice(Math.ceil(n/2))];if(k==3)return xs.map(x=>[x]);if(n<3)return[xs];const q=Math.max(1,n/4|0);return[xs.slice(q,n-q),[...xs.slice(0,q),...xs.slice(n-q)]]};
 const inZone=(x,z)=>z=='anywhere'||x.g==z||x.g=='Whole room'||!!grp(z)?.segs.includes(x.ids[0]);
@@ -37,7 +41,7 @@ const sig2=l=>l.parts.map(x=>x.ids.join()+x.fx).join('|');
 const energy=()=>.6+.25*Math.sin(R.phase/40);
 /* returns a look, or null when no look can obey the rules */
 const drawLook=(p,prev,hist=[])=>{
- const a=p.a,lim=limits(a),k=kindsOf(a),names=Object.keys(k).filter(n=>k[n]>0),zs=zones(a),pp=prev?.parts,en=energy(),lead=p.lead??1.55,pal=a.palmode=='music'?'Follow the music':a.pals[Math.random()*a.pals.length|0]||D.pals[0].n;
+ const a=live_a(p),lim=limits(a),k=kindsOf(a),names=Object.keys(k).filter(n=>k[n]>0),zs=zones(a),pp=prev?.parts,en=energy(),lead=p.lead??1.55,pal=a.palmode=='music'?'Follow the music':a.pals[Math.random()*a.pals.length|0]||D.pals[0].n;
  const weigh=l=>{let w=0;for(const r of lim.rules){const f=ruleFactor(r,l.parts,pp);if(!f)return-Infinity;w+=l.wild?0:Math.log(f)}
   if(lim.must.some(m=>!l.parts.some(x=>isSubj(m,x.fx))))return-Infinity;
   const h=hist.indexOf(sig2(l));if(h>=0&&h<(p.mem??9))w-=(p.pen??3.8);if(!l.wild)w-=lead*l.parts.reduce((s,x)=>s+Math.abs((fxOf(x.fx)?.e??.5)-en),0)/l.parts.length;return w};
@@ -70,13 +74,14 @@ const groupFor=k=>{let g=D.groups.find(g=>!g.role&&groupKind(D,g.n)==k);if(!g){c
 const dropPart=(a,n)=>{a.parts=a.parts.filter(x=>x!=n);delete a.locks[n];delete a.cuts[n];for(const f in a.no){a.no[f]=a.no[f].filter(x=>x!=n);if(!a.no[f].length)delete a.no[f]}};
 /* a run of changes, without touching the stage */
 const tryScene=(p,n=200)=>{let prev=null;const hist=[],kinds={mix:0,room:0,comp:0},fx={},seen=new Set(),looks=[];let none=0,e=0;for(let i=0;i<n;i++){const l=drawLook(p,prev,hist);if(!l){none++;if(none>4&&none==i+1)break;continue}prev=l;const s=sig2(l);hist.unshift(s);hist.length=Math.min(hist.length,20);seen.add(s);kinds[l.kind]++;new Set(l.parts.map(x=>x.fx)).forEach(f=>fx[f]=(fx[f]||0)+1);e+=l.parts.reduce((q,x)=>q+(fxOf(x.fx)?.e||0),0)/l.parts.length;if(looks.length<6&&!looks.some(x=>sig2(x)==s))looks.push(l)}const done=Math.max(1,kinds.mix+kinds.room+kinds.comp);return{n:kinds.mix+kinds.room+kinds.comp,none,kinds,fx,diff:seen.size,e:e/done,looks}};
-const tested=p=>{const k=JSON.stringify([p.a,p.max,p.part,p.mem,p.pen,p.free,p.lead,p.partp,D.groups.map(g=>[g.n,g.segs]),D.comps,D.patch.length]);if(R.test?.k!=k)R.test={k,...tryScene(p)};return R.test};
+const tested=p=>{const k=JSON.stringify([quiet(p),p.a,p.max,p.part,p.mem,p.pen,p.free,p.lead,p.partp,D.groups.map(g=>[g.n,g.segs]),D.comps,D.patch.length]);if(R.test?.k!=k)R.test={k,...tryScene(p)};return R.test};
 /* the label is computed, never chosen */
-const sceneLabel=p=>{if(!p)return'empty';if(!p.a)return p.layers.some(l=>l.fx=='AUTO')?'automatic':'fixed';const a=p.a,k=kindsOf(a),zs=zones(a),n=zs.filter(g=>a.locks[g.n]).length;if(zs.length&&n==zs.length)return'fixed';const c=(k.room?Object.keys(a.room).length:0)+(k.comp?a.comps.filter(compHere).length:0);if(!Object.values(k).some(v=>v>0))return'nothing allowed';if(!k.mix&&c==1)return'fixed';return'automatic'+(n?`, ${n} locked`:'')};
+const sceneLabel=p=>{if(!p)return'empty';if(!p.a)return p.layers.some(l=>l.fx=='AUTO')?'automatic':'fixed';const a=live_a(p),k=kindsOf(a),zs=zones(a),n=zs.filter(g=>a.locks[g.n]).length;if(zs.length&&n==zs.length)return'fixed';const c=(k.room?Object.keys(a.room).length:0)+(k.comp?a.comps.filter(compHere).length:0);if(!Object.values(k).some(v=>v>0))return'nothing allowed';if(!k.mix&&c==1)return'fixed';return'automatic'+(n?`, ${n} locked`:'')};
 const rollScene=p=>{const l=drawLook(p,p.look,p.hist||[]);if(l){p.look=l;p.hist=[sig2(l),...(p.hist||[])].slice(0,20)}else if(!p.look||!kindsOf(p.a))p.look=null;return!!l};
-const palOf=p=>p?.cl||(p?.a?p.look?.pal:p?.pal);
-/* colours for tonight: the scene keeps its own */
-const setPal=(p,n)=>{p.cl=n};
+const palOf=(p,cl='')=>cl||(p?.a?p.look?.pal:p?.pal);
+/* colours for tonight live in R: they are never saved, and the scene keeps its own. The last choice wins */
+const clKey=d=>R.dk[d].st+'|'+R.dk[d].pl,clOf=d=>R.cl[clKey(d)]||R.clAll;
+const setPal=(d,n,all=!!R.clAll)=>{if(all){R.cl={};R.clAll=n}else n?R.cl[clKey(d)]=n:delete R.cl[clKey(d)]};
 /* light of a look */
 const lookPx=(l,T,pts=PTS)=>{if(!l)return pts.map(()=>[0,0,0]);const m={};l.parts.forEach(x=>x.ids.forEach(id=>m[id]=[fxOf(x.fx),x.rev]));const cs=palRGB(l.pal);return pts.map(q=>{const f=m[q.id];return f?.[0]?shade(f[0],cs,q.s,f[1]?1-q.u:q.u,q.X,q.Y,T):[0,0,0]})};
 /* layers with AUTO become a full scene: ticked effects, and locks for the named ones */
@@ -109,7 +114,7 @@ const allPlaces=()=>Object.entries(D.st).flatMap(([s,o])=>Object.entries(o).map(
 const bx=(on,a,t,o='')=>`<label class="ck"><input type="checkbox" data-a="${esc(a)}" ${on?'checked':''} ${o}>${t}</label>`;
 const panel=(t,n,x,cls='')=>`<section class="bx ${cls}"><header><h3>${t}</h3><span class="dim">${n}</span></header>${x}</section>`;
 const chanceB=(k,n,c)=>B(({.5:'½',1:'×1',2:'×2',4:'×4'})[c]||'—',`echance|${k}|${n}`,`class="mini" title="How often: half, normal, double, four times" ${c?'':'disabled'}`);
-const fxRow=(a,k,x,zs)=>{const c=a[k][x.n],tick=bx(c,`etick|${k}|${x.n}`,esc(x.n)+(x.flash?' <i class="fl">flashes</i>':'')+(!fits(x.n)?' <i class="fl" title="Written for the fixtures of the big chandelier. It needs work before it plays here.">to rework</i>':''));if(!deep())return`<div class="fxr sim ${c?'':'off'}">${tick}</div>`;return`<div class="fxr ${c?'':'off'}">${tick}<span class="bar" title="Energy ${x.e.toFixed(2)}"><i style="width:${x.e*100}%"></i></span><span class="num dim">${x.e.toFixed(2)}</span>${chanceB(k,x.n,c)}${zs?`<span class="zs">${zs.map(g=>B(esc(ini(g.n)),`ezone|${x.n}|${g.n}`,`class="mini ${c&&okIn(a,x.n,g.n)?'on':''}" title="${esc(x.n)} on ${esc(g.n)}" aria-label="${esc(x.n)} on ${esc(g.n)}" ${c?'':'disabled'}`)).join('')}</span>`:''}</div>`};
+const fxRow=(a,k,x,zs)=>{const c=a[k][x.n],out=x.flash&&quiet(edP()),tick=bx(c,`etick|${k}|${x.n}`,esc(x.n)+(x.flash?` <i class="fl">flashes${out?', kept out':''}</i>`:'')+(!fits(x.n)?' <i class="fl" title="Written for the fixtures of the big chandelier. It needs work before it plays here.">to rework</i>':''));if(!deep())return`<div class="fxr sim ${c&&!out?'':'off'}">${tick}</div>`;return`<div class="fxr ${c&&!out?'':'off'}">${tick}<span class="bar" title="Energy ${x.e.toFixed(2)}"><i style="width:${x.e*100}%"></i></span><span class="num dim">${x.e.toFixed(2)}</span>${chanceB(k,x.n,c)}${zs?`<span class="zs">${zs.map(g=>B(esc(ini(g.n)),`ezone|${x.n}|${g.n}`,`class="mini ${c&&okIn(a,x.n,g.n)?'on':''}" title="${esc(x.n)} on ${esc(g.n)}" aria-label="${esc(x.n)} on ${esc(g.n)}" ${c?'':'disabled'}`)).join('')}</span>`:''}</div>`};
 const ini=n=>n==REST?'Re':/\d$/.test(n)?n[0]+n.at(-1):n.slice(0,2);
 const partsEl=(a,zs,strips)=>{const used=new Set(a.parts),opt=n=>[n,...D.groups.filter(g=>!isRoom(g.n)&&!used.has(g.n)).map(g=>g.n)];return zs.map((z,i)=>`<div class="prt">${z.n==REST?`<b>${REST}</b>`:`<select data-part="${i}" aria-label="Zone ${i+1}">${opt(z.n).map(n=>`<option ${n==z.n?'selected':''}>${esc(n)}</option>`).join('')}</select>`}<span class="${z.segs.length||z.n==REST?'dim':'warn'}">${z.segs.length||'none'} free</span><select data-lock="${esc(z.n)}" aria-label="${esc(z.n)}"><option value="">The algorithm chooses</option>${strips.map(x=>`<option value="${esc(x.n)}" ${a.locks[z.n]==x.n?'selected':''}>Locked: ${x.n}</option>`).join('')}</select>${z.n==REST?'':B('▲','pmv|'+i,`class="mini" title="Serve this zone earlier" ${i?'':'disabled'}`)+B('✕','prm|'+i,'class="mini" title="Remove this zone"')}</div>`).join('')+row(B('+ Add a zone','padd',opt('').length>1?'':'disabled'))+'<p class="dim">Each zone takes its fixtures in this order. The rest takes what is left, so nothing stays dark.</p>'};
 const trustTag=k=>{const t=TRUST[k];return t>=80?'':`<span class="warn tr">${t>=60?`some errors, ${t} of 100`:`not reliable yet, ${t} of 100`}</span>`};
@@ -123,7 +128,7 @@ const sceneTab=p=>{
  return`<div class="ed"><div class="edm">
  ${panel('Zones and locks',locked?`${locked} locked here`:'the algorithm chooses',partsEl(a,zs,strips),'w2')}
 
- ${panel(deep()?'Quick filters':'Start from','they tick the lists below',`${deep()?`<div class="qf">${S('Energy, from','R.qf.lo',0,1,.05,0)}${S('to','R.qf.hi',0,1,.05,1)}${C('Flashing effects','R.qf.flash',true)}${B('Tick by these filters','efilter','class="pri"')}</div><div class="r wrap">Only those that follow ${Object.entries(LEADS).map(([k,v])=>B(v,`elead|${k}`)).join('')}</div>`:''}<div class="r wrap">${deep()?'Start from':''} ${Object.keys(PRESET).map(k=>B(k,'epreset|'+k)).join('')}</div>`)}
+ ${panel(deep()?'Quick filters':'Start from','they tick the lists below',`${deep()?`<div class="qf">${S('Energy, from','R.qf.lo',0,1,.05,0)}${S('to','R.qf.hi',0,1,.05,1)}${C('Flashing effects','R.qf.flash',true)}${B('Tick by these filters','efilter','class="pri"')}</div><div class="r wrap">Only those that follow ${Object.entries(LEADS).map(([k,v])=>B(v,`elead|${k}`)).join('')}</div>`:''}<div class="r wrap">${deep()?'Start from':''} ${Object.keys(PRESET).map(k=>B(k,'epreset|'+k)).join('')}</div><div class="r wrap">${B((p.noflash?'✓ ':'')+'No flash','enofl',`class="${p.noflash?'on':''}" aria-pressed="${!!p.noflash}"`)}<span class="dim">Works with every start: no flashing effect, no sharp transition.</span></div>`)}
  ${panel('Combinations',`${a.comps.filter(compOf).length} of ${D.comps.length} picked`,pickCombs(a)+(a.comps.some(compHere)&&!deep()?`<div class="cbsh">${share('comp','How often a whole saved look plays')}</div>`:''),'w3')}
  ${panel('Strip effects',`${nS} of ${strips.length}${deep()?`. ${zs.map(g=>ini(g.n)).join(' ')}: allowed there`:''}`,row(B('All','eall|strip|1'),B('None','eall|strip|0'),B('Invert','eall|strip|x'))+strips.map(x=>fxRow(a,'strip',x,zs)).join(''))}
  ${panel('Room effects',`${nR} of ${rooms.length+xm.length}`,row(B('All','eall|room|1'),B('None','eall|room|0'),B('Invert','eall|room|x'))+rooms.map(x=>fxRow(a,'room',x)).join('')+`<details ${xm.some(x=>a.room[x.n])||R.xm?'open':''}><summary>Christmas effects, ${xm.filter(x=>a.room[x.n]).length} of ${xm.length}</summary>${xm.map(x=>fxRow(a,'room',x)).join('')}</details>`)}
@@ -133,7 +138,7 @@ const sceneTab=p=>{
 
  ${deep()?pCh+pCol:''}
  ${deep()?`${panel('Fine settings','',S('How strongly the music leads',b+'.lead',0,3,.05,1.55)+S('Looks remembered',b+'.mem',0,20,1,9)+S('Penalty for a repeat',b+'.pen',0,6,.1,3.8)+S('Free choice, ignoring Rarely and Often',b+'.free',0,50,1,8,' %')+S('One-zone changes',b+'.partp',0,100,5,30,' %'))}`:''}
- ${deep()?`${panel('Transitions it may use',`${p.fades.length||FADES.length} of ${FADES.length}`,row(B('All','efade|*'),B('Only soft ones','efade|soft'),B('Only sharp ones','efade|sharp'))+`<div class="chips">${FADES.map(f=>B(f,'efade|'+f,`class="mini ${!p.fades.length||p.fades.includes(f)?'pick':''}" aria-pressed="${!p.fades.length||p.fades.includes(f)}"`)).join('')}</div>`,'w2')}`:''}
+ ${deep()?`${panel('Transitions it may use',`${fadesOf(p).length} of ${FADES.length}${quiet(p)?', No flash is on':''}`,row(B('All','efade|*'),B('Only soft ones','efade|soft'),B('Only sharp ones','efade|sharp'))+`<div class="chips">${FADES.map(f=>B(f,'efade|'+f,`class="mini ${fadesOf(p).includes(f)?'pick':''}" aria-pressed="${fadesOf(p).includes(f)}" ${quiet(p)&&SHARP.test(f)?'disabled title="Kept out by No flash"':''}`)).join('')}</div>`,'w2')}`:''}
  </div><aside class="eds"><div class="pv"><span class="tag">This scene, now</span><canvas id="cEd"></canvas></div>
  <div>${lookLines(p,true)}</div>${row(B('New look','ednew','class="g"'),B('Fix on this look','edfix','class="g" title="Only this look stays: the scene becomes fixed"'))}${row(B('Save this look as a combination','edkeep','class="g"'))}
  ${warn.map(w=>`<p class="warn">${w}</p>`).join('')}
@@ -177,20 +182,20 @@ const edSay=(m)=>{const p=edP();if(p?.a&&!rollScene(p))p.look=null;say(m)};
 Object.assign(A,{
  sdel:(s,i)=>{const p=place(s,i);if(p==deckPl(live()))return say('This scene is on stage.','Warning');const n=D.lists.flatMap(l=>l.cues).filter(c=>c.st==s&&c.pl==i).length;delete D.st[s][i];say(`"${p.n}" deleted.${n?` ${n} cue${n>1?'s use':' uses'} it and will show nothing.`:''} Undo brings it back.`)},
  copyScene:(n,st,pl)=>{const d=lib(n),q=d.st[st]?.[pl],t=q&&portable(q,d);if(!t?.kinds)return say('This scene cannot be copied here.','Warning');
-  const p=JSON.parse(JSON.stringify(q)),here=R.ed?.st||1,to=free(here)[0],a=p.a;if(!to)return say('This Storage is full.','Warning');delete p.look;delete p.hist;delete p.cl;if(p.a&&!t.mix)Object.assign(p.a,{parts:STD(),locks:{},cuts:{},no:{}});
+  const p=JSON.parse(JSON.stringify(q)),here=R.ed?.st||1,to=free(here)[0],a=p.a;if(!to)return say('This Storage is full.','Warning');delete p.look;delete p.hist;if(p.a&&!t.mix)Object.assign(p.a,{parts:STD(),locks:{},cuts:{},no:{}});
   /* two passes, so that a name used on both sides is not renamed twice */
   const rs=a?JSON.parse(JSON.stringify(ruleSets(a,d.comps))):[],ren=(f,g)=>{if(a)partIn(a,x=>x==f?g:x,f,g);rs.forEach(c=>ruleZones(c,x=>x==f?g:x));p.layers.forEach(l=>{if(l.g==f)l.g=g})},ks=Object.entries(t.kinds);ks.forEach(([f,k])=>ren(f,'\u0001'+k));ks.forEach(([,k])=>ren('\u0001'+k,groupFor(k)));if(a){a.parts=[...new Set(a.parts)];/* its rules come along */a.comps=rs.map(c=>{const o=compOf(c.n);if(o&&JSON.stringify(o)==JSON.stringify(c))return c.n;c.n=uniq(D.comps,c.n);D.comps.push(c);return c.n})}
   for(const c of a?a.pals:[p.pal])if(!D.pals.some(x=>x.n==c)){const o=d.pals.find(x=>x.n==c);if(o)D.pals.push({n:o.n,c:[...o.c]})}
   p.n=uniq(allPlaces().map(([,,x])=>x),p.n);(D.st[here]??={})[to]=p;rollPlace(p);R.ed={st:here,pl:to};R.edtab='scene';R.sec='build';R.win='';say(`"${p.n}" copied from ${n} to Storage Place ${to}. The two scenes are now separate.`)},
  edit:(st,pl)=>{if(R.op)return say('Scenes are edited in Programmer. Press Operator to switch.','Warning');if(st)R.ed={st:+st,pl:+pl};else if(!edP()||!st)edPick();if(!edP())return A.np();R.edtab='scene';R.sec='build';R.win=''},
- np:(d,pl)=>{if(R.op)return say('Scenes are made in Programmer. Press Operator to switch.','Warning');const st=d?R.dk[d].st:R.ed?.st||R.dk[live()].st,n=+pl||free(st)[0],names=allPlaces().map(([,,p])=>p);if(!n)return say('This Storage is full.','Warning');const p=Sc(uniq(names,'New scene'),{},{from:'Everything'});rollPlace(p);(D.st[st]??={})[n]=p;R.ed={st,pl:n};R.edtab='scene';R.sec='build';R.win='';say(`"${p.n}" is Storage Place ${n}. It is not on stage yet.`)},
+ np:(d,pl)=>{if(R.op)return say('Scenes are made in Programmer. Press Operator to switch.','Warning');const st=d?R.dk[d].st:R.ed?.st||R.dk[live()].st,n=pl&&R.dk[live()].pl!=pl?+pl:free(st)[0],names=allPlaces().map(([,,p])=>p);if(!n)return say('This Storage is full.','Warning');const p=Sc(uniq(names,'New scene'),{},{from:'Everything'});rollPlace(p);(D.st[st]??={})[n]=p;R.ed={st,pl:n};R.edtab='scene';R.sec='build';R.win='';say(`"${p.n}" is Storage Place ${n}. It is not on stage yet.`)},
  edcomp:()=>{A.edit();R.edtab='comp';R.cbo=R.cbs=false},
  edfix:()=>{const p=edP();if(!p.look)return say('There is no look to fix.','Warning');fixLook(p);say('Fixed: only this look is left. Undo makes it automatic again.')},
  edtab:t=>{if(R.op)return A.sec('build');R.edtab=t;R.cbo=R.cbs=false;R.sec='build';R.win=''},edconv:()=>{toScene(edP());edSay('Now a full automatic scene.')},
  padd:()=>{const a=edP().a,g=D.groups.filter(g=>!isRoom(g.n)&&!a.parts.includes(g.n)),n=(g.find(x=>x.segs.length)||g[0]).n;a.parts.splice(-1,0,n);edSay(`${n} is a zone of this scene now.`)},
  prm:i=>{const a=edP().a,n=a.parts[i];dropPart(a,n);edSay(`${n} removed. Its fixtures go to the other zones.`)},pmv:i=>{const l=edP().a.parts;[l[i-1],l[i]]=[l[i],l[+i-1]];edSay(`${l[i-1]} is served earlier.`)},
  edtry:()=>{const{st,pl}=R.ed,d=other(live()),o=R.dk[live()];if(o.st==st&&o.pl==pl)return say('This scene is already on stage: every change shows at once.');setDeck(d,st,pl);say(`Ready on Deck ${d}, in the Scene List. Press Auto Fade there to put it on stage.`)},
- edgo:()=>{const{st,pl}=R.ed;R.play=false;R.auto=false;call(st,pl,val('ftime',2),val('ftype',CHOOSE));say(`${edP().n||'Scene'} goes on stage.`)},
+ edgo:()=>{const{st,pl}=R.ed;R.play=false;R.auto=false;call(st,pl,val('ftime',2),val('ftype',SMOOTH));say(`${edP().n||'Scene'} goes on stage.`)},
  eddup:()=>{const{st,pl}=R.ed,n=free(st)[0],p=JSON.parse(JSON.stringify(edP()));p.n+=' copy';D.st[st][n]=p;R.ed={st,pl:n};say(`Copied to Storage Place ${n}.`)},
  ednew:()=>say(rollScene(edP())?'New look.':'No look can obey these choices.','Info'),edagain:()=>{R.test=null;say('Drawn again.')},edthumb:i=>{edP().look=R.test.looks[i];say('Shown above.')},
  edkeep:()=>{const l=edP().look;if(!l||l.kind=='room')return say('A saved look is made of strip effects. This look is a room effect: tick it alone instead.','Warning');A.ctakeLook(l);R.cbs=true},
@@ -199,7 +204,8 @@ Object.assign(A,{
  eall:(k,m)=>{const a=edP().a;FX.filter(x=>k=='room'?x.room&&!x.xmas:!x.room).forEach(x=>{const on=m=='x'?!a[k][x.n]:m=='1';on?a[k][x.n]??=1:delete a[k][x.n]});edSay(`${Object.keys(a[k]).length} ${k} effects allowed.`)},
  ekeep:t=>{const a=edP().a;for(const k of['strip','room'])FX.filter(x=>k=='room'?x.room&&(!x.xmas||a.room[x.n]):!x.room).forEach(x=>{t(x)?a[k][x.n]??=1:delete a[k][x.n]});edSay(`${Object.keys(a.strip).length} strip effects and ${Object.keys(a.room).length} room effects allowed.`)},
  efilter:()=>A.ekeep(x=>x.e>=R.qf.lo&&x.e<=R.qf.hi&&(R.qf.flash||!x.flash)),elead:l=>A.ekeep(x=>x.l==l),
- epreset:k=>{const p=edP(),r=recipe(k),a=p.a;Object.assign(a,{strip:r.strip,room:r.room,shares:k=='Nothing'?a.shares:r.shares});edSay(`Starts from: ${k}. Locks, combinations and colours are kept.`)},
+ epreset:k=>{const p=edP(),r=recipe(k),a=p.a;Object.assign(a,{strip:r.strip,room:r.room,shares:k=='Nothing'?a.shares:r.shares});if(k=='Calm')p.noflash=true;edSay(`Starts from: ${k}. Locks, combinations and colours are kept.${p.noflash?' No flash is on.':''}`)},
+ enofl:()=>{const p=edP();p.noflash=!p.noflash;edSay(p.noflash?'No flash: flashing effects and sharp transitions stay out of this scene.':'Flashing effects and sharp transitions may come again.')},
  ecomp:i=>{const a=edP().a,c=D.comps[i],n=c.n,had=a.comps.includes(n);a.comps=had?a.comps.filter(x=>x!=n):[...a.comps,n];if(!had&&!c.rules&&!a.shares.comp)a.shares.comp=20;/* a picked look must be able to come */edSay(`${n}: ${had?'left out':'picked'}`)},
  copen:(i,s)=>{if(R.op)return A.sec('build');R.sel['D.comps']=+i;R.edtab='comp';R.sec='build';R.win='';R.cbo=true;R.cbs=!!s},
  cback:()=>{R.edtab='scene';R.cbo=R.cbs=false;if(edP()?.a)rollScene(edP())},

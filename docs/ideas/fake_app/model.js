@@ -6,7 +6,7 @@ const range=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i)),clamp=(v,a,b)=>Math.m
 const FX=FXRAW.map(([n,l,f,room,e],i)=>({n,l,f,room:!!room,e,xmas:i>=29,flash:f=='flash',c:l=='level'||l=='spectrum'?'S2L':'M2L'}));
 const fxOf=n=>FX.find(x=>x.n==n),STRIP=FX.filter(x=>!x.room).map(x=>x.n),ROOM=FX.filter(x=>x.room&&!x.xmas).map(x=>x.n),XMAS=FX.filter(x=>x.xmas).map(x=>x.n);
 const FADES='smooth cosine crossfade,cosine fade,fade in out,fade to black,breath dip,global change,wipe left to right,wipe right to left,vertical wipe,directional wipe,silk wipe,silk wipe reverse,prism sweep,pendulum sweep,iris open,iris close,box wipe,spiral,ember dissolve,luma melt,zipper merge,collider,fuse detonate,liquid geyser,gravity drop,shatter ice,flash cut,staccato shutter,transformer cut,explosion,supernova,tesla arc,transient blip,weird glitch'.split(',');
-const CHOOSE='The engine chooses',VIEWS=['Playing now','Cue Lists','Timelines'];
+const CHOOSE='The engine chooses',SMOOTH=FADES[0],SOFT='Any soft one',VIEWS=['Playing now','Cue Lists','Timelines'];
 const TYPES={'WS2812 strip':3,'RGB PAR':3,'RGBW PAR':6,'Dimmer':1};
 const ACTS=['Go','Back','Play/Pause','New look','Autopilot','Blackout','Freeze','Master','Tap','Strobe','Storage Place on Deck A','Storage Place on Deck B','Cue List > Play'];
 const EVENTS=['Drop','Section change','Kick','Snare','Beat 1 of the bar','Build-up starts','Silence','Storage Place change','Tempo, all the time'];
@@ -14,7 +14,7 @@ const EVENTS=['Drop','Section change','Kick','Snare','Beat 1 of the bar','Build-
 /* example setup */
 const Ly=(g,fx,allow)=>({g,fx,allow:allow||(g=='Whole room'?[...ROOM]:[...STRIP]),sub:255,mix:'Normal',mute:false,solo:false,p:{},now:null});
 const Pl=(n,pal,layers)=>({n,pal,layers,sub:255,speed:1,every:80,max:3,part:true,emin:0,emax:1,noflash:false,fades:[]});
-const Cue=(n,pl,dur='',ft=CHOOSE,t=2,st=1)=>({n,dur,st,pl,ft,t});
+const Cue=(n,pl,dur='',ft=SMOOTH,t=2,st=1)=>({n,dur,st,pl,ft,t});
 /* One setup is one chandelier: D holds its fixtures, its groups, its scenes and its cues, and nothing of another one.
    A fixture starts at x,y (y grows downward) and runs along its angle: 0 to the right, 90 up. */
 const REST='The rest',STD=()=>[...(D?.groups||[]).filter(g=>g.part).map(g=>g.n),REST];/* the parts a new scene starts with */
@@ -64,7 +64,7 @@ const SEEDS={'Big chandelier':example,'Small chandelier':exSmall,'Three frames (
 function address(p){let uni=1;for(const o of[...new Set(p.map(f=>f.out))].sort((a,b)=>a-b)){let k=0,dm=0;for(const f of p.filter(f=>f.out==o)){if(f.type=='WS2812 strip'){f.uni=uni+(k/170|0);f.ch=k%170*3+1;k+=f.px}else{const n=TYPES[f.type];const base=Math.ceil(k/170);if(dm%512+n>512)dm=(Math.floor(dm/512)+1)*512;f.uni=uni+base+(dm/512|0);f.ch=dm%512+1;dm+=n}}uni+=Math.max(1,Math.ceil(k/170)+Math.ceil(dm/512))}return p}
 
 let D,R;
-const freshR=()=>({dk:{A:{st:1,pl:3,tab:0},B:{st:1,pl:5,tab:0}},xf:0,fade:null,list:0,cue:3,play:false,auto:false,bpm:126,phase:0,frz:false,bo:false,hit:'',op:false,sec:'list',deep:{},edtab:'lib',view:'Playing now',win:'',sel:{},clip:null,prog:.55,ms:255,dfrz:{},dbo:{},flt:{},ident:'',tab:{},tl:{play:false,pos:40,zoom:4,on:-1},act:[],log:[],q:'',lang:'en',theme:'dark',learn:-1,name:{},big:'Output',eff:'Impact Shockwave',uni:1,cell:0,fad:{},snap:{},asm:false,qf:{lo:0,hi:1,flash:true}});
+const freshR=()=>({dk:{A:{st:1,pl:3,tab:0},B:{st:1,pl:5,tab:0}},xf:0,fade:null,list:0,cue:0,beg:false,cl:{},clAll:'',play:false,auto:false,bpm:126,phase:0,frz:false,bo:false,hit:'',op:false,sec:'list',deep:{},edtab:'lib',view:'Playing now',win:'',sel:{},clip:null,prog:.55,ms:255,dfrz:{},dbo:{},flt:{},ident:'',tab:{},tl:{play:false,pos:40,zoom:4,on:-1},act:[],log:[],q:'',lang:'en',theme:'dark',learn:-1,name:{},big:'Output',eff:'Impact Shockwave',uni:1,cell:0,fad:{},snap:{},asm:false,qf:{lo:0,hi:1,flash:true}});
 R=freshR();
 const now=()=>new Date().toTimeString().slice(0,8);
 const log=(kind,m)=>{R.log.unshift({t:now(),kind,m});R.log.length=Math.min(R.log.length,200)};
@@ -83,12 +83,12 @@ const swap=(a,b)=>{if(!a.length)return false;b.push(last);last=a.pop();D=JSON.pa
 let LIB={},GONE=new Set();
 const names=()=>[...new Set([...Object.keys(SEEDS).filter(n=>!GONE.has(n)),...Object.keys(stored()),...Object.keys(LIB),D.name])];
 /* a setup saved by an older version of this page */
-const norm=d=>{d.comps??=[];/* rules written inside a scene become a combination that the scene picks */Object.values(d.st).forEach(o=>Object.values(o).forEach(p=>{const a=p.a;if(!a?.rules)return;if(a.rules.length||a.must||(a.twice||'Yes')!='Yes'){const c=RuleSet(uniq(d.comps,`Rules of ${p.n||'a scene'}`),a.rules,a.twice||'Yes',a.must||'');d.comps.push(c);a.comps.push(c.n)}delete a.rules;delete a.twice;delete a.must}));d.patch.forEach(f=>f.ang??=f.dir=='v'?90:0);delete d.rooms;delete d.room;d.groups.forEach(g=>{if(isRoom(g.n))g.role='all';else{if(g.role=='standing'||g.role=='top')g.part=true;delete g.role}delete g.fix;delete g.id});return d};
+const norm=d=>{d.comps??=[];/* rules written inside a scene become a combination that the scene picks */Object.values(d.st).forEach(o=>Object.values(o).forEach(p=>{const a=p.a;if(!a?.rules)return;if(a.rules.length||a.must||(a.twice||'Yes')!='Yes'){const c=RuleSet(uniq(d.comps,`Rules of ${p.n||'a scene'}`),a.rules,a.twice||'Yes',a.must||'');d.comps.push(c);a.comps.push(c.n)}delete a.rules;delete a.twice;delete a.must}));d.patch.forEach(f=>f.ang??=f.dir=='v'?90:0);delete d.rooms;delete d.room;d.groups.forEach(g=>{if(isRoom(g.n))g.role='all';else{if(g.role=='standing'||g.role=='top')g.part=true;delete g.role}delete g.fix;delete g.id});Object.values(d.st).forEach(o=>Object.values(o).forEach(p=>delete p.cl));return d};
 const lib=n=>n==D.name?D:norm(LIB[n]?JSON.parse(LIB[n]):stored()[n]||(SEEDS[n]||empty)());
 const stash=()=>{LIB[D.name]=json()};
 const loadD=d=>{D=norm(d);allPlaces().forEach(([,,p])=>{if(p.a)p.a.parts??=STD()});syncRoom();last=json();undo=[];redo=[];
  const pl=Object.keys(D.st[1]||{}).map(Number),a=pl.includes(3)&&pl.includes(5)?3:pl[0]||1,b=pl.includes(5)?5:pl.find(x=>x!=a)||a%256+1,f=freshR();
- Object.assign(R,{dk:{A:{...f.dk.A,pl:a},B:{...f.dk.B,pl:b}},cue:Math.max(0,D.lists[0].cues.findIndex(c=>c.st==1&&c.pl==a)),list:0,sel:{},snap:{},xf:0,fade:null,prog:0,play:false,auto:false,bo:false,frz:false,dfrz:{},dbo:{},flt:{},ident:'',gshow:'',cbo:false,cbs:false,ed:null,test:null,tl:f.tl});rollAll()};
+ Object.assign(R,{dk:{A:{...f.dk.A,pl:a},B:{...f.dk.B,pl:b}},cue:0,beg:false,cl:{},clAll:'',list:0,sel:{},snap:{},xf:0,fade:null,prog:0,play:false,auto:false,bo:false,frz:false,dfrz:{},dbo:{},flt:{},ident:'',gshow:'',cbo:false,cbs:false,ed:null,test:null,tl:f.tl});rollAll()};
 
 /* places and looks */
 const place=(st,pl)=>D.st[st]?.[pl],deckPl=d=>place(R.dk[d].st,R.dk[d].pl),other=d=>d=='A'?'B':'A',live=()=>R.xf<.5?'A':'B';
@@ -96,21 +96,29 @@ const BLANK=()=>Pl('',D.pals[0].n,[Ly('Whole room','')]);
 const own=d=>{const{st,pl}=R.dk[d];D.st[st]??={};return D.st[st][pl]??=BLANK()};
 const base=d=>`D.st.${R.dk[d].st}.${R.dk[d].pl}`,lay=d=>{const p=own(d);R.dk[d].tab=clamp(R.dk[d].tab,0,p.layers.length-1);return p.layers[R.dk[d].tab]};
 const grp=n=>D.groups.find(g=>g.n==n),isRoom=g=>g=='Whole room';
-const usable=(p,l)=>l.allow.filter(n=>{const f=fxOf(n);return f&&f.e>=p.emin&&f.e<=p.emax&&!((p.noflash||val('noflash',false))&&f.flash)});
+const usable=(p,l)=>l.allow.filter(n=>{const f=fxOf(n);return f&&f.e>=p.emin&&f.e<=p.emax&&!(quiet(p)&&f.flash)});
 const roll=(p,l)=>{const u=usable(p,l),a=u.filter(n=>n!=l.now);l.now=a.length?a[Math.random()*a.length|0]:u[0]||null};
 const rollPlace=p=>p?.a?rollScene(p):p&&p.layers.forEach(l=>{if(l.fx=='AUTO')roll(p,l)});
 const rollAll=()=>Object.values(D.st).forEach(s=>Object.values(s).forEach(rollPlace));
 const isAuto=p=>p?.a?sceneLabel(p).startsWith('automatic'):!!p?.layers.some(l=>l.fx=='AUTO');
 const list=()=>D.lists[R.list=clamp(R.list,0,D.lists.length-1)],cueNow=()=>list().cues[R.cue];
+/* the Cue List runs, but its cue has no duration: only Go moves on */
+const waits=()=>R.play&&!R.auto&&!!cueNow()&&!secs(cueNow().dur);
+/* frozen or black: no look and no cue changes behind it, so the same picture comes back */
+const held=()=>R.frz||R.bo||!!R.dfrz[live()]||!!R.dbo[live()];
+/* "10" is ten minutes, "0:30" thirty seconds, "30 s" too. Returns null when it cannot be read */
+const readDur=v=>{v=String(v).trim().toLowerCase();if(!v)return'';let m;if(m=v.match(/^(\d+(?:[.,]\d+)?) *(m|min|minutes?)?$/))return mmss(Math.round(+m[1].replace(',','.')*60));if(m=v.match(/^(\d+) *(s|sec|seconds?)$/))return mmss(+m[1]);return/^\d+(:[0-5]?\d){1,2}$/.test(v)?mmss(secs(v)):null};
 const secs=s=>{if(!s)return 0;const a=String(s).split(':').map(Number);return a.some(isNaN)?0:a.reduce((x,y)=>x*60+y,0)};
 const mmss=s=>`${String(s/60|0).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 /* Operator: changes made to a place are dropped when you leave it */
 const leave=d=>{if(R.op&&R.snap[d]){const{key,j}=R.snap[d],[st,pl]=key;if(j){D.st[st][pl]=JSON.parse(j);rollPlace(D.st[st][pl])}else delete D.st[st]?.[pl]}R.snap[d]=null};
 const keep=d=>{const{st,pl}=R.dk[d],p=place(st,pl);R.snap[d]=R.op?{key:[st,pl],j:p?JSON.stringify(p):''}:null};
 const setDeck=(d,st,pl)=>{leave(d);R.dk[d]={st:+st,pl:+pl,tab:0};keep(d);act('out',`Deck ${d}: Storage ${st}, Place ${pl}`)};
-const fadeTo=(to,t=val('ftime',2),k=val('ftype',CHOOSE))=>{const f=deckPl(to?'B':'A')?.fades,pool=f?.length?f:FADES;R.fade={from:R.xf,to,t0:performance.now(),t:Math.max(.01,+t)*1000,k:k==CHOOSE?pool[Math.random()*pool.length|0]:k}};
+/* no flash, for this scene or for the whole setup: flashing effects and sharp transitions stay out */
+const quiet=p=>!!p?.noflash||val('noflash',false),fadesOf=p=>{const f=p?.fades?.length?p.fades:FADES;return quiet(p)?f.filter(x=>!SHARP.test(x)):f};
+const fadeTo=(to,t=val('ftime',2),k=val('ftype',SMOOTH))=>{const p=deckPl(to?'B':'A');let pool=fadesOf(p);if(k==SOFT)pool=pool.filter(x=>!SHARP.test(x));if(k==CHOOSE||k==SOFT)k=pool[Math.random()*pool.length|0]||SMOOTH;if(quiet(p)&&SHARP.test(k))k=SMOOTH;R.fade={from:R.xf,to,t0:performance.now(),t:Math.max(.01,+t)*1000,k}};
 const call=(st,pl,t,k)=>{const l=live();if(R.dk[l].st==st&&R.dk[l].pl==pl)return;const d=other(l);setDeck(d,st,pl);fadeTo(d=='A'?0:1,t,k)};
-const cue=i=>{const c=list().cues,n=c.length;if(!n)return say('This Cue List is empty. Add a cue first.','Warning');if(i>=n&&!list().loop)return R.play=false,say('End of the Cue List.');R.cue=list().shuffle&&i>R.cue&&n>1?(R.cue+1+Math.random()*(n-1)|0)%n:(i+n)%n;R.prog=0;R.auto=false;const q=c[R.cue];call(q.st,q.pl,q.t,q.ft);say(`Cue ${R.cue+1}: ${q.n}`)};
+const cue=i=>{const c=list().cues,n=c.length;if(!n)return say('This Cue List is empty. Add a cue first.','Warning');if(i>=n&&!list().loop)return R.play=false,say('End of the Cue List.');R.cue=list().shuffle&&i>R.cue&&n>1?(R.cue+1+Math.random()*(n-1)|0)%n:(i+n)%n;R.prog=0;R.auto=false;R.beg=true;const q=c[R.cue];call(q.st,q.pl,q.t,q.ft);say(`Cue ${R.cue+1}: ${q.n}`)};
 /* these MADRIX windows are pages of a section here */
 const PAGE={'Patch Editor':['chan','fixtures'],'Scene Editor':['sec','build'],Effects:['edtab','effects'],'Audio Performance':['sec','music'],'Music Signals':['sec','music']};
 const HIT={Strobe:1,Flash:1,Blinder:1,Colour:1};
@@ -134,11 +142,11 @@ const cuesPath=()=>`D.lists.${R.list}.cues`;
 const tools=(p,...more)=>{const i=at(p),n=(get(p)||[]).length,x=i<0?'disabled':'';return row(B('+ Add','add|'+p),B('Remove','rem|'+p,x),B('Duplicate','dup|'+p,x),B('▲','mv|'+p+'|-1',`title="Position Up" ${i<1?'disabled':''}`),B('▼','mv|'+p+'|1',`title="Position Down" ${i<0||i>n-2?'disabled':''}`),...more)};
 const pickRow=(p,i,cells,cls='')=>`<tr data-row="${p}|${i}" class="${at(p)==i?'sel':''} ${cls}"><td>${B(i+1,`sel|${p}|${i}`,`title="Select row ${i+1}"`)}</td>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
 const uniq=(a,n)=>{let k=1,m=n;while(a.some(x=>x.n==m))m=`${n} ${++k}`;return m};
-const NEW=p=>{const a=get(p);if(p=='D.lists')return{n:uniq(a,'Cue List'),loop:true,shuffle:false,cues:[]};if(p=='D.tls')return{n:uniq(a,'Timeline'),tempo:120,audio:[],cues:[],marks:[]};if(p=='D.pals')return{n:uniq(a,'New colors'),c:['#ff0000','#00ff00','#0000ff','#ffffff']};if(p=='D.groups')return Gr(uniq(a,'Group'),[],'#ffffff');if(p=='D.comps')return{n:uniq(a,'Saved look'),parts:STD().map((g,i)=>({g,fx:STRIP[i%STRIP.length],rev:false,p:{}}))};if(/rules$/.test(p))return{on:true,a:'x:'+STRIP[0],ata:'anywhere',v:'Never',b:'x:'+STRIP[1],atb:'anywhere',when:'same'};if(p=='D.dev')return{n:'New device',type:'Art-Net node',ip:'2.0.0.12',uni:'11',on:true};if(p=='D.rin')return{on:true,rx:'press Learn',from:'any',ac:'Go',av:''};if(p=='D.rout')return{on:true,ev:'Drop',tx:'MIDI note 61, ch 1',to:'Lighting console'};if(/cues$/.test(p)&&p.startsWith('D.lists')){const d=live(),q=deckPl(d);return Cue(q?.n||'Place '+R.dk[d].pl,R.dk[d].pl,'',CHOOSE,2,R.dk[d].st)}if(/audio$/.test(p))return{n:`Song ${a.length+1}.wav`,t:Math.round(R.tl.pos),len:180};if(/marks$/.test(p))return{t:Math.round(R.tl.pos),n:'Marker '+(a.length+1)};return{st:1,pl:1,t:Math.round(R.tl.pos),len:20,ft:CHOOSE,ftm:2}};
+const NEW=p=>{const a=get(p);if(p=='D.lists')return{n:uniq(a,'Cue List'),loop:true,shuffle:false,cues:[]};if(p=='D.tls')return{n:uniq(a,'Timeline'),tempo:120,audio:[],cues:[],marks:[]};if(p=='D.pals')return{n:uniq(a,'New colors'),c:['#ff0000','#00ff00','#0000ff','#ffffff']};if(p=='D.groups')return Gr(uniq(a,'Group'),[],'#ffffff');if(p=='D.comps')return{n:uniq(a,'Saved look'),parts:STD().map((g,i)=>({g,fx:STRIP[i%STRIP.length],rev:false,p:{}}))};if(/rules$/.test(p))return{on:true,a:'x:'+STRIP[0],ata:'anywhere',v:'Never',b:'x:'+STRIP[1],atb:'anywhere',when:'same'};if(p=='D.dev')return{n:'New device',type:'Art-Net node',ip:'2.0.0.12',uni:'11',on:true};if(p=='D.rin')return{on:true,rx:'press Learn',from:'any',ac:'Go',av:''};if(p=='D.rout')return{on:true,ev:'Drop',tx:'MIDI note 61, ch 1',to:'Lighting console'};if(/cues$/.test(p)&&p.startsWith('D.lists')){const d=live(),q=deckPl(d);return Cue(q?.n||'Place '+R.dk[d].pl,R.dk[d].pl,'',SMOOTH,2,R.dk[d].st)}if(/audio$/.test(p))return{n:`Song ${a.length+1}.wav`,t:Math.round(R.tl.pos),len:180};if(/marks$/.test(p))return{t:Math.round(R.tl.pos),n:'Marker '+(a.length+1)};return{st:1,pl:1,t:Math.round(R.tl.pos),len:20,ft:CHOOSE,ftm:2}};
 const LAST={'D.lists':'Cue List','D.pals':'Global Color List'};
 const refs=(what,from,to)=>{renameIn(what,from,to);Object.values(D.st).forEach(s=>Object.values(s).forEach(p=>{if(what=='pals'&&p.pal==from)p.pal=to;if(what=='groups')p.layers.forEach(l=>{if(l.g==from)l.g=to})}))};
 
-const free=st=>range(256,i=>i+1).filter(i=>!place(st,i));
+const free=st=>range(256,i=>i+1).filter(i=>!place(st,i)&&!['A','B'].some(d=>R.dk[d].st==st&&R.dk[d].pl==i));/* never the empty place that is on a deck */
 
 const A={
  say:m=>say(m),win:(w,...a)=>{if(PAGE[w])return A[PAGE[w][0]](PAGE[w][1]);R.win=w;R.warg=a;R.name={}},close:()=>{R.win='';R.learn=-1},view:v=>{if(v=='Colors')return A.edtab('colors');if(v=='Groups')return A.chan('zones');R.view=v;R.win='';R.sec='list';R.op=false},sec:s=>{if(R.op&&s=='build')return say('Scenes are made in Programmer. Press Operator to switch.','Warning');R.sec=s;R.win='';if(s=='build')R.edtab='lib'},
@@ -147,7 +155,7 @@ const A={
  deep:()=>{const on=R.deep[R.sec]=!R.deep[R.sec];say(on?'All settings of this page are shown.':'Only the everyday settings are shown. Nothing was changed.')},
 pop:()=>{},
  undo:()=>say(swap(undo,redo)?'Undone.':'Nothing to undo.'),redo:()=>say(swap(redo,undo)?'Done again.':'Nothing to redo.'),
- sel:(p,i)=>{R.sel[p]=+i;if(p=='D.lists'&&R.list!=+i){R.list=+i;R.cue=0;R.prog=0;R.play=false}},
+ sel:(p,i)=>{R.sel[p]=+i;if(p=='D.lists'&&R.list!=+i){R.list=+i;R.cue=0;R.beg=false;R.prog=0;R.play=false}},
  add:p=>{const a=get(p),i=at(p)+1,cu=cueNow();a.splice(i,0,NEW(p));R.sel[p]=i;if(p==cuesPath()&&cu)R.cue=a.indexOf(cu);if(p=='D.lists')A.sel(p,i);say('Added.')},
  dup:p=>{const a=get(p),i=at(p),cu=cueNow(),c=JSON.parse(JSON.stringify(a[i]));if(LAST[p]||p=='D.groups'||p=='D.comps')c.n=uniq(a,c.n);if(p=='D.groups'){delete c.role;c.part=false}a.splice(i+1,0,c);R.sel[p]=i+1;if(p==cuesPath())R.cue=a.indexOf(cu);if(p=='D.lists')A.sel(p,i+1);say('Duplicated.')},
  rem:p=>{const a=get(p),i=at(p),cu=cueNow();if(p=='D.groups'){if(a[i].role)return say('"Whole room" always stays.','Warning');const n=a[i].n;D.comps.forEach(c=>c.rules?c.rules=c.rules.filter(r=>r.ata!=n&&r.atb!=n):c.parts=c.parts.filter(x=>x.g!=n));allPlaces().forEach(([,,q])=>{if(q.a)return dropPart(q.a,n);if(q.layers.some(l=>l.g==n)){q.layers=q.layers.filter(l=>l.g!=n);if(!q.layers.length)q.layers=[Ly('Whole room','')]}})}if(LAST[p]&&a.length<2)return say(`A setup keeps at least one ${LAST[p]}.`,'Warning');const[x]=a.splice(i,1);if(p==cuesPath())R.cue=Math.max(0,a.includes(cu)?a.indexOf(cu):Math.min(R.cue,a.length-1));if(p=='D.lists'){R.list=0;R.cue=0;R.sel[p]=0}if(p=='D.pals')refs('pals',x.n,a[0].n);say('Removed. Undo brings it back.')},
@@ -157,9 +165,9 @@ pop:()=>{},
  pl:(d,n,st=R.dk[d].st)=>{const o=other(d);if(R.dk[o].st==+st&&R.dk[o].pl==+n)return say(`${place(st,n)?.n||'Place '+n} is already on Deck ${o}.`,'Warning');setDeck(d,st,n);if(live()==d){R.play=false;R.auto=false}say(`Deck ${d}: Storage Place ${n}${deckPl(d)?.n?', '+deckPl(d).n:''}`)},
  home:d=>{const e=$(`[data-a="pl|${d}|${R.dk[d].pl}"]`);R.scroll=()=>$(`[data-a="pl|${d}|${R.dk[d].pl}"]`)?.scrollIntoView({block:'nearest'});say(`Deck ${d}: back to Storage Place ${R.dk[d].pl}`)},
  look:d=>{const p=deckPl(d);if(!isAuto(p))return say('This place is fixed, so it has only one look.','Warning');rollPlace(p);R.nl=0;if(p.a)return say('New look: '+(p.look?p.look.name||[...new Set(p.look.parts.map(x=>x.fx))].join(', '):'none obeys the scene'));say('New look: '+p.layers.map(l=>(l.fx=='AUTO'?l.now:l.fx)||'nothing').join(', '))},
- keepLook:d=>{const p=deckPl(d);if(!p)return say('This place is empty.','Warning');const s=D.st[R.dk[d].st];let n=1;while(s[n])n++;const c=JSON.parse(JSON.stringify(p));c.n=(p.n||'Look')+' look';if(c.a)fixLook(c);c.layers.forEach((l,i)=>{if(l.fx=='AUTO')l.fx=p.layers[i].now||''});s[n]=c;say(`Look kept as Storage Place ${n}, "${c.n}".`)},
+ keepLook:d=>{const p=deckPl(d);if(!p)return say('This place is empty.','Warning');const s=D.st[R.dk[d].st],n=free(R.dk[d].st)[0];if(!n)return say('This Storage is full.','Warning');const c=JSON.parse(JSON.stringify(p));c.n=(p.n||'Look')+' look';if(c.a)fixLook(c);c.layers.forEach((l,i)=>{if(l.fx=='AUTO')l.fx=p.layers[i].now||''});s[n]=c;say(`Look kept as Storage Place ${n}, "${c.n}".`)},
  notThis:d=>{if(deckPl(d)?.a)return A.lknot(d,0);const p=own(d),l=lay(d);if(l.fx!='AUTO'||!l.now)return say('Only an AUTO layer can refuse an effect.','Warning');if(l.allow.length<2)return say('One effect must stay allowed.','Warning');const n=l.now;l.allow=l.allow.filter(x=>x!=n);roll(p,l);say(`${n} will not come back on this layer. Now ${l.now||'nothing'}.`)},
- cueAdd:d=>{const p=deckPl(d),i=R.dk[d];list().cues.push(Cue(p?.n||'Place '+i.pl,i.pl,'',val('ftype',CHOOSE),+val('ftime',2),i.st));say(`Added at the end of ${list().n}.`)},
+ cueAdd:d=>{const p=deckPl(d),i=R.dk[d];list().cues.push(Cue(p?.n||'Place '+i.pl,i.pl,'',val('ftype',SMOOTH),+val('ftime',2),i.st));say(`Added at the end of ${list().n}.`)},
  dflag:(k,d)=>{R[k][d]=!R[k][d];say(`Deck ${d}: ${k=='dfrz'?'Freeze':'Blackout'} ${R[k][d]?'on':'off'}`)},
  flt:d=>pop(['None','Red','Green','Blue','Amber','Black and white','Invert'].map(f=>[f,`setflt|${d}|${f}`,R.flt[d]==f||(!R.flt[d]&&f=='None')])),setflt:(d,f)=>{R.flt[d]=f=='None'?'':f;say(`Deck ${d}: color filter ${f}`)},
  more:d=>pop([deckPl(d)?.a?['Edit this scene...',`edit|${R.dk[d].st}|${R.dk[d].pl}`]:['Storage Place settings...',`win|Storage Place|${d}`],['Copy',`pc|${d}|copy`],['Paste',`pc|${d}|paste`],['Swap with the other deck',`pc|${d}|swap`],['Clear',`pc|${d}|clear`],['Import Storage Place...','win|Import'],['Export Storage Place...','win|Export']]),
@@ -170,11 +178,11 @@ pop:()=>{},
  lrem:d=>{const p=own(d);if(p.layers.length<2)return say('A place keeps at least one layer.','Warning');p.layers.splice(R.dk[d].tab,1);say('Layer removed.')},
  lmv:(d,k)=>{const l=own(d).layers,i=R.dk[d].tab,j=i+ +k;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];R.dk[d].tab=j;say('Layer moved. The last tab is drawn on top.')},
  ldef:d=>{const l=lay(d);Object.assign(l,{sub:255,mix:'Normal',mute:false,solo:false,p:{}});say('Layer back to its default values.')},
- ltick:(d,k)=>{const l=lay(d),pool=FX.filter(x=>isRoom(l.g)?x.room:!x.room);l.allow=pool.filter(x=>k=='all'||(k=='none'?false:k=='calm'?x.e<.55:k=='party'?x.e>=.7:!x.flash)).map(x=>x.n);if(!l.allow.includes(l.now))roll(own(d),l);say(`${l.allow.length} effects allowed.`)},
+ ltick:(d,k)=>{const l=lay(d),pool=FX.filter(x=>isRoom(l.g)?x.room:!x.room);const p=own(d);if(k=='noflash')l.allow=l.allow.filter(n=>!fxOf(n).flash);else l.allow=pool.filter(x=>k=='all'||(k=='none'?false:k=='calm'?x.e<=.55&&!x.flash:x.e>=.7)).map(x=>x.n);if(k!='none')p.noflash=k=='calm'||k=='noflash';if(!l.allow.includes(l.now))roll(own(d),l);say(`${l.allow.length} effects allowed.`)},
  /* crossfader, cue list, master */
  fade:k=>{fadeTo(k=='auto'?(live()=='A'?1:0):+k);say(`Fade to Deck ${R.fade.to?'B':'A'}: ${R.fade.k}`)},
- go:()=>cue(R.cue+1),back:()=>cue(R.cue-1),goto:i=>{cue(+i);R.play=true},pp:()=>{if(R.auto){R.auto=false;R.play=true}else R.play=!R.play;const q=cueNow();if(R.play&&!q){R.play=false;return say('This Cue List is empty. Add a cue first.','Warning')}if(R.play)call(q.st,q.pl,q.t,q.ft);say(R.play?'Running.':'Paused.')},
- auto:()=>{R.auto=!R.auto;if(R.auto){const e=Object.entries(D.st[1]||{}).find(([,p])=>p.n=='Free')||Object.entries(D.st[1]||{}).find(([,p])=>isAuto(p));if(!e){R.auto=false;return say('Autopilot needs an automatic scene.','Warning')}call(1,+e[0],2,CHOOSE)}say(R.auto?'Autopilot on. The algorithm runs the Free place.':'Autopilot off.')},
+ go:()=>cue(R.beg?R.cue+1:R.cue),back:()=>cue(R.cue-1),goto:i=>{cue(+i);R.play=true},pp:()=>{if(R.auto){R.auto=false;R.play=true}else R.play=!R.play;const q=cueNow();if(R.play&&!q){R.play=false;return say('This Cue List is empty. Add a cue first.','Warning')}if(R.play)R.beg?call(q.st,q.pl,q.t,q.ft):cue(R.cue);say(!R.play?'Paused.':waits()?`Cue ${R.cue+1}: ${q.n}. It stays until you press Go.`:`Running from cue ${R.cue+1}: ${q.n}.`)},
+ auto:()=>{R.auto=!R.auto;if(R.auto){const e=Object.entries(D.st[1]||{}).find(([,p])=>p.n=='Free')||Object.entries(D.st[1]||{}).find(([,p])=>isAuto(p));if(!e){R.auto=false;return say('Autopilot needs an automatic scene.','Warning')}call(1,+e[0],2,val('ftype',SMOOTH))}say(R.auto?'Autopilot on. The algorithm runs the Free place.':'Autopilot off.')},
  flag:k=>{R[k]=!R[k];say(`${{bo:'Blackout',frz:'Freeze'}[k]} ${R[k]?'on':'off'}`)},
  mode:()=>{['A','B'].forEach(leave);R.op=!R.op;['A','B'].forEach(keep);say(R.op?'Operator: changes to a place are dropped when you leave it.':'Programmer: changes are kept.')},
  bpm:k=>{R.bpm=clamp(R.bpm*k,30,300);say(`Tempo ${R.bpm.toFixed(1)}`)},resync:()=>{R.phase=0;say('This is beat 1.')},
@@ -182,7 +190,8 @@ pop:()=>{},
  allgroups:()=>{D.groups.forEach(g=>Object.assign(g,{int:255,out:true,solo:false}));say('All groups at full.')},
  gseg:(i,id)=>{const g=D.groups[i];if(g.role)return say('"Whole room" always holds every fixture.','Warning');g.segs=g.segs.includes(id)?g.segs.filter(x=>x!=id):[...g.segs,id];say(`${g.n}: ${g.segs.length} fixtures`)},
  gsug:k=>{const s=suggested().filter(x=>k=='all'||x.k==k);s.forEach(x=>{const used=D.groups.filter(g=>g.part).flatMap(g=>g.segs);D.groups.splice(-1,0,Gr(uniq(D.groups,x.n),x.segs,x.col,!x.segs.some(id=>used.includes(id))))});say(s.length==1?`Group "${s[0].n}" made: ${s[0].segs.length} fixtures. Rename it as you like.`:`${s.length} groups made. Rename them as you like.`)},
- mood:n=>{const m=D.moods[n],d=live();setPal(own(d),m.a);say(`${m.n}: ${m.a} on Deck ${d}`)},
+ mood:n=>{const m=D.moods[n],d=live();setPal(d,m.a);say(`${m.n}: ${m.a} on Deck ${d}`)},
+ clreset:()=>{R.cl={};R.clAll='';say('Every scene has its own colours again.')},
  /* files */
  menuSave:()=>{store(D.name);say(`Setup "${D.name}" saved in this browser.`)},
  newSetup:()=>{const n=($('[data-n=setup]')?.value||'').trim()||'New chandelier',all=names().map(n=>({n}));if($('[data-n=setup]')&&all.some(x=>x.n==n))return say('This name is already used.','Warning');stash();loadD(empty(uniq(all,n)));A.chan('fixtures');R.name={};say(`"${D.name}" is open. Add its fixtures, then its zones.`)},
@@ -205,20 +214,20 @@ pop:()=>{},
  learn:i=>{R.learn=R.learn==+i?-1:+i;say(R.learn<0?'Learn cancelled.':'Waiting for a message. Press "Send a fake pad press".')},
  pad:()=>{const m='MIDI note '+(40+Math.random()*40|0);act('in',`${m} from Pad controller`);if(R.learn>=0&&D.rin[R.learn]){Object.assign(D.rin[R.learn],{rx:m,from:'Pad controller'});R.learn=-1;say(`Learned: ${m}`)}else{const r=D.rin.find(r=>r.on&&r.rx==m);r?doAct(r.ac,r.av):say(`${m} received. No rule uses it.`)}},
  clearact:()=>{R.act=[];say('Activity cleared.')},
- evt:e=>{fire(e);if(e=='Drop'){R.hit='Flash';setTimeout(()=>R.hit='',250)}const q=deckPl(live());if((e=='Drop'&&q?.ondrop)||(e=='Section change'&&q?.onsec))rollPlace(q);if(e=='Beat 1 of the bar')R.phase=0;say(`Trigger sent: ${e}`)},
+ evt:e=>{fire(e);if(e=='Drop'){R.hit='Flash';setTimeout(()=>R.hit='',250)}const q=deckPl(live());if(!held()&&((e=='Drop'&&q?.ondrop)||(e=='Section change'&&q?.onsec)))rollPlace(q);if(e=='Beat 1 of the bar')R.phase=0;say(`Trigger sent: ${e}`)},
  restart:w=>say(`${w} restarted. The lights kept their last picture for 2 seconds.`),
  /* tools */
  wtab:(w,t)=>{R.tab[w]=t},eff:n=>{R.eff=n},effto:d=>{if(deckPl(d)?.a)return say(`Deck ${d} plays a full scene. Tick the effect in the Scene Builder.`,'Warning');const f=fxOf(R.eff),l=lay(d);if(f.room){own(d).layers=[Object.assign(l,{g:'Whole room',fx:f.n})];R.dk[d].tab=0}else{if(isRoom(l.g)){l.g=D.groups.find(g=>!isRoom(g.n))?.n||l.g}l.fx=f.n}say(`${f.n} on Deck ${d}, ${lay(d).g}.`)},
  effdef:()=>{Object.keys(D.o).filter(k=>k.startsWith('eff_'+R.eff+'_')).forEach(k=>delete D.o[k]);say(`${R.eff}: factory values.`)},
  uni:k=>{R.uni=clamp(R.uni+ +k,1,64);R.cell=0},cell:()=>{},fad0:k=>{for(let i=1;i<17;i++)R.fad[i]=+k;say(`16 faders at ${k}.`)},
- logc:()=>{R.log=[];R.msg='Logfile cleared.'},pal:n=>{setPal(own(live()),n);say(`${n} on Deck ${live()}`)},
+ logc:()=>{R.log=[];R.msg='Logfile cleared.'},pal:n=>{setPal(live(),n);say(`${n} on Deck ${live()}`)},
  /* timelines */
  tlp:()=>{R.tl.play=!R.tl.play;R.tl.on=-1;say(R.tl.play?'Timeline playing.':'Timeline paused.')},tls:()=>{Object.assign(R.tl,{play:false,pos:0,on:-1});say('Timeline stopped.')},
  zoom:k=>{R.tl.zoom=clamp(R.tl.zoom*k,1,16);say(`Zoom ${R.tl.zoom} pixels per second`)},
  tlsel:(k,i)=>{R.tab.tl=k;R.sel[`D.tls.${at('D.tls')}.${k}`]=+i},
  analyse:()=>{const t=D.tls[at('D.tls')];const e=Math.max(60,...t.audio.map(a=>a.t+a.len));t.tempo=126;t.marks=['Intro','Verse','Build-up','Drop','Break','Drop 2','Outro'].map((n,i)=>({n,t:Math.round(e*i/7)}));say('Analysed: 126.0 BPM, 7 sections. Example values.')},
  marks2cues:()=>{const t=D.tls[at('D.tls')],pl=Object.keys(D.st[1]||{}).map(Number);if(!t.marks.length||!pl.length)return say('This needs markers and at least one Storage Place.','Warning');const m=[...t.marks].sort((a,b)=>a.t-b.t);t.cues=m.map((x,i)=>({st:1,pl:pl[i%pl.length],t:x.t,len:(m[i+1]?.t??x.t+30)-x.t,ft:CHOOSE,ftm:2}));say(`${t.cues.length} cue segments made from markers.`)},
- touchfade:(d,n)=>{call(R.dk[d].st,+n,val('ftime',2),val('ftype',CHOOSE));R.play=false;R.auto=false;say(`${deckPl(other(live()))?.n||'Place '+n} is coming in.`)},
+ touchfade:(d,n)=>{call(R.dk[d].st,+n,val('ftime',2),val('ftype',SMOOTH));R.play=false;R.auto=false;say(`${deckPl(other(live()))?.n||'Place '+n} is coming in.`)},
  copyrev:()=>{const m=revText();navigator.clipboard?.writeText(m).then(()=>{},()=>{});R.rev=true;say('Your answers are copied. They are also shown under the list.')}
 };
 const stored=()=>{try{return JSON.parse(localStorage.fakeSetups||'{}')}catch{return{}}},store=n=>{try{const s=stored();s[n]=JSON.parse(json());localStorage.fakeSetups=JSON.stringify(s)}catch{say('This browser refuses to keep files for this page.','Warning')}};
