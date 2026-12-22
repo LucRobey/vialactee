@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Three Scene List ideas</title>
+<meta name="claude:search" content="Three working sketches of the Scene List of the Vialactée lighting app, each led by one idea: the chandelier is the interface, a night sky you conduct, an instrument you play. Tabs switch between them. Same scenes, same colours and same buttons in each, so only the layout differs. Dark, animated, with simulated light and music.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0d10;--ink:#efeae0;--dim:#a9a69d;--line:#33363d;--live:#f2b84b;--red:#d8383d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans","Segoe UI",sans-serif}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
+header,.why{padding:18px max(20px,3vw)}h1{font-size:22px;color:var(--dim)}
+button{font:500 15px "IBM Plex Sans","Segoe UI",sans-serif;color:var(--ink);background:#1b1d22;border:1px solid #50545d;border-radius:3px;min-height:44px;padding:6px 14px;cursor:pointer}button:hover{background:#2a2d34}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:12px}.tabs button{background:none;border:0;border-top:3px solid var(--line);border-radius:0;text-align:left;padding:10px 0 4px;color:var(--dim);white-space:normal;line-height:1.35}
+.tabs b{display:block;font:600 27px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin-bottom:4px}.tabs [aria-selected=true]{border-color:var(--ink);color:var(--ink)}
+#stage{position:relative;height:min(78vh,740px);min-height:560px;border-block:1px solid var(--line);overflow:hidden;background:#060709}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.lab{position:absolute;transform:translate(-50%,0);text-align:center;background:none;border:0;padding:2px 6px;min-height:0;line-height:1.2;white-space:nowrap;color:var(--dim);font-size:14px}.lab b{display:block;font:600 19px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink)}.lab:hover{background:#0006}
+.lab.live b{font-size:34px}.lab.live i,.lab.next i{font-style:normal;font-weight:600}.lab.live i{color:var(--live)}.lab.next b{font-size:25px}.lab.next i{color:var(--ink)}
+#deckA,#deckB{position:absolute;top:18px;pointer-events:none}#deckA{right:26px;text-align:right}#deckB{left:44px}.big{font-size:40px;display:block}.st{font-weight:600}.st.on{color:var(--live)}
+#ring{position:absolute;width:310px;padding:0 0 0 16px;border-left:2px solid var(--ink)}#ring h2{font-size:30px}#ring p{margin:2px 0 10px;color:var(--dim)}#ring p b{color:var(--ink)}#ring div{display:flex;flex-wrap:wrap;gap:8px}#ring label{display:flex;gap:10px;align-items:center;margin-top:10px;width:100%}
+input[type=range]{accent-color:var(--ink);flex:1;min-width:60px;height:30px}
+#shelf{position:absolute;left:0;right:0;bottom:0;display:flex;gap:1px;overflow-x:auto;background:var(--line);border-top:1px solid var(--line)}#shelf button{flex:1 0 128px;border:0;border-radius:0;background:#0c0d10;text-align:left;padding:8px 12px 10px;line-height:1.25;font-size:13px;color:var(--dim)}#shelf b{display:block;font:600 19px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink)}#shelf canvas{display:block;width:100%;height:58px;margin-bottom:4px}#shelf .live{background:var(--live);color:#1d1400}#shelf .live b{color:#1d1400}#shelf .live canvas{background:#060709}#shelf .next{box-shadow:inset 0 0 0 2px var(--ink)}
+.str{position:absolute;pointer-events:none;font-size:14px;color:var(--dim);line-height:1.25;background:#060709cc;padding:1px 8px 1px 0}.str b{color:var(--ink);font-size:16px}
+.fret{position:absolute;writing-mode:vertical-rl;transform:rotate(180deg);background:none;border:0;padding:4px 2px;min-height:0;font:600 21px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--dim);white-space:nowrap}.fret.live{color:var(--live);font-size:32px}.fret.next{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+#line{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px max(20px,3vw);background:#15171b;border-bottom:1px solid var(--line)}#line.dark{background:var(--red)}#say{flex:1 1 240px}#line label{display:flex;gap:8px;align-items:center;flex:0 1 220px}#bo{min-width:120px;border-color:#ff7a7a;font-weight:600}.wait{background:var(--ink)!important;color:#14151a}.run{background:var(--live)!important;color:#1d1400}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1240px}.why h2{font-size:23px;margin-bottom:6px}.why p{margin:0;max-width:52ch}small{display:block;padding:0 max(20px,3vw) 24px;color:var(--dim);font-size:14px}
+@media(max-width:760px){.tabs{gap:10px}.tabs b{font-size:19px}.tabs span{display:none}.why{grid-template-columns:1fr;gap:16px}#stage{height:680px}.big{font-size:25px}#deckA{right:14px}#deckB{left:34px}#ring{width:auto;left:16px!important;right:16px;top:auto!important;bottom:138px;margin-left:22px}#ring h2{font-size:24px}#ring p{margin-bottom:6px}#say{flex-basis:100%}#line label{flex:1 1 110px}.fret{font-size:17px}.fret.live{font-size:22px}}
+</style></head><body>
+<header><h1>The Scene List, drawn from one idea at a time</h1><div class="tabs" role="tablist" id="tabs"></div></header>
+<div id="stage"><canvas id="cv" role="img" aria-label="Animated sketch of the Scene List"></canvas><div id="over"></div></div>
+<div id="line"><span id="say" role="status"></span><button id="run">▶ Run</button><button id="go">Go ▶</button><button id="af">Auto Fade</button><button id="fz" aria-pressed="false">Freeze</button><label for="ms">Master <input type="range" id="ms" min="0" max="100" value="100"></label><button id="bo" aria-pressed="false">Blackout</button></div>
+<div class="why" id="why"></div>
+<small>These are sketches: example scenes, simulated light and music, and one evening of seven cues. The three share one set of colours on purpose, so that you compare the layouts. Cues that move on by themselves take 12 seconds here.</small>
+<script>
+{'use strict';
+const $=q=>document.querySelector(q),N=(n,f)=>Array.from({length:n},(_,i)=>f(i)),lim=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k;
+/* the big chandelier: name, pixels, angle, x, y */
+const TUBES=[['v4',173,90,431,204],['h32',48,0,383,85],['h31',48,0,383,171],['h30',47,0,383,1],['v3',173,90,383,245],['h20',91,0,292,16],['h00',205,0,0,16],['v2',173,90,292,245],['h11',87,0,205,73],['h10',86,0,205,189],['v1',173,90,205,188]].map(([id,n,a,x,y])=>({id,n,up:a==90,x,y,z:id[0]=='v'?0:/30|20|00/.test(id)?1:2}));
+const ZN=['Standing','Top','The rest'];
+const PTS=TUBES.flatMap((t,s)=>N(Math.ceil(t.n/5),i=>({s,z:t.z,u:i*5/t.n,x:t.x+(t.up?0:i*5),y:t.y-(t.up?i*5:0)})));
+/* effect: follows, form, energy, as in the engine */
+const FX={'Bary Rainbow':['the spectrum','field',.4],'Middle Bar':['the beat','bar',.55],'Shining Stars':['the hits','sparkle',.3],'Proportion Rainbow':['the spectrum','field',.45],'Opposite Sides':['the spectrum','bar',.65],'Chromatic Chaser':['the beat','head',.7],'Coloured Middle Wave':['the spectrum','wave',.6],'Impact Shockwave':['the beat','wave',.9],'Power Bar':['the level','bar',.7],'Extending Waves':['the spectrum','wave',.6],'Concentric Radial Ripple':['the beat','wave',.8],'Mosaic':['the beat','field',.3]};
+const POOL=['Power Bar','Middle Bar','Shining Stars','Chromatic Chaser','Extending Waves','Bary Rainbow'];
+const pal=h=>h.match(/.{6}/g).map(c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)));
+const OCE=pal('00c8b400ff960050c80a1450'),ETH=pal('b482ff82ffc8ffb4a0dce6ff'),CYB=pal('00f0ffff00803c00b40064ff'),SOL=pal('ff1e00ff8c00ffd700fff0c8'),ACI=pal('39ff14e6ff00b400ffff10f0');
+const S=[['Opening blue',OCE,['Mosaic','Mosaic','Mosaic'],0],['Warm-up',ETH,['Bary Rainbow','Shining Stars','Proportion Rainbow'],'45 min'],['Rising bars',CYB,['Power Bar','Chromatic Chaser','Middle Bar'],0],['Friday groove',SOL,['Power Bar','Shining Stars','Extending Waves'],'5 min'],['Band intro',CYB,['Concentric Radial Ripple','Concentric Radial Ripple','Concentric Radial Ripple'],0],['Peak',ACI,['Impact Shockwave','Chromatic Chaser','Opposite Sides'],0],['Free',OCE,['Coloured Middle Wave','Bary Rainbow','Coloured Middle Wave'],0]].map(([n,c,f,d])=>({n,c,f,d}));
+const heat=s=>s.f.reduce((a,x)=>a+FX[x][2],0)/3;
+const st={live:3,next:4,xf:0,to:null,z:0,lock:{},int:[1,1,1],pl:[0,0,0],run:false,t:0,bo:false,fz:false,ms:1,deck:'A',T:.4,drag:false};
+const hash=n=>{const s=Math.sin(n*91.7)*4375.5;return s-Math.floor(s)},grad=(p,u)=>{u=((u%1)+1)%1*4;const i=u|0,k=u-i,a=p[i],b=p[(i+1)%4];return a.map((v,j)=>mix(v,b[j],k))};
+/* how strongly the music moves what follows it */
+const env=(w,T)=>{const b=T%1;return w=='the beat'?Math.exp(-3.5*b):w=='the hits'?Math.exp(-7*((T*2)%1))*(.4+hash(Math.floor(T*2))*.6):w=='the level'?.5+.35*Math.exp(-3*b)+.1*Math.sin(T*1.7):.45+.3*Math.sin(T*2.1)+.2*Math.sin(T*3.7)};
+const light=(s,p,T)=>{const f=FX[s.f[p.z]],c=s.c,b=T%1,n=Math.floor(T),e=env(f[0],T);let k=1,u=p.u*.6+p.x/900+T*.05;
+ if(f[1]=='bar'){k=p.u<.25+.65*e?1:.03;u=p.u*.7}else if(f[1]=='wave'){const r=Math.hypot(p.x-240,p.y-120)/300;k=Math.max(.04,1-Math.abs(r-b*1.1)*6)*(1-b*.4);u=n*.25+r*.3}else if(f[1]=='head'){const d=((T*.25+p.s*.13)%1-p.u+1)%1;k=Math.max(.04,1-d*3);u=p.s*.25}else if(f[1]=='sparkle'){k=hash(Math.floor(p.u*24)+p.s*50+n*7)>.62?1-b*.6:.08;u=hash(p.s+p.u*40)}else k=.65+.3*e;
+ return grad(c,u).map(v=>v*k*st.int[p.z])};
+/* one chandelier in a box. col(p) returns r,g,b */
+const drawCh=(g,x,y,w,o)=>{const k=w/436,r=Math.max(1,(o.r||4)*k),out=o.raw?1:st.bo?0:st.ms;
+ const a=o.fade??1,ps=PTS.map(p=>[x+p.x*k,y+p.y*k,o.col(p),p]),R=r*8;
+ for(const[X,Y,,p]of ps){g.globalAlpha=a*(o.dim?.(p)??1);g.fillStyle='#34363b';g.beginPath();g.arc(X,Y,r,0,7);g.fill()}
+ g.globalCompositeOperation='lighter';
+ if(o.glow)for(const[X,Y,c]of ps){const m=Math.max(...c)*out;if(m<50)continue;const q=g.createRadialGradient(X,Y,0,X,Y,R),t=c.map(v=>v|0).join();q.addColorStop(0,`rgba(${t},.2)`);q.addColorStop(.35,`rgba(${t},.06)`);q.addColorStop(1,`rgba(${t},0)`);g.globalAlpha=a*m/255;g.fillStyle=q;g.fillRect(X-R,Y-R,2*R,2*R)}
+ g.globalCompositeOperation='source-over';
+ for(const[X,Y,c,p]of ps){const m=Math.max(...c)*out;if(m<52)continue;g.globalAlpha=a*(o.dim?.(p)??1);g.fillStyle=`rgb(${c.map(v=>v*out|0)})`;g.beginPath();g.arc(X,Y,r,0,7);g.fill()}
+ g.globalAlpha=1};
+const cv=$('#cv'),g=cv.getContext('2d'),over=$('#over');let W=0,H=0,tab='';
+const size=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0)};
+const L=()=>S[st.live],X_=()=>S[st.next],now=(s,p)=>light(s,p,st.T),blend=p=>{const a=now(L(),p),b=st.xf?now(X_(),p):a;return a.map((v,i)=>mix(v,b[i],st.xf))};
+const say=t=>$('#say').textContent=t,esc=t=>t;
+const cueSays=(s,i)=>`cue ${i+1}, ${s.d||'until Go'}`;
+
+const IDEAS={
+sky:0,
+ch:{t:'The chandelier is the interface',s:'Touch a tube and it answers. No panel stands between you and the light.',
+ why:[['What the idea changes','One large drawing replaces Deck A, Preview Output and Deck B. Deck B waits behind the edge: pull the white line across the chandelier and the next scene comes in under your hand. A touched zone opens its settings beside itself.'],['Kept from MADRIX','Deck A and Deck B, Auto Fade, Go, Cue List order, Freeze, Master, Blackout. Every scene is one click away, at the bottom.'],['Where it moves away','The two decks are no longer side by side, and there is no separate output picture: what you see is what the room sees. The next scene is only seen small, until you pull it in.']],
+ build(){over.innerHTML=`<div id="deckB"><span class="st">Deck ${st.deck=='A'?'B':'A'}, Next</span><span class="big">${X_().n}</span></div><div id="deckA"><span class="st on">Deck ${st.deck}, On stage</span><span class="big">${L().n}</span></div>
+  <div id="ring"><h2>${ZN[st.z]}</h2><p><b>${L().f[st.z]}</b>, follows ${FX[L().f[st.z]][0]}</p><div><button data-do="lock" aria-pressed="${!!st.lock[st.z]}">${st.lock[st.z]?'Unlock':'Lock'}</button><button data-do="not">Not this</button><button data-do="look">New look</button><label for="zi">Intensity <input type="range" id="zi" min="0" max="100" value="${st.int[st.z]*100}"></label></div></div>
+  <div id="shelf">${S.map((s,i)=>`<button data-i="${i}" class="${i==st.live?'live':i==st.next?'next':''}"><canvas data-m="${i}"></canvas><b>${s.n}</b>${i==st.live?'on stage':i==st.next?'next':cueSays(s,i)}</button>`).join('')}</div>`;this.box()},
+ box(){const sm=W<760,sh=126,ah=H-sh-(sm?310:110),k=Math.min((W-(sm?32:90))/436,ah/246);this.k=k;this.x=(W-436*k)/2;this.y=sm?88:86;const r=$('#ring');if(!sm){r.style.left=Math.max(64,this.x-30)+'px';r.style.top=this.y+82*k+'px'}},
+ draw(){const{x,y,k}=this,e=16+(W-32)*st.xf;
+  g.fillStyle='#ffffff0a';g.fillRect(0,0,e,H-126);
+  if(W>=760){const t=TUBES.find(t=>t.z==st.z&&(st.z?t.id=='h00'||t.id=='h10':t.id=='v1')),px=x+(t.up?t.x:t.x+(st.z==1?60:0))*k,py=y+(t.up?t.y-60:t.y)*k,r=$('#ring'),rx=r.offsetLeft+r.offsetWidth*.62,ry=r.offsetTop+18;g.strokeStyle='#efeae0';g.lineWidth=1.5;g.beginPath();if(st.z==1){g.moveTo(px,r.offsetTop-6);g.lineTo(px,py+8)}else{g.moveTo(rx,ry);g.lineTo(px-9,ry);if(st.z==2)g.lineTo(px-9,py),g.lineTo(px,py)}g.stroke()}
+  drawCh(g,x,y,436*k,{r:2.8,glow:1,dim:p=>p.z==st.z?1:.8,col:p=>x+p.x*k<e?now(X_(),p):now(L(),p)});
+  g.strokeStyle='#efeae0';g.lineWidth=2;g.beginPath();g.moveTo(e,0);g.lineTo(e,H-126);g.stroke();g.fillStyle='#efeae0';g.beginPath();g.roundRect(e-13,H/2-90,26,64,13);g.fill();g.fillStyle='#0c0d10';g.fillRect(e-4,H/2-72,2,28);g.fillRect(e+2,H/2-72,2,28);
+  document.querySelectorAll('[data-m]').forEach(c=>{const r=devicePixelRatio||1,w=c.clientWidth;if(c.width!=w*r)c.width=w*r,c.height=58*r;const q=c.getContext('2d');q.setTransform(r,0,0,r,0,0);q.clearRect(0,0,w,58);const cw=Math.min(w-8,96);drawCh(q,(w-cw)/2,2,cw,{r:6,raw:1,col:p=>now(S[c.dataset.m],p)})});this.e=e},
+ down(X,Y){if(Math.abs(X-this.e)<26){st.drag=true;st.to=null;return}let b=null,bd=26;for(const p of PTS){const d=Math.hypot(this.x+p.x*this.k-X,this.y+p.y*this.k-Y);if(d<bd)bd=d,b=p}if(b){st.z=b.z;say(`${ZN[b.z]} selected.`);view()}},
+ move(X){st.xf=lim((X-16)/(W-32),0,1)}},
+in:{t:'An instrument you play',s:'Three strings, one for each zone. The music makes them vibrate, and your finger chooses the scene.',
+ why:[['What the idea changes','Each zone is a string that runs into the chandelier. You see the music arrive, and which part of the light it moves. The scenes are frets in cue order: moving the finger to another fret is the fade. Pluck a string and that zone gets a new look.'],['Kept from MADRIX','Go, Auto Fade, Cue List order, Freeze, Master and Blackout. The output picture keeps its place of honour.'],['Where it moves away','Decks disappear as boxes: On stage is where the finger is, Next is the underlined fret. The page is beautiful with three zones. A chandelier with ten zones would need groups of strings.']],
+ geo(){const sm=W<760;return sm?{sm,cw:W-60,cx:30,cy:20,l:14,r:W-14,t:270,b:H-150}:{sm,cw:Math.min(W*.4,(H-120)*1.6),cx:W-Math.min(W*.4,(H-120)*1.6)-40,cy:(H-Math.min(W*.4,(H-120)*1.6)*.57)/2-20,l:30,r:W*.53,t:80,b:H-190}},
+ fx(i){const o=this.geo();return o.l+(o.r-o.l)*(i+.75)/(S.length+.1)},sy(z){const o=this.geo();return o.t+(o.b-o.t)*(.12+z*.38)},
+ build(){const o=this.geo();over.innerHTML=S.map((s,i)=>`<button class="fret ${i==st.live?'live':i==st.next?'next':''}" data-i="${i}" style="left:${this.fx(i)-(i==st.live?20:14)}px;top:${o.b+14}px">${s.n}</button>`).join('')+ZN.map((z,i)=>`<div class="str" style="left:${o.l}px;top:${this.sy(i)-(o.sm?44:50)}px"><b>${z}</b> ${o.sm?L().f[i]:`${L().f[i]}<br>follows ${FX[L().f[i]][0]}`}</div>`).join('')},
+ draw(){const o=this.geo(),f=mix(this.fx(st.live),this.fx(st.next),st.xf),end=o.sm?o.r:o.r+30,nk=o.cw/436;
+  S.forEach((s,i)=>{const x=this.fx(i);g.strokeStyle=i==st.next?'#efeae0':'#3b3f47';g.lineWidth=i==st.next?2.5:1.5;g.beginPath();g.moveTo(x,o.t-6);g.lineTo(x,o.b);g.stroke()});
+  const tie=[[205,60],[205,16],[205,189]];
+  ZN.forEach((z,i)=>{const y=this.sy(i),fx=FX[(st.xf<.5?L():X_()).f[i]],a=(st.fz?.2:env(fx[0],st.T))*(o.sm?14:26)*st.int[i]+st.pl[i]*30,w=[3.5,2.4,1.6][i];st.pl[i]*=.95;
+   g.lineCap='round';g.lineWidth=w;g.strokeStyle='#8b887f';g.beginPath();g.moveTo(0,y);g.lineTo(f,y);g.stroke();
+   for(const q of[-1,-.5,.5,1]){let X=f;for(let j=0;j<40;j++){const u=j/40,v=(j+1)/40,yy=t=>y+q*a*Math.sin(Math.PI*t)*Math.cos(Math.PI*2*t*(i+1)+st.T*9),c=blend({s:0,z:i,u:.1,x:u*436,y:120});g.globalAlpha=Math.abs(q)==1?.95:.4;g.strokeStyle=`rgb(${c.map(v=>mix(235,v,Math.min(1,u*1.3))*(st.bo?.35:1)|0)})`;g.beginPath();g.moveTo(mix(f,end,u),yy(u));g.lineTo(mix(f,end,v),yy(v));g.stroke()}}
+   g.globalAlpha=1;if(!o.sm){const tx=o.cx+tie[i][0]*nk,ty=o.cy+tie[i][1]*nk,c=blend({s:0,z:i,u:.1,x:436,y:120});g.strokeStyle=`rgb(${c.map(v=>Math.max(70,v*(st.bo?0:st.ms))|0)})`;g.lineWidth=1.5;g.globalAlpha=.6;g.beginPath();g.moveTo(end,y);g.bezierCurveTo(end+70,y,tx-110,ty,tx,ty);g.stroke();g.globalAlpha=1}
+   g.fillStyle='#f2b84b';g.beginPath();g.arc(f,y,o.sm?8:12,0,7);g.fill()});
+  g.fillStyle='#efeae0';g.fillRect(end-3,o.t-10,6,o.b-o.t+10);
+  drawCh(g,o.cx,o.cy,o.cw,{r:2.8,glow:1,col:blend});
+  if(!o.sm){g.font='600 40px "Barlow Condensed","Arial Narrow",sans-serif';g.fillStyle='#efeae0';g.fillText(L().n,o.cx,o.cy+o.cw*.57+66);g.font='600 16px "IBM Plex Sans",sans-serif';g.fillStyle='#f2b84b';g.fillText('On stage',o.cx,o.cy+o.cw*.57+26)}},
+ down(X,Y){const o=this.geo();if(X>o.r)return;const z=[0,1,2].find(i=>Math.abs(this.sy(i)-Y)<26);if(z!==undefined){st.pl[z]=1;newFx(z);view();return}const i=S.findIndex((_,i)=>Math.abs(this.fx(i)-X)<(o.r-o.l)/S.length/2);if(i>=0)pick(i)},move(){}}};
+IDEAS.sky={t:'A night sky you conduct',s:'The evening is a path through the stars. Low is calm, high is the party.',
+ why:[['What the idea changes','The Cue List becomes the page. Each scene is a star: its height is its energy, its place is its moment of the evening. The scene on stage is the chandelier itself, large and lit, and it travels along the path. You see the shape of the whole night at once. The energy comes from the numbers the engine already has for each effect.'],['Kept from MADRIX','Cue List, Go, Auto Fade, On stage and Next, Freeze, Master and Blackout. A solid line moves on by itself, a dashed one waits for Go.'],['Where it moves away','Decks are places on the path, not two halves of the screen. Improvising with thirty scenes would crowd the sky, so it suits a prepared evening better than a free one.']],w:[],
+ pos(){const sm=W<760,t=S.map((_,i)=>i==st.live?mix(sm?2.5:2.5,1.5,st.xf):i==st.next?mix(1.5,sm?2.5:2.5,st.xf):1),sum=t.reduce((a,b)=>a+b);let c=0;return S.map((s,i)=>{const m=(c+t[i]/2)/sum;c+=t[i];const e=(heat(s)-.28)/.54;return sm?[mix(90,W-100,e),24+m*(H-60)]:[40+m*(W-80),mix(H-150,125,e)]})},
+ build(){const p=this.pos();over.innerHTML=S.map((s,i)=>`<button class="lab ${i==st.live?'live':i==st.next?'next':''}" data-i="${i}"><b>${s.n}</b>${i==st.live?'<i>On stage</i>, ':i==st.next?'<i>Next</i>, ':''}${cueSays(s,i)}</button>`).join('');this.place(p)},
+ rad(i){const sm=W<760,a=sm?190:330,b=sm?96:150;return i==st.live?mix(a,b,st.xf):i==st.next?mix(b,a,st.xf):0},
+ place(p){[...over.children].forEach((e,i)=>{const r=this.rad(i);e.style.left=lim(p[i][0],70,W-70)+'px';e.style.top=p[i][1]+(r?r*.29+8:16)+'px'})},
+ draw(){const p=this.pos(),sm=W<760;this.p=p;for(let i=0;i<150;i++){g.globalAlpha=.15+hash(i)*.4;g.fillStyle='#efeae0';g.fillRect(hash(i+.3)*W,hash(i+.7)*H,1.3,1.3)}g.globalAlpha=1;
+  if(!sm){g.font='500 15px "IBM Plex Sans",sans-serif';g.fillStyle='#a9a69d';g.fillText('party',20,60);g.fillText('calm',20,H-40);g.textAlign='right';g.fillText('end of the evening',W-20,H-14);g.textAlign='left';g.fillText('start',20,H-14)}
+  for(let i=0;i<S.length-1;i++){const[a,b]=[p[i],p[i+1]],done=i<st.live;g.strokeStyle=done?'#efeae0':'#7b7f88';g.lineWidth=done?2.5:1.5;g.setLineDash(S[i].d?[]:[3,8]);g.beginPath();g.moveTo(...a);sm?g.bezierCurveTo(a[0],(a[1]+b[1])/2,b[0],(a[1]+b[1])/2,...b):g.bezierCurveTo((a[0]+b[0])/2,a[1],(a[0]+b[0])/2,b[1],...b);g.stroke()}g.setLineDash([]);
+  S.forEach((s,i)=>{const[x,y]=p[i],r=this.rad(i);if(r){const q=g.createRadialGradient(x,y,r*.25,x,y,r*.68);q.addColorStop(0,'#060709');q.addColorStop(.75,'#060709e8');q.addColorStop(1,'#06070900');g.fillStyle=q;g.beginPath();g.arc(x,y,r*.68,0,7);g.fill();drawCh(g,x-r/2,y-r*.28,r,{r:3.4,glow:i==st.live,raw:i!=st.live,fade:i==st.live?1:mix(.55,1,st.xf),col:q=>now(s,q)})}
+   else s.c.forEach((c,j)=>{const a=j*Math.PI/2+.4;g.fillStyle=`rgb(${c})`;g.globalAlpha=.95;g.beginPath();g.moveTo(x+Math.cos(a)*15,y+Math.sin(a)*15);g.lineTo(x+Math.cos(a+.8)*4,y+Math.sin(a+.8)*4);g.lineTo(x,y);g.lineTo(x+Math.cos(a-.8)*4,y+Math.sin(a-.8)*4);g.fill();g.globalAlpha=1})});
+  this.place(p)},
+ down(X,Y){let b=-1,d=70;this.p?.forEach(([x,y],i)=>{const q=Math.hypot(x-X,y-Y);if(q<d)d=q,b=i});if(b>=0)pick(b)},move(){}};
+
+const newFx=z=>{if(st.lock[z])return say(`${ZN[z]} is locked on ${L().f[z]}.`);const o=POOL.filter(x=>x!=L().f[z]);L().f[z]=o[Math.random()*o.length|0];say(`${ZN[z]}: ${L().f[z]}.`)};
+const pick=i=>{if(i==st.live||st.to!==null)return;st.next=i;st.xf=0;say(`${S[i].n} is next. Press Auto Fade to bring it on stage.`);view()};
+const fade=()=>{if(st.to===null){st.to=1;say(`${X_().n} is coming in.`)}},go=()=>{if(st.to!==null)return;if(st.xf==0)st.next=(st.live+1)%S.length;view();fade()};
+const land=()=>{st.live=st.next;st.next=(st.live+1)%S.length;st.xf=0;st.to=null;st.t=0;st.lock={};st.deck=st.deck=='A'?'B':'A';say(`On stage: ${L().n}.`);view()};
+const btn=()=>{const w=st.run&&!L().d;$('#run').textContent=st.run?'❚❚ Pause':'▶ Run';$('#run').className=st.run&&!w?'run':'';$('#go').className=w?'wait':'';$('#go').textContent=w?'Waiting: Go ▶':'Go ▶';$('#fz').textContent=st.fz?'Frozen':'Freeze';$('#fz').className=st.fz?'wait':'';$('#line').classList.toggle('dark',st.bo);for(const[i,k]of[['#fz','fz'],['#bo','bo']])$(i).setAttribute('aria-pressed',st[k])};
+const view=()=>{IDEAS[tab].build();btn()};
+const show=k=>{tab=k;st.xf=0;st.to=null;$('#tabs').innerHTML=['ch','sky','in'].map(q=>`<button role="tab" id="t_${q}" data-k="${q}" aria-selected="${q==k}"><b>${IDEAS[q].t}</b><span>${IDEAS[q].s}</span></button>`).join('');$('#why').innerHTML=IDEAS[k].why.map(([a,b])=>`<div><h2>${a}</h2><p>${b}</p></div>`).join('');say({ch:'Touch a tube, or pull the white line across the chandelier.',sky:'Click a star to make it next, then Auto Fade.',in:'Pluck a string, or press a fret and then Auto Fade.'}[k]);try{history.replaceState(null,'','#'+k)}catch{}size();view()};
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b){show(b.dataset.k);$('#t_'+tab).focus()}};
+over.onclick=e=>{const b=e.target.closest('[data-i],[data-do]');if(!b)return;if(b.dataset.i)return pick(+b.dataset.i);const k=b.dataset.do;if(k=='lock'){st.lock[st.z]=!st.lock[st.z];say(`${ZN[st.z]} ${st.lock[st.z]?'stays on '+L().f[st.z]:'is free again'}.`)}else if(k=='not')newFx(st.z);else[0,1,2].forEach(z=>st.lock[z]||newFx(z));view()};
+over.oninput=e=>{if(e.target.id=='zi')st.int[st.z]=e.target.value/100};
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointerdown=e=>{IDEAS[tab].down(...at(e));if(st.drag)cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(st.drag)IDEAS[tab].move(...at(e))};
+cv.onpointerup=cv.onpointercancel=()=>{if(!st.drag)return;st.drag=false;if(st.xf>.97)land();else say(st.xf>.02?'Held halfway: both scenes are on stage.':'Deck '+(st.deck=='A'?'B':'A')+' waits.')};
+$('#run').onclick=()=>{st.run=!st.run;say(st.run?L().d?'Running.':'This cue waits for Go.':'Paused.');btn()};$('#go').onclick=go;$('#af').onclick=fade;
+$('#fz').onclick=()=>{st.fz=!st.fz;say(st.fz?'Frozen.':'Moving again.');btn()};$('#bo').onclick=()=>{st.bo=!st.bo;say(st.bo?'Blackout: the lights are off.':'The lights are back.');btn()};$('#ms').oninput=e=>st.ms=e.target.value/100;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=performance.now();
+const loop=t=>{const d=Math.min(.1,(t-last)/1000);last=t;if(!st.fz&&!calm)st.T+=d*2.1;if(st.to!==null){st.xf=Math.min(1,st.xf+d/2.4);if(st.xf==1)land()}
+ if(st.run&&L().d&&!st.fz&&!st.bo&&st.to===null&&(st.t+=d)>12)go();
+ g.clearRect(0,0,W,H);IDEAS[tab].draw();requestAnimationFrame(loop)};
+const ro=new ResizeObserver(()=>{if(tab){size();view()}});ro.observe(cv);
+show(['ch','sky','in'].includes(location.hash.slice(1))?location.hash.slice(1):'ch');requestAnimationFrame(loop);
+}
+</script></body></html>
