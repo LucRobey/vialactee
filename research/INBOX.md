@@ -47,8 +47,8 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 ## Recently closed
 
 - `2026-12-22_beat_strength_map` (beat_strength): approved by you on 2026-12-22
+- `2026-12-22_bar_snare_without_low` (bar_position): approved by you on 2026-12-22
 - `2026-12-22_bar_downbeat_memory` (bar_position): approved by you on 2026-12-22
 - `2026-12-09_subbeat_comb` (bpm): dropped by the lab: A tempo comb that counts half-beat hits for the tempo instead of against it: 77 -> 86 on the open songs but 90 -> 71 on the check songs (reported raw it loses the halving of doubled slow songs; Nightcall 100 -> 0); beats unchanged
-- `2026-12-09_slow_beats` (beat): approved by you on 2026-12-09
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

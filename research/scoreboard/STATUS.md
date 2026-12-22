@@ -9,7 +9,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `beat` | bridged | 95 | checked | 5 | 95 (`2026-12-09_beat_misses`) |
 | `bpm` | bridged | 84 | checked | 5 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 91 | checked | 2 | 88 (`2026-12-08_no_beat_pulse`) |
-| `bar_position` | produced | 78 | checked | 4 | 82 (`2026-12-22_bar_downbeat_memory`) |
+| `bar_position` | produced | 80 | checked | 5 | 85 (`2026-12-22_bar_snare_without_low`) |
 | `beats_per_bar` | empty | - | - | 1 | - |
 | `beat_strength` | produced | 80 | one tool only | 3 | 81 (`2026-12-22_beat_strength_map`) |
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
@@ -48,6 +48,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-22_beat_strength_map` | beat_strength | MapBeatStrengthAudioAnalyzer | beat_strength 78 | beat_strength 81 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether this change should go into the main analyser and replace the 8 December proposal |
+| `2026-12-22_bar_snare_without_low` | bar_position | SnareBarAudioAnalyzer | bar_position 75 | bar_position 85 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether this fix should go into the main analyser, then be committed and pushed to main |
 | `2026-12-22_bar_downbeat_memory` | bar_position | HabitBarAudioAnalyzer | bar_position 73 | bar_position 82 | decided | approved by the owner 2026-12-22. Owner, 2026-12-22: 'yes', answering whether the 16-bar memory should go into the main analyser |
 | `2026-12-09_subbeat_comb` | bpm | SubBeatCombAudioAnalyzer | bpm 86 | bpm 71 | dropped | A tempo comb that counts half-beat hits for the tempo instead of against it: 77 -> 86 on the open songs but 90 -> 71 on the check songs (reported raw it loses the halving of doubled slow songs; Nightcall 100 -> 0); beats unchanged |
 | `2026-12-09_slow_beats` | beat | HalfBeatAudioAnalyzer | beat 94 | beat 95 | decided | approved by the owner 2026-12-09. Owner, 2026-12-09: 'Yes, promote it', answering whether to promote the halved beats accepting that Piece of My Heart flashes on every other beat |

@@ -1,0 +1,13 @@
+before ['+0:52-100s(97)', '+1:114-163s(99)', '+0:164-212s(97)']
+now    ['+0:56-101s(91)', '+1:113-133s(40)', '+0:137-146s(19)', '+0:156-212s(113)']
+52-100s B before  mean on 1,3: -0.16  on 2,4: +0.38
+52-100s B now     mean on 1,3: -0.87  on 2,4: -0.58
+114-138s B before  mean on 1,3: +0.49  on 2,4: -0.39
+114-138s B now     mean on 1,3: -0.07  on 2,4: -0.37
+138-163s B before  mean on 1,3: +0.61  on 2,4: -0.20
+138-163s B now     mean on 1,3: -0.35  on 2,4: -0.19
+163-212s B before  mean on 1,3: -0.44  on 2,4: +1.33
+163-212s B now     mean on 1,3: -0.77  on 2,4: +0.59
+138.76 s truth 3 before 4 now 3 z low mid high [1.27 0.96 1.07] B0 before 1.50 B0 now 0.22 B now 0.22
+139.76 s truth 1 before 2 now 1 z low mid high [1.31 0.34 0.65] B0 before 0.66 B0 now -0.64 B now -0.61
+140.76 s truth 3 before 4 now 3 z low mid high [1.28 0.68 1.16] B0 before 1.26 B0 now -0.02 B now -0.02

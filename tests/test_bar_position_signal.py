@@ -84,6 +84,19 @@ class TestBarPositionSignal(unittest.TestCase):
         seen, _, _ = _run(0.5, bp=bp, sig=sig, start=300)
         self.assertTrue(all(v is None for v in seen))
 
+    def test_a_bright_hit_with_a_kick_is_not_a_snare(self):
+        """The same middle and treble hit speaks for 2 and 4 alone, and for 1 and 3 with a strong low hit."""
+        _, bp, _ = _run(10.0)
+        bp._notes = -1.0
+        for z in bp._z:
+            z.m, z.v, z.n = 0.0, 1.0, 100
+        bp._feat[:] = (0.0, 1.0, 1.0, 0.0)              # low, mid, high, change of sound
+        bp._evidence()
+        self.assertGreater(bp._e[1], bp._e[2])
+        bp._feat[:] = (3.0, 1.0, 1.0, 0.0)
+        bp._evidence()
+        self.assertLess(bp._e[1], bp._e[2])
+
     def test_the_habit_carries_the_count_through_a_misleading_passage(self):
         """Four bars whose snare falls on 1 and 3 while the bars go on: the count holds with the habit, not without."""
         def right(weight):

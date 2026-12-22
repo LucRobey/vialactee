@@ -20,7 +20,9 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
   notes (since 2026-12-09) = how much the 12 notes (the front end's chroma, scaled to length 1 each tick) differ
   between the two beats after the beat and the two before; left out where those beats are not all heard.
   Each is turned into "how unusual" (z: minus its running mean, over its running spread, both over about 64 beats).
-- Evidence for each position: B = z_mid + 0.5 z_high (the snare: beats 2 and 4), C = 0.4 z_chg + 0.2 z_notes (a new
+- Evidence for each position: B = 1.5 tanh(B0 / 1.5), B0 = z_mid + 0.5 z_high - max(0, z_low) (the snare: beats 2 and 4;
+  since run 2026-12-22_bar_snare_without_low, work list M31, owner approved 2026-12-22, a strong low hit is taken off, so
+  a kick with a bright sound on top is not a snare, and one loud hit is softly limited), C = 0.4 z_chg + 0.2 z_notes (a new
   chord: beat 1, not beat 3), L = 0.3 z_low (the kick: beat 1). e = (-B + C + L, B, -B - C, B), each clipped to +-3.
 - A four-state tracker (log scores S): at each beat, the position moves on by one (by none when the beat came after
   under 0.7 of the usual interval, by two after over 1.6), with a 1% chance of jumping anywhere; then S += e.
@@ -42,7 +44,7 @@ Scores (run 2026-12-04_bar_position): the right number on 49.8% of the checked t
 2026-12-04_bar_on_planned_beats): 65.3% open, 71.5% check (57.7% and 62.0% without it). With the
 change of notes (run 2026-12-09_bar_profile, work list M28, owner approved 2026-12-09): 67.6% -> 71.1% open, 72.4% ->
 81.7% check; the drums look the same on beats 1 and 3, the chords do not. With the habit: 72.8% open, 82.4% check.
-Raspberry Pi cost not measured.
+With the low hit taken off the snare: 74.8% open, 85.3% check. Raspberry Pi cost not measured.
 
 Real-time (AXIOM-02): fixed-size rings and vectors created in __init__, updated in place; scalar maths per tick, a few
 small vector operations per beat.
@@ -58,6 +60,8 @@ FPS: float = 60.0
 LOW, MID, HIGH = (0, 4), (8, 20), (20, 32)     # bands summed for the three onset levels
 SPEC = (4, 26)                                  # bands whose spectrum shape is compared across the beat
 W_MID, W_HIGH, W_CHG, W_LOW = 1.0, 0.5, 0.4, 0.3
+LOW_OFF: float = 1.0        # how much of an unusually strong low hit is taken off the snare
+SNARE_LIMIT: float = 1.5    # the snare evidence of one beat never passes this
 W_NOTES: float = 0.2        # weight of the change of notes
 NOTE_BEATS: int = 2         # notes compared over this many beats before and after
 CLIP: float = 3.0           # one beat says at most this much
@@ -220,11 +224,13 @@ class BarPositionSignal:
     def _evidence(self) -> None:
         """Evidence for positions 1..4 of the features in self._feat, into self._e."""
         z, f, e = self._z, self._feat, self._e
-        back = W_MID * z[1].z(f[1]) + W_HIGH * z[2].z(f[2])
+        z_low = z[0].z(f[0])
+        back = W_MID * z[1].z(f[1]) + W_HIGH * z[2].z(f[2]) - LOW_OFF * max(0.0, z_low)
+        back = SNARE_LIMIT * math.tanh(back / SNARE_LIMIT)
         chg = W_CHG * z[3].z(f[3])
         if self._notes >= 0.0:
             chg += W_NOTES * self._nz.z(self._notes)
-        low = W_LOW * z[0].z(f[0])
+        low = W_LOW * z_low
         e[0], e[1], e[2], e[3] = -back + chg + low, back, -back - chg, back
         np.clip(e, -CLIP, CLIP, out=e)
 

@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-22_bar_snare_without_low",
+ "started": "2026-12-22",
+ "signals": [
+  "bar_position"
+ ],
+ "idea": "M31",
+ "candidate": "SnareBarAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-22",
+   "candidate": "SnareBarAudioAnalyzer",
+   "open": {
+    "bar_position": 0.7481500000000001
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-22",
+  "candidate": "SnareBarAudioAnalyzer",
+  "signals": {
+   "bar_position": {
+    "production": 0.82409,
+    "candidate": 0.85265,
+    "open": 0.7481500000000001
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-22",
+  "verdict": "propose",
+  "summary": "a kick with a bright sound on top is no longer taken for a snare in the bar count: +2.0 on the open and +2.9 on the check songs"
+ },
+ "decision": {
+  "date": "2026-12-22",
+  "decision": "approved",
+  "note": "Owner, 2026-12-22: 'yes', answering whether this fix should go into the main analyser, then be committed and pushed to main"
+ },
+ "findings": true
+}
