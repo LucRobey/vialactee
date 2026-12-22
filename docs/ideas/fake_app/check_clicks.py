@@ -10,19 +10,21 @@ with sync_playwright() as p:
     pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())  # a slow font server must not fail the check
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('dialog',lambda d:d.dismiss())
     pg.goto(url,wait_until='domcontentloaded'); pg.wait_for_timeout(300)
-    pages=[('view',v) for v in pg.evaluate('FAKE.views')]+[('win',w) for w in pg.evaluate('FAKE.windows')]+[('sec','build'),('sec','music')]
-    tabs={'build':['scene','comp','colors','effects'],'Device Manager':['DMX Devices','Output','Input','Time Code'],'Remote Control':['Incoming','Outgoing','Activity','HTTP'],'Options':['Startup','General','User Interface','Previews','Performance']}
-    jobs=[(k,n,t) for k,n in pages for t in tabs.get(n,[None])]+[('win','Patch Editor','DMX Map'),('layers','',None),('main','',None),('bar','',None),('menu','',None)]
+    pages=[('view',v) for v in pg.evaluate('FAKE.views')]+[('win',w) for w in pg.evaluate('FAKE.windows')]+[('sec','build'),('sec','music'),('chan','fixtures'),('chan','zones')]
+    tabs={'build':['lib','scene','comp','colors','effects'],'Device Manager':['DMX Devices','Output','Input','Time Code'],'Remote Control':['Incoming','Outgoing','Activity','HTTP'],'Options':['Startup','General','User Interface','Previews','Performance']}
+    jobs=[(k,n,t) for k,n in pages for t in tabs.get(n,[None])]+[('chan','fixtures','DMX Map'),('layers','',None),('main','',None),('bar','',None),('menu','',None)]
+    jobs=[(k,n,t,d) for k,n,t in jobs for d in ((True,False) if k in('view','sec','chan','layers','main','bar') and n!='music' and (n,t)not in(('build','comp'),('fixtures','DMX Map')) else (True,))]  # with and without the deep settings
     total=0;bad=[]
-    for k,n,t in jobs[part::parts]:
+    for k,n,t,d in jobs[part::parts]:
         def go():
-            pg.evaluate("()=>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;FAKE.reset();FAKE.R.play=false}")  # same looks each time, so the same controls
-            if k in('view','win','sec'): pg.evaluate("([k,n])=>FAKE.run(k,n)",[k,n])
+            pg.evaluate("()=>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;FAKE.reset();FAKE.R.play=false}"); pg.evaluate("d=>{FAKE.R.deep={chan:d,list:d,build:d};FAKE.run('say','')}",d)  # same looks each time, so the same controls
+            if k in('view','win','sec','chan'): pg.evaluate("([k,n])=>FAKE.run(k,n)",[k,n])
             if k=='layers': pg.evaluate("()=>FAKE.run('edit','1','2')")
-            if n=='build': pg.evaluate("t=>FAKE.run('edtab',t)",t)
+            if n=='build' and t=='scene': pg.evaluate("()=>FAKE.run('edit','1','3')")
+            elif n=='build': pg.evaluate("t=>FAKE.run('edtab',t)",t)
             elif t: pg.evaluate("([w,t])=>FAKE.run('wtab',w,t)",['patch' if t=='DMX Map' else n,t])
         go()
-        sel={'view':'#low','win':'#win','sec':'#sec','layers':'#sec','bar':'#bar','main':'.top','menu':'#menus'}[k]
+        sel={'view':'#low','win':'#win','sec':'#sec','chan':'#sec','layers':'#sec','bar':'#bar','main':'.top','menu':'#menus'}[k]
         q=f"{sel} :is(button,select,input,[role=button]):not(:disabled)"
         cnt=pg.evaluate("q=>document.querySelectorAll(q).length",q)
         for i in range(cnt):
@@ -38,8 +40,8 @@ with sync_playwright() as p:
             pg.wait_for_timeout(5)
             if info[2].startswith('sel|') or 'tab|' in info[2] or 'big|' in info[2]:
                 pass
-            if how!='one' and pg.evaluate(FP)==a: bad.append((n or k,t,info))
-            if errs: bad.append((n or k,t,info,'ERROR',errs.pop()));errs.clear()
+            if how!='one' and pg.evaluate(FP)==a: bad.append((n or k,t,'deep' if d else 'everyday',info))
+            if errs: bad.append((n or k,t,'deep' if d else 'everyday',info,'ERROR',errs.pop()));errs.clear()
     print('part',part,'controls',total,'unchanged/errors',len(bad))
     for x in bad: print('  ',x)
     b.close()

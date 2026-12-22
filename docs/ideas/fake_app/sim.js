@@ -29,15 +29,19 @@ const picture=d=>{
  const p=deckPl(d);R.dframe??={};
  if(!p||R.dbo[d])return PTS.map(()=>[0,0,0]);
  if(R.dfrz[d]&&R.dframe[d])return R.dframe[d];
- const T=R.phase*p.speed*val('speedmaster',1),cs=palRGB(palOf(p)),solo=p.layers.some(l=>l.solo),fl=FILT[R.flt[d]];
- if(p.a){const v=lookPx(p.look,T);return R.dframe[d]=v.map(c=>{c=sc(c,p.sub/255);return fl?fl(c):c})}
+ const fl=FILT[R.flt[d]],v=placePx(p,R.phase*p.speed*val('speedmaster',1),d!='E'&&p.cl);
+ return R.dframe[d]=v.map(c=>{c=sc(c,d=='E'?1:p.sub/255);return fl?fl(c):c})};
+/* one place, without a deck. cl: the colours chosen in the Scene List, which win over those of the scene */
+const placePx=(p,T,cl)=>{
+ if(p.a)return lookPx(cl&&p.look?{...p.look,pal:cl}:p.look,T);
+ const cs=palRGB(cl||p.pal),solo=p.layers.some(l=>l.solo);
  const ls=p.layers.filter(l=>!l.mute&&(!solo||l.solo)).map(l=>({l,f:fxOf(l.fx=='AUTO'?l.now:l.fx),ids:new Set(grp(l.g)?.segs)})).filter(x=>x.f);
- return R.dframe[d]=PTS.map(q=>{
+ return PTS.map(q=>{
   let c=[0,0,0];
   for(const{l,f,ids}of ls)if(ids.has(q.id)){
    const v=sc(shade(f,cs,q.s,q.u,q.X,q.Y,T),l.sub/255);
    c=l.mix=='Add'?c.map((x,i)=>Math.min(255,x+v[i])):l.mix=='Brightest wins'?c.map((x,i)=>Math.max(x,v[i])):v}
-  c=sc(c,p.sub/255);return fl?fl(c):c})};
+  return c})};
 const cross=(k,q,x)=>{
  if(/wipe left|silk/.test(k))return q.X<x*1.02?1:0;
  if(/iris|box|explosion|supernova|spiral|ripple/.test(k))return Math.hypot(q.X-.5,q.Y-.5)<x*.75?1:0;

@@ -2,20 +2,21 @@
 /* Feature list, drawing, events, start. */
 /* page, how to open it, then features: name and state. t = the engine does it today, n = to build, l = proposed for later */
 const FEATS=[
-['Chandeliers','win|Open Setup',{'One setup is one chandelier, with its own scenes':'n','Choose the chandelier when the app opens':'n','Name the groups of each chandelier':'n','Groups suggested from the positions':'n','Copy a simple scene from another chandelier':'n'}],
+['Everyday and deep settings','sec|list',{'Each page opens with everyday settings only':'n','Deep settings behind one button':'n','A warning when a hidden setting still acts':'n','Brightness, speed and colours for tonight':'n'}],
+['Chandeliers','win|Open Setup',{'One setup is one chandelier, with its own scenes':'n','Choose the chandelier when the app opens':'n','Name the zones of each chandelier':'n','Zones suggested from the positions':'n','Copy a simple scene from another chandelier':'n'}],
 ['Scene Editor','edit',{'Accept or refuse each effect':'t','Chance of each effect':'n','Accept an effect on some zones only':'n','Quick filters: energy, flashing, what it follows':'n','Lock an effect on a zone':'t','Combination rules inside a look':'t','Combination rules from one look to the next':'n','Every look must contain an effect':'n','How each zone is cut':'t','Share of mixes, room effects and compositions':'n','Changes of look, on a beat or a bar':'n','Several color lists per scene':'n','Transitions allowed per scene':'n','Try 200 changes before it plays':'n','Fix on this look':'n'}],
 ['Compositions','edcomp',{'One effect per zone or per fixture':'n','Take what is on stage':'n','Own values per composition':'n'}],
 ['Decks A and B','view|Playing now',{'Storage grid, 256 places in 256 Storages':'n','Start a Storage Place by name':'t','See a deck before it goes on stage':'n','New look':'t','Keep look, as a new place':'n','Description':'n','Copy, paste, swap, clear a place':'n','SUB and Speed of a place':'n','Color Filter, Freeze and Blackout per deck':'n'}],
 ['Output and crossfader','view|Playing now',{'Preview Output, in the app':'n','Crossfader by hand':'n','Auto Fade, with fade types':'t','Choice of the fade type and its time':'n','Programmer and Operator':'n'}],
 ['Tempo','view|Playing now',{'Tempo shown':'t','Tap, half, double, resync':'n'}],
 ['Cue transport','view|Playing now',{'Go, Back, Play/Pause':'n','Autopilot':'t','Master':'t','Audio Input Level':'t','AGC, automatic gain':'n','Freeze the output':'n','Blackout':'n','Strobe, Flash, Blinder, Colour, while held':'n','Plain light':'n','No flashing':'n'}],
-['Layers','edit|1|4',{'One effect per group':'t','AUTO, with ticked effects':'t','Not this':'n','Room effects in a layer':'t','Several layers on the same fixtures, Mix Mode':'n','SUB, Mute and Solo per layer':'n','Settings of an effect':'t','Own settings per layer':'n','Color List per place':'n'}],
+['Layers','edit|1|4',{'One effect per zone':'t','AUTO, with ticked effects':'t','Not this':'n','Room effects in a layer':'t','Several layers on the same fixtures, Mix Mode':'n','SUB, Mute and Solo per layer':'n','Settings of an effect':'t','Own settings per layer':'n','Color List per place':'n'}],
 ['Storage Place settings','win|Storage Place|A',{'How often the look changes':'t','Different effects at once':'t','Those settings per place':'n','Energy range and no flashing':'n','Fades allowed':'n','Fine settings of the choice':'t'}],
 ['Cue Lists','view|Cue Lists',{'Several lists, reorder, duplicate':'n','End by Go or by duration':'n','Loop and Shuffle':'n','Runs only when you press Run':'n'}],
 ['Colors','edtab|colors',{'Six color lists':'t','Make and edit color lists':'n','Colors that follow the music':'t','Edit which colors go with which music':'n'}],
-['Groups','view|Groups',{'Groups of fixtures':'t','Make groups in the app':'n','Intensity, output and solo per group':'n'}],
+['Zones','chan|zones',{'Zones of fixtures':'t','Make a zone by clicking on the drawing':'n','Intensity, output and solo per zone':'n'}],
 ['Timelines','view|Timelines',{'Audio, markers and cue segments':'l','Analyse a song before the show':'l','Follow or send time code':'l'}],
-['Patch Editor','win|Patch Editor',{'Chandelier geometry':'t','Move, add and remove fixtures':'n','PAR and dimmer lamps':'n','Automatic addresses':'n','Identify':'n','Import and export a fixture list':'l'}],
+['Fixtures','chan|fixtures',{'Chandelier geometry':'t','Move, add and remove fixtures':'n','PAR and dimmer lamps':'n','Automatic addresses':'n','Identify':'n','Import and export a fixture list':'l'}],
 ['Device Manager','win|Device Manager',{'ESP32 link':'t','Art-Net output, several universes':'n','sACN output':'l','Search the network':'n','Gamma, dithering, power limit':'n','DMX, OSC and MIDI input':'l'}],
 ['Music Analyser','sec|music',{'Live analysis':'t','See the last seconds':'n','How far each signal can be trusted':'n','Choice of the audio input':'n','Tempo from MIDI clock or Ableton Link':'l','Delay correction':'n'}],
 ['Remote Control','win|Remote Control',{'MIDI and OSC sent on music events':'n','Controllers and pedals':'l','Learn':'l','Control from a phone':'t'}],
@@ -31,11 +32,11 @@ let REV={};try{REV=JSON.parse(localStorage.fakeReview||'{}')}catch{}
 const revText=()=>{const g={Keep:[],Later:[],Drop:[]};FEATS.forEach(([p,,f])=>Object.keys(f).forEach(k=>{const v=REV[p+': '+k];if(g[v])g[v].push(p+': '+k)}));return Object.entries(g).map(([k,v])=>`${k}: ${v.length?v.join('; ')+'.':'nothing.'}`).join('\n')+(REV.note?`\nMissing: ${REV.note}`:'')};
 const featureList=()=>{const n=FEATS.reduce((a,f)=>a+Object.keys(f[2]).length,0);return`<p>${FEATS.length} areas, ${n} features. Choose Keep, Later or Drop where you have an opinion, then copy your answers and paste them in the thread.</p>
 <div class="sc tall" data-s="feat"><table><thead><tr><th>Area</th><th>Feature</th><th>State</th><th>Your choice</th></tr></thead><tbody>${FEATS.map(([p,a,f])=>Object.entries(f).map(([k,s],i)=>`<tr><td>${i?'':B(p,a,'title="Open it"')}</td><td>${k}</td><td><span class="stt ${s}">${ST[s]}</span></td><td><select data-rev="${esc(p+': '+k)}" aria-label="${esc(k)}">${['','Keep','Later','Drop'].map(o=>`<option value="${o}" ${(REV[p+': '+k]||'')==o?'selected':''}>${o||'—'}</option>`).join('')}</select></td></tr>`).join('')).join('')}</tbody></table>
-${H('Left out of the fake app, though MADRIX has them')}<p>Matrix Generator, merged in the Patch Editor. Setup Register. Chaser. Macros and the MAS script effects. SCE Color. Scheduling and clock times, removed on 22 December. DVI output and capture. Recording and Record Editing. 3D preview. Audio Output level. German and Spanish. Say so if you want one of them.</p></div>
+${H('Left out of the fake app, though MADRIX has them')}<p>Matrix Generator, merged in the Chandelier page. Setup Register. Chaser. Macros and the MAS script effects. SCE Color. Scheduling and clock times, removed on 22 December. DVI output and capture. Recording and Record Editing. 3D preview. Audio Output level. German and Spanish. Say so if you want one of them.</p></div>
 <label class="f"><span>What is missing?</span><input data-rev="note" value="${esc(REV.note||'')}"></label>${row(B('Copy my answers','copyrev','class="on"'))}${R.rev?`<textarea readonly rows="5" aria-label="Your answers">${esc(revText())}</textarea>`:''}`};
 
 /* drawing */
-const mark=e=>e&&['a','k','t','n','fx','al','pf','rev','name','lock','cut','ed','part'].map(k=>e.dataset?.[k]!==undefined?`[data-${k}="${CSS.escape(e.dataset[k])}"]`:'').find(Boolean);
+const mark=e=>e&&['a','k','t','n','fx','al','pf','rev','name','lock','cut','ed','part','cl','cs'].map(k=>e.dataset?.[k]!==undefined?`[data-${k}="${CSS.escape(e.dataset[k])}"]`:'').find(Boolean);
 let busy=false;
 const render=()=>{if(busy)return;busy=true;try{draw()}finally{busy=false}};
 const draw=()=>{
@@ -45,11 +46,11 @@ const draw=()=>{
  const st=$('#app').style;st.setProperty('--ph',val('ph',190)+'px');st.setProperty('--gc',val('grid','8'));st.setProperty('--gr',val('rows',4));
  if(R.op&&R.sec=='build')R.sec='list';syncRoom();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();
  const pg=$('.page'),same=R.shown==R.sec;(R.py??={})[R.shown]=pg.scrollTop;R.shown=R.sec;
- $('#app').className=R.sec;$('#list').hidden=R.sec!='list';$('#sec').hidden=R.sec=='list';$('#sec').innerHTML=R.sec=='build'?scenePage():R.sec=='music'?musicPage():'';
+ $('#app').className=R.sec;$('#list').hidden=R.sec!='list';$('#sec').hidden=R.sec=='list';$('#sec').innerHTML=R.sec=='chan'?chanPage():R.sec=='build'?scenePage():R.sec=='music'?musicPage():'';
  for(const id of['dA','out','dB','low'])$('#'+id).innerHTML='';
  if(R.sec=='list'){$('#dA').innerHTML=deckEl('A');$('#out').innerHTML=outEl();$('#dB').innerHTML=deckEl('B');
- const v=R.op?'Groups':R.view,[l,r]=V[v]().split('<!--mid-->');
- $('#low').className=r?'low sym':'low';$('#low').innerHTML=`<div class="one">${l}</div><div class="mid">${midEl()}</div>${r?`<div class="one">${r}</div>`:''}`}
+ const v=R.view,[l,r]=V[v]().split('<!--mid-->');
+ $('#low').className=(r?'low sym':'low')+(r&&!deep()?' ez':'');$('#low').innerHTML=`<div class="one">${l}</div><div class="mid">${midEl()}</div>${r?`<div class="one">${r}</div>`:''}`}
  pg.scrollTop=R.py[R.sec]||0;
  $('#win').hidden=!R.win;$('#app').inert=!!R.win;
  $('#win').innerHTML=R.win?`<div class="win ${/^(New Setup|Save Setup As|Import|Export|About|Add Fixtures|Keyboard)/.test(R.win)?'small':''}" role="dialog" aria-modal="true" aria-label="${R.win}"><header><b>${R.win}</b>${B('Close','close','title="Esc"')}</header><div class="wc">${W[R.win](...(R.warg||[]))}</div></div>`:'';
@@ -84,7 +85,7 @@ document.addEventListener('click',e=>{
  else if(D0.a){R.at=[e.clientX,e.clientY];const[a,...x]=D0.a.split('|');if(a=='pop')return had&&render();A[a](...x);if(/rules$/.test(x[0]||'')&&edP()?.a)rollScene(edP());if(t.closest('.menu'))document.activeElement.blur()}
  else{if(e.target.closest('input,select,label'))return;A.sel(...D0.row.split('|'))}
  commit();render()});
-document.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-a^="pl|"]');if(!t)return;e.preventDefault();const[,d,n]=t.dataset.a.split('|');R.at=[e.clientX,e.clientY];const o=R.dk[other(d)];if(!(o.st==R.dk[d].st&&o.pl==n))setDeck(d,R.dk[d].st,n);A.more(d);render()});
+document.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-a^="pl|"]');if(!t||!deep())return;e.preventDefault();const[,d,n]=t.dataset.a.split('|');R.at=[e.clientX,e.clientY];const o=R.dk[other(d)];if(!(o.st==R.dk[d].st&&o.pl==n))setDeck(d,R.dk[d].st,n);A.more(d);render()});
 const typed=e=>e.type=='checkbox'?e.checked:e.type=='number'||e.type=='range'?+e.value:e.value;
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id=='xf'){R.fade=null;const w=live();R.xf=+t.value;if(w!=live())redraw();return}
@@ -94,6 +95,8 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(t.type=='number'&&t.value===''){return redraw()}
  if(t.type=='number'){if(t.min!==''&&+t.value<+t.min)t.value=t.min;if(t.max!==''&&+t.value>+t.max)t.value=t.max}
  if(d.rev!==undefined){REV[d.rev]=t.value;try{localStorage.fakeReview=JSON.stringify(REV)}catch{}say(`${d.rev}: ${t.value||'no choice'}`);return redraw()}
+ if(d.cl){const p=deckPl(d.cl);if(t.value)p.cl=t.value;else delete p.cl;say(`Colours: ${t.value||'as the scene says'}`)}
+ if(d.cs){const[s,n]=t.value.split('|').map(Number),c=get(d.cs);if(n)Object.assign(c,{st:s,pl:n,n:place(s,n).n});say(`Cue: ${c.n}`)}
  if(d.name){own(d.name).n=t.value;say(`Description: ${t.value}`)}
  if(d.fx){const l=lay(d.fx);l.fx=t.value;l.p={};if(l.fx=='AUTO')roll(own(d.fx),l);say(`Deck ${d.fx}, ${l.g}: ${l.fx||'no effect'}`)}
  if(d.al){const[k,n]=d.al.split('|'),l=lay(k);l.allow=t.checked?[...l.allow,n]:l.allow.filter(x=>x!=n);if(!l.allow.includes(l.now))roll(own(k),l);say(`${n}: ${t.checked?'allowed':'not allowed'}`)}
@@ -115,14 +118,14 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(/^D\.st\..*\.(emin|emax|noflash)$/.test(k))rollPlace(get(k.split('.').slice(0,4).join('.')));
   say(`${t.closest('label')?.innerText.split('\n')[0].trim()||t.title||t.getAttribute('aria-label')||'Value'}: ${v===true?'on':v===false?'off':v}`)}
  commit();redraw()});
-/* drag in the Timeline and in the Patch Editor */
+/* drag in the Timeline and on the Chandelier page */
 document.addEventListener('pointerdown',e=>{
  const h=e.target.closest('[data-hit]');if(h){R.hit=h.dataset.hit;h.classList.add('on');say(`${R.hit}${val('noflash',false)?', blocked by No flashing':''}`);$('#msg').textContent=R.msg;return}
  const r=e.target.closest('#ruler');if(r){R.tl.pos=Math.max(0,(e.clientX-r.getBoundingClientRect().left)/R.tl.zoom);R.tl.on=-1;$('#head').style.left=R.tl.pos*R.tl.zoom+'px';return}
- const t=e.target.closest('[data-drag]');if(!t)return;const o=get(t.dataset.drag),m=$('#map'),k=t.dataset.xy?476/m.getBoundingClientRect().width:1/R.tl.zoom;drag={t,o,k,x:e.clientX,y:e.clientY,x0:t.dataset.xy?+o.x:+o.t,y0:+o.y}});
+ const t=e.target.closest('[data-drag]');if(!t)return;const o=get(t.dataset.drag),m=$('#map'),k=t.dataset.xy?1/m.getScreenCTM().a:1/R.tl.zoom;drag={t,o,k,x:e.clientX,y:e.clientY,x0:t.dataset.xy?+o.x:+o.t,y0:+o.y}});
 addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)*drag.k,dy=(e.clientY-drag.y)*drag.k;if(!moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;moved=true;if(drag.t.dataset.xy){drag.o.x=Math.round(drag.x0+dx);drag.o.y=Math.round(drag.y0+dy);drag.t.setAttribute('transform',`translate(${drag.o.x-drag.x0} ${drag.o.y-drag.y0})`)}else{drag.o.t=Math.max(0,Math.round((drag.x0+dx)*10)/10);drag.t.style.left=drag.o.t*R.tl.zoom+'px'}});
 addEventListener('pointerup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}if(drag){drag=null;if(moved){say('Moved.');commit();setTimeout(()=>{moved=false;render()},0)}}});
-const KEYS={F1:'win|User Manual',F3:'win|Patch Editor',F4:'win|Device Manager',F7:'view|Cue Lists',F8:'win|Touch',F10:'view|Timelines',F11:'full'};
+const KEYS={F1:'win|User Manual',F3:'chan|fixtures',F4:'win|Device Manager',F7:'view|Cue Lists',F8:'win|Touch',F10:'view|Timelines',F11:'full'};
 document.addEventListener('keydown',e=>{
  const inText=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName),h=e.target.closest?.('[data-hit]');
  if(h&&/^( |Enter)$/.test(e.key)){e.preventDefault();if(!e.repeat){R.hit=h.dataset.hit;h.classList.add('on');say(R.hit);$('#msg').textContent=R.msg}return}
@@ -131,15 +134,15 @@ document.addEventListener('keydown',e=>{
  let a=KEYS[e.key];if(e.key=='Escape'){if(R.pop){R.pop=null;return render()}if(R.win)a='close'}
  if((e.ctrlKey||e.metaKey)&&!e.shiftKey){const k=e.key.toLowerCase();if(k=='s')a='menuSave';if(!inText&&k=='z')a='undo';if(!inText&&k=='y')a='redo'}
  if(e.key.toLowerCase()=='n'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='np';
- if(e.key.toLowerCase()=='e'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='edit';
- if(/^[123]$/.test(e.key)&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|'+['list','build','music'][e.key-1];
+ if(e.key.toLowerCase()=='e'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|build';
+ if(/^[1234]$/.test(e.key)&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|'+['chan','list','build','music'][e.key-1];
  if(e.key==' '&&!inText&&!R.win&&R.sec=='list'&&!e.target.closest?.('button'))a='go';
  if(!a)return;e.preventDefault();const[n,...x]=a.split('|');A[n](...x);commit();render()});
 document.addEventListener('keyup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}});
 
 const start=()=>{R.cue=3};/* the example is loaded and waits for Run */
 /* used by the click-through check */
-window.FAKE={windows:Object.keys(W),views:VIEWS,sections:['list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};GONE=new Set();R=freshR();psig='';loadD(example());start();said=0;render()},get R(){return R},get D(){return D}};
+window.FAKE={windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};GONE=new Set();R=freshR();psig='';loadD(example());start();said=0;render()},get R(){return R},get D(){return D}};
 loadD(example());start();R.win='Open Setup';/* first: which chandelier? */
 render();
 const loop=t=>{step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
