@@ -1,0 +1,53 @@
+{
+ "run": "2026-12-23_drums_present_kick_runs",
+ "started": "2026-12-23",
+ "signals": [
+  "drums_present"
+ ],
+ "idea": "M34",
+ "candidate": "DrumsPresentAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-23",
+   "candidate": "DrumsPresentAudioAnalyzer",
+   "open": {
+    "drums_present": 0.94977
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-23",
+   "candidate": "DrumsPresentAudioAnalyzer",
+   "open": {
+    "drums_present": 0.94977
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-23",
+  "candidate": "DrumsPresentAudioAnalyzer",
+  "signals": {
+   "drums_present": {
+    "production": null,
+    "candidate": 0.89469,
+    "open": 0.94977
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-23",
+  "verdict": "propose",
+  "summary": "drums reported 8.5% of the time when there are none and 6.2% missed on the check songs (kick_present read instead: 18.4% and 2.5%)"
+ },
+ "decision": {
+  "date": "2026-12-23",
+  "decision": "approved",
+  "note": "into the main analyser as it is"
+ },
+ "findings": true
+}

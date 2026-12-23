@@ -15,7 +15,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 24 signals it produces today
+### The 25 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -32,6 +32,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
+| drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
@@ -44,9 +45,9 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 12 empty slots
+### The 11 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `snare`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `drums_present`, `other_present`, `vocal_level`, `layers`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `snare`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -70,7 +71,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 24 signals it produces today
+### The 25 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -87,6 +88,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
+| drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
@@ -99,9 +101,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 12 empty slots
+### The 11 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `snare`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `drums_present`, `other_present`, `vocal_level`, `layers`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `snare`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 

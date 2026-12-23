@@ -1,0 +1,2 @@
+open real time: wrongly on 13.0 missed 4.0 01 4/0 03 17/8 05 nan/2 07 14/14 09 21/2 11 27/2 13 23/1 15 3/1 17 8/9 19 0/1
+check real time: wrongly on 18.8 missed 4.4 02 2/3 04 7/1 06 2/26 08 82/9 10 18/2 12 nan/0 14 0/1 16 13/1 18 nan/0 20 27/1

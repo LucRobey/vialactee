@@ -44,3 +44,17 @@ def test_a_lane_checked_by_ear_counts_everywhere():
     truth = {"beats": [], "owner": {"layers": {"vocal_present": {"reviewed": True}}},
              "regions": {"vocal_present": [{"start": 0.0, "end": 20.0, "level": "A"}]}}
     assert scoreboard.grade_signal(SIG, est, truth, curves, 60.0)["checked"] < 0.80       # wrongly on from 20 to 39 s
+
+
+def test_drums_count_only_where_the_kick_lane_agrees_too():
+    """Both tools say no drums from 20 s on, but a kick is heard until 40 s: that part is not graded."""
+    quiet, loud = np.full(N, -60.0), np.full(N, -60.0)
+    quiet[: 20 * 20], loud[: 20 * 20] = -14.0, -14.0
+    curves = {"loud_db": MIX, "stem_drums_db": quiet, "stem_drums_db_2": loud}
+    truth = {"beats": [], "regions": {"drums_present": [{"start": 0.0, "end": 20.0, "level": "M1"}],
+                                      "kick_present": [{"start": 0.0, "end": 40.0, "level": "M2"}]}}
+    est = np.zeros(60 * 60)
+    est[: 39 * 60] = 1.0
+    assert scoreboard.grade_signal({"truth": "regions.drums_present"}, est, truth, curves, 60.0)["checked"] > 0.95
+    est[: 55 * 60] = 1.0
+    assert scoreboard.grade_signal({"truth": "regions.drums_present"}, est, truth, curves, 60.0)["checked"] < 0.70

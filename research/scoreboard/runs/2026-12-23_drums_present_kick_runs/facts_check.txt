@@ -1,0 +1,11 @@
+02 candidate   0/  5   kick_present   2/  2
+04 candidate   0/  1   kick_present  27/  1
+06 candidate   1/ 36   kick_present   4/ 17
+08 candidate  56/ 17   kick_present  66/  4
+10 candidate   5/  0   kick_present   6/  0
+12 candidate nan/  0   kick_present nan/  0
+14 candidate   0/  1   kick_present   7/  0
+16 candidate   2/  1   kick_present  20/  1
+18 candidate nan/  0   kick_present nan/  0
+20 candidate   4/  0   kick_present  14/  0
+mean candidate 8.5/6.2   kick_present 18.4/2.5

@@ -191,10 +191,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 0.9123,
+      "detail": {
+       "balanced": 1.0,
+       "when_on": 1.0,
+       "when_off": 1.0,
+       "share_on_truth": 0.8807,
+       "edge_delay_s": 1.8583,
+       "edges_found": 2
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -448,7 +455,7 @@
       }
      }
     },
-    "frame_ms": 1.94
+    "frame_ms": 1.17
    },
    "02": {
     "signals": {
@@ -638,10 +645,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9732,
+      "all": 0.9732,
+      "detail": {
+       "balanced": 0.9732,
+       "when_on": 0.9467,
+       "when_off": 0.9998,
+       "share_on_truth": 0.7729,
+       "edge_delay_s": -0.1583,
+       "edges_found": 4
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -895,7 +909,7 @@
       }
      }
     },
-    "frame_ms": 1.8826
+    "frame_ms": 1.1782
    },
    "03": {
     "signals": {
@@ -1085,10 +1099,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9252,
+      "all": 0.9252,
+      "detail": {
+       "balanced": 0.9252,
+       "when_on": 0.8503,
+       "when_off": 1.0,
+       "share_on_truth": 0.9352,
+       "edge_delay_s": -0.1667,
+       "edges_found": 4
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -1342,7 +1363,7 @@
       }
      }
     },
-    "frame_ms": 2.2978
+    "frame_ms": 1.15
    },
    "04": {
     "signals": {
@@ -1532,10 +1553,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9968,
+      "all": 0.922,
+      "detail": {
+       "balanced": 0.9968,
+       "when_on": 0.9936,
+       "when_off": 1.0,
+       "share_on_truth": 0.8655,
+       "edge_delay_s": 0.0583,
+       "edges_found": 12
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -1789,7 +1817,7 @@
       }
      }
     },
-    "frame_ms": 2.0138
+    "frame_ms": 1.1583
    },
    "05": {
     "signals": {
@@ -1979,10 +2007,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.9911,
+      "detail": {
+       "balanced": 0.9913,
+       "when_on": 0.9826,
+       "when_off": 1.0,
+       "share_on_truth": 0.9995,
+       "edge_delay_s": -1.7583,
+       "edges_found": 2
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -2236,7 +2271,7 @@
       }
      }
     },
-    "frame_ms": 2.0131
+    "frame_ms": 1.1833
    },
    "06": {
     "signals": {
@@ -2426,10 +2461,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8174,
+      "all": 0.7603,
+      "detail": {
+       "balanced": 0.8174,
+       "when_on": 0.6406,
+       "when_off": 0.9942,
+       "share_on_truth": 0.4538,
+       "edge_delay_s": -0.45,
+       "edges_found": 30
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -2683,7 +2725,7 @@
       }
      }
     },
-    "frame_ms": 2.396
+    "frame_ms": 1.1609
    },
    "07": {
     "signals": {
@@ -2873,10 +2915,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8917,
+      "all": 0.8917,
+      "detail": {
+       "balanced": 0.8917,
+       "when_on": 0.7833,
+       "when_off": 1.0,
+       "share_on_truth": 0.8704,
+       "edge_delay_s": 0.125,
+       "edges_found": 10
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -3130,7 +3179,7 @@
       }
      }
     },
-    "frame_ms": 1.9565
+    "frame_ms": 1.1396
    },
    "08": {
     "signals": {
@@ -3320,10 +3369,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6351,
+      "all": 0.6071,
+      "detail": {
+       "balanced": 0.6351,
+       "when_on": 0.8293,
+       "when_off": 0.441,
+       "share_on_truth": 0.8809,
+       "edge_delay_s": -0.3,
+       "edges_found": 5
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -3577,7 +3633,7 @@
       }
      }
     },
-    "frame_ms": 2.3172
+    "frame_ms": 1.1514
    },
    "09": {
     "signals": {
@@ -3767,10 +3823,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8582,
+      "all": 0.8054,
+      "detail": {
+       "balanced": 0.8582,
+       "when_on": 0.9335,
+       "when_off": 0.783,
+       "share_on_truth": 0.9585,
+       "edge_delay_s": -0.425,
+       "edges_found": 6
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -4024,7 +4087,7 @@
       }
      }
     },
-    "frame_ms": 2.2562
+    "frame_ms": 1.1389
    },
    "10": {
     "signals": {
@@ -4214,10 +4277,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9724,
+      "all": 0.8926,
+      "detail": {
+       "balanced": 0.9724,
+       "when_on": 0.9951,
+       "when_off": 0.9498,
+       "share_on_truth": 0.6412,
+       "edge_delay_s": 0.425,
+       "edges_found": 14
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -4471,7 +4541,7 @@
       }
      }
     },
-    "frame_ms": 1.9963
+    "frame_ms": 1.152
    },
    "11": {
     "signals": {
@@ -4661,10 +4731,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9346,
+      "all": 0.9346,
+      "detail": {
+       "balanced": 0.9346,
+       "when_on": 0.9848,
+       "when_off": 0.8845,
+       "share_on_truth": 0.584,
+       "edge_delay_s": -0.35,
+       "edges_found": 10
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -4918,7 +4995,7 @@
       }
      }
     },
-    "frame_ms": 2.2804
+    "frame_ms": 1.1556
    },
    "12": {
     "signals": {
@@ -5108,10 +5185,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.6223,
+      "detail": {
+       "balanced": 0.9814,
+       "when_on": 0.9999,
+       "when_off": 0.963,
+       "share_on_truth": 0.9964,
+       "edge_delay_s": -0.0833,
+       "edges_found": 2
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -5365,7 +5449,7 @@
       }
      }
     },
-    "frame_ms": 2.3141
+    "frame_ms": 1.1363
    },
    "13": {
     "signals": {
@@ -5555,10 +5639,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9791,
+      "all": 0.9791,
+      "detail": {
+       "balanced": 0.9791,
+       "when_on": 0.9834,
+       "when_off": 0.9748,
+       "share_on_truth": 0.9383,
+       "edge_delay_s": -0.475,
+       "edges_found": 4
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -5812,7 +5903,7 @@
       }
      }
     },
-    "frame_ms": 1.8005
+    "frame_ms": 1.1821
    },
    "14": {
     "signals": {
@@ -6002,10 +6093,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9936,
+      "all": 0.9936,
+      "detail": {
+       "balanced": 0.9936,
+       "when_on": 0.99,
+       "when_off": 0.9971,
+       "share_on_truth": 0.9324,
+       "edge_delay_s": -1.2333,
+       "edges_found": 2
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -6259,7 +6357,7 @@
       }
      }
     },
-    "frame_ms": 1.8595
+    "frame_ms": 1.1728
    },
    "15": {
     "signals": {
@@ -6449,10 +6547,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9948,
+      "all": 0.9399,
+      "detail": {
+       "balanced": 0.9948,
+       "when_on": 0.9897,
+       "when_off": 1.0,
+       "share_on_truth": 0.6036,
+       "edge_delay_s": -0.2,
+       "edges_found": 6
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -6706,7 +6811,7 @@
       }
      }
     },
-    "frame_ms": 1.8636
+    "frame_ms": 1.1659
    },
    "16": {
     "signals": {
@@ -6896,10 +7001,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9852,
+      "all": 0.9852,
+      "detail": {
+       "balanced": 0.9852,
+       "when_on": 0.9915,
+       "when_off": 0.979,
+       "share_on_truth": 0.7985,
+       "edge_delay_s": -0.325,
+       "edges_found": 8
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -7153,7 +7265,7 @@
       }
      }
     },
-    "frame_ms": 2.374
+    "frame_ms": 1.1688
    },
    "17": {
     "signals": {
@@ -7343,10 +7455,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9326,
+      "all": 0.8856,
+      "detail": {
+       "balanced": 0.9326,
+       "when_on": 0.8652,
+       "when_off": 1.0,
+       "share_on_truth": 0.7136,
+       "edge_delay_s": 0.3167,
+       "edges_found": 9
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -7600,7 +7719,7 @@
       }
      }
     },
-    "frame_ms": 2.4614
+    "frame_ms": 1.18
    },
    "18": {
     "signals": {
@@ -7790,10 +7909,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.972,
+      "detail": {
+       "balanced": 1.0,
+       "when_on": 1.0,
+       "when_off": 1.0,
+       "share_on_truth": 0.9971,
+       "edge_delay_s": 0.0167,
+       "edges_found": 1
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -8047,7 +8173,7 @@
       }
      }
     },
-    "frame_ms": 1.8926
+    "frame_ms": 1.1926
    },
    "19": {
     "signals": {
@@ -8237,10 +8363,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9904,
+      "all": 0.9642,
+      "detail": {
+       "balanced": 0.9904,
+       "when_on": 0.9817,
+       "when_off": 0.9991,
+       "share_on_truth": 0.9003,
+       "edge_delay_s": -0.4917,
+       "edges_found": 10
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -8494,7 +8627,7 @@
       }
      }
     },
-    "frame_ms": 2.4746
+    "frame_ms": 1.1974
    },
    "20": {
     "signals": {
@@ -8684,10 +8817,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9789,
+      "all": 0.8222,
+      "detail": {
+       "balanced": 0.9789,
+       "when_on": 0.9948,
+       "when_off": 0.9629,
+       "share_on_truth": 0.9241,
+       "edge_delay_s": -0.0333,
+       "edges_found": 8
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -8941,7 +9081,7 @@
       }
      }
     },
-    "frame_ms": 2.3369
+    "frame_ms": 1.1875
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -9133,10 +9273,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 0.9123,
+      "detail": {
+       "balanced": 1.0,
+       "when_on": 1.0,
+       "when_off": 1.0,
+       "share_on_truth": 0.8807,
+       "edge_delay_s": 1.8583,
+       "edges_found": 2
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -9390,7 +9537,7 @@
       }
      }
     },
-    "frame_ms": 2.3121
+    "frame_ms": 1.1578
    },
    "02": {
     "signals": {
@@ -9580,10 +9727,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9732,
+      "all": 0.9732,
+      "detail": {
+       "balanced": 0.9732,
+       "when_on": 0.9467,
+       "when_off": 0.9998,
+       "share_on_truth": 0.7729,
+       "edge_delay_s": -0.1583,
+       "edges_found": 4
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -9837,7 +9991,7 @@
       }
      }
     },
-    "frame_ms": 1.9462
+    "frame_ms": 1.1417
    },
    "03": {
     "signals": {
@@ -10027,10 +10181,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9252,
+      "all": 0.9252,
+      "detail": {
+       "balanced": 0.9252,
+       "when_on": 0.8503,
+       "when_off": 1.0,
+       "share_on_truth": 0.9352,
+       "edge_delay_s": -0.1667,
+       "edges_found": 4
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -10284,7 +10445,7 @@
       }
      }
     },
-    "frame_ms": 1.9191
+    "frame_ms": 1.1739
    },
    "04": {
     "signals": {
@@ -10474,10 +10635,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9968,
+      "all": 0.922,
+      "detail": {
+       "balanced": 0.9968,
+       "when_on": 0.9936,
+       "when_off": 1.0,
+       "share_on_truth": 0.8655,
+       "edge_delay_s": 0.0583,
+       "edges_found": 12
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -10731,7 +10899,7 @@
       }
      }
     },
-    "frame_ms": 1.9775
+    "frame_ms": 1.1507
    },
    "05": {
     "signals": {
@@ -10921,10 +11089,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.9911,
+      "detail": {
+       "balanced": 0.9913,
+       "when_on": 0.9826,
+       "when_off": 1.0,
+       "share_on_truth": 0.9995,
+       "edge_delay_s": -1.7583,
+       "edges_found": 2
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -11178,7 +11353,7 @@
       }
      }
     },
-    "frame_ms": 2.1509
+    "frame_ms": 1.1715
    },
    "06": {
     "signals": {
@@ -11368,10 +11543,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8174,
+      "all": 0.7603,
+      "detail": {
+       "balanced": 0.8174,
+       "when_on": 0.6406,
+       "when_off": 0.9942,
+       "share_on_truth": 0.4538,
+       "edge_delay_s": -0.45,
+       "edges_found": 30
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -11625,7 +11807,7 @@
       }
      }
     },
-    "frame_ms": 1.9446
+    "frame_ms": 1.1664
    },
    "07": {
     "signals": {
@@ -11815,10 +11997,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8917,
+      "all": 0.8917,
+      "detail": {
+       "balanced": 0.8917,
+       "when_on": 0.7833,
+       "when_off": 1.0,
+       "share_on_truth": 0.8704,
+       "edge_delay_s": 0.125,
+       "edges_found": 10
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -12072,7 +12261,7 @@
       }
      }
     },
-    "frame_ms": 1.9501
+    "frame_ms": 1.1679
    },
    "08": {
     "signals": {
@@ -12262,10 +12451,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6351,
+      "all": 0.6071,
+      "detail": {
+       "balanced": 0.6351,
+       "when_on": 0.8293,
+       "when_off": 0.441,
+       "share_on_truth": 0.8809,
+       "edge_delay_s": -0.3,
+       "edges_found": 5
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -12519,7 +12715,7 @@
       }
      }
     },
-    "frame_ms": 2.3831
+    "frame_ms": 1.2266
    },
    "09": {
     "signals": {
@@ -12709,10 +12905,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8582,
+      "all": 0.8054,
+      "detail": {
+       "balanced": 0.8582,
+       "when_on": 0.9335,
+       "when_off": 0.783,
+       "share_on_truth": 0.9585,
+       "edge_delay_s": -0.425,
+       "edges_found": 6
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -12966,7 +13169,7 @@
       }
      }
     },
-    "frame_ms": 2.2655
+    "frame_ms": 1.1683
    },
    "10": {
     "signals": {
@@ -13156,10 +13359,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9724,
+      "all": 0.8926,
+      "detail": {
+       "balanced": 0.9724,
+       "when_on": 0.9951,
+       "when_off": 0.9498,
+       "share_on_truth": 0.6412,
+       "edge_delay_s": 0.425,
+       "edges_found": 14
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -13413,7 +13623,7 @@
       }
      }
     },
-    "frame_ms": 1.825
+    "frame_ms": 1.1583
    },
    "11": {
     "signals": {
@@ -13603,10 +13813,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9346,
+      "all": 0.9346,
+      "detail": {
+       "balanced": 0.9346,
+       "when_on": 0.9848,
+       "when_off": 0.8845,
+       "share_on_truth": 0.584,
+       "edge_delay_s": -0.35,
+       "edges_found": 10
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -13860,7 +14077,7 @@
       }
      }
     },
-    "frame_ms": 2.2922
+    "frame_ms": 1.2069
    },
    "12": {
     "signals": {
@@ -14050,10 +14267,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.6223,
+      "detail": {
+       "balanced": 0.9814,
+       "when_on": 0.9999,
+       "when_off": 0.963,
+       "share_on_truth": 0.9964,
+       "edge_delay_s": -0.0833,
+       "edges_found": 2
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -14307,7 +14531,7 @@
       }
      }
     },
-    "frame_ms": 1.7592
+    "frame_ms": 1.1314
    },
    "13": {
     "signals": {
@@ -14497,10 +14721,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9791,
+      "all": 0.9791,
+      "detail": {
+       "balanced": 0.9791,
+       "when_on": 0.9834,
+       "when_off": 0.9748,
+       "share_on_truth": 0.9383,
+       "edge_delay_s": -0.475,
+       "edges_found": 4
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -14754,7 +14985,7 @@
       }
      }
     },
-    "frame_ms": 1.8838
+    "frame_ms": 1.1957
    },
    "14": {
     "signals": {
@@ -14944,10 +15175,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9936,
+      "all": 0.9936,
+      "detail": {
+       "balanced": 0.9936,
+       "when_on": 0.99,
+       "when_off": 0.9971,
+       "share_on_truth": 0.9324,
+       "edge_delay_s": -1.2333,
+       "edges_found": 2
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -15201,7 +15439,7 @@
       }
      }
     },
-    "frame_ms": 1.6117
+    "frame_ms": 1.1615
    },
    "15": {
     "signals": {
@@ -15391,10 +15629,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9948,
+      "all": 0.9399,
+      "detail": {
+       "balanced": 0.9948,
+       "when_on": 0.9897,
+       "when_off": 1.0,
+       "share_on_truth": 0.6036,
+       "edge_delay_s": -0.2,
+       "edges_found": 6
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -15648,7 +15893,7 @@
       }
      }
     },
-    "frame_ms": 1.7073
+    "frame_ms": 1.0926
    },
    "16": {
     "signals": {
@@ -15838,10 +16083,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9852,
+      "all": 0.9852,
+      "detail": {
+       "balanced": 0.9852,
+       "when_on": 0.9915,
+       "when_off": 0.979,
+       "share_on_truth": 0.7985,
+       "edge_delay_s": -0.325,
+       "edges_found": 8
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -16095,7 +16347,7 @@
       }
      }
     },
-    "frame_ms": 1.6555
+    "frame_ms": 1.021
    },
    "17": {
     "signals": {
@@ -16285,10 +16537,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9326,
+      "all": 0.8856,
+      "detail": {
+       "balanced": 0.9326,
+       "when_on": 0.8652,
+       "when_off": 1.0,
+       "share_on_truth": 0.7136,
+       "edge_delay_s": 0.3167,
+       "edges_found": 9
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -16542,7 +16801,7 @@
       }
      }
     },
-    "frame_ms": 1.7453
+    "frame_ms": 1.0683
    },
    "18": {
     "signals": {
@@ -16732,10 +16991,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
-      "detail": {}
+      "all": 0.972,
+      "detail": {
+       "balanced": 1.0,
+       "when_on": 1.0,
+       "when_off": 1.0,
+       "share_on_truth": 0.9971,
+       "edge_delay_s": 0.0167,
+       "edges_found": 1
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -16989,7 +17255,7 @@
       }
      }
     },
-    "frame_ms": 1.1276
+    "frame_ms": 0.8895
    },
    "19": {
     "signals": {
@@ -17179,10 +17445,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9904,
+      "all": 0.9642,
+      "detail": {
+       "balanced": 0.9904,
+       "when_on": 0.9817,
+       "when_off": 0.9991,
+       "share_on_truth": 0.9003,
+       "edge_delay_s": -0.4917,
+       "edges_found": 10
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -17436,7 +17709,7 @@
       }
      }
     },
-    "frame_ms": 1.0347
+    "frame_ms": 0.8859
    },
    "20": {
     "signals": {
@@ -17626,10 +17899,17 @@
       "detail": {}
      },
      "drums_present": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9789,
+      "all": 0.8222,
+      "detail": {
+       "balanced": 0.9789,
+       "when_on": 0.9948,
+       "when_off": 0.9629,
+       "share_on_truth": 0.9241,
+       "edge_delay_s": -0.0333,
+       "edges_found": 8
+      }
      },
      "vocal_present": {
       "produced": true,
@@ -17883,7 +18163,7 @@
       }
      }
     },
-    "frame_ms": 1.125
+    "frame_ms": 0.9456
    }
   }
  },

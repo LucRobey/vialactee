@@ -1,0 +1,11 @@
+same constants, look-ahead then real time (no_beat needs the look-ahead: left out in real time)
+  (2, 2, 2, (2, 0.15), True) 3.9/6.0 | 13.0/4.0
+  (2, 2, 2, (2, 0.15), False) 4.9/5.2 | 13.0/4.0
+  (2, 2, 2, (2, 0.1), True) 3.9/5.7 | 13.7/3.7
+  (2, 2, 2, (2, 0.1), False) 4.9/4.9 | 13.7/3.7
+  (2, 2, 2, (2, 0.05), True) 3.9/5.6 | 14.4/3.6
+  (2, 2, 2, (2, 0.05), False) 4.9/4.8 | 14.4/3.6
+look-ahead chosen without the song: wrongly on 7.5 missed 4.5
+real time chosen without the song: wrongly on 12.1 missed 5.8
+look-ahead late on/off (s, median) (0.05, 11) (-0.7, 9) switches 88 truth 105
+real time late on/off (s, median) (1.1, 12) (1.2, 9) switches 292 truth 105

@@ -57,6 +57,7 @@ class DrumsLevelSignal:
         self._time.fill(0.0)
         self._value.fill(0.0)
         self._held = 0.0
+        self.heard: float = 0.0                                     # level of the audio that has just arrived
         self._ticks = self._write = self._read = self._count = 0
 
     def update(self, now: float, dt: float, signals: Any) -> None:
@@ -64,7 +65,8 @@ class DrumsLevelSignal:
         if not self.available:
             return
         w = self._write
-        self._time[w], self._value[w] = now, self._measure(dt)
+        self.heard = self._measure(dt)                              # read by music/DrumsPresentSignal.py
+        self._time[w], self._value[w] = now, self.heard
         self._write = (w + 1) % self._cap
         if self._count < self._cap:
             self._count += 1
