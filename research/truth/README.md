@@ -3,7 +3,8 @@
 One file per track (20 tracks) saying what is in the music and when. This folder holds the **machine pass**, with
 the owner's corrections by ear laid over it. State on 2026-11-28: the owner has checked the no-beat lane on all
 20 songs (`labels/`: corrected by hand on 8, accepted as drawn on 12); every other lane is still the machine's
-draft. `REVIEW_LIST.md` says what the owner's ear should check next. Design:
+draft, except the ones the owner checked on 2026-12-23: the voice of 04, the drums of 02, 03, 07, 11, 13, 14 and 16. A `vocal_present`
+lane checked by ear is graded on the whole song, the others only where two separation tools agree. `REVIEW_LIST.md` says what the owner's ear should check next. Design:
 `research/analyzer_trials/papers/P1_source_of_truth.md`. Variables wanted:
 `research/analyzer_trials/VARIABLE_LIST.md`.
 

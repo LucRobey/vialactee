@@ -1539,15 +1539,15 @@
      },
      "vocal_present": {
       "produced": true,
-      "checked": 0.6959,
-      "all": 0.683,
+      "checked": 0.6789,
+      "all": 0.6789,
       "detail": {
-       "balanced": 0.6959,
-       "when_on": 0.398,
-       "when_off": 0.9938,
-       "share_on_truth": 0.6313,
-       "edge_delay_s": 0.1833,
-       "edges_found": 49
+       "balanced": 0.6789,
+       "when_on": 0.3742,
+       "when_off": 0.9835,
+       "share_on_truth": 0.4659,
+       "edge_delay_s": 0.1333,
+       "edges_found": 50
       }
      },
      "other_present": {
@@ -10481,15 +10481,15 @@
      },
      "vocal_present": {
       "produced": true,
-      "checked": 0.6959,
-      "all": 0.683,
+      "checked": 0.6789,
+      "all": 0.6789,
       "detail": {
-       "balanced": 0.6959,
-       "when_on": 0.398,
-       "when_off": 0.9938,
-       "share_on_truth": 0.6313,
-       "edge_delay_s": 0.1833,
-       "edges_found": 49
+       "balanced": 0.6789,
+       "when_on": 0.3742,
+       "when_off": 0.9835,
+       "share_on_truth": 0.4659,
+       "edge_delay_s": 0.1333,
+       "edges_found": 50
       }
      },
      "other_present": {

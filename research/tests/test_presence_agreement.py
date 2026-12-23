@@ -36,3 +36,11 @@ def test_a_false_voice_where_both_say_nobody_sings_costs():
 
 def test_a_song_with_only_one_answer_is_not_graded():
     assert np.isnan(_grade(20.0, _curves(60.0))["checked"])
+
+
+def test_a_lane_checked_by_ear_counts_everywhere():
+    curves, est = _curves(40.0), np.zeros(60 * 60)
+    est[: 39 * 60] = 1.0
+    truth = {"beats": [], "owner": {"layers": {"vocal_present": {"reviewed": True}}},
+             "regions": {"vocal_present": [{"start": 0.0, "end": 20.0, "level": "A"}]}}
+    assert scoreboard.grade_signal(SIG, est, truth, curves, 60.0)["checked"] < 0.80       # wrongly on from 20 to 39 s
