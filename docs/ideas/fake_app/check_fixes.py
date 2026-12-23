@@ -149,7 +149,7 @@ with sync_playwright() as p:
     print('The screen says something false')
     def f():
         evening(); C('#low [data-a="flag|frz"]'); a = J("JSON.stringify((step(performance.now()),R.hold))"); run('go'); end(); t = bar()
-        one = every('Frozen: the lights stay on Warm-up' in t, J("JSON.stringify((step(performance.now()),R.hold))") == a, J("document.body.classList.contains('froz')"))
+        one = every('Frozen: the lights stay on Warm-up' in t, pg.locator('.pv .live:not(.hold)').count() == 0, 'Waits for Freeze' in pg.locator('#low, .pv').all_inner_texts().__str__(), J("JSON.stringify((step(performance.now()),R.hold))") == a, J("document.body.classList.contains('froz')"))
         C('#show [data-a="flag|bo"]'); two = every(lit() == 0, 'Blackout: the lights are off' in bar()); C('#show [data-a="flag|bo"]'); C('#show button:has-text("Release Freeze")')
         return every(one, two, 'On stage: Rising bars' in bar())
     T('Freeze then Go: a Frozen bar with the scene really seen, and Blackout still works', f)
@@ -204,6 +204,21 @@ with sync_playwright() as p:
         new(); r = J("""(()=>{let bad=0,n=0;const p=D.st[1][8];p.a.parts=['Standing','Left','Lying','Top',REST];for(let k=0;k<600;k++){p.a.locks=k%3?{[p.a.parts[k%5]]:'Power Bar'}:{};if(k%7==0)p.a.locks[p.a.parts[(k+2)%5]]='Off';if(!rollScene(p)||p.look.kind!='mix')continue;n++;const c={n:'x',parts:partsOf(p.look,p.a.parts)};const m=l=>JSON.stringify(lookPx({pal:'Cyberpunk',parts:l},3));if(m(compParts(c))!=m(p.look.parts))bad++}return n>200&&!bad||[n,bad]})()""")
         return r
     T('a saved look gives the same light as the stage, with locked zones and zones that share fixtures', f)
+
+    def f():
+        o = []
+        for w, h in ((390, 844), (1280, 720), (1440, 900)):
+            pg.set_viewport_size({'width': w, 'height': h}); new(); J("(()=>{R.play=true;R.beg=true;D.lists[0].cues[0].dur='';R.frzn.all='Opening blue';R.frz=true;render()})()")
+            for k in ('frozen', 'dark and paused'):
+                o.append(J("k=>{const b=[...document.querySelectorAll('#show button')],r=b.map(e=>e.getBoundingClientRect());return b.every((e,i)=>e.scrollWidth<=e.clientWidth+1&&r[i].right<=innerWidth&&r[i].bottom<=innerHeight&&r.every((q,j)=>j==i||q.right<=r[i].left+1||q.left>=r[i].right-1||q.bottom<=r[i].top+1||q.top>=r[i].bottom-1))||k+innerWidth}", k))
+                J("(()=>{R.frz=false;R.play=false;R.paused={};R.dbo.A=true;render()})()")
+        pg.set_viewport_size({'width': 1440, 'height': 1000}); return every(*o)
+    T('the bottom bar holds all its buttons, whole and apart, on a phone and on a laptop', f)
+    def f():
+        new(); J("(()=>{D.comps.push({n:'T',parts:[{g:'M1',fx:'Power Bar',rev:false,p:{}},{g:'Top',fx:'Middle Bar',rev:false,p:{}}]});D.st[1][8].a.comps=['T'];R.sel['D.patch']=D.patch.findIndex(f=>f.id=='M1');FAKE.run('frem')})()")
+        one = J("!/\"M1\"/.test(json())"); J("(()=>{D.o.autosave=false;store(D.name);render()})()"); run('chan', 'zones'); q = pg.locator('[data-k="D.name"]:visible').first; q.fill('My bar'); q.press('Tab')
+        two = J("!!stored()['My bar']&&!stored()['Classic chandelier']"); run('undo'); return every(one, two, J("D.name") == 'My bar')
+    T('a removed fixture is named nowhere, and a renamed setup keeps its saved file and its name after Undo', f)
 
     print("The owner's choices")
     def f():

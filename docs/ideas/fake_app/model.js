@@ -80,7 +80,7 @@ const val=(k,d)=>D.o[k]===undefined?d:D.o[k];
 const bare=o=>JSON.stringify(o,(k,v)=>k=='now'||k=='look'||k=='hist'?undefined:v),json=()=>bare(D);
 let last,undo=[],redo=[];
 const commit=()=>{syncRoom();const j=json();if(j!=last){undo.push(last);if(undo.length>60)undo.shift();redo=[];last=j;reload_()}};
-const swap=(a,b)=>{if(!a.length)return false;b.push(last);last=a.pop();const old=D,ln=D.lists[R.list]?.n,rn=runs().n,q=JSON.stringify(cueNow()),at_=(n,d)=>{const i=D.lists.findIndex(l=>l.n==n);return i<0?clamp(d,0,D.lists.length-1):i};D=JSON.parse(last);syncRoom();sameLooks(old);
+const swap=(a,b)=>{if(!a.length)return false;b.push(last);last=a.pop();const old=D,ln=D.lists[R.list]?.n,rn=runs().n,q=JSON.stringify(cueNow()),at_=(n,d)=>{const i=D.lists.findIndex(l=>l.n==n);return i<0?clamp(d,0,D.lists.length-1):i};D=JSON.parse(last);/* the file keeps its name */D.name=old.name;last=json();syncRoom();sameLooks(old);
  R.list=at_(ln,R.list);R.rl=at_(rn,R.rl);if(JSON.stringify(cueNow())!=q){const i=runs().cues.findIndex(c=>JSON.stringify(c)==q);if(i>=0)R.cue=i}reload_();return true};
 /* Undo changes what it undoes, and nothing else: a scene it did not touch keeps the look it shows */
 const sameLooks=old=>{const cx=d=>JSON.stringify([d.patch,d.groups,d.comps,d.pals.map(p=>p.n)]),ok=cx(old)==cx(D);Object.entries(D.st).forEach(([s,o])=>Object.entries(o).forEach(([i,q])=>{const p=old.st[s]?.[i];if(ok&&p&&bare(p)==bare(q)){if(p.look)q.look=p.look;if(p.hist)q.hist=p.hist;q.layers.forEach((l,k)=>l.now=p.layers[k].now)}else rollPlace(q)}))};
@@ -183,6 +183,8 @@ const HEARD=126;/* the tempo the simulated analyser finds */
 const addrs=()=>Object.fromEntries(D.patch.map(f=>[f.id,f.uni+'.'+f.ch])),movedSay=(o,add=[])=>{const m=D.patch.filter(f=>!add.includes(f)&&o[f.id]&&o[f.id]!=f.uni+'.'+f.ch).map(f=>f.id);return m.length?` The address moved for: ${m.join(', ')}.`:''};
 const readdress=(add=[])=>{if(!val('autoaddr',true))return'';const o=addrs();address(D.patch);return movedSay(o,add)};
 /* everything that names a color list or a zone */
+/* a zone or a fixture that is gone is named nowhere any more */
+const forget=n=>{D.comps.forEach(c=>c.rules?c.rules=c.rules.filter(r=>r.ata!=n&&r.atb!=n):c.parts=c.parts.filter(x=>x.g!=n));allPlaces().forEach(([,,q])=>{if(q.a)return dropPart(q.a,n);if(q.layers.some(l=>l.g==n)){q.layers=q.layers.filter(l=>l.g!=n);if(!q.layers.length)q.layers=[Ly('Whole room','')]}})};
 const usersOf=(p,n)=>p=='D.pals'?[...allPlaces().map(x=>x[2]).filter(q=>q.a?q.a.palmode=='these'&&q.a.pals.includes(n):q.pal==n).map(q=>q.n||'no name'),...D.moods.filter(m=>m.a==n||m.b==n).map(m=>`music "${m.n}"`)]:p=='D.groups'?[...allPlaces().map(x=>x[2]).filter(q=>q.a?q.a.parts.includes(n):q.layers.some(l=>l.g==n)).map(q=>q.n||'no name'),...D.comps.filter(c=>c.rules?c.rules.some(r=>r.ata==n||r.atb==n):c.parts.some(x=>x.g==n)).map(c=>`combination "${c.n}"`)]:[];
 const A={
  say:m=>say(m),win:(w,...a)=>{if(PAGE[w])return A[PAGE[w][0]](PAGE[w][1]);R.win=w;R.warg=a;R.name={}},close:()=>{R.win='';R.learn=-1},view:v=>{if(v=='Colors')return A.edtab('colors');if(v=='Groups')return A.chan('zones');R.view=v;R.win='';R.sec='list';R.op=false},sec:s=>{if(R.op&&s=='build')return say('Scenes are made in Programmer. Press Operator to switch.','Warning');R.sec=s;R.win='';if(s=='build')R.edtab='lib'},
@@ -196,7 +198,7 @@ pop:()=>{},
  dup:p=>{const a=get(p),i=at(p),cu=cueNow(),c=JSON.parse(JSON.stringify(a[i]));if(LAST[p]||p=='D.groups'||p=='D.comps')c.n=uniq(a,c.n);if(p=='D.groups'){delete c.role;c.part=false}a.splice(i+1,0,c);R.sel[p]=i+1;if(a.includes(cu))R.cue=a.indexOf(cu);if(p=='D.lists'){if(i<R.rl)R.rl++;A.sel(p,i+1)}say('Duplicated.')},
  rem:(p,sure)=>{const a=get(p),i=at(p),cu=cueNow(),own_=a.includes(cu),n=a[i].n;if(p=='D.groups'&&a[i].role)return say('"Whole room" always stays.','Warning');if(LAST[p]&&a.length<2)return say(`A setup keeps at least one ${LAST[p]}.`,'Warning');if(p=='D.lists'&&i==R.rl&&busy_())return say('This Cue List is running. Run another one first.','Warning');
   const u=usersOf(p,n);if(u.length&&!sure){R.win='Remove';R.warg=[p];R.repl=a.find(x=>x!=a[i]).n;return}
-  if(p=='D.groups'){D.comps.forEach(c=>c.rules?c.rules=c.rules.filter(r=>r.ata!=n&&r.atb!=n):c.parts=c.parts.filter(x=>x.g!=n));allPlaces().forEach(([,,q])=>{if(q.a)return dropPart(q.a,n);if(q.layers.some(l=>l.g==n)){q.layers=q.layers.filter(l=>l.g!=n);if(!q.layers.length)q.layers=[Ly('Whole room','')]}})}
+  if(p=='D.groups')forget(n)
   const to=p=='D.pals'?(a.some(x=>x.n==R.repl&&x.n!=n)?R.repl:a.find(x=>x!=a[i]).n):'';a.splice(i,1);if(own_)R.cue=Math.max(0,a.includes(cu)?a.indexOf(cu):Math.min(R.cue,a.length-1));if(p=='D.lists'){if(i<R.rl)R.rl--;R.list=R.sel[p]=R.rl}if(p=='D.pals')refs('pals',n,to);
   if(p=='D.groups')allPlaces().forEach(([,,q])=>{if(u.includes(q.n))rollPlace(q)});if(sure)R.win='';say(`Removed${n?` "${n}"`:''}.${u.length?` Changed: ${u.join(', ')}.${to?` They use "${to}" now.`:''}`:''} Undo brings it back.`)},
  mv:(p,k)=>{const a=get(p),i=at(p),j=i+ +k,cu=cueNow(),li=list(),rl=runs();[a[i],a[j]]=[a[j],a[i]];R.sel[p]=j;if(a.includes(cu))R.cue=a.indexOf(cu);if(p=='D.lists'){R.list=a.indexOf(li);R.rl=a.indexOf(rl)}say('Moved.')},
@@ -253,7 +255,7 @@ pop:()=>{},
  big:k=>{R.big=k;R.win='Preview'},
  /* patch */
  fx1:()=>{const g=n=>$(`[data-n=${n}]`)?.value,type=g('ftype'),k=clamp(+g('fcount')||1,1,60);const ns=type=='WS2812 strip'?'strip':'par';for(let i=0;i<k;i++){let n=1;while(D.patch.some(f=>f.id==ns+n))n++;D.patch.push({id:ns+n,type,px:type=='WS2812 strip'?clamp(+g('fpx')||60,1,600):1,ang:+g('fdir')||0,x:20+(i*45)%400,y:225-(i*45/400|0)*20,out:clamp(+g('fout')||3,1,8),uni:0,ch:0,rev:false})}const mv=readdress(D.patch.slice(-k));R.sel['D.patch']=D.patch.length-1;A.chan('fixtures');say(`${k} fixture${k>1?'s':''} added.${mv}`,mv?'Warning':'Info')},
- frem:()=>{const f=D.patch[at('D.patch')];D.patch.splice(at('D.patch'),1);D.groups.forEach(g=>g.segs=g.segs.filter(s=>s!=f.id));say(`${f.id} removed. The addresses of the others did not move.`)},
+ frem:()=>{const f=D.patch[at('D.patch')];D.patch.splice(at('D.patch'),1);D.groups.forEach(g=>g.segs=g.segs.filter(s=>s!=f.id));const u=usersOf('D.groups',f.id);forget(f.id);allPlaces().forEach(([,,q])=>{if(u.includes(q.n))rollPlace(q)});say(`${f.id} removed.${u.length?` Changed: ${u.join(', ')}.`:''} The addresses of the others did not move.`)},
  faddr:()=>{const o=addrs();address(D.patch);say('Addresses written again: 170 pixels per universe, each output on a new universe.'+movedSay(o))},
  room:()=>{D.patch=shape(D.name);D.groups.forEach(g=>g.segs=g.segs.filter(id=>D.patch.some(f=>f.id==id)));syncRoom();R.sel['D.patch']=0;say(`${D.name}: ${D.patch.length} fixtures.`)},
  gshow:n=>{R.gshow=R.gshow==n?'':n},

@@ -43,5 +43,7 @@ footer{background:var(--p);padding:6px 20px}#show{gap:14px}#show button{min-heig
 #list:has(.low.ez) #dA{grid-area:1/1/3/2}#list:has(.low.ez) #out{grid-area:1/2}#list:has(.low.ez) #dB{grid-area:1/3/3/4}#list:has(.low.ez) .mid{grid-area:2/2/4/3;align-self:start}#list:has(.low.ez) .one:first-child{grid-area:3/1}#list:has(.low.ez) .one:last-child{grid-area:3/3}
 @media(max-width:760px){#app{padding-inline:12px}.pn{padding:12px}.secs{gap:0 18px}.sec span{display:none}footer{padding:4px 12px}.win button,.win select,.win input:not([type=checkbox],[type=range]){min-height:44px;font-size:16px}.wc{padding:14px}}
 /* frozen: the bottom line turns over, as loud as the red of Blackout */
-.froz footer{background:var(--ink);color:var(--bg)}.froz #cnt,.froz .dim{color:var(--bg)}.dark .nowp,.froz .nowp{max-width:460px}.psd{color:var(--warn);font-weight:600;white-space:nowrap}.froz .psd,.dark .psd{color:inherit}.pt{display:block;padding:6px 12px;color:var(--dim);font-size:13px}
-@media(max-width:760px){.dark .nowp,.froz .nowp{display:block;flex:1 1 60%;white-space:normal;max-width:none}.psd{display:block}}
+.froz footer{background:var(--ink);color:var(--bg)}.froz #cnt{color:var(--bg)}.dark .nowp,.froz .nowp{max-width:460px}.psd{color:var(--warn);font-weight:600;white-space:nowrap}.froz .psd,.dark .psd{color:inherit}.pt{display:block;padding:6px 12px;color:var(--dim);font-size:13px}
+@media(max-width:760px){#show{flex-wrap:wrap;gap:6px 10px}#show button{white-space:nowrap;padding-inline:12px}.dark .nowp,.froz .nowp,.psd{display:block;flex:1 1 60%;white-space:normal;max-width:none}.psd{flex-basis:100%}.mst{min-width:90px}}
+.tag i.hold{background:var(--warn);color:#17181c}
+.froz .mst input{accent-color:var(--bg)}.froz .mst input::-webkit-slider-thumb{background:var(--bg)}.froz .mst input::-moz-range-thumb{background:var(--bg)}

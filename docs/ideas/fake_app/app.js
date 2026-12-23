@@ -110,12 +110,12 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(/^D\.patch\.\d+\.id$/.test(k)){if(!v||D.patch.some(f=>f.id==v)){say('This name is empty or already used.','Warning');return redraw()}D.groups.forEach(g=>{g.segs=g.segs.map(s=>s==old?v:s);});renameIn('groups',old,v)}
   const g=k.match(/^D\.st\.(\d+)\.(\d+)\.layers\.(\d+)\.g$/);
   if(g){const p=place(g[1],g[2]),l=p.layers[g[3]];if(isRoom(v)!=isRoom(l.g)){l.fx='AUTO';l.allow=isRoom(v)?[...ROOM]:[...STRIP]}l.g=v;roll(p,l)}
-  if(k=='D.name'){v=v.trim();if(!v||names().some(n=>n!=old&&n==v)){say('This name is empty or already used.','Warning');return redraw()}const s=stored();if(s[old]){delete s[old];try{localStorage.fakeSetups=JSON.stringify(s)}catch{}}delete LIB[old];GONE.add(old);D.name=v;SAVED[v]='';delete SAVED[old];last=json();if(s[old]||val('autosave',true))store(v);remember()}
+  if(/^D\.(lists|tls)\.\d+\.n$/.test(k)&&(!v||get(k.replace(/\.\d+\.n$/,'')).some(x=>x.n==v&&v!=old))){say('This name is empty or already used.','Warning');return redraw()}
+  if(k=='D.name'){v=v.trim();if(!v||names().some(n=>n!=old&&n==v)){say('This name is empty or already used.','Warning');return redraw()}const s=stored(),had_=!!s[old];if(had_){delete s[old];try{localStorage.fakeSetups=JSON.stringify(s)}catch{}}delete LIB[old];GONE.add(old);D.name=v;SAVED[v]='';delete SAVED[old];last=json();if(had_||val('autosave',true))store(v);remember()}
   else if(k=='R.list'){R.list=+v;if(busy_()&&R.rl!=+v){say(`${list().n} is shown. ${runs().n} goes on.`);return redraw()}}
   else if(/\.dur$/.test(k)){const x=readDur(v);if(x===null){say('Write a duration as minutes:seconds, for example 5:00 or 0:30.','Warning');return redraw()}put(k,v=x)}
   else if(!g)put(k,v);
   if(k=='D.o.noflash')noFlashNow();
-  
   if(m)refs(m[1],old,v);
   if(/^D\.patch\.\d+\.(px|out|type)$/.test(k)){const mv=readdress();if(mv){say(mv.trim(),'Warning');commit();return redraw()}}
   if(/^D\.st\..*\.(emin|emax|noflash)$/.test(k))rollPlace(get(k.split('.').slice(0,4).join('.')));
