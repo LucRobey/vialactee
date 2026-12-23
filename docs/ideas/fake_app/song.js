@@ -17,9 +17,10 @@ const songAt=s=>{const o={drums:0,bass:0,voice:0,melody:0,hat:0,kick:false},p=pa
  const i=(s-p.at)/p.len,e={Intro:.35,Groove:.62,Voice:.7,Breakdown:.4,'Build-up':.45+.4*i,Drop:.95}[p.n];return{...o,loud:e*(.72+.28*Math.max(o.drums,o.voice*.5)),energy:e,tension:p.n=='Build-up'?i:0}};
 /* the sound. It is drawn once into memory, then played in a loop: its clock then says exactly what is heard */
 const SND={on:false,ctx:null,buf:null};
-const drawSong=async()=>{const R_=32000,sp=60/SBPM,c=new OfflineAudioContext(1,Math.round(SLEN*sp*R_),R_),out=c.createDynamicsCompressor();out.connect(c.destination);const nb=c.createBuffer(1,R_*8,R_),nd=nb.getChannelData(0);let z=7;for(let i=0;i<nd.length;i++){z=z*16807%2147483647;nd[i]=z/1073741824-1}
+/* each different note is drawn once, alone, then added wherever the list asks for it. Drawing the whole song in one go took far too long */
+const drawNote=async([,w,,l,m])=>{const R_=32000,sp=60/SBPM,b=0,v=1,c=new OfflineAudioContext(1,Math.ceil((l*sp+.75)*R_),R_),out=c.destination;const nb=c.createBuffer(1,R_*8,R_),nd=nb.getChannelData(0);let z=7;for(let i=0;i<nd.length;i++){z=z*16807%2147483647;nd[i]=z/1073741824-1}
  const hz=m=>440*2**((m-69)/12),env=(t,v,a,l,r)=>{const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+Math.max(a,l));g.gain.exponentialRampToValueAtTime(.0005,t+Math.max(a,l)+r);g.connect(out);return g},osc=(ty,f,t,e,to)=>{const o=c.createOscillator();o.type=ty;o.frequency.value=f;o.connect(to);o.start(t);o.stop(e);return o},filt=(ty,f,q,to)=>{const o=c.createBiquadFilter();o.type=ty;o.frequency.value=f;o.Q.value=q;o.connect(to);return o},noise=(t,l,to)=>{const o=c.createBufferSource();o.buffer=nb;o.connect(to);o.start(t,t%4,l)};
- for(const[b,w,v,l,m]of NOTES){const t=b*sp,d=l*sp;
+ {const t=.02,d=l*sp;
   if(w=='kick'){const g=env(t,.9*v,.002,.03,.28),o=osc('sine',150,t,t+.4,g);o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(46,t+.09)}
   if(w=='snare'){noise(t,.25,filt('bandpass',1900,.6,env(t,.42*v,.001,.02,.15)));osc('triangle',190,t,t+.15,env(t,.2*v,.001,.02,.08))}
   if(w=='hat')noise(t,.1,filt('highpass',7500,.7,env(t,.22*v,.001,.01,.05)));
@@ -28,7 +29,10 @@ const drawSong=async()=>{const R_=32000,sp=60/SBPM,c=new OfflineAudioContext(1,M
   if(w=='pad')[-5,5].forEach(x=>{osc('sawtooth',hz(m),t,t+d+.4,filt('lowpass',950,.6,env(t,.05*v,.25,d-.2,.35))).detune.value=x});
   if(w=='voice'){const g=env(t,.5*v,.06,d-.05,.18);[[730,9,1],[1150,10,.6],[2700,12,.25]].forEach(([f,q,a])=>{const k=c.createGain();k.gain.value=a;k.connect(g);const o=osc('sawtooth',hz(m-12),t,t+d+.3,filt('bandpass',f,q,k)),lg=c.createGain();lg.gain.value=4;lg.connect(o.frequency);osc('sine',5.3,t,t+d+.3,lg)})}
   if(w=='rise'){const g=c.createGain();g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.2,t+d);g.gain.setValueAtTime(0,t+d);g.connect(out);const f=filt('bandpass',400,1.5,g);f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(7000,t+d);const o=c.createBufferSource();o.buffer=nb;o.loop=true;o.connect(f);o.start(t);o.stop(t+d)}}
- return c.startRendering()};
+ return(await c.startRendering()).getChannelData(0)};
+const drawSong=async()=>{const R_=32000,sp=60/SBPM,N=Math.round(SLEN*sp*R_),x=new Float32Array(N),key=n=>[n[1],n[3],n[4]].join(),bank={};await Promise.all([...new Map(NOTES.map(n=>[key(n),n]))].map(async([k,n])=>bank[k]=await drawNote(n)));
+ for(const n of NOTES){const s=bank[key(n)],a=Math.round((n[0]*sp-.02)*R_);for(let i=0;i<s.length;i++)x[(a+i+N)%N]+=s[i]*n[2]}/* what rings at the end goes on at the start: no gap in the loop */
+ for(let i=0;i<N;i++)x[i]=Math.tanh(x[i]*1.1)*.95;const o=new AudioBuffer({length:N,sampleRate:R_,numberOfChannels:1});o.copyToChannel(x,0);return o};
 const songStop=()=>{SND.on=false;try{SND.src?.stop()}catch{}SND.src=null};
 const songPlay=async()=>{const C_=window.AudioContext;if(!C_||!window.OfflineAudioContext)return false;SND.ctx??=new C_();SND.ctx.resume();SND.want=true;SND.buf??=await drawSong();if(!SND.want)return true;if(SND.ctx.state!='running')await Promise.race([SND.ctx.resume(),new Promise(r=>setTimeout(r,800))]);if(SND.ctx.state!='running')return false;
  songStop();SND.vol??=(()=>{const g=SND.ctx.createGain();g.connect(SND.ctx.destination);return g})();const s=SND.src=SND.ctx.createBufferSource();s.buffer=SND.buf;s.loop=true;s.connect(SND.vol);const at_=R.sb*60/SBPM;s.start(0,at_);SND.t0=SND.ctx.currentTime-at_;SND.on=true;return true};

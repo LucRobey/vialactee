@@ -15,6 +15,7 @@ with sync_playwright() as p:
     # time runs by hand: n seconds, 60 pictures a second
     J("void(window.go=(s,f)=>{const o=[];for(let i=0;i<s*60;i++){window.CLK=(window.CLK||1e7)+1000/60;tlast=CLK-1000/60;step(CLK);f&&o.push(f())}tlast=performance.now();return o})")
     # the sound itself
+    ms = J("async()=>{const t=performance.now();await drawSong();return performance.now()-t}"); ok('the song is ready in less than 2 seconds', ms < 2000, f'{ms:.0f} ms')
     r = J("""async()=>{const b=SND.buf=await drawSong(),x=b.getChannelData(0),sr=b.sampleRate,sp=60/SBPM,peak=x.reduce((m,v)=>Math.max(m,Math.abs(v)),0),
       rms=(a,z)=>{let s=0;a=Math.max(0,a*sr|0);z=z*sr|0;for(let i=a;i<z;i++)s+=x[i]*x[i];return Math.sqrt(s/(z-a))},
       hits=NOTES.filter(n=>n[1]=='kick'&&n[0]>16).map(n=>n[0]*sp);let best=[-1,0];for(let l=-60;l<=60;l+=2){const v=hits.reduce((s,t)=>s+rms(t+l/1000,t+l/1000+.02)-rms(t+l/1000-.02,t+l/1000),0);if(v>best[0])best=[v,l]}
