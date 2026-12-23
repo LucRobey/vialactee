@@ -13,11 +13,11 @@ with sync_playwright() as p:
     pages=[('view',v) for v in pg.evaluate('FAKE.views')]+[('win',w) for w in pg.evaluate('FAKE.windows')]+[('sec','build'),('sec','music'),('chan','fixtures'),('chan','zones')]
     tabs={'build':['lib','scene','comp','look','rules','colors','effects'],'Device Manager':['DMX Devices','Output','Input','Time Code'],'Remote Control':['Incoming','Outgoing','Activity','HTTP'],'Options':['Startup','General','User Interface','Previews','Performance']}
     jobs=[(k,n,t) for k,n in pages for t in tabs.get(n,[None])]+[('chan','fixtures','DMX Map'),('layers','',None),('main','',None),('bar','',None),('show','',None),('menu','',None)]
-    jobs=[(k,n,t,d) for k,n,t in jobs for d in ((True,False) if k in('view','sec','chan','layers','main','bar') and n!='music' and (n,t)not in(('build','comp'),('build','look'),('build','rules'),('fixtures','DMX Map')) else (True,))]  # with and without the deep settings
+    jobs=[(k,n,t,d) for k,n,t in jobs for d in ((True,False) if k in('view','sec','chan','layers','main','bar') and (n,t)not in(('build','comp'),('build','look'),('build','rules'),('fixtures','DMX Map')) else (True,))]  # with and without the deep settings
     total=0;bad=[]
     for k,n,t,d in jobs[part::parts]:
         def go():
-            pg.evaluate("()=>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;FAKE.reset();FAKE.R.play=false}"); pg.evaluate("d=>{FAKE.R.deep={chan:d,list:d,build:d};FAKE.run('say','')}",d)  # same looks each time, so the same controls
+            pg.evaluate("()=>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;FAKE.reset();FAKE.R.play=false}"); pg.evaluate("d=>{FAKE.R.deep={chan:d,list:d,build:d,music:d};FAKE.run('say','')}",d)  # same looks each time, so the same controls
             if k in('view','win','sec','chan'): pg.evaluate("([k,n])=>FAKE.run(k,n)",[k,n])
             if k=='layers': pg.evaluate("()=>FAKE.run('edit','1','2')")
             if n=='build' and t=='scene': pg.evaluate("()=>FAKE.run('edit','1','3')")

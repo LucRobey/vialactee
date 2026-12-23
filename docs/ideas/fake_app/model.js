@@ -66,7 +66,7 @@ const SEEDS={'Classic chandelier':()=>example(),'Big chandelier':()=>example('Bi
 function address(p){let uni=1;for(const o of[...new Set(p.map(f=>f.out))].sort((a,b)=>a-b)){let k=0,dm=0;for(const f of p.filter(f=>f.out==o)){if(f.type=='WS2812 strip'){f.uni=uni+(k/170|0);f.ch=k%170*3+1;k+=f.px}else{const n=TYPES[f.type];const base=Math.ceil(k/170);if(dm%512+n>512)dm=(Math.floor(dm/512)+1)*512;f.uni=uni+base+(dm/512|0);f.ch=dm%512+1;dm+=n}}uni+=Math.max(1,Math.ceil(k/170)+Math.ceil(dm/512))}return p}
 
 let D,R;
-const freshR=()=>({dk:{A:{st:1,pl:3,tab:0},B:{st:1,pl:5,tab:0}},xf:0,fade:null,list:0,cue:0,beg:false,cl:{},clAll:'',play:false,auto:false,bpm:126,phase:0,frz:false,bo:false,trial:{},gs:{},rl:0,paused:null,nx:null,frzn:{},hand:false,hit:'',op:false,sec:'list',deep:{},edtab:'lib',view:'Playing now',win:'',sel:{},clip:null,prog:.55,ms:255,dfrz:{},dbo:{},flt:{},ident:'',tab:{},tl:{play:false,pos:40,zoom:4,on:-1},act:[],log:[],q:'',lang:'en',theme:'dark',learn:-1,name:{},big:'Output',eff:'Impact Shockwave',uni:1,cell:0,fad:{},snap:{},asm:false,qf:{lo:0,hi:1,flash:true}});
+const freshR=()=>({dk:{A:{st:1,pl:3,tab:0},B:{st:1,pl:5,tab:0}},xf:0,fade:null,list:0,cue:0,beg:false,cl:{},clAll:'',play:false,auto:false,bpm:126,phase:0,sb:0,frz:false,bo:false,trial:{},gs:{},rl:0,paused:null,nx:null,frzn:{},hand:false,hit:'',op:false,sec:'list',deep:{},edtab:'lib',view:'Playing now',win:'',sel:{},clip:null,prog:.55,ms:255,dfrz:{},dbo:{},flt:{},ident:'',tab:{},tl:{play:false,pos:40,zoom:4,on:-1},act:[],log:[],q:'',lang:'en',theme:'dark',learn:-1,name:{},big:'Output',eff:'Impact Shockwave',uni:1,cell:0,fad:{},snap:{},asm:false,qf:{lo:0,hi:1,flash:true}});
 R=freshR();
 const now=()=>new Date().toTimeString().slice(0,8);
 const log=(kind,m)=>{R.log.unshift({t:now(),kind,m});R.log.length=Math.min(R.log.length,200)};
@@ -267,6 +267,8 @@ pop:()=>{},
  learn:i=>{R.learn=R.learn==+i?-1:+i;say(R.learn<0?'Learn cancelled.':'Waiting for a message. Press "Send a fake pad press".')},
  pad:()=>{const m='MIDI note '+(40+Math.random()*40|0);act('in',`${m} from Pad controller`);if(R.learn>=0&&D.rin[R.learn]){Object.assign(D.rin[R.learn],{rx:m,from:'Pad controller'});R.learn=-1;say(`Learned: ${m}`)}else{const r=D.rin.find(r=>r.on&&r.rx==m);r?doAct(r.ac,r.av):say(`${m} received. No rule uses it.`)}},
  clearact:()=>{R.act=[];say('Activity cleared.')},
+ sound:()=>{if(SND.on||SND.busy){SND.want=false;songStop();SND.busy=false;return say('Sound off. The picture goes on in silence.')}SND.busy=true;say('Preparing the song...');songPlay().then(ok=>{SND.busy=false;say(ok?'Sound on. The page and the lights follow this song.':'This browser refuses to play sound here.',ok?'Info':'Warning');render()})},
+ part:n=>{const p=PARTS.find(x=>x.n==n);R.sb=p.at;if(!R.hand)R.phase+=((p.at-R.phase)%4+4)%4;if(SND.on)songPlay();say(`The song goes to: ${n}.`)},
  evt:e=>{fire(e);if(e=='Drop'){R.hit='Flash';setTimeout(()=>R.hit='',250)}const q=deckPl(live());if(!held()&&((e=='Drop'&&q?.ondrop)||(e=='Section change'&&q?.onsec)))rollPlace(q);if(e=='Beat 1 of the bar')R.phase=0;say(`Trigger sent: ${e}`)},
  restart:w=>say(`${w} restarted. The lights kept their last picture for 2 seconds.`),
  /* tools */

@@ -18,7 +18,7 @@ const FEATS=[
 ['Timelines','view|Timelines',{'Audio, markers and cue segments':'l','Analyse a song before the show':'l','Follow or send time code':'l'}],
 ['Fixtures','chan|fixtures',{'Chandelier geometry':'t','Move, add and remove fixtures':'n','PAR and dimmer lamps':'n','Automatic addresses':'n','Identify':'n','Import and export a fixture list':'l'}],
 ['Device Manager','win|Device Manager',{'ESP32 link':'t','Art-Net output, several universes':'n','sACN output':'l','Search the network':'n','Gamma, dithering, power limit':'n','DMX, OSC and MIDI input':'l'}],
-['Music Analyser','sec|music',{'Live analysis':'t','See the last seconds':'n','How far each signal can be trusted':'n','Choice of the audio input':'n','Tempo from MIDI clock or Ableton Link':'l','Delay correction':'n'}],
+['Music Analyser','sec|music',{'Live analysis':'t','See the last seconds':'n','How far each signal can be trusted':'n','See who plays: voice, melody, bass, drums':'n','A test song to hear':'n','Choice of the audio input':'n','Tempo from MIDI clock or Ableton Link':'l','Delay correction':'n'}],
 ['Remote Control','win|Remote Control',{'MIDI and OSC sent on music events':'n','Controllers and pedals':'l','Learn':'l','Control from a phone':'t'}],
 ['Backup System','win|Backup System',{'Restart buttons':'t','Restart by itself after a crash':'n','Replace an effect that fails':'n','Second computer':'l'}],
 ['Options','win|Options',{'Startup choices':'n','Light and dark theme':'n','English and French':'n','Size of the grid and previews':'n'}],
@@ -146,7 +146,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>{if(e.key==' '&&e.target.matches?.('button,[type=range],[type=checkbox]'))e.preventDefault();if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}});
 
 /* used by the click-through check */
-window.FAKE={first:'Classic chandelier',windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};SAVED={};GONE=new Set();try{delete localStorage.fakeSetups;delete localStorage.fakeLast}catch{}R=freshR();psig='';loadD(SEEDS[FAKE.first]());said=0;render()},get R(){return R},get D(){return D}};
+window.FAKE={first:'Classic chandelier',windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{SND.want=false;songStop();LIB={};SAVED={};GONE=new Set();try{delete localStorage.fakeSetups;delete localStorage.fakeLast}catch{}R=freshR();psig='';loadD(SEEDS[FAKE.first]());said=0;render()},get R(){return R},get D(){return D}};
 loadD(lastOne());{const o=val('openat','Ask which chandelier');if(o=='Ask which chandelier')R.win='Open Setup';/* first: which chandelier? */else if(names().includes(o)&&o!=D.name)A.openSetup(o)}
 setInterval(()=>{autosave();$('#cnt').textContent=savedEl()},60000);addEventListener('pagehide',autosave);
 render();

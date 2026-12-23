@@ -82,29 +82,29 @@ const SIGNALS=[["beat","event","bridged","A main beat falls on this frame: the p
 ["kick_level","value","produced","Level of the low thump of the drums: jumps at each kick, falls back within a fraction of a second; a held bass note reads low."],
 ["drop","event","bridged","The music comes back at full power on this frame."],
 ["section_change","event","bridged","The song moves to a new part on this frame."],
-["breakdown","state","empty","The kick has left and will come back: the calm before the return."],
+["breakdown","state","produced","The kick has left and will come back: the calm before the return."],
 ["buildup","state","bridged","Tension is rising toward a drop."],
 ["riser","state","empty","The sound keeps getting brighter for several seconds: a sweep, a filter opening."],
 ["silence","state","bridged","Nothing is playing."],
 ["bass_present","state","empty","A bass line is playing."],
 ["drums_present","state","empty","Percussion is playing, kick or not."],
-["vocal_present","state","empty","Someone sings or speaks."],
+["vocal_present","state","produced","Someone sings or speaks."],
 ["other_present","state","empty","Instruments that are neither drums, bass nor voice are playing: guitars, synths, keyboards."],
-["bass_level","value","empty","Level of the bass line."],
-["drums_level","value","empty","Level of the percussion."],
+["bass_level","value","produced","Level of the bass line."],
+["drums_level","value","produced","Level of the percussion."],
 ["vocal_level","value","empty","Level of the voice."],
-["other_level","value","empty","Level of the other instruments."],
+["other_level","value","produced","Level of the other instruments."],
 ["layers","value","empty","How many of the four families (drums, bass, voice, other) are playing."],
 ["loudness","value","produced","How loud the whole music is: its level on a fixed scale from -50 dB below full scale (0) to -5 dB (1), with no automatic gain."],
-["band_sub","value","empty","Level of the deepest sounds, under 60 Hz."],
+["band_sub","value","produced","Level of the deepest sounds, under 60 Hz."],
 ["band_bass","value","produced","Level of the bass range, 60 to 250 Hz."],
 ["band_mid","value","produced","Level of the middle range, 250 Hz to 4 kHz."],
 ["band_high","value","produced","Level of the treble, above 4 kHz."],
 ["brightness","value","produced","Whether the sound is dark (0) or bright (1): where its weight sits between low and high frequencies, on a fixed scale from 100 Hz (0) to 3.2 kHz (1)"],
 ["fullness","value","produced","How much of the frequency range is busy: low when the music is sparse, high when everything plays."],
 ["chord","state","empty","The chord being played."]];
-/* score of each signal, 0 to 100, on the 20 songs of the scoreboard of 10 December 2026. research/scoreboard/STATUS.md, column Production */
-const TRUST={beat:95,bpm:84,no_beat:91,bar_position:76,beat_strength:78,kick:84,kick_present:92,kick_level:68,drop:5,section_change:0,silence:98,loudness:95,band_bass:83,band_mid:89,band_high:93,brightness:95,fullness:90};
+/* score of each signal, 0 to 100, on the 20 songs of the scoreboard of 23 December 2026. research/scoreboard/STATUS.md, column Production */
+const TRUST={beat:95,bpm:84,no_beat:91,bar_position:80,beat_strength:80,breakdown:89,vocal_present:81,bass_level:71,drums_level:76,other_level:70,band_sub:97,kick:84,kick_present:92,kick_level:68,drop:5,section_change:0,silence:98,loudness:95,band_bass:83,band_mid:89,band_high:93,brightness:95,fullness:90};
 /* What each effect reads in the music, measured on the engine code on 23 December 2026 by effect_reads.py: changing the variable changes the light.
    key: name, family, meaning, its score in TRUST if it has one */
 const HEARS={beat:["beat", "Beat", "a beat falls now, and the sound confirms it", null],

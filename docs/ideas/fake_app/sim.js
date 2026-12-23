@@ -90,8 +90,7 @@ const paintDmx=c=>{
   if(val('dmxview','Values')=='Values'&&(used||v)){g.fillStyle=on?'#000':'#fff';g.fillText(v,x+cw/2,y+ch/2)}}};
 
 /* the last 12 seconds of what the analyser hears */
-const TR=[];const trace=dt=>{const l=TR.at(-1);TR.push({t:(l?.t||0)+dt,loud:sig.loud,bass:sig.bass,high:sig.high,beat:Math.floor(R.phase)!=(l?.n??-1),bar:sig.bar==1,n:Math.floor(R.phase)});while(TR.at(-1).t-TR[0].t>12)TR.shift()};
-const LINES=[['loud','Loudness','#f2f3f4'],['bass','Bass','#ff9d2e'],['high','High','#3cc8f5']];
+const TR=[];const trace=dt=>{const l=TR.at(-1);TR.push({t:(l?.t||0)+dt,voice:sig.voice,melody:sig.melody,bass:sig.bassl,drums:sig.drums,kick:sig.kick&&!l?.kon,kon:sig.kick,beat:Math.floor(R.phase)!=(l?.n??-1),bar:sig.bar==1,n:Math.floor(R.phase),mark:sig.mark});while(TR.at(-1).t-TR[0].t>10)TR.shift()};
 const paintTrace=c=>{if(!c||TR.length<2)return;const[g,w,h]=fit(c),W=w-74,t1=TR.at(-1).t,X=t=>W-(t1-t)/12*W,Y=v=>h-22-v*(h-34);g.font='12px sans-serif';g.textBaseline='middle';
  TR.forEach(q=>{if(q.beat){g.fillStyle=q.bar?'#b4e61e':'#55595e';g.fillRect(X(q.t),q.bar?6:16,q.bar?2:1,h-(q.bar?28:38))}});
  const ys=[];LINES.forEach(([k,n,col])=>{g.strokeStyle=col;g.lineWidth=2;g.beginPath();TR.forEach((q,i)=>g[i?'lineTo':'moveTo'](X(q.t),Y(q[k])));g.stroke();ys.push([Y(TR.at(-1)[k]),n,col])});
@@ -105,22 +104,30 @@ const darkWhy=()=>{const d=live(),p=deckPl(d),lit=D.patch.some(f=>{const gs=D.gr
 
 /* fake music and fake health, shown by elements with data-l */
 const sig={};
-const music=()=>{const b=R.phase%1,k=Math.exp(-5*b),g=val('agc',true)?1:val('gain',45)/45,m=x=>clamp(x*g,0,1);
- Object.assign(sig,{loud:m(.5+.3*k+.05*Math.sin(R.phase)),bass:m(.25+.65*k),mid:m(.4+.18*Math.sin(R.phase*2.1)),high:m(.25+.3*Math.exp(-8*((R.phase*2)%1))),kick:b<.15,bar:1+(R.phase|0)%4})};
-const LIVE={bpm:()=>R.bpm.toFixed(1),bar:()=>`beat ${sig.bar} of 4`,loud:()=>sig.loud*100,bass:()=>sig.bass*100,mid:()=>sig.mid*100,high:()=>sig.high*100,
+const ease=(k,v,dt,s)=>sig[k]=(sig[k]??v)+(v-(sig[k]??v))*Math.min(1,dt/s);
+const music=dt=>{const a=songAt(R.sb||0),g=val('agc',true)?1:val('gain',45)/45,m=x=>clamp(x*g,0,1),low=m(a.loud)*100<+val('sil',3),z=x=>low?0:m(x);
+ Object.assign(sig,{quiet:low,loud:z(a.loud),drums:z(a.drums),bassl:z(a.bass),voice:z(a.voice),melody:z(a.melody),bass:z(Math.max(a.drums*(a.kick?1:.6),a.bass*.8)),mid:z(Math.max(a.voice,a.melody*.8)),high:z(Math.max(a.hat,a.tension*.7)),kick:a.kick&&!low,bar:1+(R.phase|0)%4,tension:a.tension,part:partAt(R.sb||0).n});
+ /* who plays: it takes a moment to be sure that somebody has started or stopped */
+ for(const k of['drums','bassl','voice','melody'])ease('_'+k,sig[k]>.07?1:0,dt,k=='voice'?.5:.35);sig.nok=sig.kick?0:(sig.nok??99)+dt;ease('en',low?0:a.energy,dt,.25);
+ const w=mood();sig.mark=w!=sig.was?w:'';sig.was=w};
+const here_=k=>sig['_'+k]>.45;
+/* the state of the music in one or two words. A question mark: the analyser hears this badly today */
+const mood=()=>sig.quiet?'Silence':sig.tension>0?'Build-up?':sig.nok>1.1?sig.nok<30?'Breakdown':'Calm':sig.nok>.3&&sig.was?sig.was:sig.en>.8?'Full power':'Groove';
+const wordsOf=()=>{if(sig.quiet)return'Nothing is playing, or the input is too low.';const w=[['drums','drums'],['bassl','bass'],['voice','a voice'],['melody','a melody']].filter(([k])=>here_(k)).map(x=>x[1]),l=w.length>1?w.slice(0,-1).join(', ')+' and '+w.at(-1):w[0]||'almost nothing';return`You hear ${l}. ${sig.en>.8?'Loud and full.':sig.en>.55?'Steady and warm.':'Soft and calm.'}`};
+const LIVE={mood:()=>sig.was,words:wordsOf,bpm:()=>R.bpm.toFixed(1),bar:()=>`beat ${sig.bar} of 4`,loud:()=>sig.loud*100,bass:()=>sig.bass*100,mid:()=>sig.mid*100,high:()=>sig.high*100,
  cue:()=>!R.auto&&secs(cueNow()?.dur)?R.prog*100:0,left:()=>{const s=secs(cueNow()?.dur);return R.auto||!cueNow()?'':held()?'The clock waits: the picture is held.':s?mmss(s*(1-R.prog))+' left':''},
  clock:()=>now(),tlpos:()=>mmss(R.tl.pos),fps:()=>(+val('fps',30)-.1*Math.random()).toFixed(1),ms:()=>(11.2+Math.random()).toFixed(1)+' ms',cpu:()=>(30+Math.random()*4|0)+' %',mem:()=>'412 MB',temp:()=>(51+Math.random()*2).toFixed(0)+' °C',
  tcin:()=>val('tcsrc','Off')=='Off'?'no signal':now()+':'+String(Math.random()*25|0).padStart(2,'0'),
  next:()=>held()?'Held: the look will not change':isAuto(deckPl(live()))?`New look within ${Math.max(0,(deckPl(live()).every-(R.nl||0))|0)} s`:'One look, nothing changes by itself',
  cell:()=>{if(!R.cell)return'Click a channel.';const h=chan(R.uni,R.cell);return`Channel ${R.cell}: value ${chanVal(R.uni,R.cell)}. ${h?`Fixture ${h.f.id}, pixel ${h.p}, ${CHN[h.f.type][h.c]}.`:'No fixture.'}`},
  sigv:n=>{const s=SIGNALS.find(x=>x[0]==n);if(s[2]=='empty')return'—';
-  const v={bpm:R.bpm.toFixed(1),beat:sig.kick?'beat':'·',kick:sig.kick?'kick':'·',bar_position:sig.bar,loudness:sig.loud.toFixed(2),band_bass:sig.bass.toFixed(2),band_mid:sig.mid.toFixed(2),band_high:sig.high.toFixed(2),kick_level:sig.bass.toFixed(2)}[n];
+  const v={bpm:R.bpm.toFixed(1),beat:sig.kick?'beat':'·',kick:sig.kick?'kick':'·',bar_position:sig.bar,loudness:sig.loud.toFixed(2),band_bass:sig.bass.toFixed(2),band_mid:sig.mid.toFixed(2),band_high:sig.high.toFixed(2),kick_level:sig.bass.toFixed(2),drums_level:sig.drums.toFixed(2),bass_level:sig.bassl.toFixed(2),other_level:sig.melody.toFixed(2),vocal_present:here_('voice')?'yes':'no',kick_present:sig.nok<1.1?'yes':'no',breakdown:sig.was=='Breakdown'?'yes':'no',silence:sig.quiet?'yes':'no',buildup:sig.tension>.1?'yes':'no'}[n];
   return v??(s[1]=='value'?(.4+.1*Math.sin(R.phase/3)).toFixed(2):s[1]=='event'?'·':'no')}};
 
 let tlast=performance.now(),tick=0;
 const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const step=t=>{
- const dt=clamp((t-tlast)/1000,0,.1);tlast=t;points();if(!slow)R.phase+=dt*R.bpm/60;music();trace(dt);
+ const dt=clamp((t-tlast)/1000,0,.1);tlast=t;points();if(!slow||SND.on){R.phase+=dt*R.bpm/60;songMove(dt)}music(dt);trace(dt);
  let again=false;
  if(R.fade){const f=R.fade,k=clamp((t-f.t0)/f.t,0,1),w=live();R.xf=f.from+(f.to-f.from)*k;const e=$('#xf');if(e)e.value=R.xf;if(k==1){R.fade=null;again=true;if(R.pre)preload()}if(w!=live())again=true}
  /* a scene that arrives has its whole time in front of it: the look prepared for it stays */
@@ -136,15 +143,15 @@ const step=t=>{
  {/* Freeze holds the picture. Master, zones and Blackout still act on it */
   const k=R.fade?.k||'',rev=R.fade&&R.fade.to<R.fade.from,solo=D.groups.some(g=>g.solo),blink=(t/80|0)%2,quiet=val('noflash',false),om=val('outmode','Show'),w=grp('Whole room'),lvl={};
   D.patch.forEach(f=>{const gs=D.groups.filter(g=>!isRoom(g.n)&&g.segs.includes(f.id));lvl[f.id]=solo&&!D.groups.some(g=>g.solo&&g.segs.includes(f.id))?0:(gs.length?Math.min(...gs.map(g=>g.out?g.int:0)):255)/255*(w?(w.out?w.int/255:0):1)});
-  const dark=R.bo||om=='Off'||!!R.dbo[live()];if(!R.frz||!R.hold)R.hold=PTS.map((q,i)=>mix(a[i],b[i],rev?1-cross(k,q,1-R.xf):cross(k,q,R.xf)));
+  /* with the test song on, the light breathes with it, so that eye and ear agree */const feel=SND.on?.3+.7*sig.en:1,dark=R.bo||om=='Off'||!!R.dbo[live()];if(!R.frz||!R.hold)R.hold=PTS.map((q,i)=>mix(a[i],b[i],rev?1-cross(k,q,1-R.xf):cross(k,q,R.xf)));
   R.frame=PTS.map((q,i)=>{
    let c=R.hold[i];
    if(om=='Plain light')c=[255,214,170];
    if(R.hit&&!quiet)c=R.hit=='Strobe'?(blink?[255,255,255]:[0,0,0]):R.hit=='Color'?rgb(val('hitcol','#ff0080')):R.hit=='Blinder'?[255,240,210]:[255,255,255];
-   c=sc(c,R.bo||om=='Off'?0:R.ms/255*lvl[q.id]);
+   c=sc(c,R.bo||om=='Off'?0:R.ms/255*lvl[q.id]*feel);
    return R.ident==q.id?((t/250|0)%2&&!dark?sc([255,255,255],R.ms/255):[0,0,0]):c})}
  paint($('#cA'),a);paint($('#cB'),b);paint($('#cO'),R.frame);paint($('#cBig'),R.big=='Output'?R.frame:R.big=='Deck A'?a:b);
  if($('#cE')){const f=fxOf(R.eff),cs2=palRGB(palOf(deckPl(live()),clOf(live())));paint($('#cE'),PTS.map(q=>shade(f,cs2,q.s,q.u,q.X,q.Y,R.phase)))}
- paintScene(t-tick>90);paintTrace($('#cM'));
+ paintScene(t-tick>90);paintFlow($('#cM'));
  if(t-tick>90){tick=t;$$('[data-l]').forEach(e=>{const[k,x]=e.dataset.l.split('|'),v=LIVE[k](x);if(e.tagName=='I')e.style.width=v+'%';else if(e.textContent!=v)e.textContent=v});paintDmx($('#cD'))}
  if(again)background()};

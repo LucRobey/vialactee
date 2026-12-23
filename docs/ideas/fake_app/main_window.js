@@ -14,7 +14,7 @@ const nav=()=>Object.entries(MENU()).map(([k,v])=>`<span class="menu"><button ar
 const deep=()=>!!R.deep[R.sec];
 const SECS=[['chan','Chandelier',''],['list','Scene List','run the night'],['build','Scene Builder','make the scenes'],['music','Music Analyser','what it hears']];
 const barEl=()=>SECS.map(([k,t,s],i)=>`<button data-a="sec|${k}" class="sec ${R.sec==k?'on':''}" aria-pressed="${R.sec==k}" title="Key ${i+1}"><b>${t}</b> <span>${k=='chan'?esc(D.name):s}</span></button>`).join('')+gap
- +(R.sec=='music'?'':B(deep()?'Hide deep settings':'Deep settings','deep',`class="${deep()?'on':''}" aria-pressed="${deep()}" title="Everything this page can do"`))+hiddenOn()+(R.clAll||Object.keys(R.cl).length?`<span class="warn">Colors changed for tonight</span>${B('Give the scenes their colors back','clreset','class="mini"')}`:'');
+ +B(deep()?'Hide deep settings':'Deep settings','deep',`class="${deep()?'on':''}" aria-pressed="${deep()}" title="Everything this page can do"`)+hiddenOn()+(R.clAll||Object.keys(R.cl).length?`<span class="warn">Colors changed for tonight</span>${B('Give the scenes their colors back','clreset','class="mini"')}`:'');
 /* the bottom line, the same on every page and under every window: what is on stage, Run, Master and Blackout never move */
 const runCls=()=>waits()?'wait':R.play&&!R.auto?'on':'';
 const frozen=()=>R.frz?['flag|frz',R.frzn.all]:R.dfrz[live()]?[`dflag|dfrz|${live()}`,R.frzn[live()]]:null;

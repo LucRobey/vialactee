@@ -107,7 +107,7 @@ with sync_playwright() as p:
     J("ALL();FAKE.run('edit','1','3')"); pg.select_option('[data-part="1"]', 'Low')
     ok('a scene changes zone, its settings follow and the shared combinations stay', J("D.st[1][3].a.parts.join()=='Standing,Low,The rest'&&compOf('Bars call stars').rules[0].atb=='Top'&&D.st[1][3].a.no['Middle Bar'].join()=='Low'"))
     C('[data-a=padd]'); ok('a zone is added before The rest', J("D.st[1][3].a.parts.length==4&&D.st[1][3].a.parts.at(-1)=='The rest'"))
-    J("ALL()"); C('[data-a="sec|music"]'); pg.wait_for_timeout(300)
+    J("ALL()"); C('[data-a="sec|music"]'); J("FAKE.R.deep.music=1;render()"); pg.wait_for_timeout(300)
     ok('the analyser says drop is not reliable yet', 'not reliable yet' in pg.locator('.mus tr', has_text='full power').inner_text())
     J("FAKE.run('edit','1','3')"); ok('and so does the builder', 'not reliable yet, 5 of 100' in pg.locator('.ed').inner_text())
     # everyday settings and deep settings
