@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-23_vocal_present_more_songs",
+ "started": "2026-12-23",
+ "signals": [
+  "vocal_present"
+ ],
+ "idea": "M39",
+ "candidate": "VocalPresentMoreAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-23",
+   "candidate": "VocalPresentMoreAudioAnalyzer",
+   "open": {
+    "vocal_present": 0.8383222222222222
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-23",
+  "candidate": "VocalPresentMoreAudioAnalyzer",
+  "signals": {
+   "vocal_present": {
+    "production": null,
+    "candidate": 0.7885333333333333,
+    "open": 0.8383222222222222
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-23",
+  "verdict": "propose",
+  "summary": "33% of the singing missed on the check songs (37% before, bar 30%), a voice wrongly reported 6.6% of the time"
+ },
+ "decision": {
+  "date": "2026-12-23",
+  "decision": "approved",
+  "note": "into the main analyser as it is; next, finer notes so it misses less"
+ },
+ "findings": true
+}

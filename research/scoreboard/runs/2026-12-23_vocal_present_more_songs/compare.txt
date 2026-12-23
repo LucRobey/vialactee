@@ -1,0 +1,14 @@
+small, 1000 steps:
+{'h': 48, 'late': 6, 'back': 0.2, 'eq': 0.3, 'steps': 1000} | on 1.0 off 1.0 | folder cost 14.2 missed 23 false 9.6 | jamendo cost 13.6 missed 23 false 8.8 | open cost 9.9 missed 16 false 6.9 | open songs 18/3 9/30 13/12 29/2 13/7 12/- 18/1 -/0 -/4 -/3
+others:
+{'h': 48, 'late': 6, 'back': 0.2, 'eq': 0.3, 'steps': 2500} | on 1.5 off 1.5 | folder cost 13.8 missed 25 false 8.2 | jamendo cost 13.3 missed 25 false 7.5 | open cost 10.2 missed 17 false 7.0 | open songs 17/2 12/25 12/16 30/1 14/6 9/- 21/6 -/0 -/4 -/3
+{'h': 96, 'late': 6, 'back': 0.2, 'eq': 0.3, 'steps': 2500} | on 1.5 off 1.5 | folder cost 14.5 missed 22 false 10.6 | jamendo cost 13.4 missed 22 false 8.9 | open cost 10.7 missed 16 false 8.3 | open songs 16/4 7/24 9/26 32/6 17/8 8/- 20/1 -/0 -/2 -/3
+{'h': 96, 'late': 6, 'back': 0.2, 'eq': 0.3, 'steps': 2500, 'drop': 0.4} | on 2.0 off 2.0 | folder cost 15.0 missed 28 false 8.8 | jamendo cost 14.0 missed 26 false 7.9 | open cost 10.6 missed 18 false 6.9 | open songs 18/5 7/30 17/13 33/3 15/7 14/- 21/1 -/0 -/3 -/1
+{'h': 64, 'late': 10, 'back': 0.2, 'eq': 0.3, 'steps': 2500} | on 1.5 off 1.5 | folder cost 16.7 missed 25 false 12.5 | jamendo cost 15.2 missed 26 false 9.6 | open cost 12.2 missed 17 false 9.5 | open songs 19/4 15/25 14/19 24/9 14/12 9/- 25/6 -/0 -/8 -/2
+b0+b1 | on 1.5 off 1.5 | folder cost 13.5 missed 23 false 8.7 | jamendo cost 13.0 missed 24 false 7.7 | open cost 9.8 missed 16 false 7.0 | open songs 16/2 9/24 10/18 32/3 14/6 8/- 20/4 -/0 -/2 -/3
+b1+b2 | on 1.5 off 1.5 | folder cost 14.2 missed 22 false 10.4 | jamendo cost 13.1 missed 22 false 8.7 | open cost 9.8 missed 15 false 7.5 | open songs 15/4 6/26 10/20 31/4 13/7 9/- 18/1 -/0 -/3 -/2
+b0+b1+b2 | on 1.5 off 1.5 | folder cost 13.6 missed 23 false 9.0 | jamendo cost 12.9 missed 23 false 8.0 | open cost 9.7 missed 15 false 7.0 | open songs 16/3 8/26 10/17 30/3 13/7 8/- 20/3 -/0 -/2 -/2
+b0+b1+b2+b3 | on 1.5 off 1.5 | folder cost 14.1 missed 23 false 9.5 | jamendo cost 13.3 missed 24 false 8.2 | open cost 9.9 missed 15 false 7.4 | open songs 16/3 8/26 11/17 28/4 13/8 8/- 20/4 -/0 -/3 -/2
+a0+b0+b1+b2 | on 1.5 off 1.5 | folder cost 13.5 missed 24 false 8.3 | jamendo cost 12.9 missed 24 false 7.5 | open cost 9.6 missed 16 false 6.5 | open songs 17/3 8/26 11/14 30/3 14/6 9/- 20/2 -/0 -/2 -/2
+b1 on/off: missed/false, songs outside the truth; 0/0: 13/16.9 0.5/0.5: 16/14.0 1/0: 16/14.7 1/1: 19/11.6 1.5/0: 18/14.1 1.5/1: 21/10.9 2/1: 23/10.3 2.5/1: 26/9.6 3/1.5: 31/7.8
+b2 on/off: missed/false, songs outside the truth; 0/0: 12/19.6 0.5/0.5: 15/16.3 1/0: 15/17.6 1/1: 18/13.3 1.5/0: 18/16.6 1.5/1: 20/12.4 2/1: 23/11.6 2.5/1: 26/10.8 3/1.5: 32/8.2

@@ -31,9 +31,11 @@ NET = Path(__file__).with_name("VocalPresentNet.npz")
 
 
 class VocalPresent:
+    NET, ON, OFF = NET, ON, OFF
+
     def __init__(self, ingestion: Any, lookahead_seconds: float) -> None:
         self.ingestion = ingestion
-        with np.load(NET) as d:
+        with np.load(self.NET) as d:
             self._net = {k: d[k].astype(np.float64) for k in d.files}
         self._wait: float = max(0.0, lookahead_seconds - LAG_S)
         n, h = len(self._net["mean"]), len(self._net["out"])
@@ -60,7 +62,7 @@ class VocalPresent:
         gates = 1.0 / (1.0 + np.exp(-np.clip(a[:2] + b[:2], -50.0, 50.0)))
         h[:] = gates[1] * h + (1.0 - gates[1]) * np.tanh(a[2] + gates[0] * b[2])
         self.score = float(net["out"] @ h + net["out_b"][0])
-        self.on = self.score > (OFF if self.on else ON)
+        self.on = self.score > (self.OFF if self.on else self.ON)
 
     def update(self, now: float, dt: float, signals: Any) -> None:
         bands = self.ingestion.multiband_fft_values

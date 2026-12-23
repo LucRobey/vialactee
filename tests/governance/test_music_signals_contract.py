@@ -30,6 +30,7 @@ from music.DrumsLevelSignal import DrumsLevelSignal
 from music.BreakdownSignal import BreakdownSignal
 from music.BassLevelSignal import BassLevelSignal
 from music.OtherLevelSignal import OtherLevelSignal
+from music.VocalPresentSignal import VocalPresentSignal
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SPEC_PATH = os.path.join(REPO_ROOT, "config", "music_signals.json")
@@ -42,7 +43,8 @@ OWNERS = {"Listener": Listener, "MusicalContextEngine": MusicalContextEngine, "B
           "FullnessSignal": FullnessSignal, "KickLevelSignal": KickLevelSignal,
           "BeatStrengthSignal": BeatStrengthSignal, "BarPositionSignal": BarPositionSignal,
           "SubLevelSignal": SubLevelSignal, "DrumsLevelSignal": DrumsLevelSignal,
-          "BreakdownSignal": BreakdownSignal, "BassLevelSignal": BassLevelSignal, "OtherLevelSignal": OtherLevelSignal}
+          "BreakdownSignal": BreakdownSignal, "BassLevelSignal": BassLevelSignal, "OtherLevelSignal": OtherLevelSignal,
+          "VocalPresentSignal": VocalPresentSignal}
 PRODUCING_MODEL = "MultiBandOnsetAudioAnalyzer"                                   # the main analyzer
 PRODUCING_MODELS = ("MultiBandOnsetAudioAnalyzer", "DyadicMetricalAudioAnalyzer")  # and the model built on it
 
