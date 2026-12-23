@@ -10,7 +10,7 @@ with sync_playwright() as p:
     pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())  # a slow font server must not fail the check
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('dialog',lambda d:d.dismiss())
     pg.goto(url,wait_until='domcontentloaded'); pg.wait_for_timeout(300)
-    pages=[('view',v) for v in pg.evaluate('FAKE.views')]+[('win',w) for w in pg.evaluate('FAKE.windows')]+[('sec','build'),('sec','music'),('chan','fixtures'),('chan','zones')]
+    pages=[('view',v) for v in pg.evaluate('FAKE.views')]+[('win',w) for w in pg.evaluate('FAKE.windows')]+[('sec','build'),('sec','music'),('sec','guide'),('chan','fixtures'),('chan','zones')]
     tabs={'build':['lib','scene','comp','look','rules','colors','effects'],'Device Manager':['DMX Devices','Output','Input','Time Code'],'Remote Control':['Incoming','Outgoing','Activity','HTTP'],'Options':['Startup','General','User Interface','Previews','Performance']}
     jobs=[(k,n,t) for k,n in pages for t in tabs.get(n,[None])]+[('chan','fixtures','DMX Map'),('layers','',None),('main','',None),('bar','',None),('show','',None),('menu','',None)]
     jobs=[(k,n,t,d) for k,n,t in jobs for d in ((True,False) if k in('view','sec','chan','layers','main','bar') and (n,t)not in(('build','comp'),('build','look'),('build','rules'),('fixtures','DMX Map')) else (True,))]  # with and without the deep settings

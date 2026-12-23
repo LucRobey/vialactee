@@ -150,7 +150,7 @@ const cue=(i,exact)=>{const l=runs(),n=l.cues.length;if(!n)return say('This Cue 
  if(s.i<0){R.play=false;R.paused=null;return say(s.none?'No cue of this list can light anything. '+why:why+'End of the Cue List.',why?'Warning':'Info')}
  R.cue=s.i;R.nx=null;R.prog=0;R.auto=false;R.beg=R.pre=true;const q=l.cues[s.i];call(q.st,q.pl,q.t,q.ft);say(`${why}Cue ${R.cue+1}: ${q.n}${R.frz?'. It shows when Freeze is released.':''}`,why?'Warning':'Info')};
 /* these MADRIX windows are pages of a section here */
-const PAGE={'Patch Editor':['chan','fixtures'],'Scene Editor':['sec','build'],Effects:['edtab','effects'],'Audio Performance':['sec','music'],'Music Signals':['sec','music']};
+const PAGE={'User Manual':['sec','guide'],'Patch Editor':['chan','fixtures'],'Scene Editor':['sec','build'],Effects:['edtab','effects'],'Audio Performance':['sec','music'],'Music Signals':['sec','music']};
 const HIT={Strobe:1,Flash:1,Blinder:1,Color:1};
 const doAct=(ac,av)=>{const i=ac.indexOf('Storage Place on Deck ');if(i==0)return A.pl(ac.at(-1),clamp(+av||1,1,256),R.dk[ac.at(-1)].st);else if(ac=='Master'){R.ms=clamp(+av||0,0,255)}else if(ac=='Cue List > Play'){const k=D.lists.findIndex(l=>l.n==av);if(k<0)return say(`No Cue List named "${av}".`,'Warning');A.runlist(k)}else if(ac=='Strobe'){R.hit='Strobe';setTimeout(()=>R.hit='',600)}else({Go:()=>A.go(),Back:()=>A.back(),'Play/Pause':()=>A.pp(),'New look':()=>deckPl(live())?.onped===false?0:A.look(live()),Autopilot:()=>A.auto(),Blackout:()=>A.flag('bo'),Freeze:()=>A.flag('frz'),Tap:()=>A.tap()})[ac]();say(`Done: ${ac}${av?' '+av:''}`)};
 const fire=ev=>{act('in',`Music event: ${ev}`);D.rout.filter(r=>r.on&&r.ev==ev).forEach(r=>act('out',`${ev}: ${r.tx} to ${r.to}`))};

@@ -46,7 +46,7 @@ const draw=()=>{
  const st=$('#app').style;st.setProperty('--ph',val('ph',190)+'px');st.setProperty('--gc',val('grid','8'));st.setProperty('--gr',val('rows',4));
  if(R.op&&R.sec=='build')R.sec='list';syncRoom();syncRun();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();$('#show').innerHTML=showEl();const dk=darkWhy();document.body.classList.toggle('dark',!!dk);document.body.classList.toggle('froz',!dk&&!!frozen());
  const pg=$('.page'),same=R.shown==R.sec;(R.py??={})[R.shown]=pg.scrollTop;R.shown=R.sec;
- $('#app').className=R.sec;$('#list').hidden=R.sec!='list';$('#sec').hidden=R.sec=='list';$('#sec').innerHTML=R.sec=='chan'?chanPage():R.sec=='build'?scenePage():R.sec=='music'?musicPage():'';
+ $('#app').className=R.sec;$('#list').hidden=R.sec!='list';$('#sec').hidden=R.sec=='list';$('#sec').innerHTML=R.sec=='chan'?chanPage():R.sec=='build'?scenePage():R.sec=='music'?musicPage():R.sec=='guide'?guidePage():'';if(R.sec=='guide')findWord();
  for(const id of['dA','out','dB','low'])$('#'+id).innerHTML='';
  if(R.sec=='list'){$('#dA').innerHTML=deckEl('A');$('#out').innerHTML=outEl();$('#dB').innerHTML=deckEl('B');
  const v=R.view,[l,r]=V[v]().split('<!--mid-->');
@@ -139,14 +139,14 @@ document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&!e.shiftKey){const k=e.key.toLowerCase();if(k=='s')a='menuSave';if(!inText&&k=='z')a='undo';if(!inText&&k=='y')a='redo'}
  if(e.key.toLowerCase()=='n'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='np';
  if(e.key.toLowerCase()=='e'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|build';
- if(/^[1234]$/.test(e.key)&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|'+['chan','list','build','music'][e.key-1];
+ if(/^[12345]$/.test(e.key)&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|'+['chan','list','build','music','guide'][e.key-1];
  /* Space is Go, and never presses the last button again */
  if(e.key==' '&&!(inText&&!e.target.matches('[type=range],[type=checkbox]'))){e.preventDefault();if(e.repeat||(R.win&&R.win!='Touch'))return;a='go'}
  if(!a)return;e.preventDefault();const[n,...x]=a.split('|');A[n](...x);commit();render()});
 document.addEventListener('keyup',e=>{if(e.key==' '&&e.target.matches?.('button,[type=range],[type=checkbox]'))e.preventDefault();if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}});
 
 /* used by the click-through check */
-window.FAKE={first:'Classic chandelier',windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{SND.want=false;songStop();LIB={};SAVED={};GONE=new Set();try{delete localStorage.fakeSetups;delete localStorage.fakeLast}catch{}R=freshR();psig='';loadD(SEEDS[FAKE.first]());said=0;render()},get R(){return R},get D(){return D}};
+window.FAKE={first:'Classic chandelier',windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music','guide'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{SND.want=false;songStop();LIB={};SAVED={};GONE=new Set();try{delete localStorage.fakeSetups;delete localStorage.fakeLast}catch{}R=freshR();psig='';loadD(SEEDS[FAKE.first]());said=0;render()},get R(){return R},get D(){return D}};
 loadD(lastOne());{const o=val('openat','Ask which chandelier');if(o=='Ask which chandelier')R.win='Open Setup';/* first: which chandelier? */else if(names().includes(o)&&o!=D.name)A.openSetup(o)}
 setInterval(()=>{autosave();$('#cnt').textContent=savedEl()},60000);addEventListener('pagehide',autosave);
 render();
