@@ -92,7 +92,7 @@ with sync_playwright() as p:
     J("FAKE.run('gseg',0,'v1')"); ok('a click takes a fixture out', J("grp('Standing').segs.join()") == 'v4,v3,v2')
     J("FAKE.run('chan','fixtures')"); pg.fill('[data-k="D.name"]', 'Small chandelier'); pg.keyboard.press('Tab'); ok('two chandeliers cannot share a name', J("D.name") == 'Hall')
     pg.fill('[data-k="D.name"]', 'Town hall'); pg.keyboard.press('Tab'); ok('a renamed chandelier appears once', J("names().filter(n=>/hall/i.test(n)).join()") == 'Town hall')
-    J("ALL();(()=>{R.sel['D.groups']=D.groups.findIndex(g=>g.n=='Lying');FAKE.run('rem','D.groups')})()"); ok('removing a zone removes its layers', J("D.st[1][2].layers.map(l=>l.g).join()") == 'Standing')
+    J("ALL();(()=>{R.sel['D.groups']=D.groups.findIndex(g=>g.n=='Lying');FAKE.run('rem','D.groups')})()"); C('[data-a="rem|D.groups|1"]'); ok('removing a zone removes its layers', J("D.st[1][2].layers.map(l=>l.g).join()") == 'Standing')
     # copy a scene
     J("ALL();FAKE.run('openSetup','Three frames (example)');FAKE.run('win','Copy a Scene')")
     can = J("Object.fromEntries(Object.values(lib('Big chandelier').st).flatMap(s=>Object.values(s)).map(p=>[p.n,!!portable(p,lib('Big chandelier')).kinds]))")
@@ -115,7 +115,7 @@ with sync_playwright() as p:
     deepq = '[data-a^="flt|"],[data-a^="dflag|"],[data-a^="more|"],[data-a^="keepLook"],[data-a=mode],.stsel,[data-hit],[data-a^="np"],[data-a^="edit|"],[data-fx]'
     ok('Scene List: decks show the 10 scenes, no empty place, and nothing deep', J("document.querySelectorAll('#dB .st button').length") == 10 and J("q=>document.querySelectorAll('#list :is('+q+')').length", deepq) == 0)
     last = J("[...document.querySelectorAll('#dA .last .f>span')].map(e=>e.textContent).join()")
-    ok(f'the last parameters are {last}', last == 'Brightness,Speed,Colours tonight')
+    ok(f'the last parameters are {last}', last == 'SUB (brightness),Speed,Colors tonight')
     C('#dB [data-a="pl|B|1|2"]'); ok('a scene of another Storage starts by its name', J("deckPl('B').n") == 'Christmas')
     J("FAKE.reset()"); a = J("JSON.stringify(D.st[1][3].a)"); J("render()"); pg.select_option('[data-cl=A]', 'Ethereal')
     ok('colours for tonight win on stage, the recipe stays the same', J("clOf('A')") == 'Ethereal' and J("JSON.stringify(D.st[1][3].a)") == a)
@@ -270,9 +270,9 @@ with sync_playwright() as p:
     J("ALL()"); h = pg.locator('[data-hit=Flash]'); h.scroll_into_view_if_needed(); h = h.bounding_box()
     pg.mouse.move(h['x'] + 5, h['y'] + 5); pg.mouse.down(); pg.wait_for_timeout(80); a = J("Math.min(...R.frame.flat())"); pg.mouse.up(); pg.wait_for_timeout(80)
     ok('Flash lights only while held', a == 255 and J("Math.min(...R.frame.flat())") < 255)
-    J("ALL()"); C('[data-a="more|A"]')
+    J("ALL()"); C('[data-a="more|B"]')
     ok('menu opens', pg.locator('#pop').is_visible())
-    C('#pop button:nth-child(5)'); ok('Clear empties the place', J("!D.st[1][3]"))
+    C('#pop [data-a^="pc|B|clear"]'); ok('Clear empties the place', J("!D.st[1][5]"))
     # the chandelier the app opens on: made up, no room of anyone
     J("FAKE.first='Classic chandelier';ALL()")
     ok('the app opens on the classic chandelier', J("D.name") == 'Classic chandelier' and J("Object.keys(SEEDS)[0]") == 'Classic chandelier' and first_name == 'Classic chandelier')

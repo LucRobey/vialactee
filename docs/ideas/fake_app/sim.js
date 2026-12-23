@@ -21,7 +21,7 @@ const points=()=>{
  if(s0==psig)return;
  psig=s0;PTS=ptsOf(D.patch);
  ptIdx={};PTS.forEach((q,i)=>{ptIdx[q.id]??=i});
- R.frame=null;R.dframe={}};
+ R.frame=R.hold=null;R.dframe={}};
 const palRGB=n=>{if(!n||n=='Follow the music')n=D.moods[(R.phase/64|0)%4].a;return(D.pals.find(p=>p.n==n)||D.pals[0]).c.map(rgb)};
 const FILT={Red:c=>[c[0],0,0],Green:c=>[0,c[1],0],Blue:c=>[0,0,c[2]],Amber:c=>[c[0],c[1]*.6,0],'Black and white':c=>{const v=Math.max(...c);return[v,v,v]},Invert:c=>c.map(v=>255-v)};
 
@@ -98,6 +98,11 @@ const paintTrace=c=>{if(!c||TR.length<2)return;const[g,w,h]=fit(c),W=w-74,t1=TR.
  ys.sort((a,b)=>a[0]-b[0]);ys.forEach((q,i)=>{if(i)q[0]=Math.max(q[0],ys[i-1][0]+15)});const over=Math.max(0,ys.at(-1)[0]-(h-28));ys.forEach(([y,n,col])=>{g.fillStyle=col;g.fillText(n,W+8,y-over)});
  g.fillStyle='#a9adb2';for(let s=0;s<=12;s+=3)g.fillText(s?`${s} s ago`:'now',Math.max(2,W-s/12*W-(s?18:24)),h-9)};
 
+/* any darkness has a reason, and the bottom line says it with the button that ends it */
+const darkWhy=()=>{const d=live(),p=deckPl(d),lit=D.patch.some(f=>{const gs=D.groups.filter(g=>!isRoom(g.n)&&g.segs.includes(f.id)),w=grp('Whole room');return(!D.groups.some(g=>g.solo)||D.groups.some(g=>g.solo&&g.segs.includes(f.id)))&&gs.every(g=>g.out&&g.int>0)&&(!w||(w.out&&w.int>0))});
+ if(R.bo)return{t:'Blackout'};if(val('outmode','Show')=='Off')return{t:'Output is Off',a:'outshow',b:'Output on'};if(+R.ms==0)return{t:'Master is at 0',a:'msfull',b:'Master at full'};if(R.dbo[d])return{t:`Blackout on Deck ${d}`,a:'dflag|dbo|'+d,b:'Release it'};if(!D.patch.length||val('outmode','Show')=='Plain light')return null;if(!lit)return{t:'Every zone is off',a:'allgroups',b:'Zones at full'};
+ if(!allPlaces().length||R.fade||R.frz)return null;const why=whyNot(p);if(why)return{t:`${p?.n||'This place'}: ${why}`};return+p.sub==0?{t:'SUB of this scene is at 0',a:'subfull|'+d,b:'SUB at full'}:null};
+
 /* fake music and fake health, shown by elements with data-l */
 const sig={};
 const music=()=>{const b=R.phase%1,k=Math.exp(-5*b),g=val('agc',true)?1:val('gain',45)/45,m=x=>clamp(x*g,0,1);
@@ -117,23 +122,27 @@ const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const step=t=>{
  const dt=clamp((t-tlast)/1000,0,.1);tlast=t;points();if(!slow)R.phase+=dt*R.bpm/60;music();trace(dt);
  let again=false;
- if(R.fade){const f=R.fade,k=clamp((t-f.t0)/f.t,0,1),w=live();R.xf=f.from+(f.to-f.from)*k;const e=$('#xf');if(e)e.value=R.xf;if(k==1){R.fade=null;again=true}if(w!=live())again=true}
+ if(R.fade){const f=R.fade,k=clamp((t-f.t0)/f.t,0,1),w=live();R.xf=f.from+(f.to-f.from)*k;const e=$('#xf');if(e)e.value=R.xf;if(k==1){R.fade=null;again=true;if(R.pre)preload()}if(w!=live())again=true}
+ /* a scene that arrives has its whole time in front of it: the look prepared for it stays */
+ const key=deckKey(live());if(R.lk!=key){R.lk=key;R.nl=0}
+ if(R.ident&&(R.identLeft-=dt)<=0){R.ident='';again=true}
  const p=deckPl(live()),h=held();if(!h)R.nl=(R.nl||0)+dt;
  const every={'Beat 1 of the bar':4,'Every 8 bars':32,'Every 16 bars':64}[p?.on1]||1,onBeat=slow||Math.floor(R.phase/every)!=Math.floor((R.phase-dt*R.bpm/60)/every);
  if(!h&&isAuto(p)&&R.nl>p.every&&(!p.a||onBeat)){R.nl=0;if(p.a)rollScene(p);const a=p.layers.filter(l=>l.fx=='AUTO');p.part&&a.length>1?roll(p,a[Math.random()*a.length|0]):rollPlace(p);again=true}
  const cs=secs(cueNow()?.dur);
  if(!h&&R.play&&!R.auto&&cs){R.prog+=dt/cs;if(R.prog>=1){cue(R.cue+1);again=true}}
- if(R.tl.play&&D.tls.length){R.tl.pos+=dt;const L=D.tls[at('D.tls')],i=L.cues.findIndex(c=>R.tl.pos>=c.t&&R.tl.pos<+c.t+ +c.len);if(i>=0&&i!=R.tl.on){R.tl.on=i;const c=L.cues[i];R.play=false;R.auto=false;call(+c.st,+c.pl,c.ftm,c.ft);again=true}const h=$('#head');if(h)h.style.left=R.tl.pos*R.tl.zoom+'px'}
+ if(R.tl.play&&D.tls.length){R.tl.pos+=dt;const L=D.tls[at('D.tls')],i=L.cues.findIndex(c=>R.tl.pos>=c.t&&R.tl.pos<+c.t+ +c.len);if(i>=0&&i!=R.tl.on){R.tl.on=i;const c=L.cues[i],why=whyNot(place(+c.st,+c.pl));if(why)say(`Timeline: Storage Place ${c.pl} skipped, ${why}.`,'Warning');else{hold();call(+c.st,+c.pl,c.ftm,c.ft)}again=true}const h=$('#head');if(h)h.style.left=R.tl.pos*R.tl.zoom+'px'}
  const a=picture('A'),b=picture('B');
- if(!R.frz||!R.frame){
+ {/* Freeze holds the picture. Master, zones and Blackout still act on it */
   const k=R.fade?.k||'',rev=R.fade&&R.fade.to<R.fade.from,solo=D.groups.some(g=>g.solo),blink=(t/80|0)%2,quiet=val('noflash',false),om=val('outmode','Show'),w=grp('Whole room'),lvl={};
   D.patch.forEach(f=>{const gs=D.groups.filter(g=>!isRoom(g.n)&&g.segs.includes(f.id));lvl[f.id]=solo&&!D.groups.some(g=>g.solo&&g.segs.includes(f.id))?0:(gs.length?Math.min(...gs.map(g=>g.out?g.int:0)):255)/255*(w?(w.out?w.int/255:0):1)});
+  const dark=R.bo||om=='Off'||!!R.dbo[live()];if(!R.frz||!R.hold)R.hold=PTS.map((q,i)=>mix(a[i],b[i],rev?1-cross(k,q,1-R.xf):cross(k,q,R.xf)));
   R.frame=PTS.map((q,i)=>{
-   let c=mix(a[i],b[i],rev?1-cross(k,q,1-R.xf):cross(k,q,R.xf));
+   let c=R.hold[i];
    if(om=='Plain light')c=[255,214,170];
-   if(R.hit&&!quiet)c=R.hit=='Strobe'?(blink?[255,255,255]:[0,0,0]):R.hit=='Colour'?rgb(val('hitcol','#ff0080')):R.hit=='Blinder'?[255,240,210]:[255,255,255];
+   if(R.hit&&!quiet)c=R.hit=='Strobe'?(blink?[255,255,255]:[0,0,0]):R.hit=='Color'?rgb(val('hitcol','#ff0080')):R.hit=='Blinder'?[255,240,210]:[255,255,255];
    c=sc(c,R.bo||om=='Off'?0:R.ms/255*lvl[q.id]);
-   return R.ident==q.id?((t/250|0)%2?[255,255,255]:[0,0,0]):c})}
+   return R.ident==q.id?((t/250|0)%2&&!dark?sc([255,255,255],R.ms/255):[0,0,0]):c})}
  paint($('#cA'),a);paint($('#cB'),b);paint($('#cO'),R.frame);paint($('#cBig'),R.big=='Output'?R.frame:R.big=='Deck A'?a:b);
  if($('#cE')){const f=fxOf(R.eff),cs2=palRGB(palOf(deckPl(live()),clOf(live())));paint($('#cE'),PTS.map(q=>shade(f,cs2,q.s,q.u,q.X,q.Y,R.phase)))}
  paintScene(t-tick>90);paintTrace($('#cM'));

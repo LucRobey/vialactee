@@ -66,7 +66,7 @@ const SEEDS={'Classic chandelier':()=>example(),'Big chandelier':()=>example('Bi
 function address(p){let uni=1;for(const o of[...new Set(p.map(f=>f.out))].sort((a,b)=>a-b)){let k=0,dm=0;for(const f of p.filter(f=>f.out==o)){if(f.type=='WS2812 strip'){f.uni=uni+(k/170|0);f.ch=k%170*3+1;k+=f.px}else{const n=TYPES[f.type];const base=Math.ceil(k/170);if(dm%512+n>512)dm=(Math.floor(dm/512)+1)*512;f.uni=uni+base+(dm/512|0);f.ch=dm%512+1;dm+=n}}uni+=Math.max(1,Math.ceil(k/170)+Math.ceil(dm/512))}return p}
 
 let D,R;
-const freshR=()=>({dk:{A:{st:1,pl:3,tab:0},B:{st:1,pl:5,tab:0}},xf:0,fade:null,list:0,cue:0,beg:false,cl:{},clAll:'',play:false,auto:false,bpm:126,phase:0,frz:false,bo:false,hit:'',op:false,sec:'list',deep:{},edtab:'lib',view:'Playing now',win:'',sel:{},clip:null,prog:.55,ms:255,dfrz:{},dbo:{},flt:{},ident:'',tab:{},tl:{play:false,pos:40,zoom:4,on:-1},act:[],log:[],q:'',lang:'en',theme:'dark',learn:-1,name:{},big:'Output',eff:'Impact Shockwave',uni:1,cell:0,fad:{},snap:{},asm:false,qf:{lo:0,hi:1,flash:true}});
+const freshR=()=>({dk:{A:{st:1,pl:3,tab:0},B:{st:1,pl:5,tab:0}},xf:0,fade:null,list:0,cue:0,beg:false,cl:{},clAll:'',play:false,auto:false,bpm:126,phase:0,frz:false,bo:false,trial:{},gs:{},rl:0,paused:null,nx:null,frzn:{},hand:false,hit:'',op:false,sec:'list',deep:{},edtab:'lib',view:'Playing now',win:'',sel:{},clip:null,prog:.55,ms:255,dfrz:{},dbo:{},flt:{},ident:'',tab:{},tl:{play:false,pos:40,zoom:4,on:-1},act:[],log:[],q:'',lang:'en',theme:'dark',learn:-1,name:{},big:'Output',eff:'Impact Shockwave',uni:1,cell:0,fad:{},snap:{},asm:false,qf:{lo:0,hi:1,flash:true}});
 R=freshR();
 const now=()=>new Date().toTimeString().slice(0,8);
 const log=(kind,m)=>{R.log.unshift({t:now(),kind,m});R.log.length=Math.min(R.log.length,200)};
@@ -75,35 +75,60 @@ const act=(dir,m)=>{R.act.unshift({t:now(),dir,m});R.act.length=Math.min(R.act.l
 
 /* paths, undo */
 const root=()=>({D,R}),get=p=>p.split('.').reduce((o,k)=>o?.[k],root());
-const put=(p,v)=>{const a=p.split('.'),k=a.pop();get(a.join('.'))[k]=v};
+const put=(p,v)=>{const a=p.split('.'),k=a.pop();a.reduce((o,x)=>o[x]??={},root())[k]=v};
 const val=(k,d)=>D.o[k]===undefined?d:D.o[k];
-const json=()=>JSON.stringify(D,(k,v)=>k=='now'||k=='look'||k=='hist'?undefined:v);
+const bare=o=>JSON.stringify(o,(k,v)=>k=='now'||k=='look'||k=='hist'?undefined:v),json=()=>bare(D);
 let last,undo=[],redo=[];
-const commit=()=>{syncRoom();const j=json();if(j!=last){undo.push(last);if(undo.length>60)undo.shift();redo=[];last=j}};
-const swap=(a,b)=>{if(!a.length)return false;b.push(last);last=a.pop();D=JSON.parse(last);syncRoom();rollAll();return true};
+const commit=()=>{syncRoom();const j=json();if(j!=last){undo.push(last);if(undo.length>60)undo.shift();redo=[];last=j;reload_()}};
+const swap=(a,b)=>{if(!a.length)return false;b.push(last);last=a.pop();const old=D,ln=D.lists[R.list]?.n,rn=runs().n,q=JSON.stringify(cueNow()),at_=(n,d)=>{const i=D.lists.findIndex(l=>l.n==n);return i<0?clamp(d,0,D.lists.length-1):i};D=JSON.parse(last);syncRoom();sameLooks(old);
+ R.list=at_(ln,R.list);R.rl=at_(rn,R.rl);if(JSON.stringify(cueNow())!=q){const i=runs().cues.findIndex(c=>JSON.stringify(c)==q);if(i>=0)R.cue=i}reload_();return true};
+/* Undo changes what it undoes, and nothing else: a scene it did not touch keeps the look it shows */
+const sameLooks=old=>{const cx=d=>JSON.stringify([d.patch,d.groups,d.comps,d.pals.map(p=>p.n)]),ok=cx(old)==cx(D);Object.entries(D.st).forEach(([s,o])=>Object.entries(o).forEach(([i,q])=>{const p=old.st[s]?.[i];if(ok&&p&&bare(p)==bare(q)){if(p.look)q.look=p.look;if(p.hist)q.hist=p.hist;q.layers.forEach((l,k)=>l.now=p.layers[k].now)}else rollPlace(q)}))};
 /* the setups. LIB keeps what was changed since the page opened, Save Setup keeps it in this browser */
 let LIB={},GONE=new Set();
 const names=()=>[...new Set([...Object.keys(SEEDS).filter(n=>!GONE.has(n)),...Object.keys(stored()),...Object.keys(LIB),D.name])];
 /* a setup saved by an older version of this page */
 const norm=d=>{d.comps??=[];/* rules written inside a scene become a combination that the scene picks */Object.values(d.st).forEach(o=>Object.values(o).forEach(p=>{const a=p.a;if(!a?.rules)return;if(a.rules.length||a.must||(a.twice||'Yes')!='Yes'){const c=RuleSet(uniq(d.comps,`Rules of ${p.n||'a scene'}`),a.rules,a.twice||'Yes',a.must||'');d.comps.push(c);a.comps.push(c.n)}delete a.rules;delete a.twice;delete a.must}));d.patch.forEach(f=>f.ang??=f.dir=='v'?90:0);delete d.rooms;delete d.room;d.groups.forEach(g=>{if(isRoom(g.n))g.role='all';else{if(g.role=='standing'||g.role=='top')g.part=true;delete g.role}delete g.fix;delete g.id});Object.values(d.st).forEach(o=>Object.values(o).forEach(p=>delete p.cl));return d};
 const lib=n=>n==D.name?D:norm(LIB[n]?JSON.parse(LIB[n]):stored()[n]||(SEEDS[n]||empty)());
-const stash=()=>{LIB[D.name]=json()};
-const loadD=d=>{D=norm(d);allPlaces().forEach(([,,p])=>{if(p.a)p.a.parts??=STD()});syncRoom();last=json();undo=[];redo=[];
+const stash=()=>{LIB[D.name]=json();autosave()};
+/* what this browser holds of each setup, to know if there is something to save. The last setup opened comes back first */
+let SAVED={};
+const unsaved=()=>last!=SAVED[D.name],autosave=()=>{if(val('autosave',true)&&unsaved())store(D.name)},remember=()=>{try{localStorage.fakeLast=D.name}catch{}};
+const lastOne=()=>{let n;try{n=localStorage.fakeLast}catch{}const s=stored(),k=n&&(s[n]||SEEDS[n])?n:Object.keys(SEEDS)[0];return s[k]||SEEDS[k]()};
+const loadD=d=>{const dark=R.bo||!!D&&(!!R.dbo[live()]||val('outmode','Show')=='Off');D=norm(d);allPlaces().forEach(([,,p])=>{if(p.a)p.a.parts??=STD()});syncRoom();last=json();SAVED[D.name]??=last;undo=[];redo=[];
  const pl=Object.keys(D.st[1]||{}).map(Number),a=pl.includes(3)&&pl.includes(5)?3:pl[0]||1,b=pl.includes(5)?5:pl.find(x=>x!=a)||a%256+1,f=freshR();
- Object.assign(R,{dk:{A:{...f.dk.A,pl:a},B:{...f.dk.B,pl:b}},cue:0,beg:false,cl:{},clAll:'',list:0,sel:{},snap:{},xf:0,fade:null,prog:0,play:false,auto:false,bo:false,frz:false,dfrz:{},dbo:{},flt:{},ident:'',gshow:'',cbo:false,cbs:false,ed:null,test:null,tl:f.tl});rollAll()};
+ Object.assign(R,{dk:{A:{...f.dk.A,pl:a},B:{...f.dk.B,pl:b}},cue:0,beg:false,cl:{},clAll:'',list:0,rl:0,paused:null,nx:null,pre:false,prek:'',trial:{},gs:{},sel:{},snap:{},xf:0,fade:null,prog:0,play:false,auto:false,bo:dark,frz:false,dfrz:{},dbo:{},flt:{},ident:'',gshow:'',cbo:false,cbs:false,ed:null,test:null,tl:f.tl});rollAll()};
 
 /* places and looks */
-const place=(st,pl)=>D.st[st]?.[pl],deckPl=d=>place(R.dk[d].st,R.dk[d].pl),other=d=>d=='A'?'B':'A',live=()=>R.xf<.5?'A':'B';
+const place=(st,pl)=>D.st[st]?.[pl],/* a deck may try one effect: no scene is touched */deckPl=d=>R.trial[d]||place(R.dk[d].st,R.dk[d].pl),on=(d,st,pl)=>!R.trial[d]&&R.dk[d].st==st&&R.dk[d].pl==pl,gst=d=>R.gs[d]||R.dk[d].st,other=d=>d=='A'?'B':'A',live=()=>R.xf<.5?'A':'B';
 const BLANK=()=>Pl('',D.pals[0].n,[Ly('Whole room','')]);
 const own=d=>{const{st,pl}=R.dk[d];D.st[st]??={};return D.st[st][pl]??=BLANK()};
 const base=d=>`D.st.${R.dk[d].st}.${R.dk[d].pl}`,lay=d=>{const p=own(d);R.dk[d].tab=clamp(R.dk[d].tab,0,p.layers.length-1);return p.layers[R.dk[d].tab]};
 const grp=n=>D.groups.find(g=>g.n==n),isRoom=g=>g=='Whole room';
-const usable=(p,l)=>l.allow.filter(n=>{const f=fxOf(n);return f&&f.e>=p.emin&&f.e<=p.emax&&!(quiet(p)&&f.flash)});
+/* "The algorithm may choose it", on the Effects page. A lock, a saved look or a list of one effect was chosen by hand, so it stays */
+const mayPick=n=>val('auto_'+n,true)!==false;
+const usable=(p,l)=>l.allow.filter(n=>{const f=fxOf(n);return f&&f.e>=p.emin&&f.e<=p.emax&&!(quiet(p)&&f.flash)&&(l.allow.length<2||mayPick(n))});
 const roll=(p,l)=>{const u=usable(p,l),a=u.filter(n=>n!=l.now);l.now=a.length?a[Math.random()*a.length|0]:u[0]||null};
 const rollPlace=p=>p?.a?rollScene(p):p&&p.layers.forEach(l=>{if(l.fx=='AUTO')roll(p,l)});
 const rollAll=()=>Object.values(D.st).forEach(s=>Object.values(s).forEach(rollPlace));
 const isAuto=p=>p?.a?sceneLabel(p).startsWith('automatic'):!!p?.layers.some(l=>l.fx=='AUTO');
-const list=()=>D.lists[R.list=clamp(R.list,0,D.lists.length-1)],cueNow=()=>list().cues[R.cue];
+const list=()=>D.lists[R.list=clamp(R.list,0,D.lists.length-1)],/* the Cue List that runs may be another one than the list you look at */runs=()=>D.lists[R.rl=clamp(R.rl,0,D.lists.length-1)],cueNow=()=>runs().cues[R.cue],busy_=()=>R.play||R.auto||!!R.paused;
+/* nothing runs: the list you look at is the one Run will play */
+const syncRun=()=>{if(!busy_()&&R.rl!=R.list){R.rl=R.list;R.cue=0;R.beg=false;R.prog=0;R.nx=null}};
+/* why a scene would leave the room dark, or nothing when it lights */
+const OFF='Off',whyNot=p=>{if(!p)return'it is empty';if(!D.patch.length)return'';if(!p.a)return p.layers.some(l=>!l.mute&&fxOf(l.fx=='AUTO'?l.now:l.fx)&&grp(l.g)?.segs.length)?'':'it has no effect';if(sceneLabel(p)=='nothing allowed')return'no effect is allowed in it';if(!p.look&&!rollScene(p))return'no look can obey its choices';return p.look.parts.some(x=>fxOf(x.fx)&&x.ids.length)?'':'every zone is off'};
+/* a person takes the lights while the Cue List runs: it pauses, and Resume brings it back */
+const pausedSays=()=>R.paused.auto?'Autopilot paused':`Cue List paused at cue ${R.cue+1}`;
+const hold=()=>{if(!R.play&&!R.auto)return'';R.paused=R.auto?{auto:true}:{};R.play=R.auto=R.pre=false;return` ${pausedSays()}. Press Resume to go back to it.`};
+/* the first cue that can light, from i on */
+const seek=(i,dir=1)=>{const l=runs(),n=l.cues.length,skip=[];for(let k=0;k<n;k++,i+=dir){if((i>=n||i<0)&&!l.loop)return{i:-1,skip};const j=(i%n+n)%n,c=l.cues[j];if(!whyNot(place(c.st,c.pl)))return{i:j,skip};skip.push(j)}return{i:-1,skip,none:true}};
+const nextCue=()=>{const l=runs(),n=l.cues.length;if(!l.shuffle||n<2||(!l.loop&&R.cue+1>=n))return seek(R.cue+1);if(R.nx===null||R.nx==R.cue||R.nx>=n)R.nx=(R.cue+1+Math.random()*(n-1)|0)%n;return seek(R.nx)};
+/* the Next deck shows the scene of the coming cue */
+const deckKey=d=>[d,R.dk[d].st,R.dk[d].pl,!!R.trial[d]].join();
+const preload=()=>{R.pre=false;if(!R.beg||R.auto)return;const s=nextCue(),c=runs().cues[s.i],d=other(live());if(!c||on(live(),c.st,c.pl))return;if(!on(d,c.st,c.pl))setDeck(d,c.st,c.pl);R.prek=deckKey(d)};
+const reload_=()=>{if(R.play&&!R.auto&&!R.fade&&R.prek==deckKey(other(live())))preload()};
+/* the other deck comes in by hand. It holds the coming cue: that cue has started. Anything else pauses the list */
+const takeOver=d=>{if(R.play&&!R.auto){const s=nextCue(),c=runs().cues[s.i];if(c&&on(d,c.st,c.pl)){R.cue=s.i;R.prog=0;R.nx=null;R.pre=true;return` Cue ${s.i+1}.`}}return hold()};
 /* the Cue List runs, but its cue has no duration: only Go moves on */
 const waits=()=>R.play&&!R.auto&&!!cueNow()&&!secs(cueNow().dur);
 /* frozen or black: no look and no cue changes behind it, so the same picture comes back */
@@ -115,16 +140,19 @@ const mmss=s=>`${String(s/60|0).padStart(2,'0')}:${String(Math.floor(s%60)).padS
 /* Operator: changes made to a place are dropped when you leave it */
 const leave=d=>{if(R.op&&R.snap[d]){const{key,j}=R.snap[d],[st,pl]=key;if(j){D.st[st][pl]=JSON.parse(j);rollPlace(D.st[st][pl])}else delete D.st[st]?.[pl]}R.snap[d]=null};
 const keep=d=>{const{st,pl}=R.dk[d],p=place(st,pl);R.snap[d]=R.op?{key:[st,pl],j:p?JSON.stringify(p):''}:null};
-const setDeck=(d,st,pl)=>{leave(d);R.dk[d]={st:+st,pl:+pl,tab:0};keep(d);act('out',`Deck ${d}: Storage ${st}, Place ${pl}`)};
+const setDeck=(d,st,pl)=>{leave(d);delete R.trial[d];delete R.gs[d];R.dk[d]={st:+st,pl:+pl,tab:0};keep(d);act('out',`Deck ${d}: Storage ${st}, Place ${pl}`)};
 /* no flash, for this scene or for the whole setup: flashing effects and sharp transitions stay out */
 const quiet=p=>!!p?.noflash||val('noflash',false),fadesOf=p=>{const f=p?.fades?.length?p.fades:FADES;return quiet(p)?f.filter(x=>!SHARP.test(x)):f};
-const fadeTo=(to,t=val('ftime',2),k=val('ftype',SMOOTH))=>{const p=deckPl(to?'B':'A');let pool=fadesOf(p);if(k==SOFT)pool=pool.filter(x=>!SHARP.test(x));if(k==CHOOSE||k==SOFT)k=pool[Math.random()*pool.length|0]||SMOOTH;if(quiet(p)&&SHARP.test(k))k=SMOOTH;R.fade={from:R.xf,to,t0:performance.now(),t:Math.max(.01,+t)*1000,k}};
-const call=(st,pl,t,k)=>{const l=live();if(R.dk[l].st==st&&R.dk[l].pl==pl)return;const d=other(l);setDeck(d,st,pl);fadeTo(d=='A'?0:1,t,k)};
-const cue=i=>{const c=list().cues,n=c.length;if(!n)return say('This Cue List is empty. Add a cue first.','Warning');if(i>=n&&!list().loop)return R.play=false,say('End of the Cue List.');R.cue=list().shuffle&&i>R.cue&&n>1?(R.cue+1+Math.random()*(n-1)|0)%n:(i+n)%n;R.prog=0;R.auto=false;R.beg=true;const q=c[R.cue];call(q.st,q.pl,q.t,q.ft);say(`Cue ${R.cue+1}: ${q.n}`)};
+const fadeTo=(to,t=val('ftime',2),k=val('ftype',SMOOTH))=>{const p=deckPl(to?'B':'A');let pool=fadesOf(p);if(k==SOFT)pool=pool.filter(x=>!SHARP.test(x));if(k==CHOOSE||k==SOFT)k=pool[Math.random()*pool.length|0]||SMOOTH;if(quiet(p)&&SHARP.test(k))k=SMOOTH;if(k=='flash cut')t=0;/* Cut is at once */R.fade={from:R.xf,to,t0:performance.now(),t:Math.max(.01,+t)*1000,k}};
+const call=(st,pl,t,k)=>{const l=live(),to=l=='A'?0:1;if(on(l,st,pl)){if(R.fade&&R.fade.to!=to)fadeTo(to,t,k);else if(!R.fade&&R.pre)preload();return}const d=other(l);if(!on(d,st,pl))setDeck(d,st,pl);/* a look prepared there goes on stage as it is */fadeTo(1-to,t,k)};
+const cue=(i,exact)=>{const l=runs(),n=l.cues.length;if(!n)return say('This Cue List is empty. Add a cue first.','Warning');if(i<0&&!l.loop)return say('This is the first cue.','Warning');
+ const s=!exact&&R.beg&&i==R.cue+1?nextCue():seek(i,i<R.cue&&!exact?-1:1),why=s.skip.map(j=>{const c=l.cues[j],p=place(c.st,c.pl);return`Cue ${j+1} skipped: ${p?`"${p.n}" would be dark, ${whyNot(p)}`:'its scene was deleted'}. `}).join('');
+ if(s.i<0){R.play=false;R.paused=null;return say(s.none?'No cue of this list can light anything. '+why:why+'End of the Cue List.',why?'Warning':'Info')}
+ R.cue=s.i;R.nx=null;R.prog=0;R.auto=false;R.beg=R.pre=true;const q=l.cues[s.i];call(q.st,q.pl,q.t,q.ft);say(`${why}Cue ${R.cue+1}: ${q.n}${R.frz?'. It shows when Freeze is released.':''}`,why?'Warning':'Info')};
 /* these MADRIX windows are pages of a section here */
 const PAGE={'Patch Editor':['chan','fixtures'],'Scene Editor':['sec','build'],Effects:['edtab','effects'],'Audio Performance':['sec','music'],'Music Signals':['sec','music']};
-const HIT={Strobe:1,Flash:1,Blinder:1,Colour:1};
-const doAct=(ac,av)=>{const i=ac.indexOf('Storage Place on Deck ');if(i==0)setDeck(ac.at(-1),R.dk[ac.at(-1)].st,clamp(+av||1,1,256));else if(ac=='Master'){R.ms=clamp(+av||0,0,255)}else if(ac=='Cue List > Play'){const k=D.lists.findIndex(l=>l.n==av);if(k<0)return say(`No Cue List named "${av}".`,'Warning');R.list=k;R.play=true;cue(0)}else if(ac=='Strobe'){R.hit='Strobe';setTimeout(()=>R.hit='',600)}else({Go:()=>A.go(),Back:()=>A.back(),'Play/Pause':()=>A.pp(),'New look':()=>deckPl(live())?.onped===false?0:A.look(live()),Autopilot:()=>A.auto(),Blackout:()=>A.flag('bo'),Freeze:()=>A.flag('frz'),Tap:()=>A.tap()})[ac]();say(`Done: ${ac}${av?' '+av:''}`)};
+const HIT={Strobe:1,Flash:1,Blinder:1,Color:1};
+const doAct=(ac,av)=>{const i=ac.indexOf('Storage Place on Deck ');if(i==0)return A.pl(ac.at(-1),clamp(+av||1,1,256),R.dk[ac.at(-1)].st);else if(ac=='Master'){R.ms=clamp(+av||0,0,255)}else if(ac=='Cue List > Play'){const k=D.lists.findIndex(l=>l.n==av);if(k<0)return say(`No Cue List named "${av}".`,'Warning');A.runlist(k)}else if(ac=='Strobe'){R.hit='Strobe';setTimeout(()=>R.hit='',600)}else({Go:()=>A.go(),Back:()=>A.back(),'Play/Pause':()=>A.pp(),'New look':()=>deckPl(live())?.onped===false?0:A.look(live()),Autopilot:()=>A.auto(),Blackout:()=>A.flag('bo'),Freeze:()=>A.flag('frz'),Tap:()=>A.tap()})[ac]();say(`Done: ${ac}${av?' '+av:''}`)};
 const fire=ev=>{act('in',`Music event: ${ev}`);D.rout.filter(r=>r.on&&r.ev==ev).forEach(r=>act('out',`${ev}: ${r.tx} to ${r.to}`))};
 
 /* controls. A key without a dot lives in the options of the setup. */
@@ -150,6 +178,12 @@ const refs=(what,from,to)=>{renameIn(what,from,to);Object.values(D.st).forEach(s
 
 const free=st=>range(256,i=>i+1).filter(i=>!place(st,i)&&!['A','B'].some(d=>R.dk[d].st==st&&R.dk[d].pl==i));/* never the empty place that is on a deck */
 
+const HEARD=126;/* the tempo the simulated analyser finds */
+/* an address on a real lamp is set by hand: say which ones move */
+const addrs=()=>Object.fromEntries(D.patch.map(f=>[f.id,f.uni+'.'+f.ch])),movedSay=(o,add=[])=>{const m=D.patch.filter(f=>!add.includes(f)&&o[f.id]&&o[f.id]!=f.uni+'.'+f.ch).map(f=>f.id);return m.length?` The address moved for: ${m.join(', ')}.`:''};
+const readdress=(add=[])=>{if(!val('autoaddr',true))return'';const o=addrs();address(D.patch);return movedSay(o,add)};
+/* everything that names a color list or a zone */
+const usersOf=(p,n)=>p=='D.pals'?[...allPlaces().map(x=>x[2]).filter(q=>q.a?q.a.palmode=='these'&&q.a.pals.includes(n):q.pal==n).map(q=>q.n||'no name'),...D.moods.filter(m=>m.a==n||m.b==n).map(m=>`music "${m.n}"`)]:p=='D.groups'?[...allPlaces().map(x=>x[2]).filter(q=>q.a?q.a.parts.includes(n):q.layers.some(l=>l.g==n)).map(q=>q.n||'no name'),...D.comps.filter(c=>c.rules?c.rules.some(r=>r.ata==n||r.atb==n):c.parts.some(x=>x.g==n)).map(c=>`combination "${c.n}"`)]:[];
 const A={
  say:m=>say(m),win:(w,...a)=>{if(PAGE[w])return A[PAGE[w][0]](PAGE[w][1]);R.win=w;R.warg=a;R.name={}},close:()=>{R.win='';R.learn=-1},view:v=>{if(v=='Colors')return A.edtab('colors');if(v=='Groups')return A.chan('zones');R.view=v;R.win='';R.sec='list';R.op=false},sec:s=>{if(R.op&&s=='build')return say('Scenes are made in Programmer. Press Operator to switch.','Warning');R.sec=s;R.win='';if(s=='build')R.edtab='lib'},
  chan:t=>{R.tab.chan=t;R.sec='chan';R.win=''},
@@ -157,23 +191,31 @@ const A={
  deep:()=>{const on=R.deep[R.sec]=!R.deep[R.sec];say(on?'All settings of this page are shown.':'Only the everyday settings are shown. Nothing was changed.')},
 pop:()=>{},
  undo:()=>say(swap(undo,redo)?'Undone.':'Nothing to undo.'),redo:()=>say(swap(redo,undo)?'Done again.':'Nothing to redo.'),
- sel:(p,i)=>{R.sel[p]=+i;if(p=='D.lists'&&R.list!=+i){R.list=+i;R.cue=0;R.beg=false;R.prog=0;R.play=false}},
- add:p=>{const a=get(p),i=at(p)+1,cu=cueNow();a.splice(i,0,NEW(p));R.sel[p]=i;if(p==cuesPath()&&cu)R.cue=a.indexOf(cu);if(p=='D.lists')A.sel(p,i);say('Added.')},
- dup:p=>{const a=get(p),i=at(p),cu=cueNow(),c=JSON.parse(JSON.stringify(a[i]));if(LAST[p]||p=='D.groups'||p=='D.comps')c.n=uniq(a,c.n);if(p=='D.groups'){delete c.role;c.part=false}a.splice(i+1,0,c);R.sel[p]=i+1;if(p==cuesPath())R.cue=a.indexOf(cu);if(p=='D.lists')A.sel(p,i+1);say('Duplicated.')},
- rem:p=>{const a=get(p),i=at(p),cu=cueNow();if(p=='D.groups'){if(a[i].role)return say('"Whole room" always stays.','Warning');const n=a[i].n;D.comps.forEach(c=>c.rules?c.rules=c.rules.filter(r=>r.ata!=n&&r.atb!=n):c.parts=c.parts.filter(x=>x.g!=n));allPlaces().forEach(([,,q])=>{if(q.a)return dropPart(q.a,n);if(q.layers.some(l=>l.g==n)){q.layers=q.layers.filter(l=>l.g!=n);if(!q.layers.length)q.layers=[Ly('Whole room','')]}})}if(LAST[p]&&a.length<2)return say(`A setup keeps at least one ${LAST[p]}.`,'Warning');const[x]=a.splice(i,1);if(p==cuesPath())R.cue=Math.max(0,a.includes(cu)?a.indexOf(cu):Math.min(R.cue,a.length-1));if(p=='D.lists'){R.list=0;R.cue=0;R.sel[p]=0}if(p=='D.pals')refs('pals',x.n,a[0].n);say('Removed. Undo brings it back.')},
- mv:(p,k)=>{const a=get(p),i=at(p),j=i+ +k,cu=cueNow(),li=list();[a[i],a[j]]=[a[j],a[i]];R.sel[p]=j;if(p==cuesPath())R.cue=a.indexOf(cu);if(p=='D.lists')R.list=a.indexOf(li);say('Moved.')},
- clear:p=>{const a=get(p);a.length=0;if(p==cuesPath())R.cue=0;say('Cleared. Undo brings it back.')},
+ sel:(p,i)=>{R.sel[p]=+i;if(p=='D.lists')R.list=+i},
+ add:p=>{const a=get(p),i=at(p)+1,cu=cueNow();a.splice(i,0,NEW(p));R.sel[p]=i;if(a.includes(cu))R.cue=a.indexOf(cu);if(p=='D.lists'){if(i<=R.rl)R.rl++;A.sel(p,i)}say('Added.')},
+ dup:p=>{const a=get(p),i=at(p),cu=cueNow(),c=JSON.parse(JSON.stringify(a[i]));if(LAST[p]||p=='D.groups'||p=='D.comps')c.n=uniq(a,c.n);if(p=='D.groups'){delete c.role;c.part=false}a.splice(i+1,0,c);R.sel[p]=i+1;if(a.includes(cu))R.cue=a.indexOf(cu);if(p=='D.lists'){if(i<R.rl)R.rl++;A.sel(p,i+1)}say('Duplicated.')},
+ rem:(p,sure)=>{const a=get(p),i=at(p),cu=cueNow(),own_=a.includes(cu),n=a[i].n;if(p=='D.groups'&&a[i].role)return say('"Whole room" always stays.','Warning');if(LAST[p]&&a.length<2)return say(`A setup keeps at least one ${LAST[p]}.`,'Warning');if(p=='D.lists'&&i==R.rl&&busy_())return say('This Cue List is running. Run another one first.','Warning');
+  const u=usersOf(p,n);if(u.length&&!sure){R.win='Remove';R.warg=[p];R.repl=a.find(x=>x!=a[i]).n;return}
+  if(p=='D.groups'){D.comps.forEach(c=>c.rules?c.rules=c.rules.filter(r=>r.ata!=n&&r.atb!=n):c.parts=c.parts.filter(x=>x.g!=n));allPlaces().forEach(([,,q])=>{if(q.a)return dropPart(q.a,n);if(q.layers.some(l=>l.g==n)){q.layers=q.layers.filter(l=>l.g!=n);if(!q.layers.length)q.layers=[Ly('Whole room','')]}})}
+  const to=p=='D.pals'?(a.some(x=>x.n==R.repl&&x.n!=n)?R.repl:a.find(x=>x!=a[i]).n):'';a.splice(i,1);if(own_)R.cue=Math.max(0,a.includes(cu)?a.indexOf(cu):Math.min(R.cue,a.length-1));if(p=='D.lists'){if(i<R.rl)R.rl--;R.list=R.sel[p]=R.rl}if(p=='D.pals')refs('pals',n,to);
+  if(p=='D.groups')allPlaces().forEach(([,,q])=>{if(u.includes(q.n))rollPlace(q)});if(sure)R.win='';say(`Removed${n?` "${n}"`:''}.${u.length?` Changed: ${u.join(', ')}.${to?` They use "${to}" now.`:''}`:''} Undo brings it back.`)},
+ mv:(p,k)=>{const a=get(p),i=at(p),j=i+ +k,cu=cueNow(),li=list(),rl=runs();[a[i],a[j]]=[a[j],a[i]];R.sel[p]=j;if(a.includes(cu))R.cue=a.indexOf(cu);if(p=='D.lists'){R.list=a.indexOf(li);R.rl=a.indexOf(rl)}say('Moved.')},
+ clear:p=>{const a=get(p);const cu=cueNow(),own_=a.includes(cu);a.length=0;if(own_){R.cue=0;R.beg=R.play=false;R.paused=null}say('Cleared. Undo brings it back.')},
  /* decks */
- pl:(d,n,st=R.dk[d].st)=>{const o=other(d);if(R.dk[o].st==+st&&R.dk[o].pl==+n)return say(`${place(st,n)?.n||'Place '+n} is already on Deck ${o}.`,'Warning');setDeck(d,st,n);if(live()==d){R.play=false;R.auto=false}say(`Deck ${d}: Storage Place ${n}${deckPl(d)?.n?', '+deckPl(d).n:''}`)},
- home:d=>{const e=$(`[data-a="pl|${d}|${R.dk[d].pl}"]`);R.scroll=()=>$(`[data-a="pl|${d}|${R.dk[d].pl}"]`)?.scrollIntoView({block:'nearest'});say(`Deck ${d}: back to Storage Place ${R.dk[d].pl}`)},
- look:d=>{const p=deckPl(d);if(!isAuto(p))return say('This place is fixed, so it has only one look.','Warning');rollPlace(p);R.nl=0;if(p.a)return say('New look: '+(p.look?p.look.name||[...new Set(p.look.parts.map(x=>x.fx))].join(', '):'none obeys the scene'));say('New look: '+p.layers.map(l=>(l.fx=='AUTO'?l.now:l.fx)||'nothing').join(', '))},
- keepLook:d=>{const p=deckPl(d);if(!p)return say('This place is empty.','Warning');const s=D.st[R.dk[d].st],n=free(R.dk[d].st)[0];if(!n)return say('This Storage is full.','Warning');const c=JSON.parse(JSON.stringify(p));c.n=(p.n||'Look')+' look';if(c.a)fixLook(c);c.layers.forEach((l,i)=>{if(l.fx=='AUTO')l.fx=p.layers[i].now||''});s[n]=c;say(`Look kept as Storage Place ${n}, "${c.n}".`)},
+ pl:(d,n,st=gst(d))=>{const o=other(d),p=place(st,n),t=p?.n||'Storage Place '+n;if(live()!=d){if(on(o,st,n))return say(`${t} is already on Deck ${o}.`,'Warning');setDeck(d,st,n);return say(`Deck ${d}: Storage Place ${n}${p?.n?', '+p.n:''}`)}
+  /* the deck on stage: the lights change at once, so only a scene that lights may come */
+  if(on(d,st,n)){delete R.gs[d];return say(`${t} is on stage already.`)}const why=whyNot(p);if(why)return say(`${t} cannot go on stage: ${why}. The lights stay as they are.`,'Warning');
+  const h=hold();if(on(o,st,n))fadeTo(o=='A'?0:1,0,'flash cut');else setDeck(d,st,n);say(`On stage: ${t}.${h}`)},
+ home:d=>{delete R.gs[d];R.scroll=()=>$(`[data-a="pl|${d}|${R.dk[d].pl}"]`)?.scrollIntoView({block:'nearest'});say(`Deck ${d}: back to Storage Place ${R.dk[d].pl}`)},
+ look:d=>{const p=deckPl(d);if(!isAuto(p))return say('This place is fixed, so it has only one look.','Warning');rollPlace(p);if(d==live())R.nl=0;if(p.a)return say('New look: '+(p.look?p.look.name||[...new Set(p.look.parts.map(x=>x.fx))].join(', '):'none obeys the scene'));say('New look: '+p.layers.map(l=>(l.fx=='AUTO'?l.now:l.fx)||'nothing').join(', '))},
+ keepLook:d=>{const p=deckPl(d);if(!p)return say('This place is empty.','Warning');const s=D.st[R.dk[d].st]??={},n=free(R.dk[d].st)[0];if(!n)return say('This Storage is full.','Warning');const c=JSON.parse(JSON.stringify(p));c.n=uniq(allPlaces().map(x=>x[2]),(p.n||'Look')+' look');/* what is seen, tonight's colors included */const pal=palSeen(clOf(d)||palOf(p));if(c.a)fixLook(c,pal);else c.pal=pal;c.layers.forEach((l,i)=>{if(l.fx=='AUTO')l.fx=p.layers[i].now||''});s[n]=c;say(`Look kept as Storage Place ${n}, "${c.n}", with the colors ${pal}.${R.flt[d]?' The Color Filter is not part of it.':''}`)},
  notThis:d=>{if(deckPl(d)?.a)return A.lknot(d,0);const p=own(d),l=lay(d);if(l.fx!='AUTO'||!l.now)return say('Only an AUTO layer can refuse an effect.','Warning');if(l.allow.length<2)return say('One effect must stay allowed.','Warning');const n=l.now;l.allow=l.allow.filter(x=>x!=n);roll(p,l);say(`${n} will not come back on this layer. Now ${l.now||'nothing'}.`)},
- cueAdd:d=>{const p=deckPl(d),i=R.dk[d];list().cues.push(Cue(p?.n||'Place '+i.pl,i.pl,'',val('ftype',SMOOTH),+val('ftime',2),i.st));say(`Added at the end of ${list().n}.`)},
- dflag:(k,d)=>{R[k][d]=!R[k][d];say(`Deck ${d}: ${k=='dfrz'?'Freeze':'Blackout'} ${R[k][d]?'on':'off'}`)},
+ cueAdd:d=>{if(R.trial[d])return say('Press Keep look first: a cue needs a Storage Place.','Warning');const p=deckPl(d),i=R.dk[d];list().cues.push(Cue(p?.n||'Place '+i.pl,i.pl,'',val('ftype',SMOOTH),+val('ftime',2),i.st));say(`Added at the end of ${list().n}.`)},
+ dflag:(k,d)=>{R[k][d]=!R[k][d];if(k=='dfrz')R.frzn[d]=deckPl(d)?.n;say(`Deck ${d}: ${k=='dfrz'?'Freeze':'Blackout'} ${R[k][d]?'on':'off'}`)},
  flt:d=>pop(['None','Red','Green','Blue','Amber','Black and white','Invert'].map(f=>[f,`setflt|${d}|${f}`,R.flt[d]==f||(!R.flt[d]&&f=='None')])),setflt:(d,f)=>{R.flt[d]=f=='None'?'':f;say(`Deck ${d}: color filter ${f}`)},
- more:d=>pop([deckPl(d)?.a?['Edit this scene...',`edit|${R.dk[d].st}|${R.dk[d].pl}`]:['Storage Place settings...',`win|Storage Place|${d}`],['Copy',`pc|${d}|copy`],['Paste',`pc|${d}|paste`],['Swap with the other deck',`pc|${d}|swap`],['Clear',`pc|${d}|clear`],['Import Storage Place...','win|Import'],['Export Storage Place...','win|Export']]),
- pc:(d,k)=>{const{st,pl}=R.dk[d],s=D.st[st]??={};if(k=='copy'){if(!s[pl])return say('This place is empty.','Warning');R.clip=JSON.stringify(s[pl]);say(`Copied Storage Place ${pl}.`)}if(k=='paste'){if(!R.clip)return say('Nothing was copied yet.','Warning');s[pl]=JSON.parse(R.clip);rollPlace(s[pl]);say(`Pasted on Storage Place ${pl}.`)}if(k=='clear'){delete s[pl];say(`Storage Place ${pl} cleared. Undo brings it back.`)}if(k=='swap'){const o=R.dk[other(d)],t=D.st[o.st]??={},x=s[pl],y=t[o.pl];y?s[pl]=y:delete s[pl];x?t[o.pl]=x:delete t[o.pl];say(`Swapped places ${pl} and ${o.pl}.`)}},
+ /* the menu of a deck, or of the Storage Place that was right-clicked. It acts on that place, and opening it changes nothing */
+ more:(d,st=R.dk[d].st,pl=R.dk[d].pl)=>{const p=place(st,pl),own_=on(d,st,pl),k=`|${st}|${pl}`;R.popt=`${pl} ${p?.n||'empty'}`;pop([...(own_?[]:[[`Put on Deck ${d}${d==live()?', on stage now':''}`,`pl|${d}|${pl}|${st}`]]),!p?['Create a scene here...',`np|${d}|${pl}|${st}`]:own_&&!p.a?['Storage Place settings...',`win|Storage Place|${d}`]:['Edit this scene...','edit'+k],['Copy',`pc|${d}|copy`+k],['Paste',`pc|${d}|paste`+k],...(own_?[['Swap with the other deck',`pc|${d}|swap`+k]]:[]),['Clear',`pc|${d}|clear`+k],['Import Storage Place...','win|Import'],['Export Storage Place...','win|Export']])},
+ pc:(d,k,st=R.dk[d].st,pl=R.dk[d].pl)=>{const s=D.st[st]??={},l=live();if(k=='copy'){if(!s[pl])return say('This place is empty.','Warning');R.clip=JSON.stringify(s[pl]);say(`Copied Storage Place ${pl}, "${s[pl].n}".`)}if(k=='paste'){if(!R.clip)return say('Nothing was copied yet.','Warning');s[pl]=JSON.parse(R.clip);rollPlace(s[pl]);say(`Pasted on Storage Place ${pl}.`)}if(k=='clear')return s[pl]?A.sdel(st,pl):say('This place is empty.','Warning');if(k=='swap'){const o=R.dk[other(d)],t=D.st[o.st]??={},x=s[pl],y=t[o.pl],why=whyNot(d==l?y:x);if(why)return say(`Not swapped: the stage would go dark, ${why}.`,'Warning');y?s[pl]=y:delete s[pl];x?t[o.pl]=x:delete t[o.pl];say(`Swapped places ${pl} and ${o.pl}.`)}},
  /* layers */
  tab:(d,i)=>{R.dk[d].tab=+i},
  ladd:d=>{const p=own(d);if(p.layers.length>7)return say('A place holds up to 8 layers here.','Warning');const used=p.layers.map(l=>l.g),g=D.groups.find(g=>!isRoom(g.n)&&!used.includes(g.n))?.n||'Whole room';p.layers.push(Ly(g,''));R.dk[d].tab=p.layers.length-1;say('Layer added.')},
@@ -182,33 +224,40 @@ pop:()=>{},
  ldef:d=>{const l=lay(d);Object.assign(l,{sub:255,mix:'Normal',mute:false,solo:false,p:{}});say('Layer back to its default values.')},
  ltick:(d,k)=>{const l=lay(d),pool=FX.filter(x=>isRoom(l.g)?x.room:!x.room);const p=own(d);if(k=='noflash')l.allow=l.allow.filter(n=>!fxOf(n).flash);else l.allow=pool.filter(x=>k=='all'||(k=='none'?false:k=='calm'?x.e<=.55&&!x.flash:x.e>=.7)).map(x=>x.n);if(k!='none')p.noflash=k=='calm'||k=='noflash';if(!l.allow.includes(l.now))roll(own(d),l);say(`${l.allow.length} effects allowed.`)},
  /* crossfader, cue list, master */
- fade:k=>{fadeTo(k=='auto'?(live()=='A'?1:0):+k);say(`Fade to Deck ${R.fade.to?'B':'A'}: ${R.fade.k}`)},
- go:()=>cue(R.beg?R.cue+1:R.cue),back:()=>cue(R.cue-1),goto:i=>{cue(+i);R.play=true},pp:()=>{if(R.auto){R.auto=false;R.play=true}else R.play=!R.play;const q=cueNow();if(R.play&&!q){R.play=false;return say('This Cue List is empty. Add a cue first.','Warning')}if(R.play)R.beg?call(q.st,q.pl,q.t,q.ft):cue(R.cue);say(!R.play?'Paused.':waits()?`Cue ${R.cue+1}: ${q.n}. It stays until you press Go.`:`Running from cue ${R.cue+1}: ${q.n}.`)},
- auto:()=>{R.auto=!R.auto;if(R.auto){const e=Object.entries(D.st[1]||{}).find(([,p])=>p.n=='Free')||Object.entries(D.st[1]||{}).find(([,p])=>isAuto(p));if(!e){R.auto=false;return say('Autopilot needs an automatic scene.','Warning')}call(1,+e[0],2,val('ftype',SMOOTH))}say(R.auto?'Autopilot on. The algorithm runs the Free place.':'Autopilot off.')},
- flag:k=>{R[k]=!R[k];say(`${{bo:'Blackout',frz:'Freeze'}[k]} ${R[k]?'on':'off'}`)},
+ fade:k=>{const to=k=='auto'?(live()=='A'?1:0):+k,d=to?'B':'A',why=whyNot(deckPl(d));if(why)return say(`Deck ${d} cannot go on stage: ${why}.`,'Warning');const h=d==live()?'':takeOver(d);fadeTo(to);say(`Fade to Deck ${d}: ${R.fade.k=='flash cut'?'Cut':R.fade.k}.${h}`)},
+ go:()=>{syncRun();cue(R.beg?R.cue+1:R.cue)},back:()=>{syncRun();cue(R.cue-1)},goto:i=>{R.rl=R.list;R.paused=null;R.play=true;cue(+i,true)},
+ runlist:i=>{R.list=R.rl=+i;R.paused=null;R.beg=false;R.play=true;cue(0,true)},
+ pp:()=>{syncRun();if(R.paused?.auto){R.paused=null;return A.auto()}if(R.auto){R.auto=false;R.play=true}else R.play=!R.play;if(!R.play){R.paused={};return say(`${pausedSays()}.`)}R.paused=null;const q=cueNow();if(!q){R.play=false;return say('This Cue List is empty. Add a cue first.','Warning')}
+  if(!R.beg||whyNot(place(q.st,q.pl)))cue(R.cue,true);else{R.pre=true;call(q.st,q.pl,q.t,q.ft)}if(R.play&&cueNow()==q)say(waits()?`Cue ${R.cue+1}: ${q.n}. It stays until you press Go.`:`Running from cue ${R.cue+1}: ${q.n}.`)},
+ auto:()=>{R.auto=!R.auto;R.paused=null;if(R.auto){const u=Object.entries(D.st[1]||{}).filter(([,p])=>isAuto(p)&&!whyNot(p)),e=u.find(([,p])=>p.n=='Free')||u[0];if(!e){R.auto=false;return say('Autopilot needs an automatic scene.','Warning')}call(1,+e[0],2,val('ftype',SMOOTH))}say(R.auto?'Autopilot on. The algorithm runs the Free place.':'Autopilot off.')},
+ /* one effect on a deck, without any scene */
+ efftry:()=>{const d=other(live()),f=fxOf(R.eff);R.trial[d]=Pl(f.n,'Follow the music',[Ly('Whole room',f.n)]);say(`${f.n} is ready on Deck ${d}, in the Scene List. No scene was changed. Press Auto Fade there to see it on stage.`)},
+ untry:d=>{const why=d==live()&&whyNot(place(R.dk[d].st,R.dk[d].pl));if(why)return say(`It stays: the scene under it cannot go on stage, ${why}.`,'Warning');delete R.trial[d];say(`Deck ${d}: back to ${deckPl(d)?.n||'its Storage Place'}.`)},
+ outshow:()=>{D.o.outmode='Show';say('Output: Show.')},msfull:()=>{R.ms=255;say('Master at full.')},subfull:d=>{deckPl(d).sub=255;say('Brightness of this scene at full.')},
+ flag:k=>{R[k]=!R[k];if(k=='frz')R.frzn.all=deckPl(live())?.n;say(`${{bo:'Blackout',frz:'Freeze'}[k]} ${R[k]?'on':'off'}`)},
  mode:()=>{['A','B'].forEach(leave);R.op=!R.op;['A','B'].forEach(keep);say(R.op?'Operator: changes to a place are dropped when you leave it.':'Programmer: changes are kept.')},
- bpm:k=>{R.bpm=clamp(R.bpm*k,30,300);say(`Tempo ${R.bpm.toFixed(1)}`)},resync:()=>{R.phase=0;say('This is beat 1.')},
- tap:()=>{const n=performance.now();R.taps=(R.taps||[]).filter(t=>n-t<3000).concat(n);if(R.taps.length>2){R.bpm=clamp(60000*(R.taps.length-1)/(n-R.taps[0]),30,300);say(`Tempo ${R.bpm.toFixed(1)}`)}else say(`Tap ${3-R.taps.length} more.`)},
+ bpm:k=>{R.hand=true;R.bpm=clamp(R.bpm*k,30,300);say(`Tempo ${R.bpm.toFixed(1)}`)},autobpm:()=>{R.hand=false;R.taps=[];R.bpm=HEARD;say(`Automatic tempo: ${R.bpm.toFixed(1)}, as the analyser hears it.`)},resync:()=>{R.phase=0;say('This is beat 1.')},
+ tap:()=>{const n=performance.now();R.taps=(R.taps||[]).filter(t=>n-t<3000).concat(n);if(R.taps.length>2){R.hand=true;R.bpm=clamp(60000*(R.taps.length-1)/(n-R.taps[0]),30,300);say(`Tempo ${R.bpm.toFixed(1)}`)}else say(`Tap ${3-R.taps.length} more.`)},
  allgroups:()=>{D.groups.forEach(g=>Object.assign(g,{int:255,out:true,solo:false}));say('All groups at full.')},
  gseg:(i,id)=>{const g=D.groups[i];if(g.role)return say('"Whole room" always holds every fixture.','Warning');g.segs=g.segs.includes(id)?g.segs.filter(x=>x!=id):[...g.segs,id];say(`${g.n}: ${g.segs.length} fixtures`)},
  gsug:k=>{const s=suggested().filter(x=>k=='all'||x.k==k);s.forEach(x=>{const used=D.groups.filter(g=>g.part).flatMap(g=>g.segs);D.groups.splice(-1,0,Gr(uniq(D.groups,x.n),x.segs,x.col,!x.segs.some(id=>used.includes(id))))});say(s.length==1?`Group "${s[0].n}" made: ${s[0].segs.length} fixtures. Rename it as you like.`:`${s.length} groups made. Rename them as you like.`)},
  mood:n=>{const m=D.moods[n],d=live();setPal(d,m.a);say(`${m.n}: ${m.a} on Deck ${d}`)},
- clreset:()=>{R.cl={};R.clAll='';say('Every scene has its own colours again.')},
+ clreset:()=>{R.cl={};R.clAll='';say('Every scene has its own colors again.')},
  /* files */
- menuSave:()=>{store(D.name);say(`Setup "${D.name}" saved in this browser.`)},
- newSetup:()=>{const n=($('[data-n=setup]')?.value||'').trim()||'New chandelier',all=names().map(n=>({n}));if($('[data-n=setup]')&&all.some(x=>x.n==n))return say('This name is already used.','Warning');stash();loadD(empty(uniq(all,n)));A.chan('fixtures');R.name={};say(`"${D.name}" is open. Add its fixtures, then its zones.`)},
- openSetup:n=>{if(!names().includes(n))return say(`"${n}" is not in this browser.`,'Warning');if(n!=D.name){stash();loadD(lib(n));D.name=n;last=json()}R.win=innerWidth<760?'Touch':'';say(`${n} is open. Only its scenes are shown, and the Cue List waits for Run.`)},
- delSetup:n=>{if(n==D.name)return say('This chandelier is open. Open another one first.','Warning');const s=stored();delete s[n];delete LIB[n];try{localStorage.fakeSetups=JSON.stringify(s)}catch{}say(SEEDS[n]?`"${n}" is the example again.`:`"${n}" deleted from this browser.`)},
- saveAs:()=>{const n=($('[data-n=setup]')?.value||'').trim();if(!n||names().includes(n))return say('Give a name that is not used yet.','Warning');stash();D.name=n;store(n);R.win='';say(`Setup saved as "${n}".`)},
+ menuSave:()=>say(store(D.name)?`Setup "${D.name}" saved in this browser.`:NOSAVE,R.nosave?'Warning':'Info'),
+ newSetup:()=>{const n=($('[data-n=setup]')?.value||'').trim()||'New chandelier',all=names().map(n=>({n}));if($('[data-n=setup]')&&all.some(x=>x.n==n))return say('This name is already used.','Warning');stash();loadD(empty(uniq(all,n)));SAVED[D.name]='';remember();A.chan('fixtures');R.name={};say(`"${D.name}" is open. Add its fixtures, then its zones.`)},
+ openSetup:n=>{if(!names().includes(n))return say(`"${n}" is not in this browser.`,'Warning');if(n!=D.name){stash();const j=!LIB[n];loadD(lib(n));D.name=n;last=json();if(j)SAVED[n]=last;remember()}R.win=innerWidth<760?'Touch':'';say(`${n} is open. Only its scenes are shown, and the Cue List waits for Run.${R.bo?' Blackout is still on.':''}`)},
+ delSetup:n=>{if(n==D.name)return say('This chandelier is open. Open another one first.','Warning');const s=stored();delete s[n];delete LIB[n];delete SAVED[n];try{localStorage.fakeSetups=JSON.stringify(s)}catch{}say(SEEDS[n]?`"${n}" is the example again.`:`"${n}" deleted from this browser.`)},
+ saveAs:()=>{const n=($('[data-n=setup]')?.value||'').trim();if(!n||names().includes(n))return say('Give a name that is not used yet.','Warning');stash();D.name=n;last=json();const ok=store(n);remember();R.win='';say(ok?`Setup saved as "${n}".`:NOSAVE,ok?'Info':'Warning')},
  theme:t=>{R.theme=t;say(`Theme: ${t}`)},lang:l=>{R.lang=l;say(l=='fr'?'Langue : français, pour les noms principaux.':'Language: English')},full:()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{});say('Full Screen. Press Esc to leave it.')},
  big:k=>{R.big=k;R.win='Preview'},
  /* patch */
- fx1:()=>{const g=n=>$(`[data-n=${n}]`)?.value,type=g('ftype'),k=clamp(+g('fcount')||1,1,60);const ns=type=='WS2812 strip'?'strip':'par';for(let i=0;i<k;i++){let n=1;while(D.patch.some(f=>f.id==ns+n))n++;D.patch.push({id:ns+n,type,px:type=='WS2812 strip'?clamp(+g('fpx')||60,1,600):1,ang:+g('fdir')||0,x:20+(i*45)%400,y:225-(i*45/400|0)*20,out:clamp(+g('fout')||3,1,8),uni:0,ch:0,rev:false})}if(val('autoaddr',true))address(D.patch);R.sel['D.patch']=D.patch.length-1;A.chan('fixtures');say(`${k} fixture${k>1?'s':''} added.`)},
- frem:()=>{const f=D.patch[at('D.patch')];D.patch.splice(at('D.patch'),1);D.groups.forEach(g=>g.segs=g.segs.filter(s=>s!=f.id));if(val('autoaddr',true))address(D.patch);say(`${f.id} removed.`)},
- faddr:()=>{address(D.patch);say('Addresses written again: 170 pixels per universe, each output on a new universe.')},
+ fx1:()=>{const g=n=>$(`[data-n=${n}]`)?.value,type=g('ftype'),k=clamp(+g('fcount')||1,1,60);const ns=type=='WS2812 strip'?'strip':'par';for(let i=0;i<k;i++){let n=1;while(D.patch.some(f=>f.id==ns+n))n++;D.patch.push({id:ns+n,type,px:type=='WS2812 strip'?clamp(+g('fpx')||60,1,600):1,ang:+g('fdir')||0,x:20+(i*45)%400,y:225-(i*45/400|0)*20,out:clamp(+g('fout')||3,1,8),uni:0,ch:0,rev:false})}const mv=readdress(D.patch.slice(-k));R.sel['D.patch']=D.patch.length-1;A.chan('fixtures');say(`${k} fixture${k>1?'s':''} added.${mv}`,mv?'Warning':'Info')},
+ frem:()=>{const f=D.patch[at('D.patch')];D.patch.splice(at('D.patch'),1);D.groups.forEach(g=>g.segs=g.segs.filter(s=>s!=f.id));say(`${f.id} removed. The addresses of the others did not move.`)},
+ faddr:()=>{const o=addrs();address(D.patch);say('Addresses written again: 170 pixels per universe, each output on a new universe.'+movedSay(o))},
  room:()=>{D.patch=shape(D.name);D.groups.forEach(g=>g.segs=g.segs.filter(id=>D.patch.some(f=>f.id==id)));syncRoom();R.sel['D.patch']=0;say(`${D.name}: ${D.patch.length} fixtures.`)},
  gshow:n=>{R.gshow=R.gshow==n?'':n},
- ident:id=>{R.ident=R.ident==id?'':id;say(R.ident?`${id} blinks on the Preview Output.`:'Identify off.')},
+ ident:id=>{R.ident=R.ident==id?'':id;R.identLeft=5;say(!R.ident?'Identify off.':darkWhy()?`${id} stays dark: ${darkWhy().t}.`:`${id} blinks for 5 seconds.`,R.ident&&darkWhy()?'Warning':'Info')},
  /* devices, remote */
  search:()=>{const n=D.dev.some(d=>d.ip=='2.0.0.21');if(!n)D.dev.push({n:'Found node',type:'Art-Net node, 8 outputs',ip:'2.0.0.21',uni:'not set',on:false});say(n?'No new device answered.':'One new device answered: 2.0.0.21')},
  devtest:i=>say(`${D.dev[i].n}: ${D.dev[i].on?'answered in 0.4 ms':'does not answer'}`,D.dev[i].on?'Info':'Warning'),
@@ -219,7 +268,7 @@ pop:()=>{},
  evt:e=>{fire(e);if(e=='Drop'){R.hit='Flash';setTimeout(()=>R.hit='',250)}const q=deckPl(live());if(!held()&&((e=='Drop'&&q?.ondrop)||(e=='Section change'&&q?.onsec)))rollPlace(q);if(e=='Beat 1 of the bar')R.phase=0;say(`Trigger sent: ${e}`)},
  restart:w=>say(`${w} restarted. The lights kept their last picture for 2 seconds.`),
  /* tools */
- wtab:(w,t)=>{R.tab[w]=t},eff:n=>{R.eff=n},effto:d=>{if(deckPl(d)?.a)return say(`Deck ${d} plays a full scene. Tick the effect in the Scene Builder.`,'Warning');const f=fxOf(R.eff),l=lay(d);if(f.room){own(d).layers=[Object.assign(l,{g:'Whole room',fx:f.n})];R.dk[d].tab=0}else{if(isRoom(l.g)){l.g=D.groups.find(g=>!isRoom(g.n))?.n||l.g}l.fx=f.n}say(`${f.n} on Deck ${d}, ${lay(d).g}.`)},
+ wtab:(w,t)=>{R.tab[w]=t},eff:n=>{R.eff=n},
  effdef:()=>{Object.keys(D.o).filter(k=>k.startsWith('eff_'+R.eff+'_')).forEach(k=>delete D.o[k]);say(`${R.eff}: factory values.`)},
  uni:k=>{R.uni=clamp(R.uni+ +k,1,64);R.cell=0},cell:()=>{},fad0:k=>{for(let i=1;i<17;i++)R.fad[i]=+k;say(`16 faders at ${k}.`)},
  logc:()=>{R.log=[];R.msg='Logfile cleared.'},pal:n=>{setPal(live(),n);say(`${n} on Deck ${live()}`)},
@@ -229,8 +278,9 @@ pop:()=>{},
  tlsel:(k,i)=>{R.tab.tl=k;R.sel[`D.tls.${at('D.tls')}.${k}`]=+i},
  analyse:()=>{const t=D.tls[at('D.tls')];const e=Math.max(60,...t.audio.map(a=>a.t+a.len));t.tempo=126;t.marks=['Intro','Verse','Build-up','Drop','Break','Drop 2','Outro'].map((n,i)=>({n,t:Math.round(e*i/7)}));say('Analysed: 126.0 BPM, 7 sections. Example values.')},
  marks2cues:()=>{const t=D.tls[at('D.tls')],pl=Object.keys(D.st[1]||{}).map(Number);if(!t.marks.length||!pl.length)return say('This needs markers and at least one Storage Place.','Warning');const m=[...t.marks].sort((a,b)=>a.t-b.t);t.cues=m.map((x,i)=>({st:1,pl:pl[i%pl.length],t:x.t,len:(m[i+1]?.t??x.t+30)-x.t,ft:CHOOSE,ftm:2}));say(`${t.cues.length} cue segments made from markers.`)},
- touchfade:(d,n)=>{call(R.dk[d].st,+n,val('ftime',2),val('ftype',SMOOTH));R.play=false;R.auto=false;say(`${deckPl(other(live()))?.n||'Place '+n} is coming in.`)},
+ touchfade:(st,n)=>{const p=place(st,n),why=whyNot(p);if(why)return say(`${p?.n||'Place '+n} cannot go on stage: ${why}.`,'Warning');const h=on(live(),st,n)?'':hold();call(+st,+n,val('ftime',2),val('ftype',SMOOTH));say(`${p.n||'Place '+n} is coming in.${h}`)},
  copyrev:()=>{const m=revText();navigator.clipboard?.writeText(m).then(()=>{},()=>{});R.rev=true;say('Your answers are copied. They are also shown under the list.')}
 };
-const stored=()=>{try{return JSON.parse(localStorage.fakeSetups||'{}')}catch{return{}}},store=n=>{try{const s=stored();s[n]=JSON.parse(json());localStorage.fakeSetups=JSON.stringify(s)}catch{say('This browser refuses to keep files for this page.','Warning')}};
+const stored=()=>{try{return JSON.parse(localStorage.fakeSetups||'{}')}catch{return{}}},store=n=>{try{const s=stored(),j=json();s[n]=JSON.parse(j);localStorage.fakeSetups=JSON.stringify(s);SAVED[n]=j;R.savedAt=now().slice(0,5);R.nosave=false;return true}catch{R.nosave=true;return false}};
+const NOSAVE='This browser refuses to keep files for this page.';
 const pop=items=>{R.pop=items};

@@ -2,17 +2,17 @@
 /* Feature list, drawing, events, start. */
 /* page, how to open it, then features: name and state. t = the engine does it today, n = to build, l = proposed for later */
 const FEATS=[
-['Everyday and deep settings','sec|list',{'Each page opens with everyday settings only':'n','Deep settings behind one button':'n','A warning when a hidden setting still acts':'n','Brightness, speed and colours for tonight':'n'}],
+['Everyday and deep settings','sec|list',{'Each page opens with everyday settings only':'n','Deep settings behind one button':'n','A warning when a hidden setting still acts':'n','SUB, Speed and colors for tonight':'n'}],
 ['Chandeliers','win|Open Setup',{'One setup is one chandelier, with its own scenes':'n','Choose the chandelier when the app opens':'n','Name the zones of each chandelier':'n','Zones suggested from the positions':'n','Copy a simple scene from another chandelier':'n'}],
 ['Scene Editor','edit',{'Accept or refuse each effect':'t','Chance of each effect':'n','Accept an effect on some zones only':'n','Quick filters: energy, flashing, what it follows':'n','Lock an effect on a zone':'t','Combination rules inside a look':'t','Combination rules from one look to the next':'n','Every look must contain an effect':'n','How each zone is cut':'t','Share of mixes, room effects and saved looks':'n','A page of combinations, saved once and picked by any scene':'n','Changes of look, on a beat or a bar':'n','Several color lists per scene':'n','Transitions allowed per scene':'n','Try 200 changes before it plays':'n','Fix on this look':'n'}],
 ['Combinations','edcomp',{'Saved looks, one effect per zone or per fixture':'n','Save what is on stage':'n','Own values per saved look':'n','Rules shared by several scenes':'n','Copy for one scene only':'n'}],
 ['Decks A and B','view|Playing now',{'Storage grid, 256 places in 256 Storages':'n','Start a Storage Place by name':'t','See a deck before it goes on stage':'n','New look':'t','Keep look, as a new place':'n','Description':'n','Copy, paste, swap, clear a place':'n','SUB and Speed of a place':'n','Color Filter, Freeze and Blackout per deck':'n'}],
 ['Output and crossfader','view|Playing now',{'Preview Output, in the app':'n','Crossfader by hand':'n','Auto Fade, with fade types':'t','Choice of the fade type and its time':'n','Programmer and Operator':'n'}],
-['Tempo','view|Playing now',{'Tempo shown':'t','Tap, half, double, resync':'n'}],
-['Cue transport','view|Playing now',{'Go, Back, Play/Pause':'n','Autopilot':'t','Master':'t','Audio Input Level':'t','AGC, automatic gain':'n','Freeze the output':'n','Blackout':'n','Strobe, Flash, Blinder, Colour, while held':'n','Plain light':'n','No flashing':'n'}],
+['Tempo','view|Playing now',{'Tempo shown':'t','Tap, half, double, resync':'n','Back to the automatic tempo':'n'}],
+['Cue transport','view|Playing now',{'Go, Back, Play/Pause':'n','Autopilot':'t','Master':'t','Audio Input Level':'t','AGC, automatic gain':'n','Freeze the output':'n','Blackout':'n','Strobe, Flash, Blinder, Color, while held':'n','Plain light':'n','No flashing':'n'}],
 ['Layers','edit|1|4',{'One effect per zone':'t','AUTO, with ticked effects':'t','Not this':'n','Room effects in a layer':'t','Several layers on the same fixtures, Mix Mode':'n','SUB, Mute and Solo per layer':'n','Settings of an effect':'t','Own settings per layer':'n','Color List per place':'n'}],
 ['Storage Place settings','win|Storage Place|A',{'How often the look changes':'t','Different effects at once':'t','Those settings per place':'n','Energy range and no flashing':'n','Fades allowed':'n','Fine settings of the choice':'t'}],
-['Cue Lists','view|Cue Lists',{'Several lists, reorder, duplicate':'n','End by Go or by duration':'n','Loop and Shuffle':'n','Runs only when you press Run':'n'}],
+['Cue Lists','view|Cue Lists',{'Several lists, reorder, duplicate':'n','End by Go or by duration':'n','Loop and Shuffle':'n','Runs only when you press Run':'n','Pauses when someone takes the lights, with Resume':'n','The next deck shows the coming cue':'n'}],
 ['Colors','edtab|colors',{'Six color lists':'t','Make and edit color lists':'n','Colors that follow the music':'t','Edit which colors go with which music':'n'}],
 ['Zones','chan|zones',{'Zones of fixtures':'t','Make a zone by clicking on the drawing':'n','Intensity, output and solo per zone':'n'}],
 ['Timelines','view|Timelines',{'Audio, markers and cue segments':'l','Analyse a song before the show':'l','Follow or send time code':'l'}],
@@ -22,7 +22,7 @@ const FEATS=[
 ['Remote Control','win|Remote Control',{'MIDI and OSC sent on music events':'n','Controllers and pedals':'l','Learn':'l','Control from a phone':'t'}],
 ['Backup System','win|Backup System',{'Restart buttons':'t','Restart by itself after a crash':'n','Replace an effect that fails':'n','Second computer':'l'}],
 ['Options','win|Options',{'Startup choices':'n','Light and dark theme':'n','English and French':'n','Size of the grid and previews':'n'}],
-['Setup files','win|Open Setup',{'New, open, save, save as':'n','Import and export parts':'l','Undo and redo':'n'}],
+['Setup files','win|Open Setup',{'New, open, save, save as':'n','Saved every minute':'n','Import and export parts':'l','Undo and redo':'n'}],
 ['Effects','win|Effects',{'Library of the 44 effects':'t','Search':'n','Settings per effect':'t','Leave an effect out of AUTO everywhere':'t','Preview of one effect':'n'}],
 ['Music Signals','win|Music Signals',{'Values of every signal, live':'n'}],
 ['Touch','win|Touch',{'Simple page for a tablet or a phone':'n'}],
@@ -44,7 +44,7 @@ const draw=()=>{
  const sc=Object.fromEntries($$('[data-s]').map(e=>[e.dataset.s,[e.scrollTop,e.scrollLeft]])),wb=$('.win .wc')?.scrollTop;
  document.documentElement.classList.toggle('light',R.theme=='light');document.documentElement.lang=R.lang;
  const st=$('#app').style;st.setProperty('--ph',val('ph',190)+'px');st.setProperty('--gc',val('grid','8'));st.setProperty('--gr',val('rows',4));
- if(R.op&&R.sec=='build')R.sec='list';syncRoom();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();$('#show').innerHTML=showEl();document.body.classList.toggle('dark',R.bo||!!R.dbo[live()]);
+ if(R.op&&R.sec=='build')R.sec='list';syncRoom();syncRun();$('#menus').innerHTML=nav();$('#bar').innerHTML=barEl();$('#show').innerHTML=showEl();const dk=darkWhy();document.body.classList.toggle('dark',!!dk);document.body.classList.toggle('froz',!dk&&!!frozen());
  const pg=$('.page'),same=R.shown==R.sec;(R.py??={})[R.shown]=pg.scrollTop;R.shown=R.sec;
  $('#app').className=R.sec;$('#list').hidden=R.sec!='list';$('#sec').hidden=R.sec=='list';$('#sec').innerHTML=R.sec=='chan'?chanPage():R.sec=='build'?scenePage():R.sec=='music'?musicPage():'';
  for(const id of['dA','out','dB','low'])$('#'+id).innerHTML='';
@@ -55,9 +55,9 @@ const draw=()=>{
  const ap=$('#app'),key=[R.sec,R.view,R.edtab,R.cbo,deep(),D.name].join(),want=R.py[R.sec]||0;ap.style.paddingBottom='';pg.scrollTop=want;
  if(R.key==key&&want-pg.scrollTop>1){ap.style.paddingBottom=10+want-pg.scrollTop+'px';pg.scrollTop=want}R.key=key;
  $('#win').hidden=!R.win;$('#app').inert=!!R.win;
- $('#win').innerHTML=R.win?`<div class="win ${/^(New Setup|Save Setup As|Import|Export|About|Add Fixtures|Keyboard)/.test(R.win)?'small':''}" role="dialog" aria-modal="true" aria-label="${R.win}"><header><b>${R.win}</b>${B('Close','close','title="Esc"')}</header><div class="wc">${W[R.win](...(R.warg||[]))}</div></div>`:'';
- $('#msg').textContent=R.msg||'Ready. The lights, the music and the devices are simulated.';$('#cnt').textContent=said?`${said} messages`:'';
- $('#pop').innerHTML=R.pop?R.pop.map(([t,a,on])=>B(t,a,on?'class="on"':'')).join(''):'';$('#pop').hidden=!R.pop;if(R.pop&&R.at){const w=250,h=R.pop.length*34+12;$('#pop').style.left=clamp(R.at[0],4,innerWidth-w)+'px';$('#pop').style.top=clamp(R.at[1],4,Math.max(4,innerHeight-h))+'px'}
+ $('#win').innerHTML=R.win?`<div class="win ${/^(New Setup|Save Setup As|Import|Export|About|Add Fixtures|Keyboard|Remove)/.test(R.win)?'small':''}" role="dialog" aria-modal="true" aria-label="${R.win}"><header><b>${R.win}</b>${B('Close','close','title="Esc"')}</header><div class="wc">${W[R.win](...(R.warg||[]))}</div></div>`:'';
+ $('#msg').textContent=R.msg||'Ready. The lights, the music and the devices are simulated.';$('#cnt').textContent=savedEl();
+ $('#pop').innerHTML=R.pop?(R.popt?`<b class="pt">${esc(R.popt)}</b>`:'')+R.pop.map(([t,a,on])=>B(t,a,on?'class="on"':'')).join(''):'';$('#pop').hidden=!R.pop;if(R.pop&&R.at){const w=250,h=R.pop.length*34+12;$('#pop').style.left=clamp(R.at[0],4,innerWidth-w)+'px';$('#pop').style.top=clamp(R.at[1],4,Math.max(4,innerHeight-h))+'px'}
  $$('[data-n]').forEach(e=>{if(R.name[e.dataset.n]!==undefined)e.value=R.name[e.dataset.n]});
  if(R.lang=='fr')translate();
  $$('[data-s]').forEach(e=>{const s=sc[e.dataset.s];if(s){e.scrollTop=s[0];e.scrollLeft=s[1]}});if(wb&&$('.win .wc'))$('.win .wc').scrollTop=wb;
@@ -78,26 +78,26 @@ addEventListener('pointerdown',e=>{down=true;opened=e.target.tagName=='SELECT'},
 let drag=null,moved=false;
 document.addEventListener('click',e=>{
  if(moved){moved=false;return}
- const t=e.target.closest('[data-a],[data-t],[data-row]'),had=R.pop;R.pop=null;
+ const t=e.target.closest('[data-a],[data-t],[data-row]'),had=R.pop;R.pop=null;R.popt='';
  if(e.target.id=='win')return A.close(),render();
  if(e.target.id=='cD'){const b=e.target.getBoundingClientRect();R.cell=1+((e.clientX-b.left)/b.width*32|0)+32*((e.clientY-b.top)/b.height*16|0);say(`Channel ${R.cell} of universe ${R.uni}`);return render()}
  if(!t||t.disabled){if(had)render();return}
  const D0=t.dataset;
  if(D0.t){const v=t.getAttribute('aria-pressed')!='true';put(pathOf(D0.t),v);say(`${t.textContent}: ${v?'on':'off'}`)}
- else if(D0.a){R.at=[e.clientX,e.clientY];const[a,...x]=D0.a.split('|');if(a=='pop')return had&&render();A[a](...x);if(t.closest('.menu'))document.activeElement.blur()}
+ else if(D0.a){R.at=[e.clientX,e.clientY];const[a,...x]=D0.a.split('|');if(a=='pop')return had&&render();if(EDITS.test(a)&&!/^cnew/.test(a)||(a=='cnew'&&x[1]))asScene();A[a](...x);if(t.closest('.menu'))document.activeElement.blur()}
  else{if(e.target.closest('input,select,label'))return;A.sel(...D0.row.split('|'))}
  commit();render()});
-document.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-a^="pl|"]');if(!t||!deep())return;e.preventDefault();const[,d,n]=t.dataset.a.split('|');R.at=[e.clientX,e.clientY];const o=R.dk[other(d)];if(!(o.st==R.dk[d].st&&o.pl==n))setDeck(d,R.dk[d].st,n);A.more(d);render()});
+document.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-a^="pl|"]');if(!t||!deep())return;e.preventDefault();const[,d,n,s]=t.dataset.a.split('|');R.at=[e.clientX,e.clientY];A.more(d,s||gst(d),n);render()});
 const typed=e=>e.type=='checkbox'?e.checked:e.type=='number'||e.type=='range'?+e.value:e.value;
 document.addEventListener('input',e=>{const t=e.target;
- if(t.id=='xf'){R.fade=null;const w=live();R.xf=+t.value;if(w!=live())redraw();return}
- if(t.type=='range'&&t.dataset.k){put(pathOf(t.dataset.k),+t.value);const o=t.parentElement.querySelector('output');if(o)o.textContent=t.value+(t.dataset.u||'');if(t.dataset.k=='R.ms')$$('[data-k="R.ms"]').forEach(q=>{if(q!=t){q.value=t.value;const z=q.parentElement.querySelector('output');if(z)z.textContent=t.value}})}});
+ if(t.id=='xf'){const w=live(),d=+t.value>R.xf?'B':'A',why=d!=w&&whyNot(deckPl(d));if(why){t.value=R.xf;say(`Deck ${d} cannot go on stage: ${why}.`,'Warning');$('#msg').textContent=R.msg;return}R.fade=null;R.xf=+t.value;if(w!=live()){const h=takeOver(live());say(`Deck ${live()} is on stage.${h}`);redraw()}if(R.pre&&(R.xf==0||R.xf==1)){preload();redraw()}return}
+ if(t.type=='range'&&t.dataset.k){if(inScene(t.dataset.k))asScene();put(pathOf(t.dataset.k),+t.value);const o=t.parentElement.querySelector('output');if(o)o.textContent=t.value+(t.dataset.u||'');if(t.dataset.k=='R.ms')$$('[data-k="R.ms"]').forEach(q=>{if(q!=t){q.value=t.value;const z=q.parentElement.querySelector('output');if(z)z.textContent=t.value}})}});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  opened=false;if(d.n!==undefined){R.name[d.n]=t.value;return}
  if(t.type=='number'&&t.value===''){return redraw()}
  if(t.type=='number'){if(t.min!==''&&+t.value<+t.min)t.value=t.min;if(t.max!==''&&+t.value>+t.max)t.value=t.max}
  if(d.rev!==undefined){REV[d.rev]=t.value;try{localStorage.fakeReview=JSON.stringify(REV)}catch{}say(`${d.rev}: ${t.value||'no choice'}`);return redraw()}
- if(d.cl){setPal(d.cl,t.value);say(`Colours tonight${R.clAll?', every scene':`, ${deckPl(d.cl).n}`}: ${t.value||'as the scene says'}`)}
+ if(d.cl){setPal(d.cl,t.value);say(`Colors tonight${R.clAll?', every scene':`, ${deckPl(d.cl).n}`}: ${t.value||'as the scene says'}`)}
  if(d.cla){const c=clOf(d.cla);R.clAll='';setPal(d.cla,c,t.checked);say(t.checked?`${c} on every scene, for tonight.`:`${c} on ${deckPl(d.cla).n} only, for tonight.`)}
  if(d.cs){const[s,n]=t.value.split('|').map(Number),c=get(d.cs);if(n)Object.assign(c,{st:s,pl:n,n:place(s,n).n});say(`Cue: ${c.n}`)}
  if(d.name){own(d.name).n=t.value;say(`Description: ${t.value}`)}
@@ -110,16 +110,14 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(/^D\.patch\.\d+\.id$/.test(k)){if(!v||D.patch.some(f=>f.id==v)){say('This name is empty or already used.','Warning');return redraw()}D.groups.forEach(g=>{g.segs=g.segs.map(s=>s==old?v:s);});renameIn('groups',old,v)}
   const g=k.match(/^D\.st\.(\d+)\.(\d+)\.layers\.(\d+)\.g$/);
   if(g){const p=place(g[1],g[2]),l=p.layers[g[3]];if(isRoom(v)!=isRoom(l.g)){l.fx='AUTO';l.allow=isRoom(v)?[...ROOM]:[...STRIP]}l.g=v;roll(p,l)}
-  const s=k.match(/^R\.dk\.([AB])\.st$/);
-  if(s){const o=R.dk[other(s[1])];let pl=1;while(o.st==+v&&o.pl==pl)pl++;setDeck(s[1],v,pl)}
-  else if(k=='D.name'){v=v.trim();if(!v||names().some(n=>n!=old&&n==v)){say('This name is empty or already used.','Warning');return redraw()}const s=stored();if(s[old]){delete s[old];try{localStorage.fakeSetups=JSON.stringify(s)}catch{}}delete LIB[old];GONE.add(old);D.name=v;if(s)store(v)}
-  else if(k=='R.list'){R.list=+v;R.cue=0;R.beg=false;R.prog=0;R.play=false}
+  if(k=='D.name'){v=v.trim();if(!v||names().some(n=>n!=old&&n==v)){say('This name is empty or already used.','Warning');return redraw()}const s=stored();if(s[old]){delete s[old];try{localStorage.fakeSetups=JSON.stringify(s)}catch{}}delete LIB[old];GONE.add(old);D.name=v;SAVED[v]='';delete SAVED[old];last=json();if(s[old]||val('autosave',true))store(v);remember()}
+  else if(k=='R.list'){R.list=+v;if(busy_()&&R.rl!=+v){say(`${list().n} is shown. ${runs().n} goes on.`);return redraw()}}
   else if(/\.dur$/.test(k)){const x=readDur(v);if(x===null){say('Write a duration as minutes:seconds, for example 5:00 or 0:30.','Warning');return redraw()}put(k,v=x)}
   else if(!g)put(k,v);
   if(k=='D.o.noflash')noFlashNow();
   
   if(m)refs(m[1],old,v);
-  if(/^D\.patch\.\d+\.(px|out|type)$/.test(k)&&val('autoaddr',true))address(D.patch);
+  if(/^D\.patch\.\d+\.(px|out|type)$/.test(k)){const mv=readdress();if(mv){say(mv.trim(),'Warning');commit();return redraw()}}
   if(/^D\.st\..*\.(emin|emax|noflash)$/.test(k))rollPlace(get(k.split('.').slice(0,4).join('.')));
   say(`${t.closest('label')?.innerText.split('\n')[0].trim()||t.title||t.getAttribute('aria-label')||'Value'}: ${v===true?'on':v===false?'off':v===''&&/\.dur$/.test(k)?'until Go':v}`)}
  commit();redraw()});
@@ -133,20 +131,23 @@ addEventListener('pointerup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[da
 const KEYS={F1:'win|User Manual',F3:'chan|fixtures',F4:'win|Device Manager',F7:'view|Cue Lists',F8:'win|Touch',F10:'view|Timelines',F11:'full'};
 document.addEventListener('keydown',e=>{
  const inText=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName),h=e.target.closest?.('[data-hit]');
- if(h&&/^( |Enter)$/.test(e.key)){e.preventDefault();if(!e.repeat){R.hit=h.dataset.hit;h.classList.add('on');say(R.hit);$('#msg').textContent=R.msg}return}
- if(/^( |Enter)$/.test(e.key)&&e.target.matches?.('g[data-a]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if(h&&e.key=='Enter'){e.preventDefault();if(!e.repeat){R.hit=h.dataset.hit;h.classList.add('on');say(R.hit);$('#msg').textContent=R.msg}return}
+ if(e.key=='Enter'&&e.target.matches?.('g[data-a]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if(e.key=='Enter'&&e.target.type=='checkbox')return e.preventDefault(),e.target.click();
  if(e.key=='Enter'&&e.target.tagName=='INPUT')return e.target.blur();
  let a=KEYS[e.key];if(e.key=='Escape'){if(R.pop){R.pop=null;return render()}if(R.win)a='close'}
  if((e.ctrlKey||e.metaKey)&&!e.shiftKey){const k=e.key.toLowerCase();if(k=='s')a='menuSave';if(!inText&&k=='z')a='undo';if(!inText&&k=='y')a='redo'}
  if(e.key.toLowerCase()=='n'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='np';
  if(e.key.toLowerCase()=='e'&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|build';
  if(/^[1234]$/.test(e.key)&&!inText&&!R.win&&!e.ctrlKey&&!e.metaKey&&!e.altKey)a='sec|'+['chan','list','build','music'][e.key-1];
- if(e.key==' '&&!inText&&!R.win&&R.sec=='list'&&!e.target.closest?.('button'))a='go';
+ /* Space is Go, and never presses the last button again */
+ if(e.key==' '&&!(inText&&!e.target.matches('[type=range],[type=checkbox]'))){e.preventDefault();if(e.repeat||(R.win&&R.win!='Touch'))return;a='go'}
  if(!a)return;e.preventDefault();const[n,...x]=a.split('|');A[n](...x);commit();render()});
-document.addEventListener('keyup',()=>{if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}});
+document.addEventListener('keyup',e=>{if(e.key==' '&&e.target.matches?.('button,[type=range],[type=checkbox]'))e.preventDefault();if(R.hit&&$('[data-hit].on')){R.hit='';$$('[data-hit]').forEach(b=>b.classList.remove('on'))}});
 
 /* used by the click-through check */
-window.FAKE={first:'Classic chandelier',windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};GONE=new Set();R=freshR();psig='';loadD(SEEDS[FAKE.first]());said=0;render()},get R(){return R},get D(){return D}};
-loadD(example());R.win='Open Setup';/* first: which chandelier? */
+window.FAKE={first:'Classic chandelier',windows:Object.keys(W),views:VIEWS,sections:['chan','list','build','music'],run:(a,...x)=>{A[a](...x);commit();render()},reset:()=>{LIB={};SAVED={};GONE=new Set();try{delete localStorage.fakeSetups;delete localStorage.fakeLast}catch{}R=freshR();psig='';loadD(SEEDS[FAKE.first]());said=0;render()},get R(){return R},get D(){return D}};
+loadD(lastOne());{const o=val('openat','Ask which chandelier');if(o=='Ask which chandelier')R.win='Open Setup';/* first: which chandelier? */else if(names().includes(o)&&o!=D.name)A.openSetup(o)}
+setInterval(()=>{autosave();$('#cnt').textContent=savedEl()},60000);addEventListener('pagehide',autosave);
 render();
 const loop=t=>{step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
