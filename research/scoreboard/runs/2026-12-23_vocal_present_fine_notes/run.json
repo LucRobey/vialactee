@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-23_vocal_present_fine_notes",
+ "started": "2026-12-23",
+ "signals": [
+  "vocal_present"
+ ],
+ "idea": "M39",
+ "candidate": "VocalPresentFineAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-23",
+   "candidate": "VocalPresentFineAudioAnalyzer",
+   "open": {
+    "vocal_present": 0.8369555555555556
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-23",
+  "candidate": "VocalPresentFineAudioAnalyzer",
+  "signals": {
+   "vocal_present": {
+    "production": 0.7885333333333333,
+    "candidate": 0.8062666666666667,
+    "open": 0.8369555555555556
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-23",
+  "verdict": "propose",
+  "summary": "false voices 4.7% of the time on the check songs (6.6% in production), 33% of the singing still missed (bar 30%)"
+ },
+ "decision": {
+  "date": "2026-12-23",
+  "decision": "approved",
+  "note": "into the main analyser as it is; next, the owner corrects the voice lane of Where Is My Mind"
+ },
+ "findings": true
+}

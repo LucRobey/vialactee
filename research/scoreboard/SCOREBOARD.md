@@ -32,7 +32,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
-| vocal_present | 80 | 17 | 79 | 18 | right 66% of the time while it is on, 97% while it is off; edges 0.0 s early |
+| vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
@@ -87,7 +87,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
-| vocal_present | 80 | 17 | 79 | 18 | right 66% of the time while it is on, 97% while it is off; edges 0.0 s early |
+| vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |

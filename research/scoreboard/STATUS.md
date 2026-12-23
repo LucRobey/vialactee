@@ -27,7 +27,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `silence` | bridged | 98 | checked | - | - |
 | `bass_present` | empty | - | - | - | - |
 | `drums_present` | empty | - | - | 1 | 72 (`2026-12-22_drums_level_rises`) |
-| `vocal_present` | produced | 81 | checked | 2 | 79 (`2026-12-23_vocal_present_more_songs`) |
+| `vocal_present` | produced | 82 | checked | 3 | 81 (`2026-12-23_vocal_present_fine_notes`) |
 | `other_present` | empty | - | - | - | - |
 | `bass_level` | produced | 71 | checked | 1 | 80 (`2026-12-22_bass_level_low_bands`) |
 | `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
@@ -48,6 +48,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-23_vocal_present_more_songs` | vocal_present | VocalPresentMoreAudioAnalyzer | vocal_present 84 | vocal_present 79 | decided | approved by the owner 2026-12-23. into the main analyser as it is; next, finer notes so it misses less |
+| `2026-12-23_vocal_present_fine_notes` | vocal_present | VocalPresentFineAudioAnalyzer | vocal_present 84 | vocal_present 81 | decided | approved by the owner 2026-12-23. into the main analyser as it is; next, the owner corrects the voice lane of Where Is My Mind |
 | `2026-12-22_voice_timbre` | vocal_level, other_level | VoiceTimbreAudioAnalyzer | vocal_level 69, other_level 68 | vocal_level 58, other_level 71 | decided | approved by the owner 2026-12-23. other_level into the main analyser; vocal_level stays in the lab |
 | `2026-12-22_vocal_present_net` | vocal_present | VocalPresentAudioAnalyzer | vocal_present 87 | vocal_present 77 | dropped | a voice wrongly reported 6% of the time on the check songs, but 37% of the singing missed (bar: 30%) |
 | `2026-12-22_other_level_mid` | other_level | OtherLevelAudioAnalyzer | other_level 65 | other_level 68 | decided | refused by the owner 2026-12-22. kept out of the main analyser until corrected for the voice (the owner, 2026-12-22: "yes let's go"); replaced by 2026-12-22_voice_timbre |

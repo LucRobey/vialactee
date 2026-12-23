@@ -1,0 +1,2 @@
+largest difference of the fine score, live / trained: 3e-06
+front end and vocal_present, microseconds a tick: candidate mean 239, worst of 100 681 | production mean 88, worst of 100 276

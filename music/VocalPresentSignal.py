@@ -1,26 +1,32 @@
 """
 music/VocalPresentSignal.py - The truth-mirrored signal `vocal_present`: is someone singing, yes or no?
 
-Promoted from the music lab on 2026-12-23 with the owner's approval
-(research/scoreboard/runs/2026-12-23_vocal_present_more_songs/PROPOSAL.md). Used by MultiBandOnsetAudioAnalyzer (the main
+Promoted from the music lab on 2026-12-23 with the owner's approval, twice: the network on the 32 bands
+(research/scoreboard/runs/2026-12-23_vocal_present_more_songs/PROPOSAL.md), then the same averaged with a second one that
+hears finer notes (runs/2026-12-23_vocal_present_fine_notes/PROPOSAL.md). Used by MultiBandOnsetAudioAnalyzer (the main
 analyzer) and by every model built on it, which call `update()` once per tick after LoudnessSignal.
 
     vocal_present   True when a voice is heard, False when not, None until the first audio has reached the speakers
 
-How: a small network with memory looks at the 32 bands 20 times a second. B_b is the front end's value of band b, <.> an
-average over STEP_S.
+How: two small networks with memory look at the sound 20 times a second, one at the 32 bands, one at 120 finer bands (quarter
+tones from 180 to 4070 Hz, wider above). B_b is the front end's value of band b, <.> an average over STEP_S.
 
-    x_b  = ( <ln(B_b + 1)> - m - mean_b ) / scale_b       the shape of the sound; m = 3 s average of ln(mean over b of <B_b> + 1)
-    u    = tanh(W x + w)                                  48 values
-    r, z = sigmoid(R u + r1 + R' h + r2), sigmoid(Z u + z1 + Z' h + z2)          what to forget, what to keep
-    h    = z h + (1 - z) tanh(N u + n1 + r (N' h + n2))   48 values of memory (a gated recurrent unit)
-    vocal_present = ( v . h + v0 > THRESHOLD )            above 0 means "rather yes"; the threshold is high on purpose
+    x_b  = ( <ln(B_b + 1)> - m - mean_b ) / scale_b       the shape of the sound; m = 3 s average of the level
+    wide   s = memory(x)                                  level = ln(mean over b of <B_b> + 1)
+    fine   s = memory(F2(F1(x)))                          level = ln(mean over b of exp <ln(B_b + 1)>)
+           F1, F2: small patterns (3 steps by 7 bands, then 3 by 5) looked for at every pitch, negative answers put to 0,
+           the best of 3, then of 4 neighbours kept
+    memory u = tanh(W x + w)                              48 values
+           r, z = sigmoid(R u + r1 + R' h + r2), sigmoid(Z u + z1 + Z' h + z2)     what to forget, what to keep
+           h = z h + (1 - z) tanh(N u + n1 + r (N' h + n2))   48 values of memory (a gated recurrent unit)
+           s = v . h + v0
+    vocal_present = ( (s_wide + s_fine) / 2 > THRESHOLD )     above 0 means "rather yes"; the threshold is high on purpose
 
-- the owner's rule: a voice reported where there is none is the worst mistake. On the check songs that happens 6.6% of the
-  time nobody sings, and 33% of the singing is missed (Where Is My Mind: 72%);
+- the owner's rule: a voice reported where there is none is the worst mistake. On the check songs, in real time, that
+  happens 4.7% of the time nobody sings, and 33% of the singing is missed (Where Is My Mind: 64%);
 - it switches more often than a voice does: a mode that reads it should not flash at each change;
-- the weights (VocalPresentNet.npz) were learned from 150 songs, among them 91 of the Jamendo corpus for singing voice
-  detection (CC BY 4.0, https://zenodo.org/records/2585988): runs/2026-12-23_vocal_present_more_songs/fit_final.py;
+- the weights (VocalPresentNet.npz, VocalPresentNotesNet.npz) were learned from 150 songs, among them 91 of the Jamendo
+  corpus for singing voice detection (CC BY 4.0, https://zenodo.org/records/2585988): fit_final.py of the two runs;
 - it is late by about half a second. While there is a look-ahead the answer is released LAG_S earlier. Nothing else uses
   the future.
 
@@ -30,7 +36,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict
 
 import numpy as np
 
@@ -39,37 +45,28 @@ LEVEL_KEEP: float = math.exp(-STEP_S / 3.0)
 THRESHOLD: float = 1.5
 LAG_S: float = 0.35
 NET = Path(__file__).with_name("VocalPresentNet.npz")
+NOTES_NET = Path(__file__).with_name("VocalPresentNotesNet.npz")
 
 
-class VocalPresentSignal:
-    """Follows the 32 bands at arrival time; writes the answer to the record at speaker time."""
+def _load(path: Path) -> Dict[str, np.ndarray]:
+    with np.load(path) as d:
+        return {k: d[k].astype(np.float64) for k in d.files}
 
-    def __init__(self, ingestion: Any, lookahead_seconds: float) -> None:
-        self.ingestion = ingestion
-        self.wait: float = max(0.0, float(lookahead_seconds) - LAG_S)
-        with np.load(NET) as d:
-            net = {k: d[k].astype(np.float64) for k in d.files}
-        n, h = len(net["mean"]), len(net["out"])
-        self.available: bool = len(getattr(ingestion, "multiband_fft_values", ())) == n
-        self._mean, self._scale, self._in_w, self._in_b = net["mean"], net["scale"], net["in_w"], net["in_b"]
+
+class _Memory:
+    """`memory` of the head of the file: takes one description of the sound per step, gives a score."""
+
+    def __init__(self, net: Dict[str, np.ndarray]) -> None:
+        h = len(net["out"])
+        self._in_w, self._in_b = net["in_w"], net["in_b"]
         # one matrix and one bias for each of: forget, keep, new content
         self._u_w, self._h_w = net["u_w"].reshape(3, h, h), net["h_w"].reshape(3, h, h)
         self._u_b, self._h_b = net["u_b"].reshape(3, h), net["h_b"].reshape(3, h)
         self._out, self._out_b = net["out"], float(net["out_b"][0])
-        self._log, self._sum_log, self._sum, self._x = (np.zeros(n) for _ in range(4))
         self._u, self._h, self._part, self._forget, self._keep, self._new = (np.zeros(h) for _ in range(6))
-        self._cap: int = max(16, int(lookahead_seconds * 60 * 1.5) + 2)
-        self._time: np.ndarray = np.zeros(self._cap)
-        self._value: np.ndarray = np.zeros(self._cap, dtype=bool)
-        self.reset()
 
     def reset(self) -> None:
-        for a in (self._sum_log, self._sum, self._h):
-            a.fill(0.0)
-        self._ticks = self._write = self._read = self._count = 0
-        self._age, self._level = 0.0, -1.0
-        self.score: float = -10.0
-        self.on: bool = False
+        self._h.fill(0.0)
 
     def _gate(self, k: int, into: np.ndarray) -> None:
         """into = sigmoid(U_k u + a_k + H_k h + b_k)"""
@@ -84,14 +81,8 @@ class VocalPresentSignal:
         into += 1.0
         np.reciprocal(into, out=into)
 
-    def _step(self) -> None:
-        level = math.log(float(self._sum.mean()) / self._ticks + 1.0)
-        self._level = level if self._level < 0.0 else LEVEL_KEEP * self._level + (1.0 - LEVEL_KEEP) * level
-        np.divide(self._sum_log, self._ticks, out=self._x)
-        self._x -= self._level
-        self._x -= self._mean
-        self._x /= self._scale
-        np.dot(self._in_w, self._x, out=self._u)
+    def step(self, x: np.ndarray) -> float:
+        np.dot(self._in_w, x, out=self._u)
         self._u += self._in_b
         np.tanh(self._u, out=self._u)
         self._gate(0, self._forget)
@@ -107,21 +98,112 @@ class VocalPresentSignal:
         np.subtract(1.0, self._keep, out=self._keep)
         self._new *= self._keep
         self._h += self._new
-        self.score = float(self._out.dot(self._h)) + self._out_b
-        self.on = self.score > THRESHOLD
+        return float(self._out.dot(self._h)) + self._out_b
+
+
+class _Patterns:
+    """`F1` or `F2`: filters shared over the pitches, on the last three steps, then the best of `best` neighbours."""
+
+    def __init__(self, weights: np.ndarray, bias: np.ndarray, bands: int, best: int) -> None:
+        out, channels, steps, width = weights.shape
+        self._edge = width // 2
+        self._last = np.zeros((steps, bands + 2 * self._edge, channels))      # the last steps, with room for the edges
+        views = np.lib.stride_tricks.sliding_window_view(self._last, width, axis=1)            # steps, bands, channels, width
+        self._seen = views.transpose(1, 0, 3, 2)                                               # bands, steps, width, channels
+        self._flat = np.zeros((bands, steps * width * channels))
+        self._block = self._flat.reshape(self._seen.shape)
+        self._w = np.ascontiguousarray(weights.transpose(2, 3, 1, 0).reshape(-1, out))
+        self._b = bias
+        self._all = np.zeros((bands, out))
+        self._groups = self._all.reshape(bands // best, best, out)
+        self.out = np.zeros((bands // best, out))
+
+    def reset(self) -> None:
+        self._last.fill(0.0)
+
+    def step(self, x: np.ndarray) -> np.ndarray:
+        for k in range(len(self._last) - 1):
+            self._last[k] = self._last[k + 1]
+        self._last[-1, self._edge:-self._edge] = x
+        np.copyto(self._block, self._seen)
+        np.dot(self._flat, self._w, out=self._all)
+        self._all += self._b
+        np.maximum(self._all, 0.0, out=self._all)
+        return self._groups.max(axis=1, out=self.out)
+
+
+class VocalPresentSignal:
+    """Follows the bands at arrival time; writes the answer to the record at speaker time."""
+
+    def __init__(self, ingestion: Any, lookahead_seconds: float) -> None:
+        self.ingestion = ingestion
+        self.wait: float = max(0.0, float(lookahead_seconds) - LAG_S)
+        net, notes = _load(NET), _load(NOTES_NET)
+        n, m = len(net["mean"]), len(notes["mean"])
+        self.available: bool = (len(getattr(ingestion, "multiband_fft_values", ())) == n
+                                and len(getattr(ingestion, "note_bands", ())) == m)
+        self._mean, self._scale, self._memory = net["mean"], net["scale"], _Memory(net)
+        self._log, self._sum_log, self._sum, self._x = (np.zeros(n) for _ in range(4))
+        self._n_mean, self._n_scale, self._n_memory = notes["mean"], notes["scale"], _Memory(notes)
+        self._n_log, self._n_sum_log, self._n_x = (np.zeros(m) for _ in range(3))
+        self._n_column = self._n_x.reshape(m, 1)
+        self._f1 = _Patterns(notes["c1_w"], notes["c1_b"], m, 3)
+        self._f2 = _Patterns(notes["c2_w"], notes["c2_b"], m // 3, 4)
+        self._found = np.zeros(self._f2.out.size)
+        self._found_view = self._found.reshape(self._f2.out.shape[::-1])      # pattern by pattern, as it was learned
+        self._cap: int = max(16, int(lookahead_seconds * 60 * 1.5) + 2)
+        self._time: np.ndarray = np.zeros(self._cap)
+        self._value: np.ndarray = np.zeros(self._cap, dtype=bool)
+        self.reset()
+
+    def reset(self) -> None:
+        for a in (self._sum_log, self._sum, self._n_sum_log):
+            a.fill(0.0)
+        for part in (self._memory, self._n_memory, self._f1, self._f2):
+            part.reset()
+        self._ticks = self._write = self._read = self._count = 0
+        self._age, self._level, self._n_level = 0.0, -1.0, -1.0
+        self.score: float = -10.0
+        self.on: bool = False
+
+    @staticmethod
+    def _follow(kept: float, level: float) -> float:
+        return level if kept < 0.0 else LEVEL_KEEP * kept + (1.0 - LEVEL_KEEP) * level
+
+    def _wide_step(self) -> float:
+        self._level = self._follow(self._level, math.log(float(self._sum.mean()) / self._ticks + 1.0))
+        np.divide(self._sum_log, self._ticks, out=self._x)
+        self._x -= self._level
+        self._x -= self._mean
+        self._x /= self._scale
+        return self._memory.step(self._x)
+
+    def _fine_step(self) -> float:
+        np.divide(self._n_sum_log, self._ticks, out=self._n_x)
+        np.exp(self._n_x, out=self._n_log)
+        self._n_level = self._follow(self._n_level, math.log(float(self._n_log.mean())))
+        self._n_x -= self._n_level
+        self._n_x -= self._n_mean
+        self._n_x /= self._n_scale
+        np.copyto(self._found_view, self._f2.step(self._f1.step(self._n_column)).T)
+        return self._n_memory.step(self._found)
 
     def _listen(self, dt: float) -> None:
-        bands = self.ingestion.multiband_fft_values
-        if math.isfinite(float(bands.sum())):               # a bad frame is skipped: it would stay in the memory
+        bands, notes = self.ingestion.multiband_fft_values, self.ingestion.note_bands
+        if math.isfinite(float(bands.sum()) + float(notes.sum())):       # a bad frame is skipped: it would stay in the memory
             np.log1p(bands, out=self._log)
             self._sum_log += self._log
             self._sum += bands
+            np.log1p(notes, out=self._n_log)
+            self._n_sum_log += self._n_log
             self._ticks += 1
         self._age += min(max(dt, 0.0), 0.1)
         if self._age >= STEP_S - 0.004 and self._ticks:
-            self._step()
+            self.score = 0.5 * (self._wide_step() + self._fine_step())
+            self.on = self.score > THRESHOLD
             self._sum_log.fill(0.0)
             self._sum.fill(0.0)
+            self._n_sum_log.fill(0.0)
             self._ticks, self._age = 0, 0.0
 
     def update(self, now: float, dt: float, signals: Any) -> None:

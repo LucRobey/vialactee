@@ -54,6 +54,13 @@ class AudioIngestion:
                     mat[i, :] /= band_sum
             return mat
 
+        # 120 fine bands: quarter tones from 180 to 4070 Hz, then 12 wider ones up to 12 kHz. Filled in place.
+        notes = self._build_note_matrix(freqs)
+        used = np.flatnonzero(notes.any(axis=0))
+        self._note_lo, self._note_hi = int(used[0]), int(used[-1]) + 1
+        self._note_matrix: np.ndarray = np.ascontiguousarray(notes[:, self._note_lo:self._note_hi]) * (150.0 / (self.buffer_size / 1024.0))
+        self.note_bands: np.ndarray = np.zeros(len(notes))                          # read by music/VocalPresentSignal.py
+
         # 16-band Mel filterbank (for visual modes and ring buffer)
         self.weight_matrix = build_mel_matrix(self.nb_of_fft_band)
         # 32-band high-resolution Mel filterbank (for MultiBandOnsetAudioAnalyzer)
@@ -75,6 +82,18 @@ class AudioIngestion:
                 self.chroma_matrix[i, :] /= s
 
 
+
+    @staticmethod
+    def _build_note_matrix(freqs: np.ndarray) -> np.ndarray:
+        """One triangle of area 1 per fine band, each side at least one frequency of the spectrum wide."""
+        step = freqs[1]
+        rows = []
+        for edges in (180.0 * 2.0 ** (np.arange(110) / 24.0), 4070.0 * (12000.0 / 4070.0) ** (np.arange(14) / 13.0)):
+            for a, b, c in zip(edges, edges[1:], edges[2:]):
+                a, c = min(a, b - step), max(c, b + step)
+                row = np.maximum(0.0, np.minimum((freqs - a) / (b - a), (c - freqs) / (c - b)))
+                rows.append(row / row.sum())
+        return np.array(rows)
 
     def build_asserved_fft_lists(self) -> None:
         """Initialize the FFT band and chromagram analysis arrays."""
@@ -181,6 +200,7 @@ class AudioIngestion:
         self.sub_mean_square = float(sub.dot(sub)) * self._sub_scale
         np.square(fft_result[self._bass_lo:self._bass_hi], out=self.bass_powers)
         self.bass_powers *= self._sub_scale
+        np.dot(self._note_matrix, fft_result[self._note_lo:self._note_hi], out=self.note_bands)
 
 
 
