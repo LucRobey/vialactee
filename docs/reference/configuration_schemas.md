@@ -46,11 +46,12 @@ The root configuration file governing server launch, audio ingestion, hardware d
 
 | Key | Type | Default | Accepted Values | Subsystem | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `audio_preset` | string | `"spotify"` | `"spotify"`, `"spotify_aux"`, `"aux"`, `"mic"`, `"custom"` | `Configuration_manager`, `Local_Microphone`, `AudioAnalyzer` | High-level audio routing preset. Automatically sets device IDs, channels, and delay. |
+| `audio_preset` | string | `"spotify"` | `"spotify"`, `"spotify_aux"`, `"aux"`, `"mic"`, `"live_computer"`, `"live_aux"`, `"live_usb"`, `"custom"` | `Configuration_manager`, `Local_Microphone`, `AudioAnalyzer` | High-level audio routing preset. Automatically sets device IDs, channels, and delay. |
 | `useMicrophone` | boolean | `true` | `true`, `false` | `Local_Microphone`, `AudioIngestion` | Master switch for audio capture. If `false`, audio ingestion is disabled entirely. |
 | `input_device_id` | int / string / null | `null` | Device index or partial name | `Local_Microphone` | Explicit input audio device override. Ignored unless preset is `"custom"` or device not found. |
 | `output_device_id` | int / string / null | `null` | Device index or partial name | `Local_Microphone` | Explicit output audio device override for delayed lookahead playback. |
 | `fakeDelay` | float | `5.0` | $\ge 0.0$ (typically `0.0` or `5.0`) | `AudioAnalyzer`, `Listener`, `Local_Microphone` | Lookahead anticipation duration in seconds. When $> 0$, audio is delayed before speaker output. |
+| `live_input_name` | string / null | `null` | Part of a device name | `Configuration_manager`, `Local_Microphone` | With a `live_*` preset: which input (or, for `live_computer`, which output) to listen to, when the right one is not found alone. Also `--live-name`. |
 | `hardware_profile` | string | `"full"` | `"full"`, `"small"` | `Configuration_manager`, `HardwareFactory`, `Mode_master` | Physical chandelier profile. `"full"` (1,304 LEDs, 11 segs, 2 channels) or `"small"` (249 LEDs, 3 segs, 1 channel). |
 | `HARDWARE_MODE` | string | `"auto"` | `"auto"`, `"simulation"`, `"esp32"`, `"rpi"`, `"light_guard"` | `HardwareFactory` | Hardware execution mode. See Section 4 for driver resolution logic. |
 | `esp32_ip` | string | `"192.168.0.26"` | IPv4 string | `HardwareFactory`, `Udp_Sender` | Target IP address of the physical ESP32 controller when in `"esp32"` or `"auto"` mode. |
@@ -119,7 +120,16 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **Latency:** set `led_latency` to the time between a picture being computed and its light (display loop, network, controller, lamp), or the light comes that much late. `audio_output_latency` is set to `0`: the sound heard is not this computer's.
 * **Command line:** `python Main.py --mic` selects this preset whatever `audio_preset` says, except `"custom"`.
 
-#### 5. `"custom"` (Manual Hardware Control)
+#### 5. `"live_computer"`, `"live_aux"`, `"live_usb"` (Music Heard Directly — Real-Time)
+* **Goal:** the music is never delayed: a DJ or a player on this computer, on the aux input, or on a USB sound input.
+* **Command line:** `python Main.py --live computer`, `--live aux` or `--live usb`, whatever `audio_preset` says. `--live-name "part of its name"` (or `live_input_name`) picks the device when the right one is not found alone.
+* **`live_computer`** (Windows only, library `PyAudioWPatch`): records what the Windows default output plays, without a virtual cable (`connectors/Computer_sound.py`). Select the output in Windows *before* starting. `output_latency_by_device` applies, as the sound is heard after the speaker's own delay.
+* **`live_aux`:** the first input named `"line in"`, `"entrée ligne"` or `"aux"`, one that is not USB if there is a choice. **`live_usb`:** the first input with `"usb"` in its name, webcams left out. If none is found, no other input is taken (it could be the room's microphone): the log lists the inputs, and the program looks again until it appears. `audio_output_latency` is set to `0`.
+* **Channels:** the first two of the device are read.
+* **`fakeDelay`:** `0.0s`, the next beat is guessed ahead; `led_latency` as for `"mic"`.
+* **Test:** `python -m research.scoreboard.live_input` plays known songs into the input and compares with the same songs read from files.
+
+#### 6. `"custom"` (Manual Hardware Control)
 * **Goal:** Explicit manual device routing.
 * **Behavior:** `resolve_audio_config` will not touch your config. It strictly uses whatever `input_device_id`, `output_device_id`, and `fakeDelay` you write in `app_config.json`.
 

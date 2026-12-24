@@ -4,3 +4,4 @@ aiohttp
 pillow
 adafruit-blinka
 adafruit-circuitpython-neopixel
+PyAudioWPatch; sys_platform == "win32"
