@@ -243,6 +243,26 @@ class Listener:
         self._hold.publish(self._tick_signals)
         self.context._publish_events()
 
+    def tap_beat(self, at: Optional[float] = None) -> Optional[Dict[str, Any]]:
+        """The Tap key, pressed at `at` (time.time(); now when missing). Returns how many presses count, whether the
+        tapped beat is in use and its tempo; None when the sound is not live (music/LiveBeatPlanner.py)."""
+        tap = self._tap()
+        if tap is None:
+            return None
+        now = time.time()
+        tap.press(at if at is not None and 0.0 <= now - at < 1.0 else now)
+        return {"taps": tap.count, "active": tap.active, "bpm": round(60.0 / tap.period, 1) if tap.active else None}
+
+    def auto_beat(self) -> bool:
+        """Back from the tapped beat to the guessed one. False when the sound is not live."""
+        tap = self._tap()
+        if tap is not None:
+            tap.release()
+        return tap is not None
+
+    def _tap(self) -> Any:
+        return getattr(getattr(self.analyzer, '_beats', None), 'tap', None)
+
     def _tick(self, name: str) -> bool:
         """A one-frame flag on the current analyzer tick (its property may show the value held for the display)."""
         if name == "is_song_change":

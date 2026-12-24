@@ -201,6 +201,7 @@ def resolve_audio_config(infos: dict) -> dict:
         infos["input_device_id"] = default_in
         infos["output_device_id"] = None
         infos["fakeDelay"] = 0.0
+        infos["audio_output_latency"] = 0.0     # the sound heard comes from the room, not from this computer
         mic_name = devices[default_in]["name"] if default_in is not None and default_in >= 0 else "Default Mic"
         logger.info(f"[AudioPreset: mic] Using default microphone '{mic_name}' (idx={default_in}), fakeDelay=0.0s")
 

@@ -119,7 +119,7 @@ def parse_arguments(args: Optional[List[str]] = None) -> argparse.Namespace:
         dest="use_microphone",
         action="store_true",
         default=False,
-        help="Force physical microphone input mode"
+        help="Listen to the room through the microphone, with no delay (audio preset 'mic'): the beat is guessed ahead"
     )
     parser.add_argument(
         "--loop",
@@ -222,6 +222,8 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         handlers=[file_handler, console_handler]
     )
     
+    if cli_args.use_microphone and str(infos.get("audio_preset", "spotify")).lower().strip() != "custom":
+        infos["audio_preset"] = "mic"       # the presets for Spotify record the PC's own sound and add 5 s of delay
     infos = Configuration_manager.resolve_audio_config(infos)
 
     # Determine audio source (Local_AudioFile vs Local_Microphone)

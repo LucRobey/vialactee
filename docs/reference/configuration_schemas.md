@@ -115,7 +115,9 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **Goal:** Chandelier reacts to live music or voices in the room via the laptop/PC microphone.
 * **Input Device:** Default system microphone.
 * **Output Device:** `None` (read-only `sd.InputStream`, output muted to prevent room acoustic feedback).
-* **`fakeDelay`:** `0.0s`.
+* **`fakeDelay`:** `0.0s`. The next beat is guessed ahead (`music/LiveBeatPlanner.py`).
+* **Latency:** set `led_latency` to the time between a picture being computed and its light (display loop, network, controller, lamp), or the light comes that much late. `audio_output_latency` is set to `0`: the sound heard is not this computer's.
+* **Command line:** `python Main.py --mic` selects this preset whatever `audio_preset` says, except `"custom"`.
 
 #### 5. `"custom"` (Manual Hardware Control)
 * **Goal:** Explicit manual device routing.

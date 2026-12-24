@@ -146,7 +146,7 @@ graph TD
 
 | Page | Actions |
 | :--- | :--- |
-| `live_deck` | `set_luminosity`, `set_sensibility`, `set_auto_transition_time`, `select_mood`, `go_to_next_configuration`, `manual_drop`, `lock_current_configuration`, `start_storage_place`, `select_transition` (retired stub) |
+| `live_deck` | `set_luminosity`, `set_sensibility`, `set_auto_transition_time`, `select_mood`, `go_to_next_configuration`, `manual_drop`, `lock_current_configuration`, `start_storage_place`, `tap_beat`, `auto_beat`, `select_transition` (retired stub) |
 | `topology` | `select_segment_mode`, `toggle_segment_direction` (`Segment.execute_mode_swap()` / `Segment.change_way()`) |
 | `mode_settings` | `set_mode_setting` |
 | `system` | `restart_python_loop`, `restart_raspberry_pi` |

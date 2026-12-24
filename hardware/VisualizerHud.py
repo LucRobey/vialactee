@@ -93,6 +93,10 @@ class VisualizerHud(ShowControlPanel):
         if event.key == pygame.K_t:
             self._send_transition(on_send)
             return True
+        if event.key == pygame.K_b and on_command is not None:      # Tap key; Shift+B: back to Auto
+            shift = getattr(event, "mod", 0) & pygame.KMOD_SHIFT
+            on_command({"type": "auto_beat"} if shift else {"type": "tap_beat", "at": time.time()})
+            return True
         return on_command is not None and self._handle_control_key(event, on_command)
 
     def _build_panel_surfaces(self) -> None:
