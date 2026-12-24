@@ -24,7 +24,7 @@ Task 3 of the January plan. Its test: Blackout puts everything at zero in 0.1 s 
 ## 3. Verification & Testing
 
 * `python tools/light_guard_trial.py` and `python -m pytest -q`: results are given to the owner with the pull request.
-* The real `Main.py` was also run and killed under Light Guard on Linux, without a sound card: the lamps went dark by its own choice (no sound), then to plain light when it died.
+* The real `Main.py --mode Rainbow` was also played and killed under Light Guard on Linux (silent sound output): 10,395 messages accepted, 0 refused, 0 remarks, then plain light.
 
 ## 4. Architecture Decisions & Trade-offs
 
