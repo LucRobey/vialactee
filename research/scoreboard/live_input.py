@@ -2,8 +2,13 @@
 
 Plays excerpts of the 20 known songs on a sound output of this computer, in real time, and listens to them through the
 real road of `python Main.py --live computer|aux|usb` (config/Configuration_manager.py, connectors/Local_Microphone.py,
-connectors/Computer_sound.py). The lights are graded as in live_beat.py, against the instant the sound card says each
-beat leaves the computer; the same excerpts are then read straight from the files and graded in the same way.
+connectors/Computer_sound.py). The lights are graded as in live_beat.py; the same excerpts are then read straight from
+the files and graded in the same way.
+
+No computer clock says when a sound is really heard: on luc's PC the same road shifted from 105 to 347 ms with the way
+the music was played. So the constant shift is taken out (one for all the songs of an input, printed as `shift`; the
+files get theirs too) and what is graded is whether the beats are right and steady. The shift itself has to be measured
+with a slow-motion video of a lamp and the speaker, and goes into `live_input_latency`.
 
     computer    --play-to is the output the music comes out of; the program records that same output
     aux, usb    --play-to is an output wired to the input (a cable from the headphone jack to the aux or USB input), or
@@ -12,7 +17,7 @@ beat leaves the computer; the same excerpts are then read straight from the file
 Run from the repository root, on the computer with the inputs (as long as the excerpts last):
     python -m research.scoreboard.live_input computer --play-to "Speakers"
     python -m research.scoreboard.live_input usb --play-to "Headphones" --name "USB Audio" --songs 5
-Writes runs/live_input/<input>.json. Pass mark (proposed 2026-12-24): at most 5 points under the files.
+Writes runs/live_input/<input>.json. Pass mark (proposed 2026-12-24): at most 5 points under the files, shift taken out.
 """
 from __future__ import annotations
 
@@ -30,6 +35,7 @@ from research.scoreboard.live_beat import (AUDIO, DISPLAY_FPS, LAMP_S, LED_LATEN
 
 OUT = Path(__file__).resolve().parent / "runs" / "live_input"
 START_S = 40.0
+SHIFTS_S = np.arange(-0.2, 0.2001, 0.005)
 
 
 class Player:
@@ -39,7 +45,8 @@ class Player:
         import sounddevice as sd
         self.mono, self.at, self.zero = mono, 0, None               # zero: clock time at which sample 0 leaves
         self.starts: List[float] = []
-        self.stream = sd.OutputStream(device=_output(sd, device), samplerate=SR, channels=2, callback=self._fill)
+        index, extra = _output(sd, device)
+        self.stream = sd.OutputStream(device=index, samplerate=SR, channels=2, callback=self._fill, latency="low", extra_settings=extra)
 
     def _fill(self, out: np.ndarray, frames: int, times: Any, status: Any) -> None:
         self.starts.append(time.time() + times.outputBufferDacTime - times.currentTime - self.at / SR)
@@ -50,13 +57,26 @@ class Player:
         self.at += frames
 
 
-def _output(sd: Any, name: Optional[str]) -> Optional[int]:
+def _output(sd: Any, name: Optional[str]) -> Tuple[Optional[int], Any]:
+    """The output named so, by WASAPI on Windows: its delay is the shortest and the steadiest."""
     if name is None:
-        return None
-    for i, d in enumerate(sd.query_devices()):
-        if d["max_output_channels"] > 0 and name.lower() in d["name"].lower():
-            return i
-    raise SystemExit(f"No output named '{name}'")
+        return None, None
+    apis = [a["name"] for a in sd.query_hostapis()]
+    found = [(apis[d["hostapi"]] != "Windows WASAPI", i) for i, d in enumerate(sd.query_devices())
+             if d["max_output_channels"] > 0 and name.lower() in d["name"].lower()]
+    if not found:
+        raise SystemExit(f"No output named '{name}'")
+    other, index = min(found)
+    return index, None if other else sd.WasapiSettings(auto_convert=True)
+
+
+def best_shift(runs: List[Tuple[np.ndarray, Any]]) -> Tuple[float, List[Dict[str, float]]]:
+    """The one shift that suits all the songs best, and their scores without it."""
+    tried = [[score(lit[lit >= s] - s, *truth) for lit, truth in runs] for s in SHIFTS_S]
+    means = np.array([np.mean([r["score"] for r in rows]) for rows in tried])
+    good = np.flatnonzero(means >= means.max() - 0.5)                   # a flat top: its middle
+    k = int(good[len(good) // 2])
+    return float(SHIFTS_S[k]), tried[k]
 
 
 async def listen(mono: np.ndarray, infos: Dict[str, Any], play_to: Optional[str]) -> Tuple[np.ndarray, Dict[str, Any]]:
@@ -92,6 +112,7 @@ def main() -> None:
     parser.add_argument("input", choices=("computer", "aux", "usb"))
     parser.add_argument("--play-to", default=None, help="part of the name of the output to play on (default: the system's)")
     parser.add_argument("--name", default=None, help="part of the name of the input, as --live-name")
+    parser.add_argument("--latency", type=float, default=0.0, help="live_input_latency to use, in seconds: try the shift found")
     parser.add_argument("--songs", type=int, default=20)
     parser.add_argument("--seconds", type=float, default=60.0)
     args = parser.parse_args()
@@ -99,11 +120,11 @@ def main() -> None:
     from config.Configuration_manager import resolve_audio_config
     from tools.listener_config import build_listener_infos
     infos = build_listener_infos()
-    infos.update(audio_preset=f"live_{args.input}", live_input_name=args.name)
+    infos.update(audio_preset=f"live_{args.input}", live_input_name=args.name, live_input_latency={args.input: args.latency})
     infos = resolve_audio_config(infos)
     infos.update(led_latency=LED_LATENCY, audio_output_latency=0.0)
 
-    rows = []
+    songs, heard, read = [], [], []
     for track in TRACKS["tracks"][:args.songs]:
         a, d = START_S, args.seconds
         mono = _load(AUDIO / _file(track["id"]))[int(a * SR):int((a + d) * SR)]
@@ -111,16 +132,21 @@ def main() -> None:
         k = (beats >= a) & (beats < a + d)
         truth = (beats[k] - a, ok[k], [(p - a, q - a) for p, q in no_beat if q > a and p < a + d], d)
         lit, seen = asyncio.run(listen(mono, dict(infos), args.play_to))
-        heard, read = score(lit, *truth), score(replay(mono), *truth)
-        rows.append({"song": _file(track["id"]), **heard, **seen, "from_file": read["score"]})
-        print(f"  {heard['score']:5.1f} (file {read['score']:5.1f})  {heard['offset_ms']:+5.0f} ms  "
-              f"sound {seen['sound_age_ms']} ms old  {rows[-1]['song']}", flush=True)
-    heard, read = (float(np.mean([r[key] for r in rows])) for key in ("score", "from_file"))
-    print(f"{args.input}: average {heard:.1f}, from the files {read:.1f}, difference {heard - read:+.1f}")
+        songs.append({"song": _file(track["id"]), **seen})
+        heard.append((lit, truth))
+        read.append((replay(mono), truth))
+        print(f"  heard {songs[-1]['song']}: {len(lit)} beats lit, {len(read[-1][0])} from the file", flush=True)
+    (shift, a_scores), (file_shift, b_scores) = best_shift(heard), best_shift(read)
+    for row, h, r in zip(songs, a_scores, b_scores):
+        row.update(score=h["score"], offset_ms=h["offset_ms"], from_file=r["score"])
+        print(f"  {h['score']:5.1f} (file {r['score']:5.1f})  {h['offset_ms']:+5.0f} ms  {row['song']}")
+    mean, file_mean = (round(float(np.mean([r[key] for r in songs])), 1) for key in ("score", "from_file"))
+    print(f"{args.input}: average {mean}, from the files {file_mean}, difference {mean - file_mean:+.1f}; "
+          f"shift {1000 * shift:+.0f} ms (files {1000 * file_shift:+.0f} ms)")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{args.input}.json").write_text(json.dumps({"play_to": args.play_to, "name": args.name, "average": round(heard, 1),
-                                                        "from_files": round(read, 1), "songs": rows}, indent=1, ensure_ascii=False) + "\n",
-                                            encoding="utf-8")
+    result = {"play_to": args.play_to, "name": args.name, "latency": args.latency, "average": mean, "from_files": file_mean,
+              "shift_ms": round(1000 * shift), "files_shift_ms": round(1000 * file_shift), "songs": songs}
+    (OUT / f"{args.input}.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
