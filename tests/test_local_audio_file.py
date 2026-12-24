@@ -73,6 +73,11 @@ class TestLocalAudioFile(unittest.TestCase):
         resolved_fuzzy = player.resolve_song_path("palladium")
         self.assertTrue(resolved_fuzzy.lower().endswith("palladium.mp3"))
 
+        # 5. Part of a name, while the current song comes from another folder. Windows ignores case,
+        #    so only a partial name reaches the fuzzy search there.
+        self.assertNotIn(self.assets_mp3_dir, player.song_list[0])
+        self.assertTrue(player.resolve_song_path("pallad").endswith("Palladium.mp3"))
+
     def test_anticipation_and_lookahead_priming(self):
         player = Local_AudioFile(self.listener, self.infos, song_path=self.test_wav_path)
         self.assertTrue(getattr(self.listener, "is_externally_clocked", False))

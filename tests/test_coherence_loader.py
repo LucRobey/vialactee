@@ -130,7 +130,8 @@ class TestCoherenceLoader(unittest.TestCase):
         self.assertIn("rules", schema.get("properties", {}))
 
     def test_resolve_missing_explicit_path_returns_candidate(self):
-        bogus = "c:/non_existent_coherence_12345.json"
+        # Absolute on every system ("c:/..." is a relative path on Linux)
+        bogus = os.path.abspath(os.path.join(os.sep, "non_existent_coherence_12345.json"))
         resolved = resolve_coherence_file_path(bogus)
         self.assertEqual(resolved, os.path.abspath(bogus))
 
@@ -139,7 +140,7 @@ class TestCoherenceLoader(unittest.TestCase):
 
     def test_load_coherence_config_missing_file_raises_file_not_found(self):
         with self.assertRaises(FileNotFoundError):
-            load_coherence_config("c:/non_existent_coherence_12345.json")
+            load_coherence_config(os.path.abspath(os.path.join(os.sep, "non_existent_coherence_12345.json")))
 
         with self.assertRaises(FileNotFoundError):
             load_coherence_config({"coherence_file": "missing.json"})

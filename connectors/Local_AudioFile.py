@@ -51,6 +51,7 @@ class Local_AudioFile:
         self.song_list: List[str] = []
         if os.path.isdir(self.assets_music_dir):
             self.song_list = sorted(glob.glob(os.path.join(self.assets_music_dir, "*.mp3")))
+        self._asset_songs: List[str] = list(self.song_list)  # song_list may become an outside folder
 
         # Resolve requested song path
         target_song = song_path or infos.get("song") or infos.get("audio_file")
@@ -144,9 +145,9 @@ class Local_AudioFile:
             if os.path.exists(cand_assets):
                 return os.path.abspath(cand_assets)
 
-        # 5. Fuzzy match in song_list by basename substring
+        # 5. Fuzzy match by basename substring: the current folder first, then the assets
         clean_target = os.path.splitext(os.path.basename(raw_path))[0].lower()
-        for s in self.song_list:
+        for s in self.song_list + self._asset_songs:
             base = os.path.splitext(os.path.basename(s))[0].lower()
             if clean_target in base:
                 return os.path.abspath(s)
