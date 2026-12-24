@@ -1,5 +1,6 @@
 from typing import Dict, Any, List, Optional
 import config.Configuration_manager as Configuration_manager
+import core.EffectGuard as EffectGuard
 
 import numpy as np
 import logging
@@ -7,7 +8,7 @@ import importlib
 import json
 import os
 
-class Segment:
+class Segment(EffectGuard.GuardedDrawing):
     """
     Represents a physical LED segment in the installation.
     
@@ -21,7 +22,7 @@ class Segment:
     # Parsed config/modes.json shared by every segment: {(abs_path, mtime_ns): parsed_json}
     _MODES_CONFIG_CACHE: Dict[Any, Dict[str, Any]] = {}
 
-    def __init__(self, name: str, listener: Any, leds: Any, indexes: List[int], orientation: str, infos: Dict[str, Any], seg_id: str = "", tags: Any = ()) -> None:
+    def __init__(self, name: str, listener: Any, leds: Any, indexes: List[int], orientation: str, infos: Dict[str, Any], seg_id: str = "", tags: Any = (), broken: Optional[EffectGuard.BrokenEffects] = None) -> None:
         """
         Initialize a new Segment.
 
@@ -32,6 +33,7 @@ class Segment:
             indexes (list): The specific hardware indices belonging to this segment.
             orientation (str): 'horizontal' or 'vertical' layout orientation.
             infos: Additional configuration metadata.
+            broken: Effects left out of the show, shared by all the segments.
         """
         self.name = name
         self.id = str(seg_id or (name[8:].strip() if name.startswith("Segment ") else name))
@@ -68,6 +70,7 @@ class Segment:
         self.transition_mode_handshake: bool = True
 
         self.modes = {}
+        self._init_guard(broken)
         self.initiate_modes(orientation)
 
     def _load_coordinates(self) -> None:
@@ -89,31 +92,33 @@ class Segment:
     def _complete_transition(self, activ_mode_obj: Any) -> None:
         """Hand the segment over to the target mode once its transition has finished."""
         np.copyto(self.rgb_list, self.dual_rgb_list)
-        if activ_mode_obj is not None:
-            if hasattr(activ_mode_obj, "on_transition_reset"):
-                activ_mode_obj.on_transition_reset()
-            activ_mode_obj.terminate()
         self.activ_mode = self.target_mode_name
+        self._reset_transition_state()
+        self._ask(activ_mode_obj, "on_transition_reset")
+        self._ask(activ_mode_obj, "terminate")
+        self._ask(self.modes.get(self.activ_mode), "on_transition_reset")
+        new_activ_obj = self.modes.get(self.activ_mode)
+        if new_activ_obj is not None and new_activ_obj.isActiv:
+            self._draw(new_activ_obj, self.rgb_list)
+        self.update_leds()
+        if hasattr(self.leds, "set_segment_mode"):
+            self.leds.set_segment_mode(self.name, self.activ_mode, None)
+
+    def _reset_transition_state(self) -> None:
         self.is_in_transition = False
         self.target_mode_name = None
         self.transition_technique = None
         self.transition_elapsed = 0.0
         self.transition_mode_handshake = True
-        new_activ_obj = self.modes.get(self.activ_mode)
-        if new_activ_obj is not None:
-            if hasattr(new_activ_obj, "on_transition_reset"):
-                new_activ_obj.on_transition_reset()
-            if new_activ_obj.isActiv:
-                if hasattr(new_activ_obj, "render"):
-                    new_activ_obj.render(self.rgb_list)
-                else:
-                    new_activ_obj.rgb_list = self.rgb_list
-                    new_activ_obj.update()
-        self.update_leds()
-        if hasattr(self.leds, "set_segment_mode"):
-            self.leds.set_segment_mode(self.name, self.activ_mode, None)
 
     def update(self, status: Any, blend: Any, dt: Optional[float] = None) -> None:
+        """Draw one frame. Whatever fails here stays inside this segment (core/EffectGuard.py)."""
+        try:
+            self._update_frame(status, blend, dt)
+        except Exception as exc:
+            self._rescue(exc)
+
+    def _update_frame(self, status: Any, blend: Any, dt: Optional[float]) -> None:
         """
         Update the current active mode and handle any ongoing visual transitions.
         
@@ -123,7 +128,7 @@ class Segment:
         """
         if not self.is_in_transition:
             if self.modes[self.activ_mode].isActiv:
-                self.modes[self.activ_mode].update()
+                self._draw(self.modes[self.activ_mode], self.rgb_list)
             else:
                 self.logger.warning("(S) erreur, on update un mode qui n'a pas été start ")
         else:
@@ -140,7 +145,7 @@ class Segment:
                 if self.transition_elapsed < offset:
                     # Before start_offset: remain entirely in active mode
                     if activ_mode_obj is not None and activ_mode_obj.isActiv:
-                        activ_mode_obj.update()
+                        self._draw(activ_mode_obj, self.rgb_list)
                     self.update_leds()
                     if hasattr(self.leds, "set_segment_mode"):
                         self.leds.set_segment_mode(self.name, self.activ_mode, self.target_mode_name)
@@ -160,26 +165,21 @@ class Segment:
 
             # Segment is rendering dual buffer transition
             if self.transition_mode_handshake:
-                if activ_mode_obj is not None and hasattr(activ_mode_obj, "on_transition_exit"):
-                    activ_mode_obj.on_transition_exit(prog)
-                if target_mode is not None and hasattr(target_mode, "on_transition_enter"):
-                    target_mode.on_transition_enter(prog)
+                self._ask(activ_mode_obj, "on_transition_exit", prog)
+                self._ask(target_mode, "on_transition_enter", prog)
+                activ_mode_obj = self.modes.get(self.activ_mode)
 
             if activ_mode_obj is not None and activ_mode_obj.isActiv:
-                activ_mode_obj.update()
+                self._draw(activ_mode_obj, self.rgb_list)
             else:
                 self.logger.warning("(S) erreur, on update un mode qui n'a pas été start ")
 
-            if activ_mode_obj is not None:
-                # --- UPDATE NEW MODE INTO SECONDARY BUFFER ---
-                if target_mode is not None and target_mode.isActiv:
-                    if hasattr(target_mode, "render"):
-                        target_mode.render(self.dual_rgb_list)
-                    else:
-                        target_mode.rgb_list = self.dual_rgb_list
-                        target_mode.update()
-                        target_mode.rgb_list = self.rgb_list
+            # --- UPDATE NEW MODE INTO SECONDARY BUFFER ---
+            target_mode = self.modes.get(self.target_mode_name)
+            if target_mode is not None and target_mode.isActiv:
+                self._draw(target_mode, self.dual_rgb_list)
 
+            if activ_mode_obj is not None and self.is_in_transition:
                 # --- SPATIAL MIX BOTH BUFFERS INTO PRIMARY BUFFER ---
                 active_coords = self._reversed_coords_array if (self.way == "DOWN" and self._reversed_coords_array is not None) else self.coords_array
                 tech = self.transition_technique or getattr(status, "technique", None) or "fade_in_out"
@@ -253,17 +253,15 @@ class Segment:
         if orientation == "vertical":
             load_mode_list(mode_config.get("vertical_modes", []))
             
-        # Ensure the default mode is started upon initialization
-        if self.activ_mode in self.modes:
-            self.modes[self.activ_mode].start()
-        elif self.modes:
-            # Mode auto-load safety fallback
-            self.activ_mode = next(iter(self.modes))
-            self.modes[self.activ_mode].start()
+        # Ensure the default mode is started upon initialization, or whatever could be loaded
+        if self.activ_mode not in self.modes:
+            self.activ_mode = next(iter(self.modes), None) or self._use_safe_light()
+        self._ask(self.modes[self.activ_mode], "start")
         
     def update_leds(self) -> None:
         """Flush the local segment RGB buffer to the global LED array without allocation."""
-        np.multiply(self.rgb_list, self.listener.luminosite, out=self._scaled_buffer, casting='unsafe')
+        np.clip(self.rgb_list, 0, 255, out=self._last_good)  # the LEDs keep one byte per colour: 300 would show as 44
+        np.multiply(self._last_good, self.listener.luminosite, out=self._scaled_buffer, casting='unsafe')
         if self.way == "UP" or getattr(self.modes.get(self.activ_mode), "IS_GLOBAL", False):
             self.leds[self.indexes] = self._scaled_buffer
         else:
@@ -288,27 +286,19 @@ class Segment:
         """
         if self.is_in_transition and self.target_mode_name and self.target_mode_name in self.modes:
             target_obj = self.modes[self.target_mode_name]
-            if hasattr(target_obj, "on_transition_reset"):
-                target_obj.on_transition_reset()
-            target_obj.terminate()
-        activ_obj = self.modes.get(self.activ_mode)
-        if activ_obj is not None and hasattr(activ_obj, "on_transition_reset"):
-            activ_obj.on_transition_reset()
-
-        self.is_in_transition = False
-        self.target_mode_name = None
-        self.transition_technique = None
-        self.transition_elapsed = 0.0
-        self.transition_mode_handshake = True
+            self._ask(target_obj, "on_transition_reset")
+            self._ask(target_obj, "terminate")
+        self._ask(self.modes.get(self.activ_mode), "on_transition_reset")
+        self._reset_transition_state()
         if reset_timing:
             self.transition_duration = 2.0
             self.transition_start_offset = 0.0
 
     def _swap_active_mode(self, mode_name: str) -> None:
         """Terminate the current mode and start `mode_name` as the active one."""
-        self.modes[self.activ_mode].terminate()
-        self.activ_mode = mode_name
-        self.modes[self.activ_mode].start()
+        previous, self.activ_mode = self.modes[self.activ_mode], mode_name
+        self._ask(previous, "terminate")
+        self._ask(self.modes[self.activ_mode], "start")
 
     def execute_mode_swap(self, mode_name: str) -> None:
         """
@@ -323,7 +313,7 @@ class Segment:
             return
 
         self._clear_transition(reset_timing=True)
-        self._swap_active_mode(mode_name)
+        self._swap_active_mode(self._playable(mode_name))
         self.logger.info(f"{self.name} a changé de mode pour {mode_name}")
 
     def change_mode(self, mode_name: str, transition_config: Optional[Dict[str, Any]] = None) -> None:
@@ -340,6 +330,7 @@ class Segment:
             if target_name not in self.modes:
                 self.logger.warning(f"ALERTE CE MODE :{target_name} n'existe pas pour {self.name}")
                 return
+            target_name = self._playable(target_name)
 
             is_forced = bool(transition_config and transition_config.get("force", False))
 
@@ -361,33 +352,27 @@ class Segment:
                 # If overriding ongoing transition (forced or interrupted)
                 if self.is_in_transition and self.target_mode_name and self.target_mode_name in self.modes:
                     prev_target = self.modes[self.target_mode_name]
-                    if hasattr(prev_target, "on_transition_reset"):
-                        prev_target.on_transition_reset()
-                    prev_target.terminate()
+                    self._ask(prev_target, "on_transition_reset")
+                    self._ask(prev_target, "terminate")
 
                 self.target_mode_name = target_name
-                target_mode_obj = self.modes[self.target_mode_name]
 
                 # Pre-start the incoming mode so it processes data immediately
-                if not target_mode_obj.isActiv:
-                    target_mode_obj.start()
+                if not self.modes[target_name].isActiv:
+                    self._ask(self.modes[target_name], "start")
 
                 self.dual_rgb_list.fill(0)
                 self.transition_technique = str(transition_config.get("type", transition_config.get("technique", "fade_in_out")))
                 self.transition_duration = float(transition_config.get("duration", 2.0))
                 self.transition_start_offset = float(transition_config.get("start_offset", 0.0))
                 self.transition_mode_handshake = bool(transition_config.get("mode_handshake", True))
-                activ_obj = self.modes.get(self.activ_mode)
-                if activ_obj is not None and hasattr(activ_obj, "on_transition_reset"):
-                    activ_obj.on_transition_reset()
+                self._ask(self.modes.get(self.activ_mode), "on_transition_reset")
                 if self.transition_mode_handshake:
-                    if hasattr(target_mode_obj, "on_transition_enter"):
-                        target_mode_obj.on_transition_enter(0.0)
+                    self._ask(self.modes.get(self.target_mode_name), "on_transition_enter", 0.0)
                 else:
-                    if hasattr(target_mode_obj, "on_transition_reset"):
-                        target_mode_obj.on_transition_reset()
+                    self._ask(self.modes.get(self.target_mode_name), "on_transition_reset")
                 self.transition_elapsed = 0.0
-                self.is_in_transition = True
+                self.is_in_transition = self.target_mode_name is not None
             else:
                 self.execute_mode_swap(mode_name)
         else:
@@ -407,6 +392,7 @@ class Segment:
             self.logger.warning(f"ALERTE CE MODE :{mode_name} n'existe pas pour {self.name}")
             return
 
+        mode_name = self._playable(mode_name)
         if mode_name == self.activ_mode:
             return
 
@@ -425,10 +411,10 @@ class Segment:
 
     def get_mode_settings_catalog(self) -> List[Dict[str, Any]]:
         catalogs: List[Dict[str, Any]] = []
-        for mode in self.modes.values():
+        for mode in list(self.modes.values()):
             if not hasattr(mode, "get_settings_catalog"):
                 continue
-            catalog = mode.get_settings_catalog()
+            catalog = self._ask(mode, "get_settings_catalog")
             if isinstance(catalog, dict) and isinstance(catalog.get("settings"), list) and len(catalog["settings"]) > 0:
                 catalogs.append(catalog)
         return catalogs
@@ -438,7 +424,7 @@ class Segment:
         mode = self.modes.get(normalized_name)
         if mode is None or not hasattr(mode, "apply_settings"):
             return {}
-        applied = mode.apply_settings(settings)
+        applied = self._ask(mode, "apply_settings", settings)
         return applied if isinstance(applied, dict) else {}
          
     def block(self) -> None:

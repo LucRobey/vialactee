@@ -3,7 +3,7 @@
 > **Date:** 2026-12-24  
 > **Agent / Model:** Claude Opus 5.6  
 > **Primary Goal:** A separate small program is the only one that sends light, so a stuck or dead app never leaves the lamps alone.  
-> **Status:** IN PROGRESS (waits for the owner's yes before it joins `january`)  
+> **Status:** COMPLETED (the owner said yes on 2026-12-24)  
 > **Commits:** on branch `claude/project-thread-ozcmto` (pushed: yes)  
 > **Skills Used:** `vialactee-project`  
 > **Skill Friction:** none
@@ -41,5 +41,5 @@ Task 3 of the January plan. Its test: Blackout puts everything at zero in 0.1 s 
 
 ## 6. Open Items & Next Steps
 
-* [ ] The owner's yes.
+* [x] The owner's yes.
 * [ ] Tasks 6 (real lamps), 7 (restart) and 9 (flash limit) build on it.
