@@ -21,7 +21,7 @@ Sibling of [`mood_contract.md`](mood_contract.md) and [`transition_contract.md`]
 | 2 | PCM Audio Stream | in | 🟢 Physical | `listener.process_raw_audio(audio_data)` | Accepts a 4096-sample `float64`/`float32` PCM chunk (`44.1 kHz`) and updates 16-band Mel, 32-band Mel, and 12-bin chroma arrays in place. |
 | 3 | Driving Clock & Reset | in | ⚙️ Lifecycle | `listener.update(fixed_dt=None)`, `listener.reset()`, `listener.begin_display_frame()` | `update` ticks ingestion envelopes, rhythm analyzer, 5.0 s ring buffer, and `listener.context`; it is called by the audio connector, 60 times per second of music. `begin_display_frame` is called by the display loop once per frame (§1.1). |
 | 4 | Runtime Gain & Latency | in/out | ⚙️ CONFIG / 🟢 HIGH | `listener.luminosite`, `listener.sensi`, `listener.dynamic_audio_latency` | Live UI brightness/sensitivity sliders and PortAudio latency calibration setter. |
-| 5 | `Listener` Signals | out | 🟢 / 🟡 / 🟠 / ⚙️ | `ListenerProtocol` (42 `@property` attributes) | Speaker-aligned ($T_{\text{speaker}}$) and lookahead ($T_{\text{lookahead}}$) signals (§2). |
+| 5 | `Listener` Signals | out | 🟢 / 🟡 / 🟠 / ⚙️ | `ListenerProtocol` (43 `@property` attributes) | Speaker-aligned ($T_{\text{speaker}}$) and lookahead ($T_{\text{lookahead}}$) signals (§2). |
 | 6 | `MusicalContextEngine` | out | 🟢 / 🟡 / 🟠 | `listener.context` (`MusicalContextProtocol`, 31 `@property` attributes) | Unified 3-tier kinetics, macro scenes, and micro badges (§3). |
 | 7 | Truth-Mirrored Signal Record | out | ⚪ unrated | `listener.signals` (`MusicSignals`, 36 slots) | One slot per value of the source of truth, at $T_{\text{speaker}}$; empty slots are `None` (§6). Not part of `ListenerProtocol`. A mode may read it knowingly (§6.1 rule 6). |
 
@@ -76,9 +76,9 @@ Enforced by `tests/test_listener_display_hold.py`.
 
 ---
 
-## 2. `Listener` Public Contract (42 Properties + 10 Internal Attributes)
+## 2. `Listener` Public Contract (43 Properties + 12 Internal Attributes)
 
-### 2.1 🟢 HIGH Trust (10 Physical / Spectral Signals)
+### 2.1 🟢 HIGH Trust (11 Physical / Spectral Signals)
 
 Direct spectral measurements, ADSR-normalized envelopes, and hardware calibration values. Safe for modes to consume directly every frame without confidence gating.
 
@@ -94,6 +94,7 @@ Direct spectral measurements, ADSR-normalized envelopes, and hardware calibratio
 | `asserved_total_power` | `float` | $[0.0, 1.0]$ | $T_{\text{speaker}}$ | ADSR-normalized total acoustic power at speaker time. |
 | `live_asserved_total_power` | `float` | $[0.0, 1.0]$ | $T_{\text{lookahead}}$ | ADSR-normalized total acoustic power at the live lookahead horizon. |
 | `dynamic_audio_latency` | `float` | seconds ($\ge 0.0$) | Hardware | Dynamic PortAudio capture-to-Hanning-window-center latency calibration. |
+| `sound_heard` | `bool` | `True` / `False` | $T_{\text{speaker}}$ | Is there any music at all, on a fixed scale (`music/SoundPresence.py`). `False` after 1.5 s of silence, of a steady hum, or without sound card; `True` again after 0.3 s of sound. While it is about to be `False` (0.5 s of quiet) no beat is played. Brings the calm look (`core/CalmLook.py`); modes have no reason to read it. |
 
 ### 2.2 🟡 MEDIUM Trust (15 Tempo, Phase & Confidence Signals)
 
@@ -148,7 +149,7 @@ User-configurable runtime settings and static filterbank dimensions proxied from
 | `sensi` | `float` | $> 0.0$ (default `1.0`) | Global audio input sensitivity multiplier controlled from the Live Deck UI. |
 | `nb_of_fft_band` | `int` | `16` | Number of coarse Mel frequency bands exposed to visual modes. |
 
-### 2.5 `Listener` Internal Attributes (10 Non-Signals)
+### 2.5 `Listener` Internal Attributes (12 Non-Signals)
 
 Orchestrator lifecycle methods and internal component references (not visual signals):
 
@@ -161,6 +162,8 @@ Orchestrator lifecycle methods and internal component references (not visual sig
 | `reset` | Method (`reset()`) | Resets ingestion, analyzer, ring buffers, and `context` on track change. |
 | `update` | Method (`update()`) | Advances one 1/60 s tick of ingestion, analyzer, ring buffer, and `context`. Called by the audio connector, for an audio file and for live sound alike; the connector then sets `listener.is_externally_clocked = True` (an attribute the connector puts on the listener, not one `Listener` defines) so that the display loop does not call it too. The display loop calls it only when no audio connector clocks the listener. |
 | `begin_display_frame` | Method (`begin_display_frame()`) | Called by the display loop once per frame: shows the one-frame signals that fired since the previous frame (§1.1). |
+| `sound` | `SoundPresence` | Decides `sound_heard`, and takes back the beats that fall in a silence. |
+| `audio_lost` | `bool` | Set by the audio connector while the sound card gives nothing: the analyzer is then fed silence, and `sound_heard` does not wait for the look-ahead. |
 | `process_raw_audio` | Method (`process_raw_audio(audio_data)`) | Feeds a raw PCM audio chunk into `AudioIngestion`. |
 | `tap_beat` | Method (`tap_beat(at=None)`) | One press of the Tap key at time `at` (`time.time()`). Returns the presses counted, whether the tapped beat is used and its tempo, or `None` when the sound is not live (§1). |
 | `auto_beat` | Method (`auto_beat()`) | Leaves the tapped beat for the guessed one; `False` when the sound is not live. |

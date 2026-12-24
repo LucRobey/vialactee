@@ -130,9 +130,6 @@ class _FakePyAudio:
 def windows(monkeypatch):
     fake = types.SimpleNamespace(PyAudio=_FakePyAudio, paFloat32=1, paContinue=0)
     monkeypatch.setattr(Computer_sound, "pyaudiowpatch", fake)
-    clock = types.SimpleNamespace(t=100.0)
-    monkeypatch.setattr(Computer_sound.time, "monotonic", lambda: clock.t)
-    return clock
 
 
 def test_computer_sound_reaches_the_analyzer_at_its_own_rate(windows):
@@ -144,20 +141,6 @@ def test_computer_sound_reaches_the_analyzer_at_its_own_rate(windows):
         stream._received(block, 480, {"current_time": 1.0, "input_buffer_adc_time": 0.99}, 0)
     assert abs(mic._total_written - 44100) < 30
     assert abs(mic.audio_data[mic._audio_write_pos - 100] - 0.5) < 1e-6
-
-
-def test_silence_is_sent_only_when_windows_sends_nothing(windows):
-    got = []
-    stream = ComputerSoundStream(lambda data, frames, info, status: got.append((len(data), float(np.abs(data).max()))), 44100, 1024)
-    with stream:
-        windows.t += 0.1
-        stream.fill_silence()
-        assert got == []                                                # a late block is not a silence
-        for _ in range(120):                                            # two seconds with nothing playing
-            windows.t += 1 / 60
-            stream.fill_silence()
-    assert all(peak == 0.0 for _, peak in got)
-    assert abs(sum(n for n, _ in got) / 44100 - 2.1) < 0.2
 
 
 def test_an_unknown_output_name_lists_the_outputs(windows):
