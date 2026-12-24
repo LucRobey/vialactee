@@ -163,7 +163,8 @@ async def _handle_start_storage_place(mm: Any, payload: Dict[str, Any]) -> Dict[
 
 @router.register("live_deck", "tap_beat")
 async def _handle_tap_beat(mm: Any, payload: Dict[str, Any]) -> Dict[str, Any]:
-    result = mm.listener.tap_beat()
+    at = payload.get("at")          # when it was pressed (time.time()), if the page knows
+    result = mm.listener.tap_beat(at if isinstance(at, (int, float)) else None)
     if result is None:
         return {"applied": False, "reason": "sound_not_live"}
     return {"applied": True, **result}
