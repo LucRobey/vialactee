@@ -4,6 +4,7 @@ import time
 import logging
 import threading
 
+from config.Configuration_manager import find_live_input
 from connectors import Computer_sound
 
 logger = logging.getLogger(__name__)
@@ -23,10 +24,10 @@ class Local_Microphone:
         self.simulate_delay         = infos.get("fakeDelay", 5.0)
         self.input_device_id        = infos.get("input_device_id", None)
         self.output_device_id       = infos.get("output_device_id", None)
-        # The computer's own sound, recorded as it plays (preset live_computer), instead of an input
-        self.computer_sound         = bool(infos.get("capture_computer_sound", False))
-        self.computer_output_name   = infos.get("live_input_name") or None
-        
+        # Live presets: "computer", "aux" or "usb", and a part of the device's name when it is not found alone
+        self.live_input             = infos.get("live_input")
+        self.live_input_name        = infos.get("live_input_name") or None
+
         # Audio capture settings
         self.sample_rate = 44100
         self.chunk_size = 1024  # Size of the microphone chunk callbacks
@@ -131,6 +132,46 @@ class Local_Microphone:
             self._total_written += m
             self._newest_sample_time = time.time() - os_latency
 
+    def _open_stream(self):
+        """The stream of the chosen input, not started. The device is looked up again at each call; raises if it is absent."""
+        if self.live_input == "computer":
+            return Computer_sound.ComputerSoundStream(self.audio_callback, self.sample_rate, self.chunk_size, self.live_input_name)
+        device = self.input_device_id
+        if self.live_input is not None:
+            device = find_live_input(sd.query_devices(), self.live_input, self.live_input_name)
+        # Dynamically determine input channels (1 or 2) based on device capabilities
+        in_channels = 1
+        if device is not None and sd is not None:
+            try:
+                dev_info = sd.query_devices(device)
+                in_channels = min(2, max(1, int(dev_info.get("max_input_channels", 1))))
+            except Exception:
+                in_channels = 1
+        elif sd is not None:
+            try:
+                default_in = sd.default.device[0]
+                if default_in is not None and default_in >= 0:
+                    dev_info = sd.query_devices(default_in)
+                    in_channels = min(2, max(1, int(dev_info.get("max_input_channels", 1))))
+            except Exception:
+                in_channels = 1
+
+        if self.simulate_delay > 0:
+            return sd.Stream(
+                device=(device, self.output_device_id),
+                samplerate=self.sample_rate,
+                channels=(in_channels, 2), # Explicitly handle 1 mono / 2 stereo in to 2 output speakers
+                callback=self.audio_callback,
+                blocksize=self.chunk_size
+            )
+        return sd.InputStream(
+            device=device,
+            samplerate=self.sample_rate,
+            channels=in_channels,
+            callback=self.audio_callback,
+            blocksize=self.chunk_size
+        )
+
     async def listen_forever(self):
         if not self.useMicrophone or sd is None:
             self.listener.audio_stream_state = "disabled"
@@ -142,42 +183,7 @@ class Local_Microphone:
         while True:
             try:
                 self.listener.audio_stream_state = "starting"
-                # Dynamically determine input channels (1 or 2) based on device capabilities
-                in_channels = 1
-                if self.input_device_id is not None and sd is not None:
-                    try:
-                        dev_info = sd.query_devices(self.input_device_id)
-                        in_channels = min(2, max(1, int(dev_info.get("max_input_channels", 1))))
-                    except Exception:
-                        in_channels = 1
-                elif sd is not None:
-                    try:
-                        default_in = sd.default.device[0]
-                        if default_in is not None and default_in >= 0:
-                            dev_info = sd.query_devices(default_in)
-                            in_channels = min(2, max(1, int(dev_info.get("max_input_channels", 1))))
-                    except Exception:
-                        in_channels = 1
-
-                if self.computer_sound:
-                    self.stream = Computer_sound.ComputerSoundStream(
-                        self.audio_callback, self.sample_rate, self.chunk_size, self.computer_output_name)
-                elif self.simulate_delay > 0:
-                    self.stream = sd.Stream(
-                        device=(self.input_device_id, self.output_device_id),
-                        samplerate=self.sample_rate,
-                        channels=(in_channels, 2), # Explicitly handle 1 mono / 2 stereo in to 2 output speakers
-                        callback=self.audio_callback,
-                        blocksize=self.chunk_size
-                    )
-                else:
-                    self.stream = sd.InputStream(
-                        device=self.input_device_id,
-                        samplerate=self.sample_rate,
-                        channels=in_channels,
-                        callback=self.audio_callback,
-                        blocksize=self.chunk_size
-                    )
+                self.stream = self._open_stream()
                 self.listener.audio_stream_state = "running"
                 self.listener.audio_stream_error = None
                 # From here the analyzer is ticked by the audio (step_analyzer); Mode_master must not tick it too.
@@ -191,7 +197,7 @@ class Local_Microphone:
                             self.listener.is_externally_clocked = False
                             logger.warning("(Local_mic) Audio stream became inactive (device disconnected?)")
                             break
-                        if self.computer_sound:
+                        if self.live_input == "computer":
                             self.stream.fill_silence()
                         await self.listen()
                         # Come back often enough to never be more than a tick or two behind the audio

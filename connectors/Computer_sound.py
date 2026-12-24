@@ -63,6 +63,8 @@ class StreamResampler:
 class ComputerSoundStream:
     """Records an output of this computer. `callback` is called as sounddevice calls it for an InputStream."""
 
+    silent_when_paused = True      # no data does not mean that the output is gone: only `active` tells that
+
     def __init__(self, callback: Callable[..., None], rate: int, blocksize: int, name: Optional[str] = None) -> None:
         if pyaudiowpatch is None:
             raise RuntimeError("The computer's own sound needs Windows and the library PyAudioWPatch "
@@ -123,13 +125,19 @@ class ComputerSoundStream:
     def active(self) -> bool:
         return bool(self._stream.is_active())
 
-    def __enter__(self) -> "ComputerSoundStream":
+    def start(self) -> None:
         self._last = time.monotonic()
         self._stream.start_stream()
-        return self
 
-    def __exit__(self, *_: Any) -> None:
+    def close(self) -> None:
         try:
             self._stream.close()
         finally:
             self._audio.terminate()
+
+    def __enter__(self) -> "ComputerSoundStream":
+        self.start()
+        return self
+
+    def __exit__(self, *_: Any) -> None:
+        self.close()

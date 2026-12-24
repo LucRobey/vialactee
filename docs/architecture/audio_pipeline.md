@@ -30,7 +30,8 @@ The rhythm analyzers count time in ticks of 1/60 s (`odf_fps = 60.0`): their mem
 
 * **Audio file** ([`connectors/Local_AudioFile.py`](../../connectors/Local_AudioFile.py)): `advance_ingest_frame` makes one tick (`process_raw_audio` + `listener.update(fixed_dt=1/60)`) per 735 samples of playback.
 * **Live sound: Spotify, aux, microphone** ([`connectors/Local_Microphone.py`](../../connectors/Local_Microphone.py)): `step_analyzer` makes one tick per 735 samples received from the sound card, on the window ending at that sample, and adds the audio received after the window to `dynamic_audio_latency`.
-* Both set `listener.is_externally_clocked = True`, which tells `Mode_master` not to call `listener.update()` itself. When no connector clocks the listener (no audio device), `Mode_master` ticks it once per loop.
+* **The computer's own sound** ([`connectors/Computer_sound.py`](../../connectors/Computer_sound.py), preset `live_computer`): recorded by WASAPI loopback, brought to 44,100 Hz, and handed to `Local_Microphone` as if from a sound card. Windows sends nothing while nothing plays, so silence is sent instead: the analyzer never stands still.
+* All set `listener.is_externally_clocked = True`, which tells `Mode_master` not to call `listener.update()` itself. When no connector clocks the listener (no audio device), `Mode_master` ticks it once per loop.
 
 Until 2026-11-27 the live connector left the ticking to the display loop; measured offline on 20 tracks, beats scored 22 instead of 77 (`research/scoreboard/runs/live_path/LIVE_PATH.md`). Guarded by `tests/test_local_microphone_clock.py`.
 

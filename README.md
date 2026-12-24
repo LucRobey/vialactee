@@ -31,6 +31,7 @@ This spawns:
 Set `"audio_preset"` in `config/app_config.json` (all presets: [Audio Presets](./docs/reference/configuration_schemas.md#3-audio-presets-audio_preset)):
 - **Spotify on this PC** (`"spotify"`, the default): send Spotify to a virtual audio cable in the Windows volume mixer. The program analyzes the music, then plays it 5 seconds later, so the lights know what is coming.
 - **A phone or a deck on the line input** (`"aux"`): same 5-second delay.
+- **Live, with no delay:** `python Main.py --live computer` (what this Windows computer plays), `--live aux` or `--live usb`. The next beat is guessed ahead.
 - **An MP3 or WAV file:** `python Main.py --song "Palladium"` (a path, or a name found in `assets/musics/mp3_files/`).
 - **Which output:** with `"spotify"` and `"aux"`, and for a file played under them, the sound goes to the output Windows is set to use. `"spotify_aux"` picks a headphone or line output by its name instead.
 - **Bluetooth speaker:** connect it and select it as the Windows output *before* starting the program (the device list is read once at start). A Bluetooth speaker plays late and its driver does not say by how much: give the delay in `"output_latency_by_device"`, for example `{"JBL": 0.2}` (part of the device name, seconds), and adjust by ear.

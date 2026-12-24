@@ -24,36 +24,52 @@ DEVICES = [
 ]
 
 
-def _resolve(infos, devices=DEVICES):
-    with patch("sounddevice.query_devices", return_value=devices), \
+def _resolve(infos):
+    with patch("sounddevice.query_devices", return_value=DEVICES), \
             patch("sounddevice.default", types.SimpleNamespace(device=(1, 4))):
         return Configuration_manager.resolve_audio_config(infos)
 
 
-@pytest.mark.parametrize("preset, name, index", [
-    ("live_aux", None, 3),                              # the line input, not the USB one
-    ("live_usb", None, 2),                              # the sound input, not the webcam
-    ("live_usb", "djm-900", 5),
-    ("live_usb", "DJM-900NXS2 Multichannel Recorder (long name cut by Windows)", 5),
+@pytest.mark.parametrize("kind, name, index", [
+    ("aux", None, 3),                                   # the line input, not the USB one
+    ("usb", None, 2),                                   # the sound input, not the webcam
+    ("usb", "djm-900", 5),
+    ("usb", "DJM-900NXS2 Multichannel Recorder (long name cut by Windows)", 5),
 ])
-def test_live_input_is_found_by_name(preset, name, index):
-    infos = _resolve({"audio_preset": preset, "live_input_name": name, "audio_output_latency": 0.19})
-    assert infos["input_device_id"] == index
-    assert infos["fakeDelay"] == 0.0
-    assert infos["output_device_id"] is None
-    assert infos["audio_output_latency"] == 0.0
-    assert infos["capture_computer_sound"] is False
+def test_live_input_is_found_by_name(kind, name, index):
+    assert Configuration_manager.find_live_input(DEVICES, kind, name) == index
 
 
-def test_live_input_not_found_takes_the_default_and_says_so(caplog):
-    infos = _resolve({"audio_preset": "live_usb"}, DEVICES[:2])
-    assert infos["input_device_id"] == 1
-    assert "No input named 'usb'" in caplog.text and "Realtek" in caplog.text
+@pytest.mark.parametrize("preset", ["live_aux", "live_usb"])
+def test_live_presets_have_no_delay(preset):
+    infos = _resolve({"audio_preset": preset, "audio_output_latency": 0.19})
+    assert infos["live_input"] == preset[5:]
+    assert (infos["fakeDelay"], infos["output_device_id"], infos["audio_output_latency"]) == (0.0, None, 0.0)
+
+
+def test_other_presets_are_not_live():
+    assert _resolve({"audio_preset": "mic"})["live_input"] is None
+
+
+def test_an_absent_input_is_an_error_and_is_found_when_it_comes_back():
+    """Never another input, such as the room's microphone; and an input plugged in again has another number."""
+    mic = Local_Microphone(types.SimpleNamespace(), {"fakeDelay": 0.0, "live_input": "usb"})
+    opened = []
+    with patch("connectors.Local_Microphone.sd.InputStream", side_effect=lambda **k: opened.append(k["device"])):
+        for devices in (DEVICES, DEVICES[:2], DEVICES[1:]):
+            query = lambda i=None, devices=devices: devices if i is None else devices[i]
+            with patch("connectors.Local_Microphone.sd.query_devices", side_effect=query):
+                if len(devices) == 2:
+                    with pytest.raises(RuntimeError, match="No input named 'usb'.*Realtek"):
+                        mic._open_stream()
+                else:
+                    mic._open_stream()
+    assert opened == [2, 1]
 
 
 def test_live_computer_keeps_the_delay_of_the_speaker():
     infos = _resolve({"audio_preset": "live_computer", "output_latency_by_device": {"WONDERBOOM": 0.19}})
-    assert infos["capture_computer_sound"] is True
+    assert infos["live_input"] == "computer"
     assert infos["fakeDelay"] == 0.0
     assert infos["audio_output_latency"] == 0.19
 
@@ -121,7 +137,7 @@ def windows(monkeypatch):
 
 def test_computer_sound_reaches_the_analyzer_at_its_own_rate(windows):
     listener = types.SimpleNamespace()
-    mic = Local_Microphone(listener, {"fakeDelay": 0.0, "capture_computer_sound": True})
+    mic = Local_Microphone(listener, {"fakeDelay": 0.0, "live_input": "computer"})
     stream = ComputerSoundStream(mic.audio_callback, 44100, 1024)
     block = np.full((480, 2), 0.5, dtype=np.float32).tobytes()
     for _ in range(100):                                                # one second
