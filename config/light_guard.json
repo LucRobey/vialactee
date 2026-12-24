@@ -2,6 +2,9 @@
     "controller_ip": "127.0.0.2",
     "send_from": "auto",
     "first_universe": 1,
+    "connected_lamps": "all",
+    "colour_order": "RGB",
+    "sync_to": "nobody",
     "brightness": 30,
     "brightness_limit": 30,
     "plain_light": [180, 120, 60]

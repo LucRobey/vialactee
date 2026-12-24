@@ -6,30 +6,31 @@ import socket
 import sys
 
 PORT = 6454
-LAMPS_PER_UNIVERSE = 170        # a lamp is never cut between two universes
-BYTES_PER_UNIVERSE = LAMPS_PER_UNIVERSE * 3
+CHANNELS_PER_UNIVERSE = 512
 BIGGEST_UNIVERSE = 32767
 # Name, message type 0x5000 (low byte first), protocol 14 (high byte first).
 DMX_START = b"Art-Net\x00" + b"\x00\x50" + b"\x00\x0e"
+SYNC_MESSAGE = b"Art-Net\x00" + b"\x00\x52" + b"\x00\x0e" + b"\x00\x00"
 
 
-def patch(strips, first_universe):
+def patch(strips, first_universe, bytes_per_lamp=3):
     """Which bytes go to which universe: a list of (universe, start, end).
 
     `strips` is the number of lamps on each output of the controller. Each
-    output starts its own universe.
+    output starts its own universe, and a lamp is never cut between two.
     """
+    bytes_per_universe = CHANNELS_PER_UNIVERSE // bytes_per_lamp * bytes_per_lamp
     addresses = []
     universe = first_universe
     strip_start = 0
     for lamps in strips:
-        strip_end = strip_start + lamps * 3
-        for start in range(strip_start, strip_end, BYTES_PER_UNIVERSE):
-            addresses.append((universe, start, min(start + BYTES_PER_UNIVERSE, strip_end)))
+        strip_end = strip_start + lamps * bytes_per_lamp
+        for start in range(strip_start, strip_end, bytes_per_universe):
+            addresses.append((universe, start, min(start + bytes_per_universe, strip_end)))
             universe += 1
         strip_start = strip_end
-    if first_universe < 1 or universe - 1 > BIGGEST_UNIVERSE:
-        raise ValueError(f"Universes must be between 1 and {BIGGEST_UNIVERSE}")
+    if first_universe < 0 or universe - 1 > BIGGEST_UNIVERSE:
+        raise ValueError(f"Universes must be between 0 and {BIGGEST_UNIVERSE}")
     return addresses
 
 
@@ -51,28 +52,36 @@ def own_address_towards(controller_ip):
 
 
 class Sender:
-    def __init__(self, controller_ip, send_from, addresses):
+    def __init__(self, controller_ip, send_from, addresses, sync_to=None):
+        """`sync_to` is the address that gets ArtSync after each picture, or None."""
         self.problem = None         # why the last sending failed
         self._controller = (controller_ip, PORT)
         self._addresses = addresses
+        self._sync = (sync_to, PORT) if sync_to else None
         self._sequence = 0
         self._sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         if sys.platform != "win32":
             # Lets the fake controller use the same port on another address.
             self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if sync_to:             # it is usually the address of every machine
+            self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
         self._sock.bind((send_from, PORT))
         self._sock.setblocking(False)
 
     def send(self, light):
         self._sequence = self._sequence % 255 + 1       # 0 means "not used"
-        problem = None
+        self.problem = None
         for universe, start, end in self._addresses:
-            message = dmx_message(universe, self._sequence, light[start:end])
-            try:
-                self._sock.sendto(message, self._controller)
-            except OSError as error:        # a cable was pulled: keep trying
-                problem = str(error)
-        self.problem = problem
+            self._send(dmx_message(universe, self._sequence, light[start:end]),
+                       self._controller)
+        if self._sync:
+            self._send(SYNC_MESSAGE, self._sync)
+
+    def _send(self, message, address):
+        try:
+            self._sock.sendto(message, address)
+        except OSError as error:        # a cable was pulled: keep trying
+            self.problem = str(error)
 
     def close(self):
         self._sock.close()

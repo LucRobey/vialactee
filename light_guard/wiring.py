@@ -1,0 +1,52 @@
+"""From the lamps of the app to the bytes of the controller.
+
+The only place that knows how the lamps are connected: how many on each output,
+the order of the colours, and the numbers of the universes.
+"""
+import numpy as np
+
+from light_guard import artnet
+
+RGB = "RGB"
+
+
+def is_colour_order(text):
+    return isinstance(text, str) and sorted(text) in (sorted("RGB"), sorted("RGBW"))
+
+
+class Wiring:
+    """`strips` is the number of lamps of the app on each output.
+
+    `connected` is how many of them really exist, from the start of each output,
+    or None for all. The others are left out before anything else.
+    """
+
+    def __init__(self, strips, first_universe, colour_order=RGB, connected=None):
+        connected = strips if connected is None else connected
+        if len(connected) > len(strips) or any(
+                real > lamps for real, lamps in zip(connected, strips)):
+            raise ValueError(f"connected_lamps is {list(connected)}, but the outputs "
+                             f"of this chandelier have {list(strips)} lamps")
+        self.lamps = sum(connected)
+        if not self.lamps:
+            raise ValueError("connected_lamps must name at least one lamp")
+        self.addresses = artnet.patch(connected, first_universe, len(colour_order))
+        starts = np.cumsum([0, *strips])
+        self._kept = np.concatenate([np.arange(start, start + real)
+                                     for start, real in zip(starts, connected)])
+        self._has_white = "W" in colour_order
+        self._order = ["RGBW".index(colour) for colour in colour_order]
+
+    def connected(self, picture):
+        """The colours of the connected lamps, from a whole picture of the app."""
+        return np.frombuffer(picture, np.uint8).reshape(-1, 3)[self._kept].reshape(-1)
+
+    def to_controller(self, light):
+        """`light` is R, G, B for each connected lamp."""
+        lamps = np.frombuffer(light, np.uint8).reshape(-1, 3)
+        if self._has_white:
+            # The white part goes to the white LED instead of the three others,
+            # so a lamp is never brighter than the picture asked.
+            white = lamps.min(axis=1, keepdims=True)
+            lamps = np.hstack([lamps - white, white])
+        return lamps[:, self._order].tobytes()
