@@ -1,0 +1,66 @@
+"""Reads config/light_guard.json and refuses to start on a wrong value."""
+import ipaddress
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from config.Configuration_manager import resolve_segments_file_path
+
+FILE = Path(__file__).resolve().parents[1] / "config" / "light_guard.json"
+
+
+class WrongSettings(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class Settings:
+    controller_ip: str
+    send_from: str          # "auto", or the address of one network card
+    first_universe: int
+    brightness: int
+    brightness_limit: int
+    plain_light: tuple
+
+
+def read_settings(path=FILE):
+    try:
+        values = json.loads(Path(path).read_text(encoding="utf-8"))
+        settings = Settings(**values)
+    except (OSError, ValueError, TypeError) as error:
+        raise WrongSettings(f"{path}: {error}") from error
+
+    def check(right, text):
+        if not right:
+            raise WrongSettings(f"{path}: {text}")
+
+    def whole(value, low, high):
+        return type(value) is int and low <= value <= high
+
+    for name in ("controller_ip", "send_from"):
+        value = getattr(settings, name)
+        if name == "send_from" and value == "auto":
+            continue
+        try:
+            ipaddress.IPv4Address(value)
+        except ValueError:
+            check(False, f"{name} is not an address such as 192.168.1.20")
+    check(whole(settings.first_universe, 1, 32767),
+          "first_universe must be between 1 and 32767")
+    for name in ("brightness", "brightness_limit"):
+        check(whole(getattr(settings, name), 0, 100), f"{name} must be between 0 and 100")
+    plain = settings.plain_light
+    check(isinstance(plain, list) and len(plain) == 3
+          and all(whole(value, 0, 255) for value in plain),
+          "plain_light must be three numbers between 0 and 255")
+    return settings
+
+
+def strip_sizes(profile):
+    """Lamps on each output, from the description of the chandelier."""
+    path = resolve_segments_file_path({"hardware_profile": profile})
+    segments = json.loads(Path(path).read_text(encoding="utf-8"))
+    strips = []
+    while f"segs_{len(strips) + 1}" in segments:
+        strips.append(sum(s["size"] for s in segments[f"segs_{len(strips) + 1}"]))
+    return strips

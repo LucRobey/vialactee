@@ -13,6 +13,7 @@
 | [`hardware/HardwareInterface.py`](../../hardware/HardwareInterface.py) | Abstract base interface implemented by all LED output drivers (`__getitem__`, `__setitem__`, `__len__`, `set_pixel()`, `clear()`, `show()`, `close()`). |
 | [`hardware/HardwareFactory.py`](../../hardware/HardwareFactory.py) | Inspects `HARDWARE_MODE`, `hardware_profile`, and host OS to instantiate one `HardwareInterface` per LED channel and optionally spawn the local `Fake_ESP32.py` simulator subprocess. |
 | [`hardware/Udp_Sender.py`](../../hardware/Udp_Sender.py) | Streams chunked binary RGB frames over UDP (`9001`/`9002`) to a physical ESP32 or local `Fake_ESP32`, plus throttled JSON sideband telemetry (`9003`) and control polling (`9004`). |
+| [`hardware/Light_Guard_Sender.py`](../../hardware/Light_Guard_Sender.py) | Hands complete pictures to Light Guard, the separate program that sends Art-Net (see [`docs/manuals/light_guard.md`](../manuals/light_guard.md)). Panel telemetry as in `Udp_Sender`. |
 | [`hardware/Rpi_NeoPixels.py`](../../hardware/Rpi_NeoPixels.py) | Direct Raspberry Pi GPIO DMA WS2812B driver wrapping `adafruit_neopixel` / `rpi_ws281x` (`board.D21`, `board.D18`). |
 | [`hardware/Fake_ESP32.py`](../../hardware/Fake_ESP32.py) | Local UDP receiver process that drains pixel datagrams on ports `9001`/`9002` and metadata datagrams on port `9003`, rendering into `FakeLedsVisualizer`. |
 | [`hardware/Fake_leds.py`](../../hardware/Fake_leds.py) | Interactive Pygame desktop visualizer reconstructing chandelier geometry from `config/segments_*.json` and rendering the optional live DSP HUD (`show_music_analyser_panel`). |
@@ -43,6 +44,7 @@ graph TD
 | `"simulation"` | Spawns local `Fake_ESP32.py` + Pygame visualizer | Spawns local `Fake_ESP32.py` + X11 Pygame | `Udp_Sender` (`127.0.0.1`) |
 | `"esp32"` | Streams UDP packets to `esp32_ip` | Streams UDP packets to `esp32_ip` | `Udp_Sender` (`esp32_ip`) |
 | `"rpi"` | Falls back to `"simulation"` with warning | Direct GPIO DMA via `rpi_ws281x` | `Rpi_NeoPixels` |
+| `"light_guard"` | Sends pictures to Light Guard on `127.0.0.1:9010` | Same (not tested) | `Light_Guard_Sender` |
 
 ---
 

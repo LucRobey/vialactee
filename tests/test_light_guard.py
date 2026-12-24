@@ -1,0 +1,275 @@
+"""Light Guard (light_guard/) decides the right light and sends correct Art-Net.
+
+The messages are judged by the fake controller. The same checks with real
+programs, keys and a killed app are in tools/light_guard_trial.py.
+"""
+import ast
+import json
+import os
+import sys
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import numpy as np
+import pytest
+
+from light_guard import artnet
+from light_guard.__main__ import press
+from light_guard.light import Light
+from light_guard.pictures import GUARD_ADDRESS, PictureReader, pack
+from light_guard.settings import FILE, WrongSettings, read_settings, strip_sizes
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = str(ROOT / "tools" / "fake_controller")
+sys.path.insert(0, FOLDER)
+try:
+    from controller import Controller
+finally:
+    sys.path.remove(FOLDER)
+
+LAMPS = 4
+RED = bytes([255, 0, 0]) * LAMPS
+BLUE = bytes([0, 0, 255]) * LAMPS
+PLAIN = [100, 60, 20]
+TICK = 0.025
+
+
+def light(**changes):
+    return Light(LAMPS, **{"plain_light": PLAIN, "brightness": 100,
+                           "brightness_limit": 100, **changes})
+
+
+def lamp(light, now):
+    return tuple(light.at(now)[:3])
+
+
+def play(light, start, end, picture=RED):
+    """Run the clock. The app plays at every tick, or not at all if no picture."""
+    for now in np.arange(start, end, TICK):
+        if picture:
+            light.new_picture(picture, now)
+        light.at(now)
+
+
+# ---- what the lamps show -------------------------------------------------------
+
+def test_plain_light_before_the_app_ever_starts():
+    assert lamp(light(), 0) == tuple(PLAIN)
+
+
+def test_app_stops_then_hold_then_fade_to_plain():
+    guard = light()
+    play(guard, 0, 5)
+    play(guard, 5, 6.9, picture=None)
+    assert lamp(guard, 6.9) == (255, 0, 0)
+    reds = []
+    for now in np.arange(6.95, 10.2, TICK):
+        reds.append(lamp(guard, now)[0])
+    assert reds == sorted(reds, reverse=True)
+    assert max(a - b for a, b in zip(reds, reds[1:])) <= 3      # no jump
+    assert lamp(guard, 10.2) == tuple(PLAIN)
+
+
+def test_short_silence_of_the_app_is_not_seen():
+    guard = light()
+    play(guard, 0, 5)
+    play(guard, 5, 6.5, picture=None)
+    guard.new_picture(BLUE, 6.5)
+    assert lamp(guard, 6.5) == (0, 0, 255)
+
+
+def test_show_comes_back_softly():
+    guard = light()
+    play(guard, 0, 3, picture=None)
+    guard.new_picture(RED, 3)
+    assert lamp(guard, 3)[0] < 110
+    play(guard, 3, 4.1)
+    assert lamp(guard, 4.1) == (255, 0, 0)
+
+
+def test_blackout_wins_over_everything():
+    guard = light()
+    play(guard, 0, 2)
+    press("b", guard)
+    assert not any(guard.at(2))
+    press("p", guard)
+    assert not any(guard.at(3))
+    play(guard, 3, 9, picture=None)
+    assert not any(guard.at(9))
+    press("B", guard)
+    assert lamp(guard, 9.1) == tuple(PLAIN)
+
+
+def test_plain_light_key_and_back():
+    guard = light()
+    play(guard, 0, 2)
+    press("p", guard)
+    play(guard, 2, 3.1)
+    assert lamp(guard, 3.1) == tuple(PLAIN)
+    press("p", guard)
+    play(guard, 3.1, 4.2)
+    assert lamp(guard, 4.2) == (255, 0, 0)
+
+
+@pytest.mark.parametrize("asked", [30, 31, 100])
+def test_brightness_never_passes_its_limit(asked):
+    guard = light(brightness=asked, brightness_limit=30)
+    play(guard, 0, 2, picture=bytes([255]) * LAMPS * 3)
+    for _ in range(30):
+        press("+", guard)
+    assert max(guard.at(2)) == 76       # 30% of 255 is 76.5
+
+
+def test_brightness_keys():
+    guard = light(brightness=20)
+    press("-", guard)
+    assert guard.brightness == 15
+    for _ in range(9):
+        press("-", guard)
+    assert guard.brightness == 0
+    press("+", guard)
+    assert guard.brightness == 5
+
+
+# ---- from the app to Light Guard -------------------------------------------------
+
+def read(reader, messages, now=0.0):
+    return [p for m in messages if (p := reader.read(m, now)) is not None]
+
+
+def test_picture_travels_in_parts():
+    colours = os.urandom(1304 * 3)
+    messages = list(pack(7, 1, colours))
+    assert len(messages) == 4
+    assert max(map(len, messages)) <= 1202
+    assert read(PictureReader(1304, 2), messages) == [colours]
+
+
+def test_incomplete_picture_is_never_shown():
+    reader = PictureReader(1304, 2)
+    first = list(pack(7, 1, bytes([1]) * 3912))
+    second = list(pack(7, 2, bytes([2]) * 3912))
+    assert read(reader, first[:3] + second[:2]) == []
+    assert read(reader, first[3:] + second[2:]) == [bytes([2]) * 3912]
+
+
+def test_wrong_messages_are_ignored():
+    reader = PictureReader(LAMPS, 2)
+    good = next(pack(7, 1, RED))
+    for message in (b"", b"hello", b"X" + good[1:], good[:-1], good + b"\0",
+                    good[:12] + b"\x05\x00" + good[14:]):
+        assert reader.read(message, 0) is None
+    assert reader.read(good, 0) == RED
+
+
+def test_app_of_another_chandelier_is_refused():
+    reader = PictureReader(LAMPS, 2)
+    assert read(reader, pack(7, 1, RED * 2)) == []
+    assert reader.wrong_size == LAMPS * 2
+
+
+def test_second_app_is_refused_until_the_first_is_gone():
+    reader = PictureReader(LAMPS, 2)
+    assert read(reader, pack(1, 50, RED), 0) == [RED]
+    assert read(reader, pack(2, 1, BLUE), 1) == []
+    assert reader.second_app_time == 1
+    assert read(reader, pack(2, 2, BLUE), 2.1) == [BLUE]
+
+
+def test_app_strips_share_one_picture():
+    import hardware.HardwareFactory as HardwareFactory
+    infos = {"hardware_profile": "full", "luminosity": 30}
+    HardwareFactory.use_light_guard(infos)
+    assert infos["luminosity"] == 100       # one dimmer only
+    with patch.dict(os.environ, {"SDL_VIDEODRIVER": "dummy"}):
+        first, second = HardwareFactory.create_hardware(infos)
+    for strip in (first, second):
+        strip.sock.close()
+        strip.sock = MagicMock()
+    first[[0, 784]] = np.array([[1, 2, 3], [4, 5, 6]])
+    second[0] = (7, 8, 9)
+    first.show()
+    first.sock.sendto.assert_not_called()
+    second.show()
+    calls = second.sock.sendto.call_args_list
+    assert {call.args[1] for call in calls} == {GUARD_ADDRESS}
+    [picture] = read(PictureReader(1304, 2), [call.args[0] for call in calls])
+    assert picture[:3] == bytes([1, 2, 3])
+    assert picture[784 * 3:786 * 3] == bytes([4, 5, 6, 7, 8, 9])
+
+
+# ---- from Light Guard to the controller --------------------------------------------
+
+def test_each_strip_starts_its_own_universe():
+    addresses = artnet.patch([785, 519], 1)
+    assert [a[0] for a in addresses] == list(range(1, 10))
+    assert addresses[4] == (5, 680 * 3, 785 * 3)
+    assert addresses[5] == (6, 785 * 3, 955 * 3)
+    assert addresses[-1][2] == 1304 * 3
+    with pytest.raises(ValueError):
+        artnet.patch([785], 32765)
+
+
+def test_fake_controller_accepts_and_shows_the_same_light():
+    addresses = artnet.patch([785, 519], 1)
+    controller = Controller(range(1, 10))
+    with patch("light_guard.artnet.socket.socket") as socket_class:
+        sender = artnet.Sender("127.0.0.2", "127.0.0.1", addresses)
+        sent = socket_class.return_value.sendto
+        for step in range(300):         # past 255, where the number starts again
+            light = np.full(3912, step % 200, np.uint8).tobytes()[:-3] + b"\x01\x02\x03"
+            sent.reset_mock()
+            sender.send(light)
+            for call in sent.call_args_list:
+                assert controller.receive(call.args[0], "127.0.0.1", 6454,
+                                          step * TICK) == "accepted"
+    state = controller.state(300 * TICK)
+    assert (state["refused"], state["remarks"], state["lost"]) == (0, 0, 0)
+    for universe, start, end in addresses:
+        shown = controller._universes[universe].shown
+        assert shown[:end - start] == light[start:end]
+        assert not any(shown[end - start:])
+
+
+def test_pulled_cable_does_not_stop_the_sender():
+    with patch("light_guard.artnet.socket.socket") as socket_class:
+        sender = artnet.Sender("127.0.0.2", "127.0.0.1", artnet.patch([10], 1))
+        socket_class.return_value.sendto.side_effect = OSError("unreachable")
+        sender.send(bytes(30))
+        assert "unreachable" in sender.problem
+        socket_class.return_value.sendto.side_effect = None
+        sender.send(bytes(30))
+        assert sender.problem is None
+
+
+# ---- settings ------------------------------------------------------------------------
+
+def test_shipped_settings_are_safe():
+    settings = read_settings()
+    assert settings.controller_ip == "127.0.0.2"    # the fake controller
+    assert settings.brightness_limit <= 30          # until the flash limit exists
+    assert strip_sizes("full") == [785, 519]
+    assert strip_sizes("small") == [249]
+
+
+@pytest.mark.parametrize("change", [
+    {"brightness_limit": 101}, {"brightness": "30"}, {"brightness": True},
+    {"plain_light": [1, 2]}, {"plain_light": [0, 0, 256]}, {"first_universe": 0},
+    {"controller_ip": "lamps"}, {"send_from": ""}, {"brigthness": 3},
+])
+def test_wrong_settings_are_refused(tmp_path, change):
+    file = tmp_path / "settings.json"
+    file.write_text(json.dumps({**json.loads(FILE.read_text(encoding="utf-8")), **change}))
+    with pytest.raises(WrongSettings):
+        read_settings(file)
+
+
+def test_light_guard_never_imports_the_app():
+    allowed = {"light_guard", "config.Configuration_manager", "numpy"}
+    for file in (ROOT / "light_guard").glob("*.py"):
+        for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
+            names = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                     else [node.module] if isinstance(node, ast.ImportFrom) else [])
+            for name in names:
+                assert (name in allowed or name.startswith("light_guard.")
+                        or name in sys.stdlib_module_names), f"{file.name}: {name}"
