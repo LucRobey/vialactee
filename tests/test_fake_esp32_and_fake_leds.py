@@ -220,16 +220,16 @@ class TestFakeLedsAndFakeESP32(unittest.TestCase):
 
     def test_fake_esp32_timer_period_calls(self):
         """Verify Fake_ESP32.main calls timeBeginPeriod(1) and timeEndPeriod(1) on Windows."""
+        # ctypes.windll only exists on Windows: create=True makes the check run everywhere.
         with patch("sys.platform", "win32"):
-            with patch("ctypes.windll.winmm.timeBeginPeriod") as mock_begin:
-                with patch("ctypes.windll.winmm.timeEndPeriod") as mock_end:
-                    with patch("hardware.Fake_ESP32.FakeLedsVisualizer", side_effect=KeyboardInterrupt):
-                        try:
-                            Fake_ESP32.main()
-                        except KeyboardInterrupt:
-                            pass
-                        mock_begin.assert_called_with(1)
-                        mock_end.assert_called_with(1)
+            with patch("ctypes.windll", create=True) as mock_windll:
+                with patch("hardware.Fake_ESP32.FakeLedsVisualizer", side_effect=KeyboardInterrupt):
+                    try:
+                        Fake_ESP32.main()
+                    except KeyboardInterrupt:
+                        pass
+                    mock_windll.winmm.timeBeginPeriod.assert_called_with(1)
+                    mock_windll.winmm.timeEndPeriod.assert_called_with(1)
 
     def test_hud_only_compact_window_and_button_rects(self):
         """Verify HUD-only mode renders compact panels without simulated LEDs and aligns button rects."""
@@ -254,7 +254,8 @@ class TestFakeLedsAndFakeESP32(unittest.TestCase):
         """Verify HardwareFactory launches Fake_ESP32.py --hud-only in esp32 mode on desktop."""
         import hardware.HardwareFactory as HardwareFactory
         infos = {"HARDWARE_MODE": "esp32", "esp32_ip": "192.168.0.29", "hardware_profile": "small"}
-        with patch.dict(os.environ, {"SDL_VIDEODRIVER": ""}, clear=False):
+        # DISPLAY stands for a Linux desktop; without it the factory rightly sees a headless machine.
+        with patch.dict(os.environ, {"SDL_VIDEODRIVER": "", "DISPLAY": ":0"}, clear=False):
             with patch("hardware.HardwareFactory.subprocess.Popen") as mock_popen:
                 with patch("atexit.register"):
                     senders = HardwareFactory.create_hardware(infos)
