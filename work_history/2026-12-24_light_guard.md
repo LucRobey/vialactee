@@ -24,6 +24,7 @@ Task 3 of the January plan. Its test: Blackout puts everything at zero in 0.1 s 
 ## 3. Verification & Testing
 
 * `python tools/light_guard_trial.py` and `python -m pytest -q`: results are given to the owner with the pull request.
+* The owner's Windows PC, fake controller only: the trial passed twice (Blackout 0.028 s, gap 0.040 s at worst), 113 tests of this area passed, and the keys worked in a real console window. The real app was not run there.
 * The real `Main.py --mode Rainbow` was also played and killed under Light Guard on Linux (silent sound output): 10,395 messages accepted, 0 refused, 0 remarks, then plain light.
 
 ## 4. Architecture Decisions & Trade-offs
@@ -35,7 +36,7 @@ Task 3 of the January plan. Its test: Blackout puts everything at zero in 0.1 s 
 
 ## 5. Pitfalls & Lessons Learned
 
-* In a Windows console, a click starts a text selection that eats the next key. Light Guard turns this off, because that key could be Blackout.
+* A click in a Windows console can start a text selection that takes the next key, which could be Blackout. Light Guard turns this off as a precaution: a simulated click did not lose the key, with or without it.
 * Without a sound output the engine plays dark, so test the real app on a PC with sound.
 
 ## 6. Open Items & Next Steps

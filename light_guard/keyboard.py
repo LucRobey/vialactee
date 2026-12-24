@@ -26,9 +26,10 @@ def keyboard():
 
 @contextlib.contextmanager
 def _no_freeze_on_click():
-    """A click in a Windows console selects text, and the next key is then lost.
+    """Turns off selecting text with the mouse in a Windows console.
 
-    That key could be Blackout, so selecting with the mouse is turned off.
+    A selection pauses what the window prints, and can take the next key. That
+    key could be Blackout. Not reproduced on the owner's PC: a precaution.
     """
     import ctypes
     from ctypes import wintypes
