@@ -1,0 +1,49 @@
+false/missed
+today, both networks
+  over 1.50 | open  3.5/11.1 | folder  3.7/15.7 | jamendo  3.1/16.3 | dark singing heard  53% | 04:  1.5/62.5, end heard   6%
+today, fine alone
+  over 1.50 | open  3.4/11.6 | folder  5.5/13.4 | jamendo  4.2/15.4 | dark singing heard  61% | 04:  4.7/39.2, end heard  54%
+  over 2.00 | open  2.6/14.2 | folder  4.1/16.1 | jamendo  3.3/18.4 | dark singing heard  58% | 04:  3.4/46.3, end heard  43%
+  over 2.50 | open  2.0/17.0 | folder  2.9/19.3 | jamendo  2.6/21.9 | dark singing heard  54% | 04:  1.9/54.7, end heard  28%
+fine network, held sounds {}
+  over 1.50 | open  3.7/12.3 | folder  5.5/13.6 | jamendo  4.1/16.1 | dark singing heard  69% | 04:  3.0/46.6, end heard  49%
+  over 2.00 | open  2.8/15.3 | folder  4.2/17.0 | jamendo  3.2/19.7 | dark singing heard  62% | 04:  1.5/53.5, end heard  36%
+  over 2.50 | open  2.1/19.5 | folder  3.0/21.2 | jamendo  2.4/23.7 | dark singing heard  54% | 04:  0.9/62.4, end heard  17%
+ ...with the 32 bands of today
+  over 1.25 | open  4.1/10.0 | folder  4.8/14.5 | jamendo  3.6/14.7 | dark singing heard  57% | 04:  1.8/62.6, end heard   5%
+  over 1.50 | open  3.6/11.3 | folder  3.9/16.4 | jamendo  3.0/16.7 | dark singing heard  55% | 04:  1.5/65.9, end heard   2%
+  over 1.75 | open  3.1/13.0 | folder  3.0/18.5 | jamendo  2.6/18.8 | dark singing heard  53% | 04:  1.4/68.9, end heard   1%
+  over 2.00 | open  2.5/15.0 | folder  2.4/20.7 | jamendo  2.2/21.1 | dark singing heard  50% | 04:  1.2/72.1, end heard   0%
+ ...with the 32 bands, held sounds
+  over 1.25 | open  4.6/10.1 | folder  5.1/12.9 | jamendo  3.9/14.3 | dark singing heard  59% | 04:  2.0/54.8, end heard  19%
+  over 1.50 | open  4.1/11.7 | folder  4.0/14.8 | jamendo  3.2/16.4 | dark singing heard  56% | 04:  1.8/58.9, end heard  13%
+  over 1.75 | open  3.5/13.6 | folder  3.1/17.0 | jamendo  2.7/18.8 | dark singing heard  53% | 04:  1.5/62.7, end heard   7%
+  over 2.00 | open  3.0/15.8 | folder  2.3/19.4 | jamendo  2.2/21.3 | dark singing heard  50% | 04:  1.3/67.3, end heard   2%
+fine network, held sounds {'pv': 0.3, 'pi': 0.3}
+  over 1.50 | open  5.7/12.4 | folder  6.8/11.2 | jamendo  4.5/16.5 | dark singing heard  68% | 04:  3.3/47.5, end heard  44%
+  over 2.00 | open  4.4/16.0 | folder  5.2/14.6 | jamendo  3.3/20.4 | dark singing heard  59% | 04:  2.1/56.0, end heard  26%
+  over 2.50 | open  3.4/20.5 | folder  3.9/18.8 | jamendo  2.3/24.8 | dark singing heard  50% | 04:  1.4/64.5, end heard  12%
+ ...with the 32 bands of today
+  over 1.25 | open  4.6/10.0 | folder  6.0/12.9 | jamendo  4.0/14.7 | dark singing heard  57% | 04:  2.0/62.4, end heard   5%
+  over 1.50 | open  3.7/11.4 | folder  4.6/14.8 | jamendo  3.4/16.7 | dark singing heard  53% | 04:  1.7/66.0, end heard   2%
+  over 1.75 | open  3.2/13.2 | folder  3.5/16.6 | jamendo  2.9/18.9 | dark singing heard  48% | 04:  1.5/69.0, end heard   1%
+  over 2.00 | open  2.6/15.3 | folder  2.6/19.0 | jamendo  2.4/21.4 | dark singing heard  45% | 04:  1.3/72.1, end heard   0%
+ ...with the 32 bands, held sounds
+  over 1.25 | open  5.2/ 9.8 | folder  6.3/11.2 | jamendo  4.4/14.4 | dark singing heard  59% | 04:  2.1/56.8, end heard  14%
+  over 1.50 | open  4.5/11.7 | folder  4.9/13.1 | jamendo  3.6/16.6 | dark singing heard  57% | 04:  1.9/60.1, end heard  10%
+  over 1.75 | open  3.9/13.8 | folder  3.8/15.4 | jamendo  2.9/19.0 | dark singing heard  53% | 04:  1.6/63.6, end heard   6%
+  over 2.00 | open  3.2/16.2 | folder  2.6/18.0 | jamendo  2.4/21.6 | dark singing heard  47% | 04:  1.4/66.7, end heard   3%
+fine network, held sounds {'pv': 0.3, 'pi': 0.1}
+  over 1.50 | open  5.3/12.3 | folder  6.6/12.9 | jamendo  4.9/14.6 | dark singing heard  65% | 04:  3.0/43.1, end heard  58%
+  over 2.00 | open  4.1/16.0 | folder  4.9/16.0 | jamendo  3.7/18.1 | dark singing heard  58% | 04:  2.1/49.7, end heard  47%
+  over 2.50 | open  3.0/20.6 | folder  3.7/19.8 | jamendo  2.8/22.3 | dark singing heard  50% | 04:  1.4/56.7, end heard  33%
+ ...with the 32 bands of today
+  over 1.25 | open  3.8/ 9.8 | folder  5.8/13.8 | jamendo  4.1/13.9 | dark singing heard  56% | 04:  1.9/60.7, end heard   7%
+  over 1.50 | open  3.2/11.5 | folder  4.7/15.7 | jamendo  3.5/15.9 | dark singing heard  52% | 04:  1.6/63.8, end heard   6%
+  over 1.75 | open  2.7/13.1 | folder  3.5/17.8 | jamendo  2.9/18.0 | dark singing heard  48% | 04:  1.4/67.1, end heard   5%
+  over 2.00 | open  2.2/15.2 | folder  2.6/20.1 | jamendo  2.5/20.3 | dark singing heard  43% | 04:  1.3/70.3, end heard   3%
+ ...with the 32 bands, held sounds
+  over 1.25 | open  4.8/10.2 | folder  6.0/12.1 | jamendo  4.4/13.4 | dark singing heard  57% | 04:  2.0/51.7, end heard  26%
+  over 1.50 | open  3.9/11.8 | folder  4.7/14.2 | jamendo  3.6/15.5 | dark singing heard  55% | 04:  1.9/56.4, end heard  19%
+  over 1.75 | open  3.3/13.7 | folder  3.7/16.5 | jamendo  3.0/17.8 | dark singing heard  51% | 04:  1.6/59.5, end heard  15%
+  over 2.00 | open  2.9/16.0 | folder  2.8/19.0 | jamendo  2.5/20.2 | dark singing heard  46% | 04:  1.4/63.1, end heard  11%

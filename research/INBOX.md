@@ -47,9 +47,9 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 ## Recently closed
 
 - `2026-12-23_vocal_present_more_songs` (vocal_present): approved by you on 2026-12-23
+- `2026-12-23_vocal_present_held_notes` (vocal_present): dropped by the lab: 800 made-up held voices and 800 held instruments mixed into the learning songs: at today's false voices the end of Where Is My Mind goes from 6% to 15% heard at best (30% asked), or more singing is missed elsewhere; dropped before the check
 - `2026-12-23_vocal_present_fine_notes` (vocal_present): approved by you on 2026-12-23
 - `2026-12-23_drums_present_kick_runs` (drums_present): approved by you on 2026-12-23
 - `2026-12-22_voice_timbre` (vocal_level, other_level): approved by you on 2026-12-23
-- `2026-12-22_vocal_present_net` (vocal_present): dropped by the lab: a voice wrongly reported 6% of the time on the check songs, but 37% of the singing missed (bar: 30%)
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

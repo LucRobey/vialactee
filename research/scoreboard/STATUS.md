@@ -27,7 +27,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `silence` | bridged | 98 | checked | - | - |
 | `bass_present` | empty | - | - | - | - |
 | `drums_present` | produced | 92 | checked | 2 | 89 (`2026-12-23_drums_present_kick_runs`) |
-| `vocal_present` | produced | 82 | checked | 3 | 81 (`2026-12-23_vocal_present_fine_notes`) |
+| `vocal_present` | produced | 82 | checked | 4 | 81 (`2026-12-23_vocal_present_fine_notes`) |
 | `other_present` | empty | - | - | - | - |
 | `bass_level` | produced | 71 | checked | 1 | 80 (`2026-12-22_bass_level_low_bands`) |
 | `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
@@ -48,6 +48,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-23_vocal_present_more_songs` | vocal_present | VocalPresentMoreAudioAnalyzer | vocal_present 84 | vocal_present 79 | decided | approved by the owner 2026-12-23. into the main analyser as it is; next, finer notes so it misses less |
+| `2026-12-23_vocal_present_held_notes` | vocal_present | - | - | - | dropped | 800 made-up held voices and 800 held instruments mixed into the learning songs: at today's false voices the end of Where Is My Mind goes from 6% to 15% heard at best (30% asked), or more singing is missed elsewhere; dropped before the check |
 | `2026-12-23_vocal_present_fine_notes` | vocal_present | VocalPresentFineAudioAnalyzer | vocal_present 84 | vocal_present 81 | decided | approved by the owner 2026-12-23. into the main analyser as it is; next, the owner corrects the voice lane of Where Is My Mind |
 | `2026-12-23_drums_present_kick_runs` | drums_present | DrumsPresentAudioAnalyzer | drums_present 95 | drums_present 89 | decided | approved by the owner 2026-12-23. into the main analyser as it is |
 | `2026-12-22_voice_timbre` | vocal_level, other_level | VoiceTimbreAudioAnalyzer | vocal_level 69, other_level 68 | vocal_level 58, other_level 71 | decided | approved by the owner 2026-12-23. other_level into the main analyser; vocal_level stays in the lab |

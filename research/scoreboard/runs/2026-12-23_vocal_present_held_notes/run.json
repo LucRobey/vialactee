@@ -1,0 +1,20 @@
+{
+ "run": "2026-12-23_vocal_present_held_notes",
+ "started": "2026-12-23",
+ "signals": [
+  "vocal_present"
+ ],
+ "idea": "M39",
+ "candidate": null,
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [],
+ "check": null,
+ "verdict": {
+  "date": "2026-12-23",
+  "verdict": "archive",
+  "summary": "800 made-up held voices and 800 held instruments mixed into the learning songs: at today's false voices the end of Where Is My Mind goes from 6% to 15% heard at best (30% asked), or more singing is missed elsewhere; dropped before the check"
+ },
+ "decision": null,
+ "findings": true
+}
