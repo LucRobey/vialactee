@@ -59,6 +59,15 @@ class TestHudShowControl(unittest.TestCase):
         self.assertTrue(self.hud.handle_event(key(pygame.K_h), MagicMock(), self.visualizer.send_control_command))
         self.assertEqual(self.sent[-1], {"type": "set_locked", "locked": True})
 
+    def test_b_taps_the_beat_and_shift_b_goes_back_to_auto(self):
+        self._render({"is_locked": False})
+        self.assertTrue(self.hud.handle_event(key(pygame.K_b), MagicMock(), self.visualizer.send_control_command))
+        self.assertEqual(self.sent[-1]["type"], "tap_beat")
+        self.assertIsInstance(self.sent[-1]["at"], float)
+        shifted = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_b, mod=pygame.KMOD_SHIFT)
+        self.assertTrue(self.hud.handle_event(shifted, MagicMock(), self.visualizer.send_control_command))
+        self.assertEqual(self.sent[-1], {"type": "auto_beat"})
+
     def test_controls_are_inert_without_a_command_sink(self):
         self._render({"is_locked": False})
         self.assertFalse(self.hud.handle_event(click(self.hud._rect_hold.center), MagicMock()))

@@ -154,10 +154,11 @@ def test_resolve_mic_preset():
     mock_sd.default.device = [1, 3]
 
     with patch.dict("sys.modules", {"sounddevice": mock_sd}):
-        infos = {"audio_preset": "mic"}
+        infos = {"audio_preset": "mic", "audio_output_latency": 0.19}
         resolved = Configuration_manager.resolve_audio_config(infos)
         assert resolved["input_device_id"] == 1
         assert resolved["output_device_id"] is None
+        assert resolved["audio_output_latency"] == 0.0
         assert resolved["fakeDelay"] == 0.0
 
 

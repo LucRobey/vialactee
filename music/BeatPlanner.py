@@ -75,7 +75,10 @@ PARITY_TAU: float = 16.0       # running mean over about this many beats of each
 
 
 class BeatPlanner:
-    """Plans the beats at arrival time and plays them at speaker time."""
+    """Plans the beats at arrival time and plays them at speaker time. Live sound: music/LiveBeatPlanner.py."""
+
+    every: int = EVERY                          # ticks between two commits
+    half_tau_s: float = HALF_TAU_S
 
     def __init__(self, enabled: bool = True) -> None:
         self.enabled: bool = enabled
@@ -113,6 +116,7 @@ class BeatPlanner:
         self._m = self._var = 0.0
         self._o.fill(0.0); self._C.fill(0.0); self._P.fill(-1); self._T.fill(0.0); self._tt.fill(0.0)
         self._own_T: Optional[float] = None
+        self._forced_T: Optional[float] = None     # a period given by hand (the Tap key, live sound only)
         self._bound = 0
         self._lag = int(round(LAG_S * FPS))
         self._last_beat_tick = -1
@@ -180,7 +184,7 @@ class BeatPlanner:
         x = float(np.sum(rises))
         self._hi[w] = float(np.sum(rises[HIGH_LO:]))
         self._lo[w] = float(np.sum(rises[:LOW_N]))
-        self._h += ((1.0 if half else 0.0) - self._h) / (HALF_TAU_S * FPS)
+        self._h += ((1.0 if half else 0.0) - self._h) / (self.half_tau_s * FPS)
         self._H[w] = self._h
         a = 1.0 / (NORM_S * FPS)
         self._m += a * (x - self._m)
@@ -191,7 +195,7 @@ class BeatPlanner:
         Tp = 60.0 * FPS / min(BPM_HI, max(BPM_LO, float(bpm)))
         if k % EVERY == 0 and k >= TEMPO_START:
             self._tempo_check(k, Tp)
-        T = Tp if self._own_T is None else self._own_T
+        T = self._forced_T or self._own_T or Tp
         T = min(T_MAX, max(T_MIN, T))
         self._T[w] = T
         hi = k - int(round(LO_R * T))
@@ -213,7 +217,7 @@ class BeatPlanner:
             self._P[w] = -1
         self._C[w] = c; self._C[w + RING] = c
         self._n = k + 1
-        if (k + 1) % EVERY == 0:
+        if (k + 1) % self.every == 0:
             self._commit(k, T)
 
     def _commit(self, k: int, T: float) -> None:
@@ -249,17 +253,21 @@ class BeatPlanner:
         the half of the beats with less high-band times low-band rise (hats and snares, kick)."""
         j = self._parity % 2
         self._parity += 1
-        hi = lo = 0.0
-        for t in range(max(0, b - HIGH_NEAR, self._n - RING), min(self._n, b + HIGH_NEAR + 1)):
-            hi = max(hi, float(self._hi[t % RING]))
-            lo = max(lo, float(self._lo[t % RING]))
-        f = math.log10(hi + 1e-3) + math.log10(lo + 1e-3)
+        f = self._rise_at(b)
         self._Mn[j] += 1
         self._M[j] = f if self._Mn[j] == 1 else self._M[j] + (f - self._M[j]) / PARITY_TAU
         if not (self._H[b % RING] > HALF_SHARE and 60.0 * FPS / max(Tb, 1e-6) >= HALF_MIN_BPM
                 and self._Mn[0] > 0 and self._Mn[1] > 0):
             return True
         return j == (0 if self._M[0] >= self._M[1] else 1)
+
+    def _rise_at(self, b: int) -> float:
+        """Log high-band rise (hats, snares) plus log low-band rise (kick) at beat b."""
+        hi = lo = 0.0
+        for t in range(max(0, b - HIGH_NEAR, self._n - RING), min(self._n, b + HIGH_NEAR + 1)):
+            hi = max(hi, float(self._hi[t % RING]))
+            lo = max(lo, float(self._lo[t % RING]))
+        return math.log10(hi + 1e-3) + math.log10(lo + 1e-3)
 
     # ------------------------------------------------------------------ speaker time
 
@@ -282,7 +290,7 @@ class BeatPlanner:
         a.is_beat = fired
         if fired:
             a.beat_count += 1
-            self._validate(a)
+            self._validate(a, int(a.lookahead_seconds * a.odf_fps))
         else:
             a.is_real_beat = a.is_dropped_beat = False
         if self._last_fired is not None:
@@ -292,10 +300,9 @@ class BeatPlanner:
             self.bpm = 60.0 / span
 
     @staticmethod
-    def _validate(a: Any) -> None:
-        """The flywheel's test of a beat (onsets present around it) and its tag, at the planned beat."""
-        speaker_offset = int(a.lookahead_seconds * a.odf_fps)
-        speaker_center = max(0, min(a.odf_buffer_size - 1, (a.odf_buffer_size - 1) - speaker_offset))
+    def _validate(a: Any, ticks_ago: int) -> None:
+        """The flywheel's test of a beat (onsets present around it) and its tag, at the beat heard `ticks_ago`."""
+        speaker_center = max(0, min(a.odf_buffer_size - 1, (a.odf_buffer_size - 1) - ticks_ago))
         w_start = max(0, speaker_center - 6)
         w_end = min(a.odf_buffer_size, speaker_center + 7)
         local_energy = float(np.max(a.odf_buffer[w_start:w_end]))

@@ -20,6 +20,7 @@ main analyzer. `--out FOLDER` writes the two files to another folder (one per re
 | `scoreboard.py` | runs the tracks, grades each signal of `config/music_signals.json` against the truth value it mirrors, grades the candidates |
 | `report.py` | writes `SCOREBOARD.md` |
 | `live_path.py` | replays the road live sound takes (Spotify, aux) next to the audio-file road, as it was until 2026-11-27 (the display loop stepped the analyzer) and as it is now (the connector steps it by the audio received, and the display loop collects the one-frame signals), and what a 30 FPS display loop sees of the one-frame flags; see `runs/live_path/LIVE_PATH.md` |
+| `live_beat.py` | does the light land on the beat with live sound and no delay: 20 known songs, 10 new ones, a DJ mix, a rough room, through the real microphone connector; writes `runs/live_beat/scores.json` |
 | `compare.py` | before and after of two models of one run: the gate, the new signals on open and check tracks, the cost per tick |
 
 ## A research run

@@ -11,6 +11,8 @@ render loop, and returns True when the command was applied.
 - start_storage_place {name}:    plays a Storage Place (core/StoragePlaces.py), from the next beat.
 - set_mood {palette}:            manual palette pick, pausing auto-scene for DEFAULT_MANUAL_HOLD seconds.
 - set_mood_auto {auto_scene}:    turns mood auto-scene on or off.
+- tap_beat {at?}:                one press of the Tap key, `at` the time it was pressed (live sound only).
+- auto_beat:                     leaves the tapped beat for the guessed one.
 
 select_segment_mode() is also the entry point for the web UI's topology/select_segment_mode
 instruction, so a mode picked there switches the transition scope exactly like the panel does.
@@ -203,6 +205,15 @@ def _set_mood_auto(mode_master: Any, command: Dict[str, Any]) -> bool:
     return True
 
 
+def _tap_beat(mode_master: Any, command: Dict[str, Any]) -> bool:
+    at = command.get("at")
+    return mode_master.listener.tap_beat(at if isinstance(at, (int, float)) else None) is not None
+
+
+def _auto_beat(mode_master: Any, command: Dict[str, Any]) -> bool:
+    return bool(mode_master.listener.auto_beat())
+
+
 _HANDLERS: Dict[str, Callable[[Any, Dict[str, Any]], bool]] = {
     "set_locked": _set_locked,
     "set_segment_mode": _set_segment_mode,
@@ -211,6 +222,8 @@ _HANDLERS: Dict[str, Callable[[Any, Dict[str, Any]], bool]] = {
     "start_storage_place": _start_storage_place,
     "set_mood": _set_mood,
     "set_mood_auto": _set_mood_auto,
+    "tap_beat": _tap_beat,
+    "auto_beat": _auto_beat,
 }
 
 

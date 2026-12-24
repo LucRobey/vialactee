@@ -60,6 +60,8 @@ Speaker Output (T_speaker = t - 5.0s) ──► Listener delayed properties + Mu
    * Reflect the audio stream 5.0 seconds *ahead* of the speakers (`live_asserved_total_power`, `live_rhythm_salience`, `live_beat_trust`, `live_asserved_novelty`, `live_combined_novelty`, `live_is_song_change`, `live_is_verse_chorus_change`, plus `salience_gradient` $\Delta R$ and `power_gradient` $\Delta P$).
    * Consumed internally by `MusicalContextEngine` (to compute `BUILDUP` ramps and `drop_countdown`) and by `transitions/` (to pre-schedule transitions before a song boundary or drop reaches the speakers).
 
+With live sound (`fakeDelay = 0.0`, preset `mic`) there is no look-ahead: both horizons are the same instant, beats are guessed ahead (`music/LiveBeatPlanner.py`, [`rhythm_engine.md`](../architecture/rhythm_engine.md) §2.D3), and `Listener.tap_beat(at=None)` / `Listener.auto_beat()` let someone tap the beat or go back to the guessed one.
+
 ### 1.1 One-Frame Signals and the Display Loop
 
 The analyzer ticks 60 times per second of music; the display loop ([`core/Mode_master.py`](../../core/Mode_master.py)) draws 30 times a second. A signal that is true for one tick and cleared on the next would be missed by the display about half the time. So:
@@ -74,7 +76,7 @@ Enforced by `tests/test_listener_display_hold.py`.
 
 ---
 
-## 2. `Listener` Public Contract (42 Properties + 8 Internal Attributes)
+## 2. `Listener` Public Contract (42 Properties + 10 Internal Attributes)
 
 ### 2.1 🟢 HIGH Trust (10 Physical / Spectral Signals)
 
@@ -146,7 +148,7 @@ User-configurable runtime settings and static filterbank dimensions proxied from
 | `sensi` | `float` | $> 0.0$ (default `1.0`) | Global audio input sensitivity multiplier controlled from the Live Deck UI. |
 | `nb_of_fft_band` | `int` | `16` | Number of coarse Mel frequency bands exposed to visual modes. |
 
-### 2.5 `Listener` Internal Attributes (8 Non-Signals)
+### 2.5 `Listener` Internal Attributes (10 Non-Signals)
 
 Orchestrator lifecycle methods and internal component references (not visual signals):
 
@@ -160,6 +162,8 @@ Orchestrator lifecycle methods and internal component references (not visual sig
 | `update` | Method (`update()`) | Advances one 1/60 s tick of ingestion, analyzer, ring buffer, and `context`. Called by the audio connector, for an audio file and for live sound alike; the connector then sets `listener.is_externally_clocked = True` (an attribute the connector puts on the listener, not one `Listener` defines) so that the display loop does not call it too. The display loop calls it only when no audio connector clocks the listener. |
 | `begin_display_frame` | Method (`begin_display_frame()`) | Called by the display loop once per frame: shows the one-frame signals that fired since the previous frame (§1.1). |
 | `process_raw_audio` | Method (`process_raw_audio(audio_data)`) | Feeds a raw PCM audio chunk into `AudioIngestion`. |
+| `tap_beat` | Method (`tap_beat(at=None)`) | One press of the Tap key at time `at` (`time.time()`). Returns the presses counted, whether the tapped beat is used and its tempo, or `None` when the sound is not live (§1). |
+| `auto_beat` | Method (`auto_beat()`) | Leaves the tapped beat for the guessed one; `False` when the sound is not live. |
 
 ---
 

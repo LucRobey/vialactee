@@ -11,7 +11,7 @@ Rules (enforced by tests/governance/test_music_isolation.py and test_docs_parity
   that states how much we trust each signal.
 """
 
-from typing import Protocol, runtime_checkable
+from typing import Any, Dict, Optional, Protocol, runtime_checkable
 import numpy as np
 
 from music.Listener import (
@@ -178,6 +178,10 @@ class ListenerProtocol(Protocol):
     def live_is_song_change(self) -> bool: ...
     @property
     def live_is_verse_chorus_change(self) -> bool: ...
+
+    def tap_beat(self, at: Optional[float] = None) -> Optional[Dict[str, Any]]: ...
+    def auto_beat(self) -> bool: ...
+
     @property
     def asserved_novelty(self) -> float: ...
     @property
