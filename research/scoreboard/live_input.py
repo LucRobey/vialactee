@@ -112,6 +112,7 @@ def main() -> None:
     parser.add_argument("input", choices=("computer", "aux", "usb"))
     parser.add_argument("--play-to", default=None, help="part of the name of the output to play on (default: the system's)")
     parser.add_argument("--name", default=None, help="part of the name of the input, as --live-name")
+    parser.add_argument("--latency", type=float, default=0.0, help="live_input_latency to use, in seconds: try the shift found")
     parser.add_argument("--songs", type=int, default=20)
     parser.add_argument("--seconds", type=float, default=60.0)
     args = parser.parse_args()
@@ -119,7 +120,7 @@ def main() -> None:
     from config.Configuration_manager import resolve_audio_config
     from tools.listener_config import build_listener_infos
     infos = build_listener_infos()
-    infos.update(audio_preset=f"live_{args.input}", live_input_name=args.name)
+    infos.update(audio_preset=f"live_{args.input}", live_input_name=args.name, live_input_latency={args.input: args.latency})
     infos = resolve_audio_config(infos)
     infos.update(led_latency=LED_LATENCY, audio_output_latency=0.0)
 
@@ -143,7 +144,7 @@ def main() -> None:
     print(f"{args.input}: average {mean}, from the files {file_mean}, difference {mean - file_mean:+.1f}; "
           f"shift {1000 * shift:+.0f} ms (files {1000 * file_shift:+.0f} ms)")
     OUT.mkdir(parents=True, exist_ok=True)
-    result = {"play_to": args.play_to, "name": args.name, "average": mean, "from_files": file_mean,
+    result = {"play_to": args.play_to, "name": args.name, "latency": args.latency, "average": mean, "from_files": file_mean,
               "shift_ms": round(1000 * shift), "files_shift_ms": round(1000 * file_shift), "songs": songs}
     (OUT / f"{args.input}.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
