@@ -88,6 +88,7 @@ The base class [`modes/Mode.py`](../../modes/Mode.py) provides pre-gated helpers
 
 1. **Pixel Buffer (`self.rgb_list` / `buffer`):**
    - `render(self, buffer=None, audio_ctx=None, frame_info=None)` or `run(self)` mutates `self.rgb_list` (shape `(nb_of_leds, 3)`, `dtype=np.int32`, values `0..255`) **in place**.
+   - A mode that raises, computes NaN, leaves `0..255` or replaces `self.rgb_list` by another list is taken out of the show until restart ([`core_orchestrator.md`](../architecture/core_orchestrator.md) section 5).
 2. **Settings Schema (`get_settings_schema(self) -> List[Dict[str, Any]]`):**
    - Declares live-tunable parameters exposed to the Web UI and Mode Studio (`key`, `label`, `valueType`, `default`, `min`/`max`/`step` or `options`, `attr`).
    - Every declared setting **must** be read in `run()` / `render()`.

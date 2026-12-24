@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-12-24** | [`2026-12-24_broken_effects.md`](2026-12-24_broken_effects.md) | Claude | Task 5 of the January plan: an effect that breaks is replaced by a safe light on its strip and left out until restart; the show no longer ends when the web app or another step fails | IN PROGRESS |
 | **2026-12-24** | [`2026-12-24_clean_base.md`](2026-12-24_clean_base.md) | Claude | Task 1 of the January plan: Storage Places and the fake app joined with main, and the 5 tests that failed on a fresh copy repaired at the cause (one was a real song lookup bug) | IN PROGRESS |
 | **2026-12-22** | [`2026-12-22_storage_places_auto_layers.md`](2026-12-22_storage_places_auto_layers.md) | Claude | Step 1 of the future app: Storage Places and AUTO layers in the engine, command `start_storage_place`; without a place the draws are identical to before | COMPLETED |
 | **2026-12-22** | [`2026-12-22_fake_app.md`](2026-12-22_fake_app.md) | Claude | Clickable fake app with every page, button and feature (`docs/ideas/fake_app/`), in four pages and a guide, everyday settings first and deep settings behind a button, one setup per chandelier with its own zones and scenes, 2,112 controls checked, tested at length on 23 December and every "Fix first" fault corrected, one check each (`check_fixes.py`); branch `presentation` deleted on the owner's word |

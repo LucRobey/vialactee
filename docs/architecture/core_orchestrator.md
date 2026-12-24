@@ -15,7 +15,8 @@ The `core/` directory is the central runtime orchestrator of Vialactée. It coor
 | :--- | :--- |
 | [`core/Mode_master.py`](../../core/Mode_master.py) | The 30 FPS rendering and orchestration engine. Polls `Listener` (`music.api`) for speaker-aligned audio features, resolves the active hardware profile (`"full"` vs `"small"`), instantiates physical `Segment`s (`initiate_segments`), starts every run with random modes and directions (`initiate_modes`), feeds the `transitions/` and `mood/` sectors through `TransitionBridge`, dispatches WebSocket instructions to `CommandRouter`, and exposes JSON-safe state snapshots (`get_state_snapshot`) for the web app. |
 | [`core/Segment.py`](../../core/Segment.py) | Logical abstraction of a physical LED strip, mapping vectorized mode arrays (`rgb_list`, `dual_rgb_list`) to physical LED addresses using the resolved segment configuration. Features zero-allocation pre-allocated output buffers (`_scaled_buffer`), cached index reversal (`_reversed_indexes`), and dual-buffer transition blending via `Mode.render(buffer)`. |
-| [`core/TransitionBridge.py`](../../core/TransitionBridge.py) | Stateless boundary glue between the orchestrator (`Listener`, `Segment`, `Mode_master`) and the sealed `transitions/` and `mood/` sectors. Exposes `build_music_snapshot()`, `build_installation_snapshot()`, and `apply_orders()`. |
+| [`core/TransitionBridge.py`](../../core/TransitionBridge.py) | Stateless boundary glue between the orchestrator (`Listener`, `Segment`, `Mode_master`) and the sealed `transitions/` and `mood/` sectors. Exposes `build_music_snapshot()`, `build_installation_snapshot()`, `leave_out_broken_effects()`, and `apply_orders()`. |
+| [`core/EffectGuard.py`](../../core/EffectGuard.py) | Keeps the show going when an effect breaks: `BrokenEffects` (the effects left out, shared by the segments), `SafeLight`, `GuardedDrawing` (inherited by `Segment`) and `StepGuard` (the other steps of a frame). See section 5. |
 | [`core/CommandRouter.py`](../../core/CommandRouter.py) | Modular instruction router. Dispatches WebSocket actions across `live_deck`, `topology`, `mode_settings`, and `system` using a decorator-based dispatch table (`@router.register(page, action)`). |
 | [`core/AppConfigStore.py`](../../core/AppConfigStore.py) | Persistence manager for `config/app_config.json`. Applies key/value updates through a debounced atomic write (temp file + `os.replace`) offloaded to background threads via `loop.run_in_executor()` to prevent frame stalls in the 30 FPS render loop. |
 | [`core/Webapp_instruction_logger.py`](../../core/Webapp_instruction_logger.py) | Instruction logger sink instantiated by `connectors/Connector.py` to parse, format, and log incoming WebSocket commands from the web interface. |
@@ -151,13 +152,13 @@ graph TD
 | `mode_settings` | `set_mode_setting` |
 | `system` | `restart_python_loop`, `restart_raspberry_pi` |
 
-- **State snapshot (`get_state_snapshot()`):** Returns `hardwareProfile`, `selectedTransition` (`"DYNAMIC"`), `transitionLocked`, `transitionState`, `transitionProgress`, `luminosity`, `sensibility`, `autoTransitionTime`, `availableModes`, `activeMood`, `availableMoods`, `storagePlace`, `storagePlaces`, `segments` (`id`, `name`, `mode`, `direction`, `blocked`, `targetMode`, `inTransition`), `modeSettingsCatalog`, `modeSettings`, and `system`. Broadcast by `Connector` as `{"type": "mode_master_state", "payload": state}`.
+- **State snapshot (`get_state_snapshot()`):** Returns `hardwareProfile`, `selectedTransition` (`"DYNAMIC"`), `transitionLocked`, `transitionState`, `transitionProgress`, `luminosity`, `sensibility`, `autoTransitionTime`, `availableModes`, `activeMood`, `availableMoods`, `storagePlace`, `storagePlaces`, `brokenEffects`, `segments` (`id`, `name`, `mode`, `direction`, `blocked`, `targetMode`, `inTransition`), `modeSettingsCatalog`, `modeSettings`, and `system`. Broadcast by `Connector` as `{"type": "mode_master_state", "payload": state}`.
 
 ---
 
 ## 3. `TransitionBridge` (`core/TransitionBridge.py`)
 
-`TransitionBridge` is a stateless adapter module containing the only three functions outside `transitions/` that translate between project objects and `transitions.api` (see [`docs/contracts/transition_contract.md`](../contracts/transition_contract.md)):
+`TransitionBridge` is a stateless adapter module containing the only four functions outside `transitions/` that translate between project objects and `transitions.api` (see [`docs/contracts/transition_contract.md`](../contracts/transition_contract.md)):
 
 1. **`build_music_snapshot(listener) -> MusicSnapshot`:** Reads speaker-aligned rhythm/energy properties and `listener.context` (plus `live_is_song_change`, `live_is_verse_chorus_change`, and `lookahead_seconds`) into a frozen `MusicSnapshot`.
 2. **`build_installation_snapshot(segments, room_bounds) -> InstallationSnapshot`:** Describes each `Segment` as a `SegmentDescriptor(name, orientation, available_modes, active_mode, is_blocked)` along with `room_bounds`.
@@ -166,6 +167,7 @@ graph TD
    - Blocked or missing segments are appended to `refused`.
    - Otherwise builds `cfg = {"type": order.technique, "duration": order.duration, "mode_handshake": bool(order.mode_handshake)}` (plus `"start_offset"` if non-zero, and `"force": True` when `orders.reason in ("drop_impact", "request_drop")`), calls `segment.change_mode(order.target_mode, cfg)` and `segment.change_way(order.direction)`, and records the segment in `accepted` if `segment.is_in_transition` is true (else `refused`).
    - If `orders.palette` is present, calls `mode_master.mood.request_palette(orders.palette.palette, orders.palette.duration)`.
+4. **`leave_out_broken_effects(mode_master)`:** After an effect broke, and once no change is running or pending, describes the installation again without it and fits the layers of the Storage Place that is playing.
 
 ---
 
@@ -176,7 +178,8 @@ Each `Segment` is a local state machine that owns its pixel buffers, instantiate
 ### 4.1 Pre-Allocated Memory Buffers (AXIOM-02)
 - `self.rgb_list`: shape `(nb_of_leds, 3)`, `dtype=np.int32` — primary render buffer mutated by the active mode (`self.activ_mode`).
 - `self.dual_rgb_list`: shape `(nb_of_leds, 3)`, `dtype=np.int32` — secondary render buffer mutated by the incoming mode (`self.target_mode_name`) during a transition.
-- `self._scaled_buffer`: shape `(nb_of_leds, 3)`, `dtype=np.int32` — scratch buffer used in `update_leds()` for in-place luminosity scaling (`np.multiply(self.rgb_list, self.listener.luminosite, out=self._scaled_buffer, casting='unsafe')`).
+- `self._scaled_buffer`: shape `(nb_of_leds, 3)`, `dtype=np.int32` — scratch buffer used in `update_leds()` for in-place luminosity scaling (`np.multiply(self._last_good, self.listener.luminosite, out=self._scaled_buffer, casting='unsafe')`).
+- `self._last_good`: same shape and type — `rgb_list` clipped to 0..255, the last picture that was really shown.
 - `self.coords_array` and `self._reversed_coords_array`: pre-loaded 2D spatial coordinate arrays `(nb_of_leds, 2)` for spatial transitions.
 
 ### 4.2 Transition State Machine & Mode Swapping
@@ -193,6 +196,20 @@ Each `Segment` is a local state machine that owns its pixel buffers, instantiate
 - **Instant swap helpers:** `execute_mode_swap(mode_name)` validates the mode name before clearing any active transition and restarts the mode even if already active; `force_mode(mode_name)` clears any pending transition first and is a no-op if `mode_name == self.activ_mode`.
 
 ### 4.3 Hardware Flush & Direction (`update_leds()`)
-At the end of `Segment.update()`, `update_leds()` scales `self.rgb_list` by `self.listener.luminosite` into `self._scaled_buffer` in place and writes directly into the channel hardware array:
+At the end of `Segment.update()`, `update_leds()` clips `self.rgb_list` to 0..255 into `self._last_good`, scales that by `self.listener.luminosite` into `self._scaled_buffer` in place and writes directly into the channel hardware array:
 - When `self.way == "UP"`: writes in forward hardware index order (`self.leds[self.indexes] = self._scaled_buffer`).
 - When `self.way == "DOWN"`: writes using the pre-cached reversed index list (`self.leds[self._reversed_indexes] = self._scaled_buffer`).
+
+---
+
+## 5. Broken Effects (`core/EffectGuard.py`)
+
+A broken effect cannot stop the show. Every call from a segment into an effect goes through `GuardedDrawing`.
+
+- **What counts as broken:** it raises an error; it computes NaN or infinity (`np.errstate(invalid="raise")`, because an integer buffer cannot hold them); it draws a value outside 0..255; or it replaces its `rgb_list` by a list of its own.
+- **What happens:** on that same frame, the segment plays `SafeLight` instead: a steady light in the mood's first colour, at 35%, reached in about one second from the last good picture. It uses no music. During a transition only the broken side is replaced, and the transition goes on. The other segments are not touched.
+- **Left out until restart:** the effect joins `BrokenEffects`, which every segment shares. It is not drawn again, picking it by hand is refused (`broken_effect`), and asking for it anyway gives the Safe Light. A segment on the Safe Light gets a healthy effect at the next change.
+- **Storage Places:** an AUTO layer goes on with the rest of its list. A layer whose only effect broke stays on the Safe Light.
+- **Other steps of the frame:** `StepGuard` surrounds the listener, music snapshot, mood, transitions and connector steps of `Mode_master.update()`. A failure skips the step for that frame and is logged at most every 10 seconds.
+- **Around the loop (`Main.py`):** the web server and the web app are optional: the show goes on if they fail or end. After a crash the program exits with code 1.
+- **Not covered:** an effect that never returns blocks the program. That needs a second program to notice it.

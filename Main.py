@@ -1,4 +1,4 @@
-from typing import Dict, Any, Optional, List
+from typing import Any, Coroutine, Dict, List, Optional
 import asyncio
 import atexit
 import logging
@@ -20,6 +20,7 @@ import config.Configuration_manager as Configuration_manager
 
 
 RESTART_REQUESTED = "restart_requested"
+CRASHED = "crashed"
 
 
 def resolve_npm_executable() -> Optional[str]:
@@ -28,6 +29,15 @@ def resolve_npm_executable() -> Optional[str]:
     if npm_exec:
         return npm_exec
     return None
+
+
+async def run_optional(name: str, work: Coroutine[Any, Any, None]) -> None:
+    """Run something the lights do not need. If it stops or fails, that is logged and the show goes on."""
+    try:
+        await work
+        logging.info("%s has ended. The show goes on without it.", name)
+    except Exception:
+        logging.exception("%s failed. The show goes on without it.", name)
 
 
 async def launch_webapp(infos: Dict[str, Any]) -> None:
@@ -282,9 +292,10 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         asyncio.create_task(mode_master.update_forever(), name="ModeMaster"),
         audio_task
     ]
+    optional_tasks = []
     if infos.get("startServer", False):
-        tasks.append(asyncio.create_task(connector.start_server(), name="Connector"))
-        tasks.append(asyncio.create_task(launch_webapp(infos), name="WebApp"))
+        optional_tasks.append(asyncio.create_task(run_optional("Web server", connector.start_server()), name="Connector"))
+        optional_tasks.append(asyncio.create_task(run_optional("Web app", launch_webapp(infos)), name="WebApp"))
 
     try:
         done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
@@ -295,12 +306,12 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         )
         
         # If any task completed or crashed, gracefully cancel the remaining ones
+        pending = [*pending, *optional_tasks]
         for task in pending:
             task.cancel()
             
         # Wait for the cancelled tasks to finish cleaning up
-        if pending:
-            await asyncio.gather(*pending, return_exceptions=True)
+        await asyncio.gather(*pending, return_exceptions=True)
             
         # Re-raise exceptions from the crashed task(s)
         for task in done:
@@ -316,13 +327,14 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         return RESTART_REQUESTED if should_restart else None
                 
     except Exception as e:
-        logging.error(f"Critical error in main task group: {e}")
-        return None
+        logging.exception(f"Critical error in main task group: {e}")
+        return CRASHED
     finally:
         mode_master.flush_sync()
         atexit.unregister(mode_master.flush_sync)
 
-def run_forever() -> None:
+def run_forever() -> int:
+    """Run the show until it is stopped. Returns the exit code: 1 after a crash, so that whoever started it can tell."""
     is_win = (sys.platform == "win32")
     if is_win:
         try:
@@ -339,6 +351,8 @@ def run_forever() -> None:
             except KeyboardInterrupt:
                 break
 
+            if result == CRASHED:
+                return 1
             if result != RESTART_REQUESTED:
                 break
 
@@ -351,7 +365,8 @@ def run_forever() -> None:
                 ctypes.windll.winmm.timeEndPeriod(1)
             except Exception:
                 pass
+    return 0
 
 
 if __name__ == "__main__":
-    run_forever()
+    sys.exit(run_forever())
