@@ -159,6 +159,12 @@ def parse_arguments(args: Optional[List[str]] = None) -> argparse.Namespace:
         help="Enable real-time music analyzer HUD overlay in the simulator"
     )
     parser.add_argument(
+        "--light-guard",
+        action="store_true",
+        default=False,
+        help="Hand the pictures to Light Guard, which sends them by Art-Net (docs/manuals/light_guard.md)"
+    )
+    parser.add_argument(
         "--config", "-c",
         type=str,
         default="config/app_config.json",
@@ -205,6 +211,8 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         infos["show_music_analyser_panel"] = True
     if cli_args.loop:
         infos["loop"] = True
+    if cli_args.light_guard or infos.get("HARDWARE_MODE") == "light_guard":
+        HardwareFactory.use_light_guard(infos)
         
     from logging.handlers import RotatingFileHandler
     log_level_str = infos.get("log_level", "INFO").upper()

@@ -52,7 +52,7 @@ The root configuration file governing server launch, audio ingestion, hardware d
 | `output_device_id` | int / string / null | `null` | Device index or partial name | `Local_Microphone` | Explicit output audio device override for delayed lookahead playback. |
 | `fakeDelay` | float | `5.0` | $\ge 0.0$ (typically `0.0` or `5.0`) | `AudioAnalyzer`, `Listener`, `Local_Microphone` | Lookahead anticipation duration in seconds. When $> 0$, audio is delayed before speaker output. |
 | `hardware_profile` | string | `"full"` | `"full"`, `"small"` | `Configuration_manager`, `HardwareFactory`, `Mode_master` | Physical chandelier profile. `"full"` (1,304 LEDs, 11 segs, 2 channels) or `"small"` (249 LEDs, 3 segs, 1 channel). |
-| `HARDWARE_MODE` | string | `"auto"` | `"auto"`, `"simulation"`, `"esp32"`, `"rpi"` | `HardwareFactory` | Hardware execution mode. See Section 4 for driver resolution logic. |
+| `HARDWARE_MODE` | string | `"auto"` | `"auto"`, `"simulation"`, `"esp32"`, `"rpi"`, `"light_guard"` | `HardwareFactory` | Hardware execution mode. See Section 4 for driver resolution logic. |
 | `esp32_ip` | string | `"192.168.0.26"` | IPv4 string | `HardwareFactory`, `Udp_Sender` | Target IP address of the physical ESP32 controller when in `"esp32"` or `"auto"` mode. |
 | `startServer` | boolean | `false` | `true`, `false` | `Main.py`, `Connector` | If `true`, starts the aiohttp REST and WebSocket server on `0.0.0.0:8080`. |
 | `startWebApp` | boolean | `true` | `true`, `false` | `Main.py` | If `true` (and `startServer` is true), automatically runs `npm run dev` to serve Vite UI on `:5173`. |
@@ -143,6 +143,7 @@ The `HARDWARE_MODE` setting in `app_config.json` dictates how frames generated b
 | `"simulation"` | Spawns `Fake_ESP32` subprocess listening on `127.0.0.1:9001/9002` + Pygame GUI. | Same as Windows (launches X11 Pygame GUI). | Forced local visualizer. |
 | `"esp32"` | Sends UDP packets over network to `esp32_ip` ports 9001/9002 and spawns the compact `Fake_ESP32 --hud-only` control panel (Segment Modes with per-segment `<` `>` mode pickers + Transition Tester + Show Control HOLD / LIVE switch, hotkey `H`). | Sends UDP packets over network to `esp32_ip` ports 9001/9002 (skips GUI when headless). | Production network streaming to microcontroller. |
 | `"rpi"` | Falls back to simulation with warning. | Uses direct GPIO DMA NeoPixels (`board.D21`, `board.D18`) via `rpi_ws281x`. | Legacy direct GPIO connection on Raspberry Pi. |
+| `"light_guard"` | Hands pictures to Light Guard, a separate program (`python -m light_guard`), and opens the same control panel as `"esp32"`. The engine starts at 100% brightness. | Same (not tested). | Art-Net controllers. Also `Main.py --light-guard`. Settings in `config/light_guard.json`: see [`docs/manuals/light_guard.md`](../manuals/light_guard.md). |
 
 ### Channel Specification Overrides
 When using multiple LED channels, `HardwareFactory` defaults to:
