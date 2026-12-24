@@ -87,6 +87,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 - **[`mode_authoring_guide.md`](./manuals/mode_authoring_guide.md)** — How to Write, Vectorize, Configure & Register a New Visual Mode
 - **[`raspberry_pi_deployment.md`](./manuals/raspberry_pi_deployment.md)** — Raspberry Pi Provisioning, ALSA Loopback, GPIO DMA & ESP32 Firmware Flashing
 - **[`developer_tools.md`](./manuals/developer_tools.md)** — Using `Fake_leds.py`, `tools/mode_studio.py`, `tools/music_studio.py`, `run_benchmark.py` & Where the Research Lab Tools Are
+- **[`fake_controller.md`](./manuals/fake_controller.md)** — The Fake Art-Net LED Controller That Checks Our Light Output & Counts Flashes
 - **[`web_interface_manual.md`](./manuals/web_interface_manual.md)** — Operating & Connecting to the React `wabb-interface` (Live Deck, Topology, Mode Settings, System)
 - **[`web_ui_design_system.md`](./manuals/web_ui_design_system.md)** — Tactile Lego Design System, `LEGO_MATH` 30px Stud Grid, `<FitBoard>` & Component Architecture
 
