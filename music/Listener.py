@@ -1,4 +1,4 @@
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Callable, Optional
 import time
 import asyncio
 import logging
@@ -9,6 +9,7 @@ from music.AudioAnalyzer import AudioAnalyzer
 from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
 from music.DyadicMetricalAudioAnalyzer import DyadicMetricalAudioAnalyzer
 from music.MusicalContextEngine import MusicalContextEngine
+from music.BeatPlanner import next_beat_in
 from music.SoundPresence import SoundPresence
 from music.MusicSignals import DisplayHold, MusicSignals, BRIDGED
 
@@ -72,6 +73,8 @@ class Listener:
 
         # Is there any music at all; `audio_lost` is set by the audio connector when the sound card stops
         self.sound, self.audio_lost = SoundPresence(lookahead), False
+        # Called after each tick with (beat now, seconds until the next one or None, is there music): connectors/Midi_beat.py
+        self.on_tick: Optional[Callable[[bool, Optional[float], bool], None]] = None
 
         # Pre-allocated ring arrays (ZERO per-frame allocation)
         self._ring_timestamps = np.zeros(self._ring_capacity, dtype=np.float64)
@@ -96,9 +99,7 @@ class Listener:
         self._prev_coarse_fft = np.zeros(nb_fft, dtype=np.float64)
         self._coarse_flux = np.zeros(nb_fft, dtype=np.float64)
 
-        self._ring_write = 0  # Next write position
-        self._ring_read = 0   # Next read position
-        self._ring_count = 0  # Number of valid entries
+        self._ring_write = self._ring_read = self._ring_count = 0  # next write, next read, valid entries
 
         # Delayed output state (what modes see)
         self._delayed_fft_band_values = np.zeros(nb_fft)
@@ -129,9 +130,7 @@ class Listener:
 
     def reset(self) -> None:
         """Resets all ring buffers, read/write pointers, delayed state, and underlying analyzer."""
-        self._ring_write = 0
-        self._ring_read = 0
-        self._ring_count = 0
+        self._ring_write = self._ring_read = self._ring_count = 0
         for buf in (self._ring_timestamps, self._ring_fft_band, self._ring_chroma, self._ring_smoothed_fft,
                     self._ring_smoothed_chroma, self._ring_asserved_fft, self._ring_band_proportion,
                     self._ring_band_means, self._ring_smoothed_total_power, self._ring_asserved_total_power,
@@ -181,6 +180,8 @@ class Listener:
         self.analyzer.detect_band_peaks(current_time, self.dt, self.fps_ratio)
 
         self.sound.tick(self.ingestion, self.analyzer, self.audio_lost)
+        if self.on_tick is not None:
+            self.on_tick(bool(self.analyzer.is_beat), None if self.sound.hush else next_beat_in(self.analyzer), self.sound.heard)
         # ---- WRITE into ring buffer (zero allocation) ----
         self._update_ring_buffers(current_time)
 

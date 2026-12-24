@@ -89,6 +89,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 - **[`developer_tools.md`](./manuals/developer_tools.md)** — Using `Fake_leds.py`, `tools/mode_studio.py`, `tools/music_studio.py`, `run_benchmark.py` & Where the Research Lab Tools Are
 - **[`fake_controller.md`](./manuals/fake_controller.md)** — The Fake Art-Net LED Controller That Checks Our Light Output & Counts Flashes
 - **[`light_guard.md`](./manuals/light_guard.md)** — Light Guard, the Program That Sends the Light by Art-Net & Keeps It When the App Stops
+- **[`midi.md`](./manuals/midi.md)** — MIDI: a Note on Each Beat, and the Clock, for a Lighting Console
 - **[`web_interface_manual.md`](./manuals/web_interface_manual.md)** — Operating & Connecting to the React `wabb-interface` (Live Deck, Topology, Mode Settings, System)
 - **[`web_ui_design_system.md`](./manuals/web_ui_design_system.md)** — Tactile Lego Design System, `LEGO_MATH` 30px Stud Grid, `<FitBoard>` & Component Architecture
 

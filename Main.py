@@ -15,6 +15,7 @@ import connectors.Local_Microphone as Local_Microphone
 import connectors.Local_AudioFile as Local_AudioFile
 import connectors.Connector as Connector
 import connectors.Light_Guard_Link as Light_Guard_Link
+import connectors.Midi_beat as Midi_beat
 import core.Mode_master as Mode_master
 import hardware.HardwareFactory as HardwareFactory
 import config.Configuration_manager as Configuration_manager
@@ -187,6 +188,18 @@ def parse_arguments(args: Optional[List[str]] = None) -> argparse.Namespace:
         help="Hand the pictures to Light Guard, which sends them by Art-Net (docs/manuals/light_guard.md)"
     )
     parser.add_argument(
+        "--midi",
+        metavar="PORT",
+        default=None,
+        help="Send one MIDI note on each beat to this port (part of its name; docs/manuals/midi.md)"
+    )
+    parser.add_argument(
+        "--midi-clock",
+        action="store_true",
+        default=False,
+        help="With --midi: send the MIDI clock too, 24 ticks per beat"
+    )
+    parser.add_argument(
         "--config", "-c",
         type=str,
         default="config/app_config.json",
@@ -307,6 +320,17 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         local_microphone = Local_Microphone.Local_Microphone(listener, infos)
         audio_task = asyncio.create_task(local_microphone.listen_forever(), name="Microphone")
 
+    midi_settings = dict(infos.get("midi") or {})
+    if cli_args.midi:
+        midi_settings["port"] = cli_args.midi
+    if cli_args.midi_clock:
+        midi_settings["clock"] = True
+    midi = None
+    if midi_settings.get("port"):
+        midi = Midi_beat.MidiBeat(midi_settings, infos.get("led_latency", 0.0))
+        midi.start()
+        listener.on_tick = midi.tick
+
     connector = Connector.Connector(mode_master, infos)
     mode_master.set_connector(connector)
 
@@ -359,6 +383,8 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         logging.exception(f"Critical error in main task group: {e}")
         return CRASHED
     finally:
+        if midi is not None:
+            midi.close()
         mode_master.flush_sync()
         atexit.unregister(mode_master.flush_sync)
 
