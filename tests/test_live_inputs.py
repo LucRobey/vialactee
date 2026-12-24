@@ -179,3 +179,12 @@ def test_age_of_the_newest_sample(delay, age):
     with patch("connectors.Local_Microphone.time.time", return_value=1000.0):
         mic.audio_callback(np.zeros((1024, 1)), 1024, info, None)
     assert abs((1000.0 - mic._newest_sample_time) - age) < 1e-6
+
+
+def test_the_measured_delay_of_the_input_is_added():
+    infos = {"fakeDelay": 0.0, "live_input": "usb", "live_input_latency": {"usb": 0.07, "computer": 0.03}}
+    mic = Local_Microphone(types.SimpleNamespace(), infos)
+    info = types.SimpleNamespace(currentTime=5.0, inputBufferAdcTime=5.0)
+    with patch("connectors.Local_Microphone.time.time", return_value=1000.0):
+        mic.audio_callback(np.zeros((1024, 1)), 1024, info, None)
+    assert abs((1000.0 - mic._newest_sample_time) - 0.07) < 1e-6

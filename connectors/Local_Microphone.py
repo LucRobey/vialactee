@@ -27,6 +27,8 @@ class Local_Microphone:
         # Live presets: "computer", "aux" or "usb", and a part of the device's name when it is not found alone
         self.live_input             = infos.get("live_input")
         self.live_input_name        = infos.get("live_input_name") or None
+        # What the sound card's own times leave out, measured once for each input
+        self.input_latency          = float((infos.get("live_input_latency") or {}).get(self.live_input, 0.0))
 
         # Audio capture settings
         self.sample_rate = 44100
@@ -109,7 +111,7 @@ class Local_Microphone:
         if self.simulate_delay <= 0:
             # Live sound: the newest sample is one block younger than the first. The presets with a delay keep the
             # value their output_latency_by_device was adjusted with.
-            os_latency = max(0.0, os_latency - len(indata) / self.sample_rate)
+            os_latency = max(0.0, os_latency - len(indata) / self.sample_rate) + self.input_latency
         
         # If stereo, average out the two channels into mono for FFT pipeline
         if indata.shape[1] > 1:

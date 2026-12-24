@@ -52,6 +52,7 @@ The root configuration file governing server launch, audio ingestion, hardware d
 | `output_device_id` | int / string / null | `null` | Device index or partial name | `Local_Microphone` | Explicit output audio device override for delayed lookahead playback. |
 | `fakeDelay` | float | `5.0` | $\ge 0.0$ (typically `0.0` or `5.0`) | `AudioAnalyzer`, `Listener`, `Local_Microphone` | Lookahead anticipation duration in seconds. When $> 0$, audio is delayed before speaker output. |
 | `live_input_name` | string / null | `null` | Part of a device name | `Configuration_manager`, `Local_Microphone` | With a `live_*` preset: which input (or, for `live_computer`, which output) to listen to, when the right one is not found alone. Also `--live-name`. |
+| `live_input_latency` | object | `{}` | `{"computer": s, "aux": s, "usb": s}` | `Local_Microphone` | Seconds between the music being heard and its sound reaching the program, beyond what the sound card reports, for each `live_*` input. To be measured once per computer (slow-motion video): on Windows the reported times are not reliable. Without it the lights come that much late. |
 | `hardware_profile` | string | `"full"` | `"full"`, `"small"` | `Configuration_manager`, `HardwareFactory`, `Mode_master` | Physical chandelier profile. `"full"` (1,304 LEDs, 11 segs, 2 channels) or `"small"` (249 LEDs, 3 segs, 1 channel). |
 | `HARDWARE_MODE` | string | `"auto"` | `"auto"`, `"simulation"`, `"esp32"`, `"rpi"`, `"light_guard"` | `HardwareFactory` | Hardware execution mode. See Section 4 for driver resolution logic. |
 | `esp32_ip` | string | `"192.168.0.26"` | IPv4 string | `HardwareFactory`, `Udp_Sender` | Target IP address of the physical ESP32 controller when in `"esp32"` or `"auto"` mode. |
@@ -126,7 +127,7 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **`live_computer`** (Windows only, library `PyAudioWPatch`): records what the Windows default output plays, without a virtual cable (`connectors/Computer_sound.py`). Select the output in Windows *before* starting. `output_latency_by_device` applies, as the sound is heard after the speaker's own delay.
 * **`live_aux`:** the first input named `"line in"`, `"entrée ligne"` or `"aux"`, one that is not USB if there is a choice. **`live_usb`:** the first input with `"usb"` in its name, webcams left out. If none is found, no other input is taken (it could be the room's microphone): the log lists the inputs, and the program looks again until it appears. `audio_output_latency` is set to `0`.
 * **Channels:** the first two of the device are read.
-* **`fakeDelay`:** `0.0s`, the next beat is guessed ahead; `led_latency` as for `"mic"`.
+* **`fakeDelay`:** `0.0s`, the next beat is guessed ahead; `led_latency` as for `"mic"`, and `live_input_latency` for the input's own delay.
 * **Test:** `python -m research.scoreboard.live_input` plays known songs into the input and compares with the same songs read from files.
 
 #### 6. `"custom"` (Manual Hardware Control)
