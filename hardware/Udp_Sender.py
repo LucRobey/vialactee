@@ -93,6 +93,16 @@ class Udp_Sender(HardwareInterface):
         self.show()
 
     def show(self):
+        self._send_pixels()
+
+        if self._analyzer is not None:
+            self._send_analyzer_state()
+        if self._transitions is not None or self._mood is not None or self._control_handler is not None:
+            self._poll_control_requests()
+            self._send_transition_state()
+            self._send_mode_catalog()
+
+    def _send_pixels(self):
         chunk_size = 400  # 400 LEDs = 1200 bytes, fits safely under 1472 MTU
         for i in range(0, self.nb_of_leds, chunk_size):
             end = min(i + chunk_size, self.nb_of_leds)
@@ -103,13 +113,6 @@ class Udp_Sender(HardwareInterface):
                 self.sock.sendto(packet, (self.ip, self.port))
             except Exception as e:
                 print(f"UDP Error to {self.ip}:{self.port} -> {e}")
-
-        if self._analyzer is not None:
-            self._send_analyzer_state()
-        if self._transitions is not None or self._mood is not None or self._control_handler is not None:
-            self._poll_control_requests()
-            self._send_transition_state()
-            self._send_mode_catalog()
 
     def _poll_control_requests(self):
         """Drain simulator UI transition requests from CONTROL_PORT in non-blocking mode."""

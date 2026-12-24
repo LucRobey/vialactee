@@ -76,6 +76,7 @@ Broadcast automatically upon connection, immediately after any state-mutating co
     "availableMoods": ["Cyberpunk", "Solar Ember"],
     "storagePlace": "Free",
     "storagePlaces": ["Free", "Four Effects"],
+    "brokenEffects": { "Power Bar": "ValueError: ..." },
     "segments": [
       {
         "id": "v1",
@@ -155,7 +156,7 @@ Every inbound command receives a synchronous JSON acknowledgment on the same Web
 | `live_deck` | `tap_beat` | `{}` | One press of the Tap key: calls `mm.listener.tap_beat()` and returns `{ "applied": true, "taps": n, "active": <bool>, "bpm": <float or null> }`; the tapped beat is used from the fourth press. Live sound only, else `{ "applied": false, "reason": "sound_not_live" }`. |
 | `live_deck` | `auto_beat` | `{}` | Leaves the tapped beat for the guessed one (`mm.listener.auto_beat()`). |
 | `live_deck` | `start_storage_place` | `{ "name": "<place>" }` | Calls `PanelCommands.start_storage_place()`: from the next beat, only what the Storage Place allows can play. A place that cannot play returns `{ "applied": false, "reason": "storage_place_refused", "message": "<why>" }` and the previous one stays. `storagePlace` is `""` while a room effect picked by hand is playing. |
-| `topology` | `select_segment_mode` | `{ "segmentId": "<id>", "mode": "<name>" }` | Calls `PanelCommands.select_segment_mode()`, the same path as the desktop panel: swaps that segment (or every segment for a Global Mode) and switches the transition sector between global and per-segment scope to match. An unknown mode returns `{ "applied": false, "reason": "unknown_mode" }`. |
+| `topology` | `select_segment_mode` | `{ "segmentId": "<id>", "mode": "<name>" }` | Calls `PanelCommands.select_segment_mode()`, the same path as the desktop panel: swaps that segment (or every segment for a Global Mode) and switches the transition sector between global and per-segment scope to match. An unknown mode returns `{ "applied": false, "reason": "unknown_mode" }`, and a mode that broke since the start returns `"reason": "broken_effect"` with a `message`. |
 | `topology` | `toggle_segment_direction` | `{ "segmentId": "<id>", "direction": "UP"\|"DOWN" }` | Calls `segment.change_way(direction)` to invert strip rendering direction. |
 | `mode_settings` | `set_mode_setting` | `{ "mode": "<name>", "key": "<key>", "value": <val> }` | Validates via `Mode.normalize_setting_value()`, applies across segments (`mm._apply_active_mode_settings()`), and persists `"mode_settings"` to `config/app_config.json`. |
 | `system` | `restart_python_loop` | `{}` | Schedules `mm._restart_python_process_task()` (`close_properly()` + `os.execv()`). |

@@ -88,6 +88,8 @@ def select_segment_mode(mode_master: Any, segment_ref: Any, mode_name: Any) -> b
     if segment is None or segment._normalize_mode_name(mode_name) not in segment.modes:
         return False
     norm_name = segment._normalize_mode_name(mode_name)
+    if norm_name in mode_master.broken_effects:
+        return False
     is_global = _is_global(segment.modes[norm_name])
     for seg in (mode_master.segments_list if is_global else [segment]):
         seg.execute_mode_swap(norm_name)
@@ -108,7 +110,7 @@ def _set_global_mode(mode_master: Any, command: Dict[str, Any]) -> bool:
         return False
     seg0 = mode_master.segments_list[0]
     norm_name = seg0._normalize_mode_name(mode_name)
-    if norm_name not in seg0.modes or not _is_global(seg0.modes[norm_name]):
+    if norm_name not in seg0.modes or norm_name in mode_master.broken_effects or not _is_global(seg0.modes[norm_name]):
         return False
     _swap_all_to_global(mode_master, norm_name)
     return True
@@ -118,8 +120,8 @@ def _scope_global(mode_master: Any, command: Dict[str, Any]) -> bool:
     seg0 = mode_master.segments_list[0]
     req = command.get("mode")
     norm_name = seg0._normalize_mode_name(req) if isinstance(req, str) else ""
-    if norm_name not in seg0.modes or not _is_global(seg0.modes[norm_name]):
-        gmodes = sorted(k for k, m in seg0.modes.items() if _is_global(m))
+    if norm_name not in seg0.modes or norm_name in mode_master.broken_effects or not _is_global(seg0.modes[norm_name]):
+        gmodes = sorted(k for k in mode_master.broken_effects.healthy(seg0.modes) if _is_global(seg0.modes[k]))
         if not gmodes:
             return False
         norm_name = gmodes[0]
@@ -133,7 +135,7 @@ def _scope_local(mode_master: Any) -> bool:
     music = TransitionBridge.build_music_snapshot(mode_master.listener)
     alloc = transitions.allocate_initial(music) if hasattr(transitions, "allocate_initial") else {}
     for seg in mode_master.segments_list:
-        local_modes = sorted(k for k, m in seg.modes.items() if not _is_global(m))
+        local_modes = sorted(k for k in mode_master.broken_effects.healthy(seg.modes) if not _is_global(seg.modes[k]))
         fallback = local_modes[0] if local_modes else seg.get_current_mode()
         target = alloc.get(seg.name) or alloc.get(getattr(seg, "id", "")) or fallback
         if target in seg.modes:
@@ -163,6 +165,9 @@ def start_storage_place(mode_master: Any, name: Any) -> str:
     zones = load_coherence_config(mode_master.infos)["zones"]
     try:
         layers, room = StoragePlaces.resolve(place, segments, zones)
+        if mode_master.broken_effects.reasons:
+            layers = mode_master.broken_effects.fit_layers(layers)
+            mode_master.broken_effects.changed = True  # forgets what only the previous place needed
         if room != was_room:
             sync_mode_scope(mode_master, room)
         else:

@@ -13,6 +13,7 @@ import music.api as Listener
 import core.TransitionBridge as TransitionBridge
 import core.PanelCommands as PanelCommands
 import core.StoragePlaces as StoragePlaces
+import core.EffectGuard as EffectGuard
 from config.room_bounds import compute_room_bounds
 from transitions.api import create_transition_service
 from mood.api import create_mood_service
@@ -67,6 +68,9 @@ class Mode_master:
 
         self._storage_places = StoragePlaces.load_places()
         self._storage_place: str = StoragePlaces.FREE.name  # "" while a room effect picked by hand is playing
+
+        self.broken_effects = EffectGuard.BrokenEffects()
+        self._survive = {step: EffectGuard.StepGuard(step) for step in ("listener", "music", "mood", "transitions", "connector")}
 
         self.initiate_segments()
         self.mode_settings_catalog = self._build_mode_settings_catalog()
@@ -263,7 +267,7 @@ class Mode_master:
         available_modes = sorted({
             mode_name
             for segment in self.segments_list
-            for mode_name in getattr(segment, "modes", {}).keys()
+            for mode_name in self.broken_effects.healthy(getattr(segment, "modes", {}))
         })
 
         transition_status = self.transitions.get_status()
@@ -281,6 +285,7 @@ class Mode_master:
             "availableMoods": list(self.mood.get_status().available_palettes),
             "storagePlace": self._storage_place,
             "storagePlaces": list(self._storage_places),
+            "brokenEffects": dict(self.broken_effects.reasons),
             "segments": segments,
             "modeSettingsCatalog": list(self.mode_settings_catalog.values()),
             "modeSettings": self._get_effective_mode_settings(),
@@ -315,7 +320,7 @@ class Mode_master:
         self._last_update_monotonic = frame_start
         self.system_status.note_loop_tick(frame_dt)
 
-        with self.profiler.measure("listener"):
+        with self.profiler.measure("listener"), self._survive["listener"]:
             if not getattr(self.listener, "is_externally_clocked", False):
                 self.listener.update()
             # The analyzer may have ticked several times since the last frame: collect its one-frame signals once.
@@ -358,12 +363,19 @@ class Mode_master:
 
         self.current_time = time.time()
         with self.profiler.measure("transitions"):
-            music = TransitionBridge.build_music_snapshot(self.listener)
-            self.mood.update(dt, music.scene)
-            orders = self.transitions.update(dt, music)
-            if orders is not None:
-                self.transitions.acknowledge(TransitionBridge.apply_orders(self, orders))
-        with self.profiler.measure("connector"):
+            music = None
+            with self._survive["music"]:
+                music = TransitionBridge.build_music_snapshot(self.listener)
+            with self._survive["mood"]:
+                if music is not None:
+                    self.mood.update(dt, music.scene)
+            with self._survive["transitions"]:
+                if self.broken_effects.changed:
+                    TransitionBridge.leave_out_broken_effects(self)
+                orders = self.transitions.update(dt, music) if music is not None else None
+                if orders is not None:
+                    self.transitions.acknowledge(TransitionBridge.apply_orders(self, orders))
+        with self.profiler.measure("connector"), self._survive["connector"]:
             if self.appli_connector is not None:
                 await self.appli_connector.on_frame_tick(self)
         self.profiler.tick()
@@ -417,6 +429,7 @@ class Mode_master:
                     self.infos,
                     seg_id=seg_infos.get("id", ""),
                     tags=tuple(seg_infos.get("tags", ())),
+                    broken=self.broken_effects,
                 )
                 offset += seg_infos["size"]
                 self.segments_list.append(new_segment)
