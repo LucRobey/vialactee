@@ -82,12 +82,14 @@ def resolve_audio_config(infos: dict) -> dict:
     """
     Intelligently resolves audio devices (input, output) and fakeDelay
     based on infos['audio_preset'].
-    Supported presets: 'spotify', 'spotify_aux', 'aux', 'mic', 'custom'.
+    Supported presets: 'spotify', 'spotify_aux', 'aux', 'mic', 'custom',
+    and for live sound with no delay 'live_computer', 'live_aux', 'live_usb'.
     """
     if not isinstance(infos, dict):
         return infos
 
     preset = str(infos.get("audio_preset", "spotify")).lower().strip()
+    infos["capture_computer_sound"] = preset == "live_computer"
     if preset == "custom":
         return infos
 
@@ -205,11 +207,53 @@ def resolve_audio_config(infos: dict) -> dict:
         mic_name = devices[default_in]["name"] if default_in is not None and default_in >= 0 else "Default Mic"
         logger.info(f"[AudioPreset: mic] Using default microphone '{mic_name}' (idx={default_in}), fakeDelay=0.0s")
 
+    elif preset == "live_computer":
+        # connectors/Computer_sound.py finds the output; it is kept here for output_latency_by_device.
+        infos["input_device_id"] = None
+        infos["output_device_id"] = default_out
+        infos["fakeDelay"] = 0.0
+        logger.info("[AudioPreset: live_computer] In: what this computer plays, fakeDelay=0.0s")
+
+    elif preset in ("live_aux", "live_usb"):
+        wanted = str(infos.get("live_input_name") or "").strip()
+        idx_in, name_in = _find_live_input(devices, preset, wanted)
+        if idx_in is None:
+            inputs = ", ".join(sorted({dev["name"] for dev in devices if dev["max_input_channels"] > 0}))
+            name_in = devices[default_in]["name"] if default_in is not None and default_in >= 0 else "none"
+            idx_in = default_in
+            logger.warning(
+                f"[AudioPreset: {preset}] No input named '{wanted or preset[5:]}'. Using the system's default input '{name_in}'. "
+                f"Give a part of the right name in 'live_input_name' or --live-name. Inputs: {inputs}"
+            )
+        infos["input_device_id"] = idx_in
+        infos["output_device_id"] = None
+        infos["fakeDelay"] = 0.0
+        infos["audio_output_latency"] = 0.0     # the sound heard does not come from this computer
+        logger.info(f"[AudioPreset: {preset}] In: '{name_in}' (idx={idx_in}), fakeDelay=0.0s")
+
     else:
         logger.warning(f"Unknown audio_preset '{preset}'. Keeping raw configuration.")
 
     _apply_output_latency_by_device(infos, devices, logger)
     return infos
+
+
+def _find_live_input(devices, preset: str, wanted: str):
+    """The input for 'live_aux' or 'live_usb': the one named `wanted`, or the first that looks like it."""
+    def inputs(patterns, exclude=()):
+        for idx, dev in enumerate(devices):
+            name = dev["name"].lower()
+            if dev["max_input_channels"] > 0 and any(p in name for p in patterns) and not any(x in name for x in exclude):
+                return idx, dev["name"]
+        return None, None
+
+    if wanted:
+        # Windows cuts some names after 31 characters: the first 28 are enough
+        return inputs([wanted.lower()[:28]])
+    if preset == "live_usb":
+        return inputs(["usb"], exclude=["cam"])
+    found = inputs(["line in", "line-in", "entrée ligne", "entrée de ligne", "aux"], exclude=["usb"])
+    return found if found[0] is not None else inputs(["line in", "line-in", "entrée ligne", "entrée de ligne", "aux"])
 
 
 def _apply_output_latency_by_device(infos: dict, devices, logger) -> None:

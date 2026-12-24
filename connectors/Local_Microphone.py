@@ -4,6 +4,8 @@ import time
 import logging
 import threading
 
+from connectors import Computer_sound
+
 logger = logging.getLogger(__name__)
 
 try:
@@ -21,6 +23,9 @@ class Local_Microphone:
         self.simulate_delay         = infos.get("fakeDelay", 5.0)
         self.input_device_id        = infos.get("input_device_id", None)
         self.output_device_id       = infos.get("output_device_id", None)
+        # The computer's own sound, recorded as it plays (preset live_computer), instead of an input
+        self.computer_sound         = bool(infos.get("capture_computer_sound", False))
+        self.computer_output_name   = infos.get("live_input_name") or None
         
         # Audio capture settings
         self.sample_rate = 44100
@@ -100,6 +105,10 @@ class Local_Microphone:
         # Dynamic latency tracking
         # time_info contains the PortAudio timestamp when the first sample hit the ADC
         os_latency = max(0.0, time_info.currentTime - time_info.inputBufferAdcTime)
+        if self.simulate_delay <= 0:
+            # Live sound: the newest sample is one block younger than the first. The presets with a delay keep the
+            # value their output_latency_by_device was adjusted with.
+            os_latency = max(0.0, os_latency - len(indata) / self.sample_rate)
         
         # If stereo, average out the two channels into mono for FFT pipeline
         if indata.shape[1] > 1:
@@ -150,7 +159,10 @@ class Local_Microphone:
                     except Exception:
                         in_channels = 1
 
-                if self.simulate_delay > 0:
+                if self.computer_sound:
+                    self.stream = Computer_sound.ComputerSoundStream(
+                        self.audio_callback, self.sample_rate, self.chunk_size, self.computer_output_name)
+                elif self.simulate_delay > 0:
                     self.stream = sd.Stream(
                         device=(self.input_device_id, self.output_device_id),
                         samplerate=self.sample_rate,
@@ -170,7 +182,7 @@ class Local_Microphone:
                 self.listener.audio_stream_error = None
                 # From here the analyzer is ticked by the audio (step_analyzer); Mode_master must not tick it too.
                 self.listener.is_externally_clocked = True
-                logger.info("(Local_mic) Microphone started correctly.")
+                logger.info("(Local_mic) Sound input started correctly.")
                 with self.stream:
                     retry_delay = 1
                     while True:
@@ -179,6 +191,8 @@ class Local_Microphone:
                             self.listener.is_externally_clocked = False
                             logger.warning("(Local_mic) Audio stream became inactive (device disconnected?)")
                             break
+                        if self.computer_sound:
+                            self.stream.fill_silence()
                         await self.listen()
                         # Come back often enough to never be more than a tick or two behind the audio
                         await asyncio.sleep(1/60)
