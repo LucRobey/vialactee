@@ -4,13 +4,14 @@ transitions/service.py - Default implementation of the front door (TransitionSer
 Wires the sector's internals (director clock, manager decisions, engine blending)
 directly behind the doors defined in transitions/api.py.
 """
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 
 from transitions import engine
 from transitions.api import (
     InstallationSnapshot,
+    LayerSpec,
     MusicSnapshot,
     OrderAck,
     TransitionOrders,
@@ -58,6 +59,15 @@ class DefaultTransitionService(TransitionService):
         if hasattr(self._manager, "allocate_initial"):
             return self._manager.allocate_initial(music)
         return super().allocate_initial(music)
+
+    def set_layers(self, layers: Tuple[LayerSpec, ...], start: bool = True) -> None:
+        self._manager.set_layers(layers)
+        self._drop_requested = False
+        self._director.is_pending = start
+        if start:
+            self._reason = "storage_place"
+            self._director.reset_cooldown()
+            self._manager.schedule_transition(allow_partial=False)
 
     # --- inputs --------------------------------------------------------------
 

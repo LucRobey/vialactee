@@ -8,16 +8,21 @@ render loop, and returns True when the command was applied.
 - set_segment_mode {segment, mode}: puts one segment (or, for a Global Mode, every segment) on a mode.
 - set_global_mode {mode}:        puts every segment on a Global Mode and switches to global scope.
 - set_mode_scope {scope, mode?}: "global" (unison Global Modes) or "local" (per-segment allocation).
+- start_storage_place {name}:    plays a Storage Place (core/StoragePlaces.py), from the next beat.
 - set_mood {palette}:            manual palette pick, pausing auto-scene for DEFAULT_MANUAL_HOLD seconds.
 - set_mood_auto {auto_scene}:    turns mood auto-scene on or off.
 
 select_segment_mode() is also the entry point for the web UI's topology/select_segment_mode
 instruction, so a mode picked there switches the transition scope exactly like the panel does.
+start_storage_place() is shared with the web UI in the same way (live_deck/start_storage_place).
 """
 from typing import Any, Callable, Dict
 
+import core.StoragePlaces as StoragePlaces
 import core.TransitionBridge as TransitionBridge
+from config.coherence_loader import load_coherence_config
 from mood.api import DEFAULT_MANUAL_HOLD
+from transitions.api import PolicyError
 
 
 def _is_global(mode: Any) -> bool:
@@ -25,7 +30,12 @@ def _is_global(mode: Any) -> bool:
 
 
 def sync_mode_scope(mode_master: Any, use_global: bool) -> None:
-    """Switch the transition sector between Global Modes (unison) and Local Modes (per-segment)."""
+    """
+    Switch the transition sector between Global Modes (unison) and Local Modes (per-segment).
+    Leaves the Storage Place that was playing: its effects belong to the other scope.
+    """
+    mode_master.transitions.set_layers((), start=False)
+    mode_master._storage_place = "" if use_global else StoragePlaces.FREE.name
     mode_master._use_global_modes = bool(use_global)
     if use_global and mode_master.segments_list:
         sids = [
@@ -47,7 +57,6 @@ def sync_mode_scope(mode_master: Any, use_global: bool) -> None:
         mode_master._push_installation()
     else:
         mode_master._push_installation()
-        from config.coherence_loader import load_coherence_config
         try:
             mode_master.transitions.configure(load_coherence_config(mode_master.infos))
         except Exception:
@@ -142,6 +151,36 @@ def _set_mode_scope(mode_master: Any, command: Dict[str, Any]) -> bool:
     return False
 
 
+def start_storage_place(mode_master: Any, name: Any) -> str:
+    """Play a Storage Place. Returns "" or, when it cannot play, why; the place playing before then stays."""
+    place = mode_master._storage_places.get(name) if isinstance(name, str) else None
+    if place is None:
+        return f"No storage place is called {name!r}"
+    segments, transitions = mode_master.segments_list, mode_master.transitions
+    was_room, was_place = bool(getattr(mode_master, "_use_global_modes", False)), mode_master._storage_place
+    zones = load_coherence_config(mode_master.infos)["zones"]
+    try:
+        layers, room = StoragePlaces.resolve(place, segments, zones)
+        if room != was_room:
+            sync_mode_scope(mode_master, room)
+        else:
+            mode_master._push_installation()  # the draw starts from the effects really on stage
+        transitions.set_layers(layers)
+    except (StoragePlaces.PlaceError, PolicyError) as exc:
+        if bool(getattr(mode_master, "_use_global_modes", False)) != was_room:
+            sync_mode_scope(mode_master, was_room)
+            if was_place:
+                transitions.set_layers(StoragePlaces.resolve(mode_master._storage_places[was_place], segments, zones)[0], start=False)
+            mode_master._storage_place = was_place
+        return str(exc)
+    mode_master._storage_place = name
+    return ""
+
+
+def _start_storage_place(mode_master: Any, command: Dict[str, Any]) -> bool:
+    return start_storage_place(mode_master, command.get("name")) == ""
+
+
 def _set_mood(mode_master: Any, command: Dict[str, Any]) -> bool:
     mood = getattr(mode_master, "mood", None)
     palette = command.get("palette") or command.get("mood")
@@ -164,6 +203,7 @@ _HANDLERS: Dict[str, Callable[[Any, Dict[str, Any]], bool]] = {
     "set_segment_mode": _set_segment_mode,
     "set_global_mode": _set_global_mode,
     "set_mode_scope": _set_mode_scope,
+    "start_storage_place": _start_storage_place,
     "set_mood": _set_mood,
     "set_mood_auto": _set_mood_auto,
 }

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vialactée front end v4</title>
+<meta name="claude:search" content="Clickable mock-up of the Vialactée lighting control main window, laid out like MADRIX 5: Deck A, Preview Output and Deck B on top, Storage grids below, and a lower area that switches between Layers, Colors, Groups, Cue Lists, Timelines and Scheduling. Under it, a table of names, the changes to earlier decisions and open questions. Dark control-desk look with lime and blue states.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#17181a);--ink:light-dark(#17181a,#ececea);--dim:light-dark(#55585c,#a3a7ab);--line:light-dark(#c9cac5,#3a3d41);--sel:#b4e61e;--occ:#22b8e6;--p:#2b2d30;--k:#1a1b1d;--b:#44474c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans","Segoe UI",sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+#app{color-scheme:dark;background:#0b0c0d;color:#e6e7e8;min-width:1180px;font-size:13px;line-height:1.3;padding:0 8px 10px}
+#app button,#app select,#app input{font:500 13px "IBM Plex Sans",sans-serif;color:#f0f1f2;background:var(--b);border:1px solid #5a5e64;border-radius:4px;min-height:30px;padding:3px 9px;cursor:pointer}
+#app button:hover{background:#565a60}#app :focus-visible{outline:2px solid #fff;outline-offset:1px}
+#app .on{background:var(--sel)!important;color:#141a00!important;border-color:var(--sel)!important}
+#app .red{background:#c22727!important;border-color:#ff6a6a!important}
+nav{display:flex;gap:2px;align-items:center;padding:4px 0}
+#app nav button{background:none;border-color:transparent}
+.menu{position:relative}.menu div{display:none;position:absolute;z-index:9;top:100%;left:0;background:#202225;border:1px solid #5a5e64;border-radius:4px;padding:4px;width:230px}
+.menu:focus-within div,.menu:hover div{display:block}.menu div button{display:block;width:100%;text-align:left}
+.logo{font:600 22px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-align:center;padding:2px}
+.top{display:grid;grid-template-columns:1fr .78fr 1fr;gap:8px}
+.pn{background:var(--p);border-radius:6px;padding:8px}
+.pv{position:relative;background:#050506;border-radius:4px}.pv canvas{display:block;width:100%;height:190px}
+.tag{position:absolute;left:8px;top:6px;font-weight:600}.tag i{font-style:normal;padding:1px 6px;border-radius:3px;background:#3a3d41;margin-left:6px}.tag i.live{background:var(--sel);color:#141a00}
+.r{display:flex;gap:5px;align-items:center;margin-top:6px}.g{flex:1}
+input[type=range]{accent-color:var(--sel);padding:0!important;min-height:22px!important;width:100%}
+.st{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:6px}
+#app .st button{padding:2px 3px;height:46px;text-align:left;font-size:12px;line-height:1.15;overflow:hidden;position:relative}
+.st small{display:block;color:#d5d8db;font-size:11px;letter-spacing:-.02em}
+#app .st .occ{background:#0f5a73;border-color:var(--occ)}#app .st .oth{outline:2px dashed var(--sel);outline-offset:-3px}#app .st .on small{color:#2b3500}
+.low{display:grid;grid-template-columns:1fr 200px;gap:8px;margin-top:8px}.low.sym{grid-template-columns:1fr 200px 1fr}
+#low{display:contents}#low>*{order:1}#low>*+*{order:3}#mid{order:2}
+.ar{display:flex;flex-direction:column}#app .ar .al{flex:1 1 180px;height:auto;min-height:180px;align-content:start}
+.cmp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--bg)}.cmp button{font:500 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:6px 14px;border:1px solid var(--dim);border-radius:6px;background:none;color:var(--ink);cursor:pointer}.cmp button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.zl{display:grid;grid-template-columns:90px 1fr auto;gap:8px;padding:5px 2px;border-bottom:1px solid #3a3d41}
+.q{height:190px;overflow:auto;background:var(--k);border-radius:4px}.q>div{display:flex;gap:4px;align-items:center;padding:3px 6px;border-bottom:1px solid #33363a}.q .cur{background:var(--sel);color:#141a00}#app .q button{min-height:24px;padding:0 7px}
+.b .aonly,.a .bonly{display:none!important}
+.tabs{display:flex;gap:3px;margin-top:8px;background:var(--k);padding:4px;border-radius:4px}
+.al{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;height:180px;overflow:auto;margin-top:6px;background:var(--k);padding:6px;border-radius:4px}
+.al label{display:flex;gap:5px;align-items:center;font-size:12.5px;min-height:24px}.al b{grid-column:1/-1;color:#b9bdc2;font-weight:500}
+.al input,#app .al input{min-height:0;accent-color:var(--sel)}
+#app table{width:100%;border-collapse:collapse}#app th{background:#3a3d41;font-weight:500;padding:4px 6px;text-align:left}#app td{padding:5px 6px;border-bottom:1px solid #3a3d41}#app tr.cur td{background:var(--sel);color:#141a00}
+.body{background:var(--k);border-radius:4px;min-height:262px;overflow:auto}
+.fd{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}.fd input{writing-mode:vertical-lr;direction:rtl;height:120px;width:24px!important;margin:4px auto;display:block}
+.sw{display:flex;height:22px;border-radius:3px;overflow:hidden}.sw i{flex:1}
+.bar{height:6px;background:#000;border-radius:3px;margin-top:6px}.bar i{display:block;height:100%;background:var(--sel);width:0;border-radius:3px}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+h1{font:600 40px/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px}h2{font:600 28px/1.1 "Barlow Condensed",sans-serif;margin:44px 0 8px}
+p,main li{max-width:70ch}main table{width:100%;border-collapse:collapse;font-size:15px}main th,main td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}main th{color:var(--dim);font-weight:500}
+.dim{color:var(--dim)}
+@media(max-width:600px){main table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--dim)}}
+</style></head><body>
+<div class="cmp" style="display:none"><b>Compare:</b><button data-v="a">Deck A and Deck B, with the Storage grid</button><button data-v="b">Now and Next, with the queue</button></div>
+<div class="scroll"><div id="app">
+<nav id="menus" aria-label="Menu"></nav>
+<div class="top">
+ <section id="dA"></section>
+ <section><div class="pn"><div class="logo">VIALACTÉE</div>
+  <div class="bonly"><div class="r" style="margin:0 0 6px"><b class="g">Cue List: Friday night</b><button id="add">+ Add</button></div><div class="q" id="queue"></div></div>
+  <div class="pv aonly"><span class="tag">Preview Output</span><canvas id="cO"></canvas></div>
+  <div class="r aonly"><button id="toA" title="Fade To Left">◀</button><input type="range" id="xf" min="0" max="1" step=".005" value="0" aria-label="Crossfader"><button id="toB" title="Fade To Right">▶</button></div>
+  <div class="r"><select id="ft" class="g" aria-label="Fade Type"></select><button id="af" class="aonly" style="flex:none">Auto Fade</button><input id="tm" type="number" min="0" max="20" step=".1" value="2" style="width:58px;flex:none" aria-label="Fade Time in seconds" title="Fade Time, seconds"><span>s</span></div>
+  <div class="r"><button id="mode" class="g">Programmer</button><select id="view" class="g" aria-label="View"></select><button id="strobe" title="Hold">Strobe</button></div>
+ </div>
+ <div class="pn" style="margin-top:8px"><div class="r" style="margin:0"><b>Tempo</b><span id="bpm" style="font-size:20px;font-weight:600">126.0</span>BPM<span class="g"></span><button id="tap">Tap</button><button data-t=".5">÷2</button><button data-t="2">×2</button></div></div></section>
+ <section id="dB"></section>
+</div>
+<div class="low" id="lowg"><div id="low"></div>
+ <div id="mid"><div class="pn"><b id="clname">Cue List: Friday night</b><div class="r"><button id="pp" title="Play/Pause">❚❚</button><button id="bk" title="Back">◀</button><button id="go" class="g" title="Go">Go ▶</button></div><div class="bar"><i id="pg"></i></div><div class="r"><button id="auto" class="g" title="The algorithm runs the Free place">Autopilot</button></div><div id="who" style="margin-top:6px;color:#b9bdc2"></div></div>
+ <div class="pn" style="margin-top:8px"><div class="fd"><div><button id="frz">Freeze</button><input type="range" id="ms" min="0" max="255" value="255" aria-label="Master"><span id="msv">255</span></div><div><button id="agc" class="on">AGC</button><input type="range" id="ai" min="0" max="100" value="45" aria-label="Audio Input Level"><span id="aiv">45</span></div></div><div class="r"><button id="bo" class="g">Blackout</button></div></div></div>
+</div></div></div>
+<main>
+<h1>Vialactée inside the MADRIX layout</h1>
+<p>The window above is a working mock-up of the version chosen on 22 December: Deck A and Deck B, with the Storage grid. The version set aside, Now and Next with the queue, still opens with <a href="#now-next" style="color:inherit">this link</a>, and <a href="#decks" style="color:inherit">this one</a> comes back.</p>
+<p>The areas sit where MADRIX 5.8 puts them and carry MADRIX names where one exists. The Cue List buttons, Freeze, Master and AGC sit in the middle of the Layers view, as in MADRIX. In the full-width views, such as Cue Lists, they move to the right, also as in MADRIX. Try this: click a Storage Place on Deck B, press Auto Fade, then change the view from Layers to Cue Lists. The lights are simulated in the page. Shows, places, tempo and cues are examples. Effects, palettes, zones and transitions are the real ones from the repository.</p>
+<h2>AUTO is one more choice in the effect list</h2>
+<p>In MADRIX a Storage Place holds layers, and each layer plays one effect you picked. Vialactée keeps that and adds one entry at the top of the effect menu: <b>AUTO</b>. On an AUTO layer the algorithm picks among the effects you tick. On any other layer, your effect stays.</p>
+<p>That one entry replaces four separate ideas of version 3: automatic scenes, fixed scenes, locks and compositions.</p>
+<table class="stack"><thead><tr><th>In version 3</th><th>Now</th></tr></thead><tbody>
+<tr><td>Automatic scene</td><td>A Storage Place with at least one AUTO layer</td></tr>
+<tr><td>Fixed scene, composition</td><td>A Storage Place with no AUTO layer</td></tr>
+<tr><td>Lock on a zone</td><td>That zone's layer set to a named effect instead of AUTO</td></tr>
+<tr><td>In charge: the list, you, automatic</td><td>Cue List playing, Cue List paused, Autopilot</td></tr></tbody></table>
+<h2>Names</h2>
+<p>The third column is what your French MADRIX shows, read on your screen or in its menus. A dash means I did not see it there.</p>
+<table class="stack"><thead><tr><th>Version 3</th><th>Now, as in MADRIX</th><th>MADRIX in French</th><th>Note</th></tr></thead><tbody id="names"></tbody></table>
+<h2>What is ours</h2>
+<p>MADRIX has no equivalent of these, so they keep their own names: <b>AUTO</b> and <b>New look</b>, <b>Autopilot</b>, and a <b>Tempo</b> panel in the main window.</p>
+<p>Left out because Vialactée has nothing behind them: Audio Output level, REC, Macros and the MAS script effects. Colour filter, FX filter, mix modes, Speed Master and Chasers are also left out for now. Each one needs new engine work.</p>
+<h2>What changes in your twelve decisions</h2>
+<table class="stack"><thead><tr><th>Decision</th><th>Change</th></tr></thead><tbody>
+<tr><td>1. The word "scene"</td><td>Becomes Storage Place, agreed on 22 December. "Look" stays, for what is on stage at this instant.</td></tr>
+<tr><td>4. Decks become Now and Next</td><td>Reversed on 22 December. The decks stay Deck A and Deck B, as in MADRIX.</td></tr>
+<tr><td>7. The list replaces the grid</td><td>Reversed with it. The Storage grid stays on the main page, and the Cue List has its own view.</td></tr>
+<tr><td>8, 10, 11. Three lists, one scene object, locks</td><td>Kept in substance, carried by layers and AUTO.</td></tr>
+<tr><td>2, 3, 5, 6, 9, 12</td><td>Unchanged. GO is Go, ANOTHER LOOK is New look.</td></tr></tbody></table>
+<p>MADRIX also answers one open question of version 3. In Operator mode, changes made live are dropped when you leave the place. In Programmer mode they are kept. A lock set during a show would follow that rule.</p>
+<h2>What could go wrong</h2>
+<ul>
+<li><b>Two decks cost more.</b> The engine crosses from one effect to the next today. Showing a prepared deck before it plays means running both at once. I have not measured that.</li>
+<li><b>Room effects ignore layers.</b> They draw on every zone, so a place uses either one layer on the whole room or one layer per zone.</li>
+<li><b>S2L and M2L are my sorting.</b> Effects led by level or spectrum are S2L. Effects led by beats or hits are M2L. That gives 23 and 21, from the tags in <code>config/modes.json</code>. MADRIX's own M2L reads notes, so the match is loose.</li>
+<li><b>Too close a copy.</b> Layout and common words are shared. The logo, icons and artwork here are ours and should stay so.</li></ul>
+<h2>Plan</h2>
+<p>Decided on 22 December, after step 1: a fake app with every page, button and feature comes first (<code>docs/ideas/fake_app/</code>). Steps 2 and later, and the four January needs, wait for the choices made in it.</p>
+<table class="stack"><thead><tr><th>Step</th><th>Built</th><th>Correct means</th></tr></thead><tbody>
+<tr><td>1</td><td>Built on 22 December in the engine: Storage Places with layers and AUTO, read from <code>config/storage_places.json</code>. Saving them from the app comes with step 2.</td><td>One hour of replay on a place that allows 4 effects never shows a fifth. A layer with a named effect never changes over 200 draws.</td></tr>
+<tr><td>2</td><td>Main window: Storage, one deck on stage, Go, New look, Master, Blackout</td><td>A click on a place is on stage within the fade time, and Blackout sends only zeros.</td></tr>
+<tr><td>3</td><td>Cue List view and transport</td><td>Three timed cues play through, each within one second of its time.</td></tr>
+<tr><td>4</td><td>Second deck: its own preview, and the crossfader</td><td>Frame time stays under the 20 ms alert already in the configuration, with both pictures running.</td></tr>
+<tr><td>5</td><td>Colors, Groups, Patch Editor, Device Manager</td><td>Agreed when we get there.</td></tr>
+<tr><td>Later</td><td>Timelines, Scheduling, Touch</td><td></td></tr></tbody></table>
+<p>Art-Net output, MIDI out, several universes and crash safety, asked for January, are not started.</p>
+<p class="dim">Sources: MADRIX 5.8 running on your computer (Layers, Cue Lists and Groups views, and the menus), and its user manual for Colors, Timelines, Scheduling, Touch and the operating modes. Previous version: docs/ideas/frontend_spec_v3.html.</p>
+</main>
+<script>{
+const FX=[["Rainbow","spectrum","field",0,0.35],["Bary Rainbow","spectrum","field",0,0.4],["Middle Bar","beat","bar",0,0.55],["Shining Stars","transient","sparkle",0,0.3],["Proportion Rainbow","spectrum","field",0,0.45],["Opposite Sides","spectrum","bar",0,0.65],["Hyper Strobe","transient","flash",0,0.95],["Chromatic Chaser","beat","head",0,0.7],["Metronome","beat","flash",0,0.65],["Coloured Middle Wave","spectrum","wave",0,0.6],["Impact Shockwave","beat","wave",0,0.9],["Power Bar","level","bar",0,0.7],["Extending Waves","spectrum","wave",0,0.6],["Monolithic Beat Blast","beat","wave",1,0.9],["Architectural VU Equalizer","level","bar",1,0.75],["Concentric Radial Ripple","beat","wave",1,0.8],["Horizon Scanning Blade","beat","head",1,0.85],["Spectral Avalanche","spectrum","wave",1,0.8],["Tableaux","beat","flash",1,0.55],["Bar Clock","beat","bar",1,0.6],["Construction","beat","bar",1,0.65],["Flip-Flop","beat","flash",1,0.75],["Negative Space","transient","flash",1,0.85],["Mosaic","beat","field",1,0.3],["Stalagmites","transient","bar",1,0.75],["Beat Blast Kick","transient","wave",1,0.85],["Ripple Kick","transient","wave",1,0.75],["Band VU","spectrum","bar",1,0.7],["Avalanche Bands","transient","wave",1,0.7],["Christmas Street","transient","bar",1,0.6],["Santa Train","level","head",1,0.6],["Santa Sleigh","level","head",1,0.6],["Grinch","level","head",1,0.6],["Snowball Fight","level","head",1,0.6],["Snow Globe","level","field",1,0.6],["Christmas Trees","level","bar",1,0.6],["Fireplace","level","field",1,0.6],["Northern Lights","level","wave",1,0.6],["Advent Calendar","level","field",1,0.6],["Christmas Stars","transient","sparkle",1,0.6],["Christmas Tree Meter","level","bar",1,0.6],["Candles","level","field",1,0.6],["Rudolph","level","head",1,0.6],["Christmas Party","level","field",1,0.6]].map(([n,l,f,room,e])=>({n,l,f,room,e,c:l=='level'||l=='spectrum'?'S2L':'M2L'}));
+const SEG=[['v4',173,'v',431,204],['h32',48,'h',383,85],['h31',48,'h',383,171],['h30',47,'h',383,1],['v3',173,'v',383,245],['h20',91,'h',292,16],['h00',205,'h',0,16],['v2',173,'v',292,245],['h11',87,'h',205,73],['h10',86,'h',205,189],['v1',173,'v',205,188]];
+const GR={Pillars:['v1','v2','v3','v4'],'Top bars':['h00','h20','h30'],Rungs:['h10','h11','h31','h32'],'Whole room':SEG.map(s=>s[0])};
+const PAL={Cyberpunk:['#00f0ff','#ff0080','#3c00b4','#0064ff'],'Solar Ember':['#ff1e00','#ff8c00','#ffd700','#fff0c8'],'Deep Ocean':['#00c8b4','#00ff96','#0050c8','#0a1450'],Ethereal:['#b482ff','#82ffc8','#ffb4a0','#dce6ff'],'Neon Acid':['#39ff14','#e6ff00','#b400ff','#ff10f0'],'Monochrome Chrome':['#ffffff','#b4becd','#464b55','#c8e6ff']};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),PR=Object.fromEntries(Object.entries(PAL).map(([k,v])=>[k,v.map(rgb)]));
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const strip=FX.filter(x=>!x.room).map(x=>x.n),room=FX.filter((x,i)=>x.room&&i<29).map(x=>x.n),F=n=>FX.find(x=>x.n==n);
+const L=(g,fx,allow)=>({g,fx,allow:new Set(allow||(g=='Whole room'?room:strip)),now:null,sub:255});
+const P={1:['Opening blue','Deep Ocean',[L('Whole room','Mosaic')]],2:['Warm-up','Ethereal',['Pillars','Top bars','Rungs'].map(g=>L(g,'AUTO',['Rainbow','Bary Rainbow','Shining Stars','Proportion Rainbow']))],3:['Friday groove','Solar Ember',[L('Pillars','AUTO'),L('Top bars','Shining Stars'),L('Rungs','AUTO')]],4:['Pillars up','Cyberpunk',[L('Pillars','Power Bar'),L('Top bars','Chromatic Chaser'),L('Rungs','Middle Bar')]],5:['Band intro','Cyberpunk',[L('Whole room','Concentric Radial Ripple')]],6:['Peak','Neon Acid',[L('Whole room','AUTO',['Monolithic Beat Blast','Flip-Flop','Beat Blast Kick','Horizon Scanning Blade'])]],8:['Free','Cyberpunk',['Pillars','Top bars','Rungs'].map(g=>L(g,'AUTO'))]};
+for(const k in P){const[n,pal,layers]=P[k];P[k]={n,pal,layers}}
+const TR=['smooth_cosine_crossfade','wipe_left_to_right','silk_wipe','iris_open','box_wipe','spiral','ember_dissolve','fade_to_black','flash_cut','explosion','supernova','gravity_drop'];
+$('#ft').innerHTML=['The engine chooses',...TR].map(t=>`<option>${t.replace(/_/g,' ')}`).join('');
+const VIEWS=['Layers','Colors','Groups','Cue Lists','Timelines','Scheduling'];$('#view').innerHTML=VIEWS.map(v=>`<option>${v}`).join('');
+const CUES=[['Opening blue',1,'21:00','','fade to black',2],['Warm-up',2,'','45:00','The engine chooses',2],['Pillars up',4,'','','wipe left to right',2.2],['Friday groove',3,'','05:00','The engine chooses',2],['Band intro',5,'','','iris open',1.8],['Peak',6,'01:30','','flash cut',.8],['Free',8,'','','The engine chooses',2]];
+const S={d:{A:3,B:5},tab:{A:0,B:0},xf:0,fade:null,cue:3,play:true,auto:false,bpm:126,phase:0,frz:false,bo:false,str:false,op:false,grp:{Pillars:255,'Top bars':255,Rungs:255},prog:.55};
+const blank=()=>({n:'',pal:'Cyberpunk',layers:[L('Whole room','')]}),pl=d=>P[S.d[d]]||(P[S.d[d]]=blank());
+const live=()=>S.xf<.5?'A':'B';
+const roll=l=>{const a=[...l.allow].filter(n=>n!=l.now);l.now=a.length?a[Math.random()*a.length|0]:[...l.allow][0]||null},look=p=>p.layers.forEach(l=>{if(l.fx=='AUTO')roll(l)});
+Object.values(P).forEach(look);
+const kind=p=>p.layers.some(l=>l.fx=='AUTO')?'AUTO':'';
+/* menus */
+const M={File:['New Setup','Open Setup...','Save Setup','Save Setup As...','Import','Export','Recent Files'],View:['Touch...','Theme','Full Screen'],Preferences:['Patch Editor...','Device Manager...','Audio Performance...','Remote Control...','Options...'],Tools:['Colors...','Groups...','Cue Lists...','Timelines...','Scheduling...','Logfile...','DMX Watcher...','MIDI Watcher...'],Previews:['Deck A','Deck B','Output'],Language:['English','Français'],Help:['User Manual...','About...']};
+$('#menus').innerHTML=Object.entries(M).map(([k,v])=>`<span class="menu"><button aria-haspopup="true">${k}</button><div>${v.map(x=>`<button data-m="${x}">${x}</button>`).join('')}</div></span>`).join('')+'<span class="g"></span><span>Setup: Luciole test</span>';
+$('#menus').onclick=e=>{const v=e.target.dataset.m?.replace('...','');if(VIEWS.includes(v)){$('#view').value=v;low();e.target.blur()}};
+/* decks */
+const VR=()=>document.body.className=='b'?'b':'a';const side=()=>VR()=='b'?[live(),live()=='A'?'B':'A']:['A','B'];
+const deckEl=d=>{if(VR()=='b')return nowNext(d);const p=pl(d),on=live()==d;$('#d'+d).innerHTML=`<div class="pn"><div class="pv"><span class="tag">Deck ${d} <i class="${on?'live':''}">${on?'On stage':'Next'}</i></span><canvas id="c${d}"></canvas></div><div class="r"><button title="Storage">Storage 1</button><input class="g" data-desc="${d}" value="${esc(p.n)}" placeholder="Description" aria-label="Description"><button data-cue="${d}">Cue</button><button data-new="${d}" ${kind(p)?'':'disabled style="opacity:.4"'}>New look</button></div><div class="st">${Array.from({length:32},(_,i)=>i+1).map(i=>{const q=P[i],o=S.d[d=='A'?'B':'A']==i;return`<button data-p="${d}${i}" class="${S.d[d]==i?'on':q?'occ':''} ${o?'oth':''}" title="Storage Place ${i}">${i}${q&&kind(q)?' auto':''}<small>${q?esc(q.n):''}</small></button>`}).join('')}</div></div>`};
+const nowNext=d=>{const p=pl(d),on=live()==d,c=CUES[on?S.cue:nx()];$(on?'#dA':'#dB').innerHTML=`<div class="pn"><div class="pv"><span class="tag">${on?'Now':'Next'} <i class="${on?'live':''}">${esc(p.n)||'Place '+S.d[d]}</i></span><canvas id="c${d}"></canvas></div><div class="r"><button title="Storage Place">Place ${S.d[d]}</button><input class="g" data-desc="${d}" value="${esc(p.n)}" aria-label="Description">${on?`<button data-new="${d}" ${kind(p)?'':'disabled style="opacity:.4"'}>New look</button>`:'<button data-skip="1">Skip it</button>'}</div><div style="min-height:104px;margin-top:6px">${p.layers.map(l=>`<div class="zl"><span>${l.g}</span><span>${l.fx=='AUTO'?(on?l.now:'chosen when it starts'):l.fx||'empty'}</span><span>${l.fx=='AUTO'?'auto':'fixed'}</span></div>`).join('')}</div><div>${on?(c[3]?'Lasts '+c[3]:'Waits for Go'):`Comes in with ${c[4]}, ${c[5].toFixed(1)} s`}</div></div>`};
+const nx=()=>(S.cue+1)%CUES.length;
+const prep=()=>{if(VR()=='b'&&!S.fade){const d=live()=='A'?'B':'A',n=CUES[nx()][1];S.d[d]=n;S.tab[d]=0}};
+let adding=false;
+const queue=()=>{$('#add').textContent=adding?'Close':'+ Add';$('#queue').innerHTML=adding?Object.entries(P).filter(([,p])=>p.n).map(([i,p])=>`<div><span class="g">${i} ${esc(p.n)}${kind(p)?' (auto)':''}</span><button data-pn="${i}">Play now</button><button data-px="${i}">Next</button><button data-pe="${i}">End</button></div>`).join(''):CUES.map((c,k)=>k).slice(S.cue).concat(CUES.map((c,k)=>k).slice(0,S.cue)).map((k,j)=>`<div class="${j?'':'cur'}"><span class="g">${esc(CUES[k][0])}</span><span>${CUES[k][2]||CUES[k][3]||'until Go'}</span>${j?`<button data-up="${k}" ${j<2?'disabled style="visibility:hidden"':''} title="Move up">▲</button><button data-rm="${k}" title="Remove">✕</button>`:''}</div>`).join('')};
+/* lower area */
+const area=d=>{const p=pl(d),i=Math.min(S.tab[d],p.layers.length-1),l=p.layers[i],opts=FX.filter(x=>l.g=='Whole room'?x.room:!x.room);
+return`<div class="pn ar"><div class="r" style="margin:0"><select class="g" data-fx="${d}" aria-label="Effect Selection"><option ${l.fx=='AUTO'?'selected':''}>AUTO</option><option value="" ${l.fx?'':'selected'}>None</option>${['S2L','M2L'].map(c=>`<optgroup label="${c}">${opts.filter(x=>x.c==c).map(x=>`<option value="${x.n}" ${x.n==l.fx?'selected':''}>${c} ${x.n}</option>`).join('')}</optgroup>`).join('')}</select><button data-def="${d}">Defaults</button></div>
+<div class="r" style="flex-wrap:wrap"><label>SUB <input type="range" data-sub="${d}" max="255" value="${l.sub}" style="width:110px"></label><label>Map <select data-map="${d}">${Object.keys(GR).map(g=>`<option ${g==l.g?'selected':''}>${g}`).join('')}</select></label><label>Color List <select data-pal="${d}">${Object.keys(PAL).map(g=>`<option ${g==p.pal?'selected':''}>${g}`).join('')}</select></label></div>
+${l.fx=='AUTO'?`<div class="al"><b>The algorithm may use, on ${l.g}: ${l.allow.size} of ${opts.length}. Playing ${l.now||'nothing'}.</b>${opts.map(x=>`<label><input type="checkbox" data-al="${d}|${x.n}" ${l.allow.has(x.n)?'checked':''}>${x.c} ${x.n}</label>`).join('')}</div>`:`<div class="al" style="align-content:start"><b>${l.fx?`${F(l.fx).c} ${l.fx} stays on ${l.g} until you change it. Its own settings go here.`:'Empty layer. Choose an effect above, or AUTO.'}</b></div>`}
+<div class="tabs"><button data-add="${d}">+ Layer</button>${p.layers.map((q,j)=>`<button data-tab="${d}${j}" class="${j==i?'on':''}">${q.g}${q.fx=='AUTO'?' (auto)':''}</button>`).join('')}</div></div>`};
+const V={Layers:()=>side().map(area).join(''),
+'Cue Lists':()=>`<div class="pn"><div class="body"><table><tr><th></th><th>#</th><th>Description</th><th>Date</th><th>Time Code</th><th>Duration</th><th>Storage</th><th>Place</th><th>Fade</th><th>Fade Time</th></tr>${CUES.map((c,i)=>`<tr class="${i==S.cue&&!S.auto?'cur':''}"><td><button data-goto="${i}" title="Play from this cue">▶</button></td><td>${i+1}</td><td>${esc(c[0])}</td><td>Daily</td><td>${c[2]}</td><td>${c[3]||'until Go'}</td><td>1</td><td>${c[1]}</td><td>${c[4]}</td><td>${c[5].toFixed(1)} s</td></tr>`).join('')}</table></div><div class="r">Add a cue with the Cue button of a deck.</div></div>`,
+Colors:()=>`<div class="pn"><div class="body"><table><tr><th>ID</th><th style="width:45%">Global Color List</th><th>Description</th><th>Used by</th></tr>${Object.entries(PAL).map(([n,c],i)=>`<tr><td>${i+1}</td><td><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span></td><td>${n}</td><td>${Object.values(P).filter(p=>p.pal==n&&p.n).map(p=>esc(p.n)).join(', ')||'—'}</td></tr>`).join('')}</table></div></div>`,
+Groups:()=>`<div class="pn"><div class="body"><table><tr><th>Group</th><th>Fixtures</th><th style="width:40%">Intensity</th></tr>${Object.keys(S.grp).map(g=>`<tr><td>${g}</td><td>${GR[g].join(' ')}</td><td><input type="range" data-grp="${g}" max="255" value="${S.grp[g]}" aria-label="${g} intensity"></td></tr>`).join('')}</table></div></div>`,
+Timelines:()=>`<div class="pn"><div class="body" style="padding:14px">Audio segments above, cue segments below, on one time axis, as in the MADRIX Timeline Editor. For later.</div></div>`,
+Scheduling:()=>`<div class="pn"><div class="body"><table><tr><th>Status</th><th>Description</th><th>Triggers</th><th>Actions</th></tr><tr><td>Active</td><td>Opening</td><td>Timer 18:00, daily</td><td>Cue List &gt; Play</td></tr><tr><td>Active</td><td>Closing</td><td>Timer 02:00, daily</td><td>Master &gt; Set 0</td></tr></table><p style="padding:0 8px">For later.</p></div></div>`};
+const low=()=>{$('#lowg').classList.toggle('sym',$('#view').value=='Layers');$('#low').innerHTML=V[$('#view').value]()};
+const who=()=>{$('#who').textContent=S.auto?'Autopilot runs the Free place.':S.play?`Cue ${S.cue+1} of ${CUES.length}. ${CUES[S.cue][3]?"The list starts the next one.":"This one waits for Go."}`:'Paused. You start the next one.';$('#pp').textContent=S.play&&!S.auto?'❚❚':'▶';$('#auto').className='g'+(S.auto?' on':'')};
+const all=()=>{prep();queue();deckEl('A');deckEl('B');low();who()};
+const fadeTo=(to,t=+$('#tm').value)=>{S.fade={from:S.xf,to,t0:performance.now(),t:Math.max(.01,t)*1000,k:$('#ft').value}};
+const call=(n,t,k)=>{const d=live()=='A'?'B':'A';if(S.d[live()]==n)return;S.d[d]=n;S.tab[d]=0;if(k)$('#ft').value=k;fadeTo(d=='A'?0:1,t);all()};
+const cue=i=>{S.cue=(i+CUES.length)%CUES.length;S.prog=0;S.auto=false;const c=CUES[S.cue];call(c[1],c[5],c[4]);all()};
+$('#app').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset;
+if(D.p){const d=D.p[0],n=+D.p.slice(1),o=d=='A'?'B':'A';if(S.d[o]==n)return;S.d[d]=n;S.tab[d]=0;if(live()==d){S.play=false;S.auto=false}all()}
+if(D.pn){const n=+D.pn;CUES.splice(S.cue+1,0,[P[n].n,n,'','','The engine chooses',2]);adding=false;cue(S.cue+1);S.play=false;who()}
+if(D.px||D.pe){const n=+(D.px||D.pe),c=[P[n].n,n,'','','The engine chooses',2];if(D.px)CUES.splice(S.cue+1,0,c);else{CUES.splice(S.cue,0,c);S.cue++}adding=false;all()}
+if(D.up){const k=+D.up,j=(k-1+CUES.length)%CUES.length;[CUES[k],CUES[j]]=[CUES[j],CUES[k]];all()}
+if(D.rm||D.skip){const k=D.skip?nx():+D.rm;if(CUES.length>2){CUES.splice(k,1);if(k<S.cue)S.cue--;all()}}
+if(t.id=='add'){adding=!adding;queue()}
+if(D.tab){S.tab[D.tab[0]]=+D.tab[1];low()}
+if(D.new){look(pl(D.new));if(VR()=='b')deckEl(D.new);low()}
+if(D.def){const l=pl(D.def).layers[S.tab[D.def]];l.sub=255;low()}
+if(D.add){const p=pl(D.add),g=['Pillars','Top bars','Rungs'].find(g=>!p.layers.some(l=>l.g==g||l.g=='Whole room'));if(g){p.layers.push(L(g,''));S.tab[D.add]=p.layers.length-1;all()}}
+if(D.cue){const p=pl(D.cue);CUES.push([p.n||'Place '+S.d[D.cue],S.d[D.cue],'','',$('#ft').value,+$('#tm').value]);$('#view').value='Cue Lists';all()}
+if(D.goto)cue(+D.goto);if(D.t){S.bpm=Math.min(300,Math.max(30,S.bpm*D.t));$('#bpm').textContent=S.bpm.toFixed(1)}});
+$('#app').addEventListener('input',e=>{const D=e.target.dataset,v=e.target.value,l=d=>pl(d).layers[Math.min(S.tab[d],pl(d).layers.length-1)];
+if(D.sub)l(D.sub).sub=+v;if(D.grp)S.grp[D.grp]=+v;if(D.desc)pl(D.desc).n=v;
+if(e.target.id=='xf'){S.fade=null;const w=live();S.xf=+v;if(w!=live())all()}
+if(e.target.id=='ms')$('#msv').textContent=v;if(e.target.id=='ai')$('#aiv').textContent=v});
+$('#app').addEventListener('change',e=>{const D=e.target.dataset,v=e.target.value,l=d=>pl(d).layers[Math.min(S.tab[d],pl(d).layers.length-1)];
+if(D.fx){const q=l(D.fx);q.fx=v;if(v=='AUTO')roll(q);all()}
+if(D.map){const p=pl(D.map),q=l(D.map),w=v=='Whole room',was=q.g=='Whole room';q.g=v;if(w)p.layers=[q];if(w!=was){q.fx='AUTO';q.allow=new Set(w?room:strip);roll(q)}S.tab[D.map]=p.layers.indexOf(q);all()}
+if(D.pal){pl(D.pal).pal=v;low()}if(D.desc)all();if(e.target.id=='view')low();
+if(D.al){const[d,n]=D.al.split('|'),q=l(d);e.target.checked?q.allow.add(n):q.allow.delete(n);if(!q.allow.has(q.now))roll(q);const s=$('.al')?.scrollTop;low();}});
+$('#toA').onclick=()=>fadeTo(0);$('#toB').onclick=()=>fadeTo(1);$('#af').onclick=()=>fadeTo(live()=='A'?1:0);
+$('#pp').onclick=()=>{if(S.auto)S.auto=false,S.play=true;else S.play=!S.play;who();low()};$('#go').onclick=()=>cue(S.cue+1);$('#bk').onclick=()=>cue(S.cue-1);
+$('#auto').onclick=()=>{S.auto=!S.auto;if(S.auto)call(8);all()};
+$('#mode').onclick=e=>{S.op=!S.op;e.target.textContent=S.op?'Operator':'Programmer'};
+const tog=(id,k,c)=>$(id).onclick=e=>{S[k]=!S[k];e.target.classList.toggle(c,S[k])};tog('#frz','frz','on');tog('#bo','bo','red');$('#agc').onclick=e=>e.target.classList.toggle('on');
+$('#strobe').onpointerdown=()=>S.str=true;addEventListener('pointerup',()=>S.str=false);
+let taps=[];$('#tap').onclick=()=>{const n=performance.now();taps=taps.filter(t=>n-t<3000).concat(n);if(taps.length>2){S.bpm=60000*(taps.length-1)/(n-taps[0]);$('#bpm').textContent=S.bpm.toFixed(1)}};
+/* light simulation */
+const mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),sc=(a,k)=>a.map(x=>x*k),hash=n=>{const s=Math.sin(n*91.7)*4375.5;return s-Math.floor(s)};
+const grad=(p,u)=>{u=((u%1)+1)%1*p.length;const i=u|0;return mix(p[i],p[(i+1)%p.length],u-i)};
+const shade=(f,p,s,u,X,Y,T)=>{const b=T%1,k=Math.exp(-4*b),n=Math.floor(T),lvl=.45+.4*k+.12*Math.sin(T*1.7+s);
+switch(f.f){case'field':return sc(grad(p,u*.6+X*.4+T*.06),.75+.2*k);
+case'bar':return f.room?(u<lvl?grad(p,u*.7):[8,8,10]):(Math.abs(u-.5)*2<lvl?grad(p,Math.abs(u-.5)*1.4):[8,8,10]);
+case'wave':{const r=Math.hypot(X-.55,Y-.5),d=Math.abs(r-b*.8);return sc(grad(p,n*.25),Math.max(.05,1-d*9)*(1-b*.5))}
+case'head':{const h=(T*.25+s*.13)%1,d=(h-u+1)%1;return sc(grad(p,s*.25+n*.1),Math.max(.04,1-d*5))}
+case'sparkle':{const q=hash(Math.floor(u*24)+s*50+n*7);return q>.72?sc(p[(q*40|0)%4],1-b*.6):sc(p[2],.1)}
+default:return sc(p[(n+s)%4],(n+s)%2?k:.06)}};
+const PTS=SEG.flatMap(([id,n,o,x,y],s)=>Array.from({length:Math.ceil(n/5)},(_,i)=>{const u=i*5/n,a=o=='h'?x+i*5:x,b=o=='v'?y-i*5:y;return{id,s,u,x:a,y:b,X:a/435,Y:b/245}}));
+const frame=(p,T)=>PTS.map(q=>{const l=p.layers.find(l=>GR[l.g].includes(q.id)),n=l&&(l.fx=='AUTO'?l.now:l.fx);return n?sc(shade(F(n),PR[p.pal],q.s,q.u,q.X,q.Y,T),l.sub/255):[0,0,0]});
+const sizes=new WeakMap(),paint=(c,px)=>{if(!c)return;let z=sizes.get(c);if(!z||z.w!=c.clientWidth){const r=devicePixelRatio||1;z={w:c.clientWidth,h:c.clientHeight,r};c.width=z.w*r;c.height=z.h*r;sizes.set(c,z)}const g=c.getContext('2d'),k=Math.min((z.w-30)/440,(z.h-34)/250);g.setTransform(z.r,0,0,z.r,0,0);g.clearRect(0,0,z.w,z.h);const ox=(z.w-435*k)/2,oy=24+(z.h-34-245*k)/2;PTS.forEach((q,i)=>{const a=px[i];g.fillStyle=`rgb(${a.map(v=>Math.max(22,v|0))})`;g.beginPath();g.arc(ox+q.x*k,oy+q.y*k,2.3,0,7);g.fill()})};
+const cross=(k,q,x)=>{if(/wipe left/.test(k))return q.X<x*1.02?1:0;if(/iris|box|explosion|supernova|spiral/.test(k))return Math.hypot(q.X-.5,q.Y-.5)<x*.75?1:0;if(/gravity/.test(k))return q.Y<x*1.02?1:0;if(/dissolve/.test(k))return hash(q.x*3+q.y)<x?1:0;if(/flash/.test(k))return x>.5?1:0;return x};
+let last=performance.now(),newLook=0,O=[];const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const step=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;if(!slow)S.phase+=dt*S.bpm/60;
+if(S.fade){const f=S.fade,k=Math.min(1,(now-f.t0)/f.t),w=live();S.xf=f.from+(f.to-f.from)*k;$('#xf').value=S.xf;if(k==1)S.fade=null;if(w!=live()||(k==1&&VR()=='b'))all()}
+newLook+=dt;if(newLook>14){newLook=0;look(pl(live()));if($('#view').value=='Layers'&&!$('#low').contains(document.activeElement))low()}
+if(S.play&&!S.auto&&CUES[S.cue][3]){S.prog+=dt/300;if(S.prog>=1)cue(S.cue+1)}$('#pg').style.width=S.auto?0:(CUES[S.cue][3]?S.prog*100:0)+'%';
+const a=frame(pl('A'),S.phase),b=frame(pl('B'),S.phase);const B2=VR()=='b';if(!B2){paint($('#cA'),a);paint($('#cB'),b)}
+const m=S.bo?0:$('#ms').value/255,k=S.fade?S.fade.k:'',rev=S.fade&&S.fade.to<S.fade.from;
+if(!S.frz||!O.length)O=PTS.map((q,i)=>mix(a[i],b[i],rev?1-cross(k,q,1-S.xf):cross(k,q,S.xf)));
+const st=S.str&&(now/80|0)%2;if(B2)paint($('#c'+side()[1]),S.fade?PTS.map(()=>[0,0,0]):side()[1]=='A'?a:b);paint($(B2?'#c'+live():'#cO'),O.map((c,i)=>sc(st?[255,255,255]:c,m*(S.grp[Object.keys(S.grp).find(g=>GR[g].includes(PTS[i].id))]/255))))
+};const loop=t=>{step(t);requestAnimationFrame(loop)};
+const pick=v=>{document.body.className=v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));if(S.fade){S.xf=S.fade.to;S.fade=null}$('#xf').value=S.xf=Math.round(S.xf);all()};
+document.querySelector('.cmp').onclick=e=>{const v=e.target.dataset.v;if(v){pick(v);history.replaceState(null,'',v=='b'?'#now-next':'#decks')}};
+const fromHash=()=>pick(location.hash=='#now-next'?'b':'a');addEventListener('hashchange',fromHash);fromHash();requestAnimationFrame(loop);
+$('#names').innerHTML=[['Show, show file','Setup','Configuration','The menu says New Setup, Open Setup, Save Setup'],['Scene','Storage Place','Emplacement','256 places in each of 256 Storages. Ours show their name on the button.'],['Now and Next','Deck A and Deck B','—','Chosen on 22 December'],['Zone','Group','Groupe','Pillars, Top bars, Rungs. A layer is mapped on a group.'],['Placement of an effect on a zone','Layer','Calque','Tabs at the bottom of each deck'],['Strip effect, room effect','Effect, S2L or M2L','—','Room effects need a layer on the whole room'],['Colours, palette','Global Color List','Couleurs','The six palettes'],['Scene list','Cue List','Liste de cues','Each row is a Cue'],['How it ends','Duration, Time Code, or empty for Go','Durée, Code temporel','MADRIX columns Follow Cue and Group Preset are left out for now'],['Transition','Fade Type and Fade Time','Fondu, Durée de fondu','Our transitions fill the Fade Type list'],['GO','Go','—','Beside Back and Play/Pause'],['Master 30 %','Master, 0 to 255','—','30 % reads 77'],['Setup, Patch page','Patch Editor','Éditeur de patch','Preferences menu'],['Setup, Devices page','Device Manager','Gestionnaire de périphériques','Preferences menu'],['Setup, Remote page','Remote Control','Contrôle à distance','Preferences menu'],['Setup, Monitor page','DMX Watcher, MIDI Watcher, Logfile','Observateur DMX, Observateur MIDI, Fichier journal','Tools menu'],['Making and running a show','Programmer and Operator','Programmeur','One button under the crossfader']].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+document.querySelectorAll('.stack td').forEach(c=>c.dataset.l=c.closest('table').tHead.rows[0].cells[c.cellIndex].textContent);
+}</script></body></html>

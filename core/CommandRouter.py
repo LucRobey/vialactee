@@ -153,6 +153,14 @@ async def _handle_lock_current_configuration(mm: Any, payload: Dict[str, Any]) -
     return {"applied": True}
 
 
+@router.register("live_deck", "start_storage_place")
+async def _handle_start_storage_place(mm: Any, payload: Dict[str, Any]) -> Dict[str, Any]:
+    reason = PanelCommands.start_storage_place(mm, payload.get("name"))
+    if reason:
+        return {"applied": False, "reason": "storage_place_refused", "message": reason}
+    return {"applied": True}
+
+
 # ========================
 # PAGE: topology
 # ========================
