@@ -70,6 +70,7 @@ class Segment(EffectGuard.GuardedDrawing):
         self.transition_mode_handshake: bool = True
 
         self.modes = {}
+        self.calm: Any = None   # its CalmLayer, given by Mode_master
         self._init_guard(broken)
         self.initiate_modes(orientation)
 
@@ -261,8 +262,12 @@ class Segment(EffectGuard.GuardedDrawing):
     def update_leds(self) -> None:
         """Flush the local segment RGB buffer to the global LED array without allocation."""
         np.clip(self.rgb_list, 0, 255, out=self._last_good)  # the LEDs keep one byte per colour: 300 would show as 44
-        np.multiply(self._last_good, self.listener.luminosite, out=self._scaled_buffer, casting='unsafe')
-        if self.way == "UP" or getattr(self.modes.get(self.activ_mode), "IS_GLOBAL", False):
+        forward = self.way == "UP" or getattr(self.modes.get(self.activ_mode), "IS_GLOBAL", False)
+        picture = self._last_good
+        if self.calm is not None and self.calm.showing:
+            picture = self.calm.mix(picture, reverse=not forward)       # no music: core/CalmLook.py
+        np.multiply(picture, self.listener.luminosite, out=self._scaled_buffer, casting='unsafe')
+        if forward:
             self.leds[self.indexes] = self._scaled_buffer
         else:
             self.leds[self._reversed_indexes] = self._scaled_buffer

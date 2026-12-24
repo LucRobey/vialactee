@@ -14,6 +14,7 @@ import core.TransitionBridge as TransitionBridge
 import core.PanelCommands as PanelCommands
 import core.StoragePlaces as StoragePlaces
 import core.EffectGuard as EffectGuard
+from core.CalmLook import CalmLook
 from config.room_bounds import compute_room_bounds
 from transitions.api import create_transition_service
 from mood.api import create_mood_service
@@ -69,6 +70,7 @@ class Mode_master:
         self._storage_places = StoragePlaces.load_places()
         self._storage_place: str = StoragePlaces.FREE.name  # "" while a room effect picked by hand is playing
 
+        self.calm = CalmLook(sum(self._room_bounds or (1.0, 1.0)))
         self.broken_effects = EffectGuard.BrokenEffects()
         self._survive = {step: EffectGuard.StepGuard(step) for step in ("listener", "music", "mood", "transitions", "connector")}
 
@@ -344,6 +346,7 @@ class Mode_master:
         transition_status = self.transitions.get_status()
         blend = self.transitions.blend
         dt = frame_dt or 0.033
+        self._state_dirty |= self.calm.advance(dt, bool(getattr(self.listener, "sound_heard", True)))
         with self.profiler.measure("modes_render"):
             if getattr(self.profiler, "track_slowest_mode", False) and getattr(self.profiler, "active", False):
                 for seg in self.segments_list:
@@ -431,6 +434,7 @@ class Mode_master:
                     tags=tuple(seg_infos.get("tags", ())),
                     broken=self.broken_effects,
                 )
+                new_segment.calm = self.calm.layer(new_segment.nb_of_leds, new_segment.coords_array)
                 offset += seg_infos["size"]
                 self.segments_list.append(new_segment)
                 self.segments_names_to_index[seg_infos["name"]] = seg_infos["order"]

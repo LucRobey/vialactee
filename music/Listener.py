@@ -9,6 +9,7 @@ from music.AudioAnalyzer import AudioAnalyzer
 from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
 from music.DyadicMetricalAudioAnalyzer import DyadicMetricalAudioAnalyzer
 from music.MusicalContextEngine import MusicalContextEngine
+from music.SoundPresence import SoundPresence
 from music.MusicSignals import DisplayHold, MusicSignals, BRIDGED
 
 logger = logging.getLogger(__name__)
@@ -68,6 +69,9 @@ class Listener:
         self._ring_capacity = max(16, int(lookahead * 60 * 1.5) + 2)  # At least 16 slots, ~450 for 5s at 60fps
         nb_fft = self.ingestion.nb_of_fft_band
         nb_chroma = self.ingestion.nb_of_chroma
+
+        # Is there any music at all; `audio_lost` is set by the audio connector when the sound card stops
+        self.sound, self.audio_lost = SoundPresence(lookahead), False
 
         # Pre-allocated ring arrays (ZERO per-frame allocation)
         self._ring_timestamps = np.zeros(self._ring_capacity, dtype=np.float64)
@@ -153,6 +157,7 @@ class Listener:
             self.context.reset()
         self._tick_signals.clear()
         self._hold.reset()
+        self.sound.reset()
 
         if hasattr(self.analyzer, 'reset'):
             self.analyzer.reset()
@@ -181,6 +186,7 @@ class Listener:
         self.analyzer.update_structural_novelty(current_time, self.dt, self.fps_ratio)
         self.analyzer.detect_band_peaks(current_time, self.dt, self.fps_ratio)
 
+        self.sound.tick(self.ingestion, self.analyzer, self.audio_lost)
         # ---- WRITE into ring buffer (zero allocation) ----
         self._update_ring_buffers(current_time)
 
@@ -339,6 +345,9 @@ class Listener:
     # ==========================================
 
     # 1. Ingestion properties
+    @property
+    def sound_heard(self) -> bool: return self.sound.heard
+
     @property
     def fft_band_values(self): return self._delayed_fft_band_values
     @fft_band_values.setter
