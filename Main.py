@@ -16,8 +16,11 @@ import connectors.Local_AudioFile as Local_AudioFile
 import connectors.Connector as Connector
 import connectors.Light_Guard_Link as Light_Guard_Link
 import core.Mode_master as Mode_master
+import core.ShowKeeper as ShowKeeper
 import hardware.HardwareFactory as HardwareFactory
 import config.Configuration_manager as Configuration_manager
+from light_guard.process_tree import stop_with_light_guard
+from light_guard.show_memory import RESTART_CODE
 
 
 RESTART_REQUESTED = "restart_requested"
@@ -187,6 +190,12 @@ def parse_arguments(args: Optional[List[str]] = None) -> argparse.Namespace:
         help="Hand the pictures to Light Guard, which sends them by Art-Net (docs/manuals/light_guard.md)"
     )
     parser.add_argument(
+        "--show-memory",
+        metavar="FOLDER",
+        default=None,
+        help="Added by Light Guard when it starts the app: where the show is saved, to come back the same"
+    )
+    parser.add_argument(
         "--config", "-c",
         type=str,
         default="config/app_config.json",
@@ -287,7 +296,9 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
     mode_master = Mode_master.Mode_master(listener, infos, *hardware_leds)                                 
     atexit.register(mode_master.flush_sync)
 
-    if cli_args.mode:
+    show_keeper = ShowKeeper.ShowKeeper(cli_args.show_memory, mode_master) if cli_args.show_memory else None
+
+    if cli_args.mode and not (show_keeper and show_keeper.restored):
         # A Global Mode goes through the panel's Global picker path so the transition sector
         # switches to global scope; otherwise every segment is forced onto the local mode.
         if not mode_master.handle_panel_command({"type": "set_global_mode", "mode": cli_args.mode}):
@@ -322,6 +333,8 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
     if infos.get("HARDWARE_MODE") == "light_guard":
         link = Light_Guard_Link.LightGuardLink(mode_master)
         optional_tasks.append(asyncio.create_task(run_optional("Link with Light Guard", link.run()), name="LightGuardLink"))
+    if show_keeper:
+        optional_tasks.append(asyncio.create_task(run_optional("Show memory", show_keeper.save_forever()), name="ShowMemory"))
     if infos.get("startServer", False):
         optional_tasks.append(asyncio.create_task(run_optional("Web server", connector.start_server()), name="Connector"))
         optional_tasks.append(asyncio.create_task(run_optional("Web app", launch_webapp(infos)), name="WebApp"))
@@ -363,7 +376,10 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         atexit.unregister(mode_master.flush_sync)
 
 def run_forever() -> int:
-    """Run the show until it is stopped. Returns the exit code: 1 after a crash, so that whoever started it can tell."""
+    """
+    Run the show until it is stopped. Returns the exit code, so that whoever started it can tell:
+    1 after a crash, RESTART_CODE when Light Guard must start it again.
+    """
     is_win = (sys.platform == "win32")
     if is_win:
         try:
@@ -373,6 +389,8 @@ def run_forever() -> int:
             pass
 
     cli_args = parse_arguments()
+    if cli_args.show_memory:
+        stop_with_light_guard()
     try:
         while True:
             try:
@@ -385,6 +403,8 @@ def run_forever() -> int:
             if result != RESTART_REQUESTED:
                 break
 
+            if cli_args.show_memory:
+                return RESTART_CODE  # Light Guard starts the app again
             # Keep the controller attached to the same terminal so Ctrl+C / stop still works after a web-triggered restart.
             logging.info("Restart requested from the web app. Relaunching the controller...")
     finally:

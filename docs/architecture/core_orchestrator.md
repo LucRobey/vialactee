@@ -212,4 +212,4 @@ A broken effect cannot stop the show. Every call from a segment into an effect g
 - **Storage Places:** an AUTO layer goes on with the rest of its list. A layer whose only effect broke stays on the Safe Light.
 - **Other steps of the frame:** `StepGuard` surrounds the listener, music snapshot, mood, transitions and connector steps of `Mode_master.update()`. A failure skips the step for that frame and is logged at most every 10 seconds.
 - **Around the loop (`Main.py`):** the web server and the web app are optional: the show goes on if they fail or end. After a crash the program exits with code 1.
-- **Not covered:** an effect that never returns blocks the program. That needs a second program to notice it.
+- **An effect that never returns** blocks the program, so it cannot be caught here. Light Guard notices it, and starts the app again without that effect (`core/ShowKeeper.py`, [`docs/manuals/light_guard.md`](../manuals/light_guard.md)).
