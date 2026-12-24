@@ -86,6 +86,17 @@ To start everything with Windows, put a shortcut to `start_show.bat` in the fold
 opens with `Win+R`, `shell:startup`. Closing the window closes everything, but the lamps
 then keep what the controller decides: prefer `Ctrl+C`.
 
+## Flash limit
+
+Light Guard never shows more than 3 flashes in any second on the whole picture, whatever
+the effect, the keys or the restarts do. When 3 are used up, the lamps wait at their low
+level until a second has passed. A light that runs along the strips is not touched, because
+only a few lamps change at a time.
+
+It follows the average of all the lamps, and also each lamp: at most a fifth of them may pass
+3 together. The public rule (WCAG 2) allows a quarter. This is a limit on flashes, not a
+promise that the light is safe for everyone: always warn the public.
+
 ## Settings
 
 In `config/light_guard.json`, read when Light Guard starts:
@@ -99,7 +110,7 @@ In `config/light_guard.json`, read when Light Guard starts:
 | `colour_order` | order of the colours in the lamps: `"RGB"`, `"GRB"`... With a `W` (`"GRBW"`) for lamps with white |
 | `sync_to` | `"nobody"`, or the address that gets ArtSync, usually the one of every machine (`192.168.1.255`). Only if the controller needs it |
 | `brightness` | brightness at the start, in % |
-| `brightness_limit` | the brightness that nobody can pass, in %. **Keep 30 or less with real lamps until the flash limit exists** |
+| `brightness_limit` | the brightness that nobody can pass, in %. Before you raise it, check what the power supply and the place allow |
 | `page_port` | the last part of the page's address |
 | `plain_light` | red, green and blue of the plain light, before brightness |
 
@@ -147,9 +158,13 @@ It kills the real app 20 times, then Light Guard, plays an effect that never end
 stops the app 3 times close together. It takes 55 minutes (`--kills 2` for 9 minutes) and
 plays a song aloud.
 
+    python tools/flash_trial.py
+
+It counts the flashes of every effect at full brightness on 20 songs, without showing
+anything (`--songs 2 --seconds 20` for a short one).
+
 ## Not done yet
 
-- The number of flashes is not limited.
 - No real controller or strip has been used yet, only the fake controller.
 - All outputs have the same colour order.
 - The chandelier with its ESP32 does not use Art-Net, so Light Guard does not protect it.
@@ -177,7 +192,7 @@ plays a song aloud.
   (1,188 bytes): `VLG1`, run of the app (uint32), picture number (uint32), part, parts,
   lamps (uint16 each), all little-endian, then R, G, B. A picture with a missing part is
   never shown.
-- Order: connected lamps only, picture or plain light or lamp test, brightness and its limit, Blackout, colour order, universes, Art-Net.
-  The flash limit will go between the brightness and the Blackout.
+- Order: connected lamps only, picture or plain light or lamp test, brightness and its
+  limit, Blackout, flash limit, colour order, universes, Art-Net.
 
 Art-Net™ Designed by and Copyright Artistic Licence Holdings Ltd.
