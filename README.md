@@ -49,7 +49,7 @@ Vialactée is strictly governed by **The 9 Untouchable Golden Axioms (Tier 0)**:
 2. **[AXIOM-02: Zero Dynamic Heap Allocations](./docs/axioms/AXIOM-02_ZERO_ALLOCATION.md)**: 0 heap allocations inside the render hot loop; decoupled WebSocket telemetry.
 3. **[AXIOM-03: Physical Chandelier Geometry](./docs/axioms/AXIOM-03_HARDWARE_GEOMETRY.md)**: Unified JSON single truth; vertical strips physically wired bottom-up (`step.y = -1`).
 4. **[AXIOM-04: Network Transport Protocols](./docs/axioms/AXIOM-04_NETWORK_PROTOCOLS.md)**: UDP datagrams $\le 1,202\text{ B}$ (safe from MTU fragmentation); $\le 10\text{ Hz}$ telemetry.
-5. **[AXIOM-05: Predictive Lookahead Sync](./docs/axioms/AXIOM-05_LOOKAHEAD_SYNC.md)**: Speaker cone back-projection ($T_{\text{speaker}}$) with $< 50\text{ ms}$ perceptual sync.
+5. **[AXIOM-05: Predictive Lookahead Sync](./docs/axioms/AXIOM-05_LOOKAHEAD_SYNC.md)**: Speaker cone back-projection ($T_{\text{speaker}}$) with $< 50\text{ ms}$ perceptual sync; live sound has no delay, its beats are predicted ahead.
 6. **[AXIOM-06: Perceptual Invariance & Real-Beat Gating](./docs/axioms/AXIOM-06_PERCEPTUAL_RHYTHM.md)**: Graceful volume decay on low confidence; strobes gated by `is_real_beat`.
 7. **[AXIOM-07: Code Governance & 500-Line Ratchet](./docs/axioms/AXIOM-07_CODE_GOVERNANCE.md)**: 500-line cap on production files; grandfathered files only shrink.
 8. **[AXIOM-08: Clean-Room Zero-Regression Gate](./docs/axioms/AXIOM-08_RESEARCH_REGRESSION.md)**: Immutable benchmark ground truth; zero regression gate on beat models.
