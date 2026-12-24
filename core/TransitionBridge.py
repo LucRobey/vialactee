@@ -10,20 +10,29 @@ project object and the rest of the project never sees sector internals.
 - build_installation_snapshot: Segment list        -> InstallationSnapshot (Installation door)
 - apply_orders:                TransitionOrders    -> OrderAck             (Orders + Acknowledgement doors;
                                                                             also forwards orders.palette to the mood sector)
+- leave_out_broken_effects:    BrokenEffects       -> Installation + Storage Place doors
 """
 import json
+import logging
 import os
 from typing import Any, Dict, List, Optional, Tuple
 
 import core.Segment as Segment
+import core.StoragePlaces as StoragePlaces
+from config.coherence_loader import load_coherence_config
+from core.EffectGuard import BrokenEffects
 from transitions.api import (
     InstallationSnapshot,
     ModeProfile,
     MusicSnapshot,
     OrderAck,
+    PolicyError,
     SegmentDescriptor,
     TransitionOrders,
 )
+
+
+logger = logging.getLogger("TransitionBridge")
 
 
 def _f(value: Any, default: float = 0.0) -> float:
@@ -128,10 +137,12 @@ def _segment_descriptor(seg: Any) -> SegmentDescriptor:
     sid = str(getattr(seg, "id", "") or (name[8:].strip() if name.startswith("Segment ") else name))
     raw_tags = tuple(str(t) for t in (getattr(seg, "tags", ()) or ()) if t)
     tags = tuple(dict.fromkeys([*raw_tags, f"orientation:{ori}"]))
+    modes = tuple(getattr(seg, "modes", {}).keys())
+    broken = getattr(seg, "broken", None)
     return SegmentDescriptor(
         name=name,
         orientation=ori,
-        available_modes=tuple(getattr(seg, "modes", {}).keys()),
+        available_modes=broken.offered(sid, modes) if isinstance(broken, BrokenEffects) else modes,
         active_mode=str(getattr(seg, "activ_mode", "")),
         is_blocked=bool(getattr(seg, "isBlocked", False)),
         id=sid,
@@ -152,6 +163,34 @@ def build_installation_snapshot(
         modes=mode_profiles,
         room_bounds=room_bounds,
     )
+
+
+def leave_out_broken_effects(mode_master: Any) -> None:
+    """
+    Tell the sector to stop drawing the effects that broke. Waits for a calm moment: describing the
+    installation again in the middle of a change would lose it. Until then, and if the sector cannot
+    do without them, a broken effect that is drawn shows as the Safe Light.
+    """
+    status, broken = mode_master.transitions.get_status(), mode_master.broken_effects
+    if status.is_in_transition or status.is_pending or any(s.is_in_transition for s in mode_master.segments_list):
+        return
+    broken.changed = False
+    mode_master._state_dirty = True
+    layers: Tuple[Any, ...] = ()
+    place = mode_master._storage_places.get(mode_master._storage_place)
+    if place is not None:
+        layers, _ = StoragePlaces.resolve(place, mode_master.segments_list, load_coherence_config(mode_master.infos)["zones"])
+    broken.forget_pins()
+    fitted = broken.fit_layers(layers)
+    mode_master.transitions.set_layers((), start=False)  # the old layers may name an effect that is now left out
+    try:
+        mode_master._push_installation()
+        mode_master.transitions.set_layers(fitted, start=False)
+    except PolicyError as exc:
+        logger.warning("(TB) The draw needs the broken effects, they will show as Safe Light: %s", exc)
+        broken.offer_all()
+        mode_master._push_installation()
+        mode_master.transitions.set_layers(layers, start=False)
 
 
 def apply_orders(mode_master: Any, orders: TransitionOrders) -> OrderAck:

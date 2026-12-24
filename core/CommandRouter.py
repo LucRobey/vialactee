@@ -176,6 +176,10 @@ async def _handle_topology_select_segment_mode(mm: Any, payload: Dict[str, Any])
         return {"applied": False, "reason": "unknown_segment"}
     # Same path as the desktop panel: swaps the segment (or all of them for a Global Mode) and
     # switches the transition sector between global and per-segment scope to match.
+    broken_name = segment._normalize_mode_name(mode_name)
+    if broken_name in mm.broken_effects:
+        return {"applied": False, "reason": "broken_effect",
+                "message": f"{broken_name} broke and is left out until the app restarts"}
     if not PanelCommands.select_segment_mode(mm, segment_name, mode_name):
         return {"applied": False, "reason": "unknown_mode"}
     return {"applied": True}
