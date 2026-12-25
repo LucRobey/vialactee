@@ -3,7 +3,7 @@
 > **Date:** 2026-12-25  
 > **Agent / Model:** Claude Opus 5.6  
 > **Primary Goal:** When the app stops or an effect is stuck, Light Guard starts the app again with the same show, without the stuck effect.  
-> **Status:** IN PROGRESS (waits for the owner's yes)  
+> **Status:** COMPLETED (merged with the owner's yes)  
 > **Commits:** on branch `claude/project-thread-41c4y4` (pushed: yes)  
 > **Skills Used:** `vialactee-project`  
 > **Skill Friction:** none

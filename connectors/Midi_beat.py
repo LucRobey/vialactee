@@ -65,8 +65,7 @@ class MidiBeat:
     def _work(self) -> None:
         problem = None
         while not self._closing:
-            program = subprocess.Popen(self._command, cwd=ROOT, stdin=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                                       creationflags=getattr(subprocess, "HIGH_PRIORITY_CLASS", 0))
+            program = subprocess.Popen(self._command, cwd=ROOT, stdin=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             errors: List[str] = []
             listening = threading.Thread(target=lambda: errors.extend(program.stderr), daemon=True)
             listening.start()

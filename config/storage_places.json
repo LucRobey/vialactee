@@ -18,6 +18,33 @@
       "layers": [
         { "group": "all", "effect": "AUTO", "allowed": ["Bar Clock", "Mosaic", "Tableaux", "Negative Space"] }
       ]
+    },
+    {
+      "name": "Test Day",
+      "layers": [
+        {
+          "group": "all", "effect": "AUTO",
+          "allowed": [
+            "Rainbow", "Bary Rainbow", "Middle Bar", "Proportion Rainbow",
+            "Opposite Sides", "Hyper Strobe", "Chromatic Chaser", "Metronome",
+            "Coloured Middle Wave", "Impact Shockwave", "Power Bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Test Day Room",
+      "layers": [
+        {
+          "group": "all", "effect": "AUTO",
+          "allowed": [
+            "Monolithic Beat Blast", "Architectural VU Equalizer", "Horizon Scanning Blade", "Tableaux",
+            "Bar Clock", "Construction", "Flip-Flop", "Negative Space",
+            "Mosaic", "Stalagmites", "Beat Blast Kick", "Ripple Kick",
+            "Band VU", "Avalanche Bands"
+          ]
+        }
+      ]
     }
   ]
 }
