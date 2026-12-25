@@ -3,15 +3,13 @@ connectors/Computer_sound.py
 What Windows is playing, recorded directly and without delay (WASAPI loopback, preset `live_computer`).
 
 `sounddevice` cannot do this, so the recording goes through PyAudioWPatch (Windows only, see requirements.txt).
-The stream looks like a `sounddevice.InputStream` to connectors/Local_Microphone.py, with two differences hidden here:
+The stream looks like a `sounddevice.InputStream` to connectors/Local_Microphone.py, with two differences:
 - Windows records at the output's own rate (often 48,000 Hz): `StreamResampler` brings it to the engine's rate;
-- Windows sends nothing at all while nothing is playing: `fill_silence` sends zeros instead, or the engine would stand
-  still on its last beat.
+- Windows sends nothing at all while nothing is playing: `silent_when_paused` tells it, and Local_Microphone gives the
+  analyzer silence meanwhile, as it does for every input that stops.
 """
 import logging
 import math
-import threading
-import time
 import types
 from typing import Any, Callable, Optional
 
@@ -23,9 +21,6 @@ except ImportError:
     pyaudiowpatch = None
 
 logger = logging.getLogger(__name__)
-
-SILENT_AFTER_S: float = 0.15    # nothing received for this long: nothing is playing
-SILENCE_MARGIN_S: float = 0.05  # zeros are sent up to this long ago, so they never overlap sound on its way
 
 
 class StreamResampler:
@@ -71,8 +66,6 @@ class ComputerSoundStream:
                                "(pip install PyAudioWPatch)")
         self._callback = callback
         self._rate = rate
-        self._lock = threading.Lock()
-        self._last = time.monotonic()                              # up to when sound, or silence, was sent
         self._audio = pyaudiowpatch.PyAudio()
         self._stream: Any = None
         try:
@@ -99,34 +92,19 @@ class ComputerSoundStream:
 
     def _received(self, data: bytes, frames: int, time_info: Any, status: int) -> Any:
         block = np.frombuffer(data, dtype=np.float32).reshape(-1, self._channels).mean(axis=1)
-        with self._lock:
-            self._last = time.monotonic()
-            held = 0.0
-            if self._resampler is not None:
-                block, held = self._resampler.process(block), self._resampler.delay_s
-            now = time_info["current_time"]
-            info = types.SimpleNamespace(currentTime=now, inputBufferAdcTime=time_info["input_buffer_adc_time"] - held)
-            self._callback(block.reshape(-1, 1), len(block), info, None)
+        held = 0.0
+        if self._resampler is not None:
+            block, held = self._resampler.process(block), self._resampler.delay_s
+        now = time_info["current_time"]
+        info = types.SimpleNamespace(currentTime=now, inputBufferAdcTime=time_info["input_buffer_adc_time"] - held)
+        self._callback(block.reshape(-1, 1), len(block), info, None)
         return None, pyaudiowpatch.paContinue
-
-    def fill_silence(self) -> None:
-        """To be called often: while nothing is playing, sends the silence that Windows does not send."""
-        with self._lock:
-            missing = time.monotonic() - self._last
-            if missing < SILENT_AFTER_S:
-                return
-            frames = int((missing - SILENCE_MARGIN_S) * self._rate)
-            self._last += frames / self._rate
-            # the first of these samples is `missing` seconds old
-            info = types.SimpleNamespace(currentTime=missing, inputBufferAdcTime=0.0)
-            self._callback(np.zeros((min(frames, self._rate), 1)), min(frames, self._rate), info, None)
 
     @property
     def active(self) -> bool:
         return bool(self._stream.is_active())
 
     def start(self) -> None:
-        self._last = time.monotonic()
         self._stream.start_stream()
 
     def close(self) -> None:

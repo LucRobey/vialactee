@@ -128,6 +128,7 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **`live_aux`:** the first input named `"line in"`, `"entrée ligne"` or `"aux"`, one that is not USB if there is a choice. **`live_usb`:** the first input with `"usb"` in its name, webcams left out. If none is found, no other input is taken (it could be the room's microphone): the log lists the inputs, and the program looks again until it appears. `audio_output_latency` is set to `0`.
 * **Channels:** the first two of the device are read.
 * **`fakeDelay`:** `0.0s`, the next beat is guessed ahead; `led_latency` as for `"mic"`, and `live_input_latency` for the input's own delay.
+* **Pulled out:** the calm look plays, and the input is opened again by itself when it is back (`docs/architecture/audio_pipeline.md` §1.1).
 * **Test:** `python -m research.scoreboard.live_input` plays known songs into the input and compares with the same songs read from files.
 
 #### 6. `"custom"` (Manual Hardware Control)

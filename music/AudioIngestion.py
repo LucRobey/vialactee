@@ -1,6 +1,7 @@
+import math
 import time
 import numpy as np
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 import logging
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,9 @@ class AudioIngestion:
         self._sub_lo, self._sub_hi = (int(i) for i in np.searchsorted(freqs, (20.0, 60.0)))
         self._sub_scale: float = 2.0 / (self.buffer_size * float(np.sum(self.hanning_window ** 2)))
         self.sub_mean_square: float = 0.0           # read by music/SubLevelSignal.py
+        # Energy from 250 to 8000 Hz, in dB under full scale. None until a first sound is given.
+        self._sound_lo, self._sound_hi = (int(i) for i in np.searchsorted(freqs, (250.0, 8000.0)))
+        self.sound_db: Optional[float] = None       # read by music/SoundPresence.py
         # Power of each of the eleven frequencies from 54 to 162 Hz, same scale. Filled in place.
         self._bass_lo, self._bass_hi = 5, 16
         self.bass_powers: np.ndarray = np.zeros(self._bass_hi - self._bass_lo)      # read by music/BassLevelSignal.py
@@ -198,6 +202,8 @@ class AudioIngestion:
 
         sub = fft_result[self._sub_lo:self._sub_hi]
         self.sub_mean_square = float(sub.dot(sub)) * self._sub_scale
+        heard = fft_result[self._sound_lo:self._sound_hi]
+        self.sound_db = 10.0 * math.log10(float(heard.dot(heard)) * self._sub_scale + 1e-12)
         np.square(fft_result[self._bass_lo:self._bass_hi], out=self.bass_powers)
         self.bass_powers *= self._sub_scale
         np.dot(self._note_matrix, fft_result[self._note_lo:self._note_hi], out=self.note_bands)
