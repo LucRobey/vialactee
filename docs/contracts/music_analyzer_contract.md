@@ -166,6 +166,7 @@ Orchestrator lifecycle methods and internal component references (not visual sig
 | `audio_lost` | `bool` | Set by the audio connector while the sound card gives nothing: the analyzer is then fed silence, and `sound_heard` does not wait for the look-ahead. |
 | `process_raw_audio` | Method (`process_raw_audio(audio_data)`) | Feeds a raw PCM audio chunk into `AudioIngestion`. |
 | `tap_beat` | Method (`tap_beat(at=None)`) | One press of the Tap key at time `at` (`time.time()`). Returns the presses counted, whether the tapped beat is used and its tempo, or `None` when the sound is not live (§1). |
+| `tap_status` | Method (`tap_status()`) | The same answer as `tap_beat`, without a press. |
 | `auto_beat` | Method (`auto_beat()`) | Leaves the tapped beat for the guessed one; `False` when the sound is not live. |
 
 ---

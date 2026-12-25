@@ -108,9 +108,16 @@ class Listener:
         self._delayed_asserved_fft_band = np.zeros(nb_fft)
         self._delayed_band_proportion = np.zeros(nb_fft)
         self._delayed_band_means = np.zeros(nb_fft)
+        self._delayed_band_flux = np.zeros(nb_fft)
+        self._zero_delayed_numbers()
+
+        # Musical Context Engine (6 canonical regimes, Schmitt hysteresis, crossfading)
+        context_cfg = infos.get("musical_context") or infos.get("context_engine")
+        self.context = MusicalContextEngine(self, config=context_cfg)
+
+    def _zero_delayed_numbers(self) -> None:
         self._delayed_smoothed_total_power = 0.0
         self._delayed_asserved_total_power = 0.0
-        self._delayed_band_flux = np.zeros(nb_fft)
         self._delayed_is_song_change = False
         self._delayed_is_verse_chorus_change = False
         self._delayed_asserved_novelty = 0.0
@@ -119,10 +126,6 @@ class Listener:
         self._delayed_novelty_gm = 0.0
         self._delayed_rhythm_salience = 0.0
         self._delayed_beat_trust = 0.0
-
-        # Musical Context Engine (6 canonical regimes, Schmitt hysteresis, crossfading)
-        context_cfg = infos.get("musical_context") or infos.get("context_engine")
-        self.context = MusicalContextEngine(self, config=context_cfg)
 
     def reset(self) -> None:
         """Resets all ring buffers, read/write pointers, delayed state, and underlying analyzer."""
@@ -142,16 +145,7 @@ class Listener:
                       self._delayed_band_means, self._delayed_band_flux, self._prev_coarse_fft, self._coarse_flux):
             d_buf.fill(0)
 
-        self._delayed_smoothed_total_power = 0.0
-        self._delayed_asserved_total_power = 0.0
-        self._delayed_is_song_change = False
-        self._delayed_is_verse_chorus_change = False
-        self._delayed_asserved_novelty = 0.0
-        self._delayed_combined_novelty = 0.0
-        self._delayed_novelty_lm = 0.0
-        self._delayed_novelty_gm = 0.0
-        self._delayed_rhythm_salience = 0.0
-        self._delayed_beat_trust = 0.0
+        self._zero_delayed_numbers()
 
         if hasattr(self, 'context'):
             self.context.reset()
@@ -257,7 +251,12 @@ class Listener:
             return None
         now = time.time()
         tap.press(at if at is not None and 0.0 <= now - at < 1.0 else now)
-        return {"taps": tap.count, "active": tap.active, "bpm": round(60.0 / tap.period, 1) if tap.active else None}
+        return self.tap_status()
+
+    def tap_status(self) -> Optional[Dict[str, Any]]:
+        """What tap_beat() returns, without a press."""
+        tap = self._tap()
+        return None if tap is None else tap.status()
 
     def auto_beat(self) -> bool:
         """Back from the tapped beat to the guessed one. False when the sound is not live."""
