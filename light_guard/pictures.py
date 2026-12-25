@@ -40,6 +40,10 @@ class PictureReader:
         self._parts = {}
         self._last_complete = None
 
+    def app_is_gone(self):
+        """Its place is free at once, for the next one."""
+        self._last_complete = None
+
     def read(self, message, now):
         """The colours of a complete picture, or None."""
         if len(message) < HEADER.size:

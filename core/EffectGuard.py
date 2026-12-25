@@ -11,7 +11,8 @@ The other segments never notice.
 - GuardedDrawing: what core/Segment.py inherits to call its effects safely.
 - StepGuard:      the same promise for the other steps of a frame (listener, mood, transitions, connector).
 
-An effect that never returns cannot be caught here: that needs a second program.
+An effect that never returns cannot be caught here. Light Guard, a second program, starts the app again
+without it (core/ShowKeeper.py).
 """
 import logging
 import time
@@ -34,6 +35,13 @@ def _describe(exc: BaseException) -> str:
     return f"{type(exc).__name__}: {exc}"
 
 
+class _NobodyAsks:
+    """Stands where Light Guard does not follow which effect is drawing (see core/ShowKeeper.py)."""
+
+    def set(self, name: str) -> None:
+        pass
+
+
 class BrokenEffects:
     """The effects left out of the show, and why."""
 
@@ -42,6 +50,7 @@ class BrokenEffects:
         self.changed: bool = False                      # the transition sector does not know yet
         self._pinned: Dict[str, Tuple[str, ...]] = {}   # {segment id: broken effects its layer still names}
         self._offer_all: bool = False
+        self.running: Any = _NobodyAsks()               # told the effect that is working, "" when it is done
 
     def __contains__(self, name: Any) -> bool:
         return name in self.reasons
@@ -129,16 +138,20 @@ class GuardedDrawing:
         call = getattr(mode, method, None)
         if call is None:
             return None
+        self.broken.running.set(getattr(mode, "name", ""))
         try:
             return call(*args)
         except Exception as exc:
             self._replace(mode, _describe(exc))
             return None
+        finally:
+            self.broken.running.set("")
 
     def _draw(self, mode: Any, buffer: np.ndarray) -> None:
         """Draw one frame of the effect into `buffer`, or of the Safe Light if the effect breaks."""
         mode.rgb_list = buffer
         fault = None
+        self.broken.running.set(getattr(mode, "name", ""))
         try:
             with np.errstate(invalid="raise"):  # an integer list cannot hold NaN: catch it on its way in
                 mode.update()
@@ -148,6 +161,7 @@ class GuardedDrawing:
                 fault = f"Drew values from {buffer.min()} to {buffer.max()}, outside 0 to 255"
         except Exception as exc:
             fault = _describe(exc)
+        self.broken.running.set("")
         mode.rgb_list = self.rgb_list
         if fault is not None:
             self._replace(mode, fault)

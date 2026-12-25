@@ -155,8 +155,11 @@ def _set_mode_scope(mode_master: Any, command: Dict[str, Any]) -> bool:
     return False
 
 
-def start_storage_place(mode_master: Any, name: Any) -> str:
-    """Play a Storage Place. Returns "" or, when it cannot play, why; the place playing before then stays."""
+def start_storage_place(mode_master: Any, name: Any, start: bool = True) -> str:
+    """
+    Play a Storage Place. Returns "" or, when it cannot play, why; the place playing before then stays.
+    With start=False, the effects on stage stay until the next change.
+    """
     place = mode_master._storage_places.get(name) if isinstance(name, str) else None
     if place is None:
         return f"No storage place is called {name!r}"
@@ -172,7 +175,7 @@ def start_storage_place(mode_master: Any, name: Any) -> str:
             sync_mode_scope(mode_master, room)
         else:
             mode_master._push_installation()  # the draw starts from the effects really on stage
-        transitions.set_layers(layers)
+        transitions.set_layers(layers, start=start)
     except (StoragePlaces.PlaceError, PolicyError) as exc:
         if bool(getattr(mode_master, "_use_global_modes", False)) != was_room:
             sync_mode_scope(mode_master, was_room)

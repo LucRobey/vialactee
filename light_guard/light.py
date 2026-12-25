@@ -2,6 +2,7 @@
 import numpy as np
 
 from light_guard import lamp_test
+from light_guard.flash_limit import FlashLimit
 
 HOLD_S = 2.0            # the last picture stays this long when the app stops
 FADE_TO_PLAIN_S = 3.0   # then it fades to plain light
@@ -9,7 +10,7 @@ SHORT_FADE_S = 1.0      # plain light key, and back to the show
 
 
 class Light:
-    """Order: lamp test, picture or plain light, then brightness, then Blackout.
+    """Order: lamp test, picture or plain light, then brightness, Blackout, flash limit.
 
     Times are seconds from any steady clock.
     """
@@ -27,6 +28,7 @@ class Light:
         self._picture_time = None
         self._show = 0.0        # 0 is plain light, 1 is the app's picture
         self._last_time = None
+        self._flash_limit = FlashLimit(lamps)
 
     def set_brightness(self, percent):
         """The only brightness of the installation, never above its limit."""
@@ -35,6 +37,10 @@ class Light:
     def new_picture(self, colours, now):
         self._picture[:] = np.frombuffer(colours, np.uint8)
         self._picture_time = now
+
+    def last_picture(self):
+        """The moment of the last picture of the app, or None."""
+        return self._picture_time
 
     def app_is_playing(self, now):
         return self._picture_time is not None and now - self._picture_time <= HOLD_S
@@ -50,8 +56,6 @@ class Light:
             fade = SHORT_FADE_S if self.plain_pressed else FADE_TO_PLAIN_S
             self._show = max(0.0, self._show - elapsed / fade)
 
-        if self.blackout:
-            return bytes(len(self._plain))
         if self.testing:
             if self._test_start is None:
                 self._test_start = now
@@ -59,8 +63,11 @@ class Light:
         else:
             self._test_start = None
             mixed = self._picture * self._show + self._plain * (1.0 - self._show)
+        share = self.brightness / 100
+        light = np.zeros_like(self._plain) if self.blackout else mixed * np.float32(share)
+        light = self._flash_limit.limit(light, now, 255 * share)
         # Cutting the decimals, instead of rounding, never passes the limit.
-        return (mixed * (self.brightness / 100)).astype(np.uint8).tobytes()
+        return light.astype(np.uint8).tobytes()
 
     def describe(self, now):
         """What the lamps do, in one word for the screen."""

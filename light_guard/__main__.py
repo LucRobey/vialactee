@@ -1,21 +1,25 @@
-"""Light Guard. Start it with:
+"""Light Guard. Start it, and the app with it:
 
-    python -m light_guard
+    python -m light_guard --app
 
-Then start the app with `python Main.py --light-guard`.
+What follows `--app` goes to the app, such as `--app --song Palladium.mp3`. Without it,
+start the app yourself with `python Main.py --light-guard`.
 """
 import argparse
 import json
 import select
+import signal
 import socket
 import sys
 import threading
 import time
 from pathlib import Path
 
-from light_guard import artnet
+from light_guard import artnet, show_memory
+from light_guard.app_keeper import AppKeeper
 from light_guard.app_link import AppLink
 from light_guard.keyboard import keyboard
+from light_guard.keys_memory import KeysMemory
 from light_guard.light import HOLD_S, Light
 from light_guard.page import Desk, open_page
 from light_guard.pictures import BIGGEST_MESSAGE, GUARD_ADDRESS, PictureReader
@@ -26,7 +30,10 @@ from light_guard.wiring import Wiring
 PICTURES_PER_SECOND = 40        # the most that a common controller accepts
 BRIGHTNESS_STEP = 5
 SECOND_APP_NOTE_S = 5
-HELP = ("Keys: B Blackout   P plain light   T lamp test   + and - brightness   Ctrl+C stop\n"
+DO_NOT_RESTART = 2              # start_show.bat stops on this code: a person must act
+PROJECT = Path(__file__).resolve().parents[1]
+HELP = ("Keys: B Blackout   P plain light   T lamp test   + and - brightness\n"
+        "      R start the app again   Ctrl+C stop\n"
         "Click in this window first: the keys only work here.")
 
 
@@ -103,11 +110,20 @@ class LightGuard(threading.Thread):
         return "\n".join(lines)
 
 
+def stop_for_a_person(text):
+    print(text, file=sys.stderr, flush=True)
+    sys.exit(DO_NOT_RESTART)
+
+
 def options():
     parser = argparse.ArgumentParser(description="Light Guard: sends the light to the lamps")
     parser.add_argument("--settings", type=Path, default=FILE)
     parser.add_argument("--profile", choices=("full", "small"),
                         help="the chandelier; the one of config/app_config.json if not given")
+    parser.add_argument("--memory", type=Path, default=show_memory.FOLDER,
+                        help="the folder that keeps the show for a restart")
+    parser.add_argument("--app", nargs=argparse.REMAINDER,
+                        help="start the app too, with the options that follow")
     return parser.parse_args()
 
 
@@ -142,24 +158,28 @@ def press(key, light):
         light.set_brightness(light.brightness - BRIGHTNESS_STEP)
 
 
-def read_keys(next_key, light, stop_asked):
+def read_keys(next_key, light, keeper, stop_asked):
     while key := next_key():
         if key == "\x03":               # Windows gives Ctrl+C as a key here
             stop_asked.set()
         elif key in ("\x00", "\xe0"):   # an arrow or F key: two codes, not for us
             next_key()
+        elif key in "rR":
+            if keeper:
+                keeper.restart()
         else:
             press(key, light)
 
 
-def watch(guard, stop_asked):
+def watch(guard, keeper, keys_memory, stop_asked):
     """Print the status each time it changes, until something ends."""
     shown = None
     while guard.is_alive() and not stop_asked.wait(0.1):
-        status = guard.status()
+        status = "\n".join([guard.status(), *(keeper.status() if keeper else [])])
         if status != shown:
             print(status, flush=True)
             shown = status
+        keys_memory.save(time.perf_counter())
 
 
 def main():
@@ -171,11 +191,11 @@ def main():
                         None if settings.connected_lamps == "all"
                         else settings.connected_lamps)
     except (WrongSettings, ValueError) as error:
-        sys.exit(f"Wrong settings. {error}")
+        stop_for_a_person(f"Wrong settings. {error}")
     try:
         inbox = open_inbox()
     except OSError as error:
-        sys.exit(f"Light Guard is already running on this computer ({error}).")
+        stop_for_a_person(f"Light Guard is already running on this computer ({error}).")
     try:
         send_from = settings.send_from
         if send_from == "auto":
@@ -189,24 +209,41 @@ def main():
 
     light = Light(wiring.lamps, settings.plain_light, settings.brightness,
                   settings.brightness_limit)
-    guard = LightGuard(inbox, PictureReader(sum(strips), HOLD_S), wiring, light, sender)
+    reader = PictureReader(sum(strips), HOLD_S)
+    guard = LightGuard(inbox, reader, wiring, light, sender)
     print(f"Light Guard sends {wiring.lamps} lamps to {settings.controller_ip}, universes "
           f"{wiring.addresses[0][0]} to {wiring.addresses[-1][0]}.\n{HELP}", flush=True)
+    memory = chosen.memory.resolve()
+    # After the inbox, so that only one Light Guard writes; before the first light.
+    keys_memory = KeysMemory(memory, light)
     guard.start()
+    keeper = None
+    if chosen.app is not None:
+        profile = ["--profile", chosen.profile] if chosen.profile else []
+        keeper = AppKeeper([sys.executable, "Main.py", "--light-guard", "--show-memory",
+                            str(memory), *profile, *chosen.app],
+                           PROJECT, memory, light.last_picture, reader.app_is_gone)
+        keeper.start()
     app = AppLink()
     app.start()
     print(open_page(Desk(guard, light, app), Pin(), settings.page_port), flush=True)
     stop_asked = threading.Event()
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     try:
         with keyboard() as next_key:
-            threading.Thread(target=read_keys, args=(next_key, light, stop_asked),
+            threading.Thread(target=read_keys, args=(next_key, light, keeper, stop_asked),
                              daemon=True).start()
-            watch(guard, stop_asked)
+            watch(guard, keeper, keys_memory, stop_asked)
     except KeyboardInterrupt:
         pass
     if guard.failure:       # no black here: the controller does what it is set to do
+        if keeper:
+            keeper.stop()
         sys.exit(f"Light Guard stopped because of a fault: {guard.failure!r}")
     guard.stop()
+    if keeper:
+        keeper.stop()
+    show_memory.forget(memory)      # stopped on purpose: the next start is a new evening
 
 
 if __name__ == "__main__":
