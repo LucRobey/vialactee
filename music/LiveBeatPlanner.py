@@ -295,6 +295,7 @@ class LiveBeatPlanner(BeatPlanner):
             self._unheard = self._last_fired
         if self._last_fired is not None:
             nxt = float(self._q[self._q_r]) if self._q_n > 0 else self._last_fired + 60.0 / max(1.0, self.bpm)
+            self.next_in = max(0.0, nxt - light) if self._quiet < QUIET_S * FPS else None
             span = max(1e-3, nxt - self._last_fired)
             phase = min(0.999, max(0.0, (light - self._last_fired) / span))
             self.phase = phase if fired else max(self.phase, phase)           # a new guess never turns it back

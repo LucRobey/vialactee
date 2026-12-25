@@ -74,6 +74,7 @@ The root configuration file governing server launch, audio ingestion, hardware d
 | `audio_file` | string / null | `null` | File path or track name | `Main.py`, `Local_AudioFile` | Alias for `song`. |
 | `loop` | boolean | `false` | `true`, `false` | `Local_AudioFile` | If `true`, loops the current track indefinitely instead of cycling playlist. |
 | `mode_settings` | object | absent | `{"<Mode name>": {"<setting key>": value}}` | `Mode_master`, `AppConfigStore` | Optional. Live per-mode setting overrides written by the Mode Settings page and merged over each mode's declared defaults at startup. Created on first edit; see Section 8. |
+| `midi` | object | absent | `{"port", "channel", "note", "clock", "console_latency"}` | `Main.py`, `Midi_beat` | Optional. One MIDI note on each beat, and the MIDI clock, for a lighting console: [`docs/manuals/midi.md`](../manuals/midi.md). |
 | `profiler` | object | `{...}` | JSON object | `Profiler` | Detailed loop profiling configuration. See Section 5. |
 
 ---

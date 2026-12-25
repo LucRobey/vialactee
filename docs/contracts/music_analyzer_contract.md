@@ -76,7 +76,7 @@ Enforced by `tests/test_listener_display_hold.py`.
 
 ---
 
-## 2. `Listener` Public Contract (43 Properties + 12 Internal Attributes)
+## 2. `Listener` Public Contract (43 Properties + 13 Internal Attributes)
 
 ### 2.1 🟢 HIGH Trust (11 Physical / Spectral Signals)
 
@@ -149,7 +149,7 @@ User-configurable runtime settings and static filterbank dimensions proxied from
 | `sensi` | `float` | $> 0.0$ (default `1.0`) | Global audio input sensitivity multiplier controlled from the Live Deck UI. |
 | `nb_of_fft_band` | `int` | `16` | Number of coarse Mel frequency bands exposed to visual modes. |
 
-### 2.5 `Listener` Internal Attributes (12 Non-Signals)
+### 2.5 `Listener` Internal Attributes (13 Non-Signals)
 
 Orchestrator lifecycle methods and internal component references (not visual signals):
 
@@ -164,6 +164,7 @@ Orchestrator lifecycle methods and internal component references (not visual sig
 | `begin_display_frame` | Method (`begin_display_frame()`) | Called by the display loop once per frame: shows the one-frame signals that fired since the previous frame (§1.1). |
 | `sound` | `SoundPresence` | Decides `sound_heard`, and takes back the beats that fall in a silence. |
 | `audio_lost` | `bool` | Set by the audio connector while the sound card gives nothing: the analyzer is then fed silence, and `sound_heard` does not wait for the look-ahead. |
+| `on_tick` | Callable or `None` | Called after each tick with (beat now, seconds until a light for the next beat must leave or `None`, `sound_heard`). Used by `connectors/Midi_beat.py`. |
 | `process_raw_audio` | Method (`process_raw_audio(audio_data)`) | Feeds a raw PCM audio chunk into `AudioIngestion`. |
 | `tap_beat` | Method (`tap_beat(at=None)`) | One press of the Tap key at time `at` (`time.time()`). Returns the presses counted, whether the tapped beat is used and its tempo, or `None` when the sound is not live (§1). |
 | `tap_status` | Method (`tap_status()`) | The same answer as `tap_beat`, without a press. |

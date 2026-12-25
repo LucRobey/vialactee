@@ -52,6 +52,7 @@ class SoundPresence:
 
     def reset(self) -> None:
         self.heard: bool = True         # at speaker time
+        self.hush: bool = False         # no beat may be played
         self._recent.fill(0.0)
         self._latest.fill(0.0)
         self._ring.fill(_MUSIC)
@@ -82,7 +83,8 @@ class SoundPresence:
         if lost or len(self._ring) == 1:
             shown = now
         self.heard = shown != _GONE
-        if shown != _MUSIC:
+        self.hush = shown != _MUSIC
+        if self.hush:
             analyzer.is_beat = analyzer.is_real_beat = analyzer.is_dropped_beat = False
 
     def _hold_changes(self, analyzer: Any, now: int) -> None:
