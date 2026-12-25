@@ -3,7 +3,7 @@
 > **Date:** 2026-12-25  
 > **Agent / Model:** Claude Opus 5.6  
 > **Primary Goal:** Light Guard never shows more than 3 flashes in any second on the whole picture.  
-> **Status:** IN PROGRESS (waits for the owner's yes)  
+> **Status:** COMPLETED (merged with the owner's yes)  
 > **Commits:** on branch `claude/project-thread-41c4y4` (pushed: yes)  
 > **Skills Used:** `vialactee-project`  
 > **Skill Friction:** none
@@ -19,6 +19,7 @@ Task 9 of the January plan. Its test: each allowed effect at full brightness on 
 * **[NEW]** [`light_guard/flash_limit.py`](../light_guard/flash_limit.py): the limit. [`light_guard/light.py`](../light_guard/light.py): it is the last step, after Blackout.
 * **[NEW]** [`tools/flash_trial.py`](../tools/flash_trial.py): counts every effect on 20 songs, with and without the limit. `tests/test_flash_limit.py`.
 * Manual: [`docs/manuals/light_guard.md`](../docs/manuals/light_guard.md), part "Flash limit".
+* **[NEW]** Two Storage Places for the January test day in [`config/storage_places.json`](../config/storage_places.json), agreed by the owner: `Test Day` (11 effects) and `Test Day Room` (14 room effects). Together they hold every effect except Spectral Avalanche, Concentric Radial Ripple, Extending Waves and Shining Stars, which lose the most light to the limit. Two places, because one place cannot mix room effects with the others.
 
 ## 3. Verification & Testing
 

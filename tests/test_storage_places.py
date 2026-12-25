@@ -179,6 +179,19 @@ class TestStarting(StoragePlaceCase):
         settle(self.mm, music)
         self.assertFalse(any(self.mm.segments_list[0].modes[m].IS_GLOBAL for m in on_stage(self.mm)))
 
+    def test_the_test_day_leaves_out_the_effects_that_the_flash_limit_darkens_most(self):
+        left_out = {"Spectral Avalanche", "Concentric Radial Ripple", "Extending Waves", "Shining Stars"}
+        names = ("Test Day", "Test Day Room")
+        allowed = {name: set(self.mm._storage_places[name].layers[0].allowed) for name in names}
+        self.assertEqual(set.union(*allowed.values()), set(self.mm.segments_list[0].modes) - left_out)
+        music = show(seed=6)
+        for name in names:
+            self.assertEqual(PanelCommands.start_storage_place(self.mm, name), "")
+            settle(self.mm, music, 60.0)
+            for _ in range(600 * FPS):
+                frame(self.mm, next(music))
+                self.assertLessEqual(on_stage(self.mm), allowed[name])
+
     def test_changing_the_scope_by_hand_leaves_the_place(self):
         self.start(Layer("all", AUTO, FOUR))
         self.assertTrue(self.mm.handle_panel_command({"type": "set_global_mode", "mode": "Mosaic"}))
