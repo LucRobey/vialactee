@@ -6,6 +6,7 @@ import threading
 
 from config.Configuration_manager import find_live_input
 from connectors import Computer_sound
+from connectors.AudioThread import AudioThread
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +18,11 @@ except ImportError:
 class Local_Microphone:
     MAX_TICKS_PER_CALL = 6    # analyzer ticks made in one go when the task comes late (0.1 s of audio)
     MAX_BACKLOG_TICKS = 12    # further behind than this, the missed audio is skipped instead of replayed
+    GAP_S = 0.25              # no sound received for this long: silence is given to the analyzer instead
+    STALL_S = 1.0             # no sound received for this long: the input is opened again...
+    FIRST_SOUND_S = 3.0       # ...but a newly opened one gets this long to start
+    RETRY_S = 1.0             # time between two tries
+    CARD_TIMEOUT_S = 5.0      # opening or closing takes longer than this: the sound card hangs
 
     def __init__(self, listener, infos):
         self.listener = listener
@@ -47,6 +53,10 @@ class Local_Microphone:
         self._window_ends = [0] * self.MAX_TICKS_PER_CALL
         self._newest_sample_time = None
         self.stream = None
+        self._audio_thread = AudioThread()
+        self._device_names = {}      # of the presets that give a number: the same input may come back with another one
+        self._last_sound = time.time()   # when sound was last received, or silence given instead
+        self._gap = False            # the sound card gives nothing: silence is given instead
 
         self.listener.audio_stream_state = "disabled" if (not self.useMicrophone or sd is None) else "starting"
         self.listener.audio_stream_error = None
@@ -132,7 +142,9 @@ class Local_Microphone:
                 self.audio_data[:m - chunk1] = incoming[chunk1:]
             self._audio_write_pos = end % self.ring_size
             self._total_written += m
-            self._newest_sample_time = time.time() - os_latency
+            self._last_sound = time.time()
+            self._gap = False
+            self._newest_sample_time = self._last_sound - os_latency
 
     def _open_stream(self):
         """The stream of the chosen input, not started. The device is looked up again at each call; raises if it is absent."""
@@ -175,47 +187,133 @@ class Local_Microphone:
         )
 
     async def listen_forever(self):
+        """
+        Step the analyzer 60 times a second for as long as the program runs, whatever the sound card does. Another
+        task opens the input and opens it again when it dies (`_keep_stream_open`).
+        """
         if not self.useMicrophone or sd is None:
             self.listener.audio_stream_state = "disabled"
             logger.warning("(Local_mic) Microphone disabled or sounddevice not installed.")
             while True:
                 await asyncio.sleep(1)
-                
-        retry_delay = 1
+
+        # From here the analyzer is ticked by the audio (step_analyzer); Mode_master must not tick it too.
+        self.listener.is_externally_clocked = True
+        self._last_sound = time.time()
+        keeper = asyncio.create_task(self._keep_stream_open(), name="SoundInput")
+        try:
+            while True:
+                await self.listen()
+                # Come back often enough to never be more than a tick or two behind the audio
+                await asyncio.sleep(1/60)
+        except asyncio.CancelledError:
+            logger.info("(Local_mic) Audio stream task cancelled.")
+            raise
+        finally:
+            self.listener.audio_stream_state = "stopped"
+            self.listener.is_externally_clocked = False
+            keeper.cancel()
+            await asyncio.gather(keeper, return_exceptions=True)
+            self._audio_thread.stop()
+
+    async def _keep_stream_open(self) -> None:
+        """Open the input, watch it, and start again one second after it dies, until cancelled."""
+        problem = None
         while True:
+            stream = None
             try:
-                self.listener.audio_stream_state = "starting"
-                self.stream = self._open_stream()
+                stream = await self._audio_thread.run(self._start_stream, timeout=self.CARD_TIMEOUT_S, late=self._close_quietly)
+                self.stream = stream
                 self.listener.audio_stream_state = "running"
-                self.listener.audio_stream_error = None
-                # From here the analyzer is ticked by the audio (step_analyzer); Mode_master must not tick it too.
-                self.listener.is_externally_clocked = True
+                self.listener.audio_stream_error = problem = None
                 logger.info("(Local_mic) Sound input started correctly.")
-                with self.stream:
-                    retry_delay = 1
-                    while True:
-                        if not self.stream.active:
-                            self.listener.audio_stream_state = "disconnected"
-                            self.listener.is_externally_clocked = False
-                            logger.warning("(Local_mic) Audio stream became inactive (device disconnected?)")
-                            break
-                        if self.live_input == "computer":
-                            self.stream.fill_silence()
-                        await self.listen()
-                        # Come back often enough to never be more than a tick or two behind the audio
-                        await asyncio.sleep(1/60)
-            except asyncio.CancelledError:
-                self.listener.audio_stream_state = "stopped"
-                self.listener.is_externally_clocked = False
-                logger.info("(Local_mic) Audio stream task cancelled.")
-                raise
+                await self._watch(stream)
             except Exception as e:
-                self.listener.is_externally_clocked = False
-                self.listener.audio_stream_state = "error"
+                self.listener.audio_stream_state = "disconnected"
                 self.listener.audio_stream_error = str(e)
-                logger.error(f"(Local_mic) Stream Error: {e}")
-                await asyncio.sleep(retry_delay)
-                retry_delay = min(60, retry_delay * 2)
+                if str(e) != problem:       # the same problem comes back every second while a cable is out
+                    problem = str(e)
+                    logger.error(f"(Local_mic) No sound input, trying again every second: {e}")
+            finally:
+                self.stream = None
+                if stream is not None:
+                    try:
+                        await self._audio_thread.run(self._close_quietly, stream, timeout=self.CARD_TIMEOUT_S)
+                    except TimeoutError as e:
+                        logger.warning(f"(Local_mic) The old input could not be closed: {e}")
+            await asyncio.sleep(self.RETRY_S)
+
+    async def _watch(self, stream) -> None:
+        """Returns never: raises when the input is dead."""
+        opened = time.monotonic()
+        before = self.listener.last_audio_callback_time
+        while True:
+            await asyncio.sleep(0.25)
+            if not stream.active:
+                raise RuntimeError("The sound input stopped (unplugged?)")
+            last = self.listener.last_audio_callback_time
+            if getattr(stream, "silent_when_paused", False):
+                continue
+            if last == before:
+                if time.monotonic() - opened > self.FIRST_SOUND_S:
+                    raise RuntimeError("The sound input gives nothing")
+            elif time.time() - last > self.STALL_S:
+                raise RuntimeError("The sound input gives nothing any more (unplugged?)")
+
+    def _start_stream(self):
+        if self.live_input != "computer":
+            self._refresh_devices()
+        stream = self._open_stream()
+        try:
+            stream.start()
+        except BaseException:
+            self._close_quietly(stream)
+            raise
+        return stream
+
+    def _refresh_devices(self) -> None:
+        """Read the list of inputs again: it is otherwise the one of the program's start, whatever is plugged since."""
+        wanted = [a for a in ("input_device_id", "output_device_id") if isinstance(getattr(self, a), int) and getattr(self, a) >= 0]
+        if not self._device_names:
+            for attr in wanted:
+                dev = sd.query_devices(getattr(self, attr))
+                self._device_names[attr] = (dev["name"], dev["hostapi"])
+        sd._terminate()
+        sd._initialize()
+        now = [(dev["name"], dev["hostapi"]) for dev in sd.query_devices()]
+        for attr, name in self._device_names.items():
+            if name not in now:
+                raise RuntimeError(f"'{name[0]}' is not there")
+            number = getattr(self, attr)
+            if number >= len(now) or now[number] != name:
+                setattr(self, attr, now.index(name))
+
+    @staticmethod
+    def _close_quietly(stream) -> None:
+        try:
+            stream.close()
+        except Exception as e:
+            logger.debug(f"(Local_mic) Closing the input: {e}")
+
+    def _fill_gap(self) -> None:
+        """While the sound card gives nothing, write silence in its place, as much as the time that passes."""
+        now = time.time()
+        with self.audio_lock:
+            if now < self._last_sound:                      # the computer's clock was set back
+                self._last_sound = now
+            missing = now - self._last_sound
+            if missing < (1 / 60 if self._gap else self.GAP_S):
+                return
+            if not self._gap and self.simulate_delay > 0:
+                self.delay_buffer.fill(0.0)                 # or its old music would come out when the card is back
+            self._gap = True
+            m = min(self.ring_size, int(missing * self.sample_rate))
+            first = min(m, self.ring_size - self._audio_write_pos)
+            self.audio_data[self._audio_write_pos:self._audio_write_pos + first] = 0.0
+            self.audio_data[:m - first] = 0.0
+            self._audio_write_pos = (self._audio_write_pos + m) % self.ring_size
+            self._total_written += m
+            self._last_sound = self._newest_sample_time = now
 
     def _copy_window(self, end: int, out: np.ndarray) -> None:
         """Copy the buffer_size samples ending at sample position `end` into `out` (zeros before the stream started)."""
@@ -242,6 +340,8 @@ class Local_Microphone:
         pace of this task or of the display loop. A task that comes late makes several ticks at once; one that
         comes very late skips the audio it missed.
         """
+        self._fill_gap()
+        self.listener.audio_lost = self._gap
         hop = self.hop_samples
         with self.audio_lock:
             total = self._total_written

@@ -173,6 +173,7 @@ class SystemStatus:
             "useMicrophone": use_microphone,
             "audioStreamHealthy": audio_stream_healthy,
             "audioStreamState": audio_stream_state,
+            "soundHeard": bool(getattr(self.listener, "sound_heard", True)),
             "lastAudioSampleAgeMs": last_audio_sample_age_ms,
             "dynamicAudioLatencyMs": dynamic_audio_latency_ms,
             "uptimeSeconds": int(max(0.0, now - self.started_monotonic)),
