@@ -188,6 +188,25 @@ def test_same_place_effects_and_hold_come_back(tmp_path):
     assert status.is_locked and not status.is_pending
 
 
+def test_the_first_sound_heard_does_not_change_the_show_that_came_back(tmp_path):
+    _, keeper = new_app(tmp_path)
+    again, _ = saved_then_started_again(tmp_path, keeper)
+    director = again.transitions._director
+    new_song = SimpleNamespace(is_song_change=True, live_is_song_change=True,
+                               live_is_verse_chorus_change=True, is_drop_impact=True)
+    nothing = SimpleNamespace()
+    assert not any(director.update(0.1, new_song) for _ in range(99))
+    assert not any(director.update(0.1, nothing) for _ in range(60))
+    assert director.update(0.1, SimpleNamespace(is_song_change=True))
+
+
+def test_a_person_can_change_the_show_that_came_back(tmp_path):
+    _, keeper = new_app(tmp_path)
+    again, _ = saved_then_started_again(tmp_path, keeper)
+    again.transitions.request_next()
+    assert again.transitions.get_status().is_pending
+
+
 def test_room_effect_picked_by_hand_comes_back(tmp_path):
     app, keeper = new_app(tmp_path)
     assert app.handle_panel_command({"type": "set_global_mode", "mode": "Mosaic"})

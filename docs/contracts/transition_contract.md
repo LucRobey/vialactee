@@ -14,7 +14,7 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 | :-: | :--- | :-: | :--- | :--- |
 | 1 | Music | in | `MusicSnapshot` | Read-only, speaker-time + lookahead triggers. Fields have defaults; the trust of each `music/` signal is stated only in [`music_analyzer_contract.md`](music_analyzer_contract.md). |
 | 2 | Installation | in | `InstallationSnapshot`, `SegmentDescriptor`, `ModeProfile` | Segments (`id`, `orientation`, `tags`, `available_modes`, `active_mode`, `is_blocked`), `ModeProfile` (`name`, `dna`, `tags`), and `room_bounds`. |
-| 3 | Requests | in | `configure`, `allocate_initial`, `request_next`, `request_drop`, `set_locked`, `set_auto_interval` | Policy configuration (`configure(policy)`), startup allocation (`allocate_initial(music)`), UI, and manual input. |
+| 3 | Requests | in | `configure`, `allocate_initial`, `request_next`, `request_drop`, `set_locked`, `settle`, `set_auto_interval` | Policy configuration (`configure(policy)`), startup allocation (`allocate_initial(music)`), UI, and manual input. |
 | 3b | Layers | in | `set_layers(layers, start)` with `LayerSpec` | The Storage Place being played: each segment belongs to one layer, with a named effect or AUTO and its allowed list. `()` removes the limits. A place that cannot play raises `PolicyError` and changes nothing. |
 | 4 | Orders | out | `TransitionOrders` containing one `SegmentOrder` per segment | Each entry has its own mode, technique, duration, direction, `start_offset`, and `mode_handshake`. |
 | 5 | Acknowledgement | in | `OrderAck` | The caller says which segments accepted (a segment already in transition refuses). |

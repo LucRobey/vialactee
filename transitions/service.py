@@ -149,6 +149,9 @@ class DefaultTransitionService(TransitionService):
             self._drop_requested = False
             self._manager._pending_transition = None
 
+    def settle(self, seconds: float) -> None:
+        self._director.settle_remaining = float(seconds)
+
     def set_auto_interval(self, seconds: float) -> None:
         self._director.configuration_duration = float(seconds)
 

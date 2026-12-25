@@ -78,6 +78,7 @@ Only when Light Guard started the app (`start_show.bat` or `--app`):
 - The app starts again when it stops, or when no picture comes for 2 seconds. Everything
   it had opened is closed first.
 - The same Storage Place comes back, with the same effects, and HOLD if it was on.
+  The effects stay for 10 seconds, then the show goes on as usual.
 - An effect that was stuck is left out until you stop Light Guard with `Ctrl+C`.
 - `start_show.bat` starts Light Guard again if it stops by itself. Blackout, plain light and
   the brightness are remembered. After more than 5 minutes, it is a new evening.
