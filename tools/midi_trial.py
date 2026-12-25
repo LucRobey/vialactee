@@ -14,6 +14,7 @@ import io
 import json
 import platform
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -35,8 +36,13 @@ WORSE_LIMIT, JITTER_LIMIT_MS, FOUND_LIMIT_S, CRASHES = 2.0, 2.0, 8.0, 5
 
 # ---- the program that receives ------------------------------------------------
 
+def left_at(data):
+    """When a message left midi_out (midi_out/port.py): what a cable would carry."""
+    return struct.unpack("<d", data[-8:])[0]
+
+
 def receive(port, path):
-    """Writes down each message with its instant, until it hears nothing for 8 s."""
+    """Writes down each message with the instant it left, until it hears nothing for 8 s."""
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     s.bind(("127.0.0.1", port))
     s.settimeout(60.0)
@@ -44,7 +50,7 @@ def receive(port, path):
     try:
         while True:
             data = s.recv(16)
-            got.append((time.perf_counter(), list(data)))
+            got.append((left_at(data), list(data[:-8])))
             s.settimeout(8.0)
     except TimeoutError:
         Path(path).write_text(json.dumps(got))
@@ -123,16 +129,17 @@ def me(*words):
 
 def crash(ticks_first=0):
     """Kills the app while a note is on, after `ticks_first` clock ticks. Returns how long the note stayed on (None when
-    it never ended) and the instants of the ticks."""
+    it never ended) and, for each tick, when it left and when it arrived here."""
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     s.bind(("127.0.0.1", 0))
     s.settimeout(20.0)
     app, on, ticks = me("--part", "short", "--port", f"udp:{s.getsockname()[1]}"), 0, []
     while on < 2 or len(ticks) < ticks_first or status != 0x90:
-        status = s.recv(16)[0]
+        data = s.recv(16)
+        status = data[0]
         on += status == 0x90
         if status == 0xF8:
-            ticks.append(time.perf_counter())
+            ticks.append((left_at(data), time.perf_counter()))
     app.kill()
     began, ended, left_on = time.perf_counter(), None, True
     app.wait()
@@ -194,6 +201,12 @@ def chart(at, tempo, true_at, true, seconds):
     return base64.b64encode(data.getvalue()).decode()
 
 
+def irregular(ticks):
+    """How far 99 ticks in 100 stay from a perfectly regular clock, in ms."""
+    place = np.arange(len(ticks))
+    return 1000 * float(np.percentile(np.abs(ticks - np.polyval(np.polyfit(place, ticks, 1), place)), 99))
+
+
 def checks(rows, crashes, jitter):
     worst = max(r["app"] - r["notes"] for r in rows)
     found = [r["found_s"] for r in rows if r["part"] == "Hard cut"][0]
@@ -203,7 +216,8 @@ def checks(rows, crashes, jitter):
          f"{WORSE_LIMIT:.0f} points less"),
         ("No note stays on", not stuck and all(r["ended"] for r in rows),
          f"{len(crashes) - len(stuck)} of {len(crashes)} crashes" + ("" if stuck else f", off {1000 * max(crashes):.0f} ms after at worst"), "all"),
-        ("The clock is regular", jitter <= JITTER_LIMIT_MS, f"on a steady beat, 99 ticks in 100 within {jitter:.2f} ms", f"{JITTER_LIMIT_MS:.0f} ms"),
+        ("The clock is regular", jitter[0] <= JITTER_LIMIT_MS, f"on a steady beat, 99 ticks in 100 leave within {jitter[0]:.2f} ms "
+         f"(arrive within {jitter[1]:.2f} ms in the test's own receiver)", f"{JITTER_LIMIT_MS:.0f} ms"),
         ("The clock finds the new song", found is not None and found <= FOUND_LIMIT_S,
          "never" if found is None else f"{found:.1f} s after the cut", f"{FOUND_LIMIT_S:.0f} s"),
     ]
@@ -253,8 +267,7 @@ def main():
                 for i, name in enumerate(SONGS)]
     ended, ticks = crash(ticks_first=400)           # alone on the computer, as in a bar
     ticks = np.array(ticks[24:])
-    place = np.arange(len(ticks))
-    jitter = 1000 * float(np.percentile(np.abs(ticks - np.polyval(np.polyfit(place, ticks, 1), place)), 99))
+    jitter = irregular(ticks[:, 0]), irregular(ticks[:, 1])
     with ThreadPoolExecutor(CRASHES) as pool:
         crashes = [ended] + [c for c, _ in pool.map(crash, [0] * (CRASHES - 1))]
     write_page(args.page, rows, crashes, jitter)

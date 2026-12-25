@@ -68,6 +68,10 @@ def main():
     if sys.platform == "win32":
         import ctypes
         ctypes.WinDLL("winmm").timeBeginPeriod(1)       # waits of 1 ms instead of 16
+        system = ctypes.WinDLL("kernel32")
+        system.GetCurrentThread.restype = ctypes.c_void_p
+        system.SetThreadPriority.argtypes = (ctypes.c_void_p, ctypes.c_int)
+        system.SetThreadPriority(system.GetCurrentThread(), 15)     # time critical: before the other programs
     try:
         if args.list:
             print("\n".join(port_names()) or "No MIDI port")
