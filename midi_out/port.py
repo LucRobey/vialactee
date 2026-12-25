@@ -1,9 +1,12 @@
 """The MIDI port. On Windows through the system itself, nothing to install; elsewhere through python-rtmidi.
 
-A port named "udp:9000" sends each message to that local network port instead: for tests without a MIDI cable.
+A port named "udp:9000" sends each message to that local network port instead: for tests without a MIDI cable. The
+message is followed by the instant it left (time.perf_counter(), 8 bytes): a busy computer can wake the receiver late.
 """
 import socket
+import struct
 import sys
+import time
 
 
 class PortError(Exception):
@@ -70,7 +73,7 @@ class UdpPort:
         self._socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
     def send(self, message):
-        self._socket.sendto(bytes(message), self._to)
+        self._socket.sendto(bytes(message) + struct.pack("<d", time.perf_counter()), self._to)
 
     def close(self):
         self._socket.close()
