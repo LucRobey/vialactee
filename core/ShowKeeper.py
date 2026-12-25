@@ -6,7 +6,7 @@ light_guard/show_memory.py.
 
 - Saves twice a second, if it changed: the Storage Place, HOLD or LIVE, and the effect of each segment.
 - Tells which effect is drawing at each moment, so that Light Guard knows which one was stuck.
-- At the start, leaves out the effects that were stuck and puts the saved show back.
+- At the start, leaves out the effects that were stuck and puts the saved show back. It then stays for 10 s.
 """
 import asyncio
 import logging
@@ -20,6 +20,7 @@ from light_guard import show_memory
 logger = logging.getLogger("ShowKeeper")
 
 SAVE_EVERY_S = 0.5
+SETTLE_S = 10.0             # the music analyzer, just started, takes the first sound for a drop
 
 
 class ShowKeeper:
@@ -67,6 +68,7 @@ class ShowKeeper:
         else:  # a room effect that was picked by hand
             mm.handle_panel_command({"type": "set_mode_scope", "scope": "global", "mode": show.get("room_effect")})
         mm.transitions.set_locked(show.get("locked") is True)
+        mm.transitions.settle(SETTLE_S)
         self.restored = True
         logger.info("(SK) The show is back: %s", place or show.get("room_effect"))
 

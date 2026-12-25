@@ -34,10 +34,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SONG = ROOT / "assets" / "musics" / "mp3_files" / "Palladium.mp3"
-COPIED = ("Main.py", "config", "connectors", "core", "hardware", "light_guard", "modes",
+COPIED = ("Main.py", "config", "connectors", "core", "hardware", "light_guard", "midi_out", "modes",
           "mood", "music", "tools", "transitions", "utils")
 BACK_LIMIT_S = 10.0
 PAUSE_S = 152           # two in 5 minutes at most: a third one would be "close together"
+SAME_FOR_S = 3          # after the show is back and the lamps were watched; it stays 10 s
 STUCK = "Stuck For The Test"
 STUCK_EFFECT = '''
 import time
@@ -165,8 +166,9 @@ class Guard:
 def app_programs():
     """The process numbers of the app started by the copy of the project."""
     if sys.platform == "win32":
-        question = ("Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "
-                    "'*Main.py*--show-memory*' } | ForEach-Object { $_.ProcessId }")
+        question = ("Get-CimInstance Win32_Process | Where-Object { $_.Name -like 'python*' "
+                    "-and $_.CommandLine -like '*Main.py*--show-memory*' } "
+                    "| ForEach-Object { $_.ProcessId }")
         command = ["powershell", "-NoProfile", "-Command", question]
     else:
         command = ["pgrep", "-f", "Main.py --light-guard --show-memory"]
@@ -212,6 +214,14 @@ def same_show(before, after):
     return all(before[key] == after[key] for key in ("place", "locked", "effects"))
 
 
+def stays_the_same(guard, before, moment):
+    """If the show came back as it was, and is still so some seconds later."""
+    if not same_show(before, guard.show(newer_than=moment)):
+        return False
+    time.sleep(SAME_FOR_S)
+    return same_show(before, guard.show())
+
+
 # ---- the four parts -----------------------------------------------------------------
 
 def start_show(folder, memory, *options):
@@ -229,9 +239,8 @@ def kill_and_measure(guard):
     begin = kill_app()
     guard.wait_for_the_show()
     back = time.perf_counter() - begin
-    # At once: the show may change by itself a little later.
-    same = same_show(before, guard.show(newer_than=moment))
-    return back if lamps_move() else float("inf"), same
+    moving = lamps_move()
+    return back if moving else float("inf"), stays_the_same(guard, before, moment)
 
 
 def part_kills(guard, kills):
@@ -261,7 +270,7 @@ def part_guard(guard, folder, memory):
     guard = Guard(folder, memory)
     guard.wait_for_the_show()
     back = time.perf_counter() - begin
-    same = same_show(before, guard.show(newer_than=moment))
+    same = stays_the_same(guard, before, moment)
     dark = not lamps()[1].any()
     guard.press("b")
     time.sleep(4)

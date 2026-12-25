@@ -74,6 +74,14 @@ HIGH_NEAR: int = 3             # a beat's rise in those bands: the largest withi
 PARITY_TAU: float = 16.0       # running mean over about this many beats of each half
 
 
+def next_beat_in(analyzer: Any) -> Optional[float]:
+    """Seconds until a light for the next beat must leave, None when no beat is coming."""
+    planner = getattr(analyzer, "_beats", None)
+    if planner is not None and planner.enabled:
+        return planner.next_in
+    return (1.0 - float(analyzer.beat_phase)) * 60.0 / max(1.0, float(analyzer.bpm))
+
+
 class BeatPlanner:
     """Plans the beats at arrival time and plays them at speaker time. Live sound: music/LiveBeatPlanner.py."""
 
@@ -124,6 +132,7 @@ class BeatPlanner:
         self._last_fired: Optional[float] = None   # speaker-clock time of the latest beat played
         self.phase = 0.0
         self.bpm = 120.0
+        self.next_in: Optional[float] = None       # seconds until a light for the next beat must leave
         self._hi.fill(0.0); self._lo.fill(0.0); self._H.fill(0.0); self._M.fill(0.0); self._Mn.fill(0)
         self._h = 0.0                              # running share of the judge's "half"
         self._parity = 0                           # beats of the chain committed so far (played or not)
@@ -295,6 +304,7 @@ class BeatPlanner:
             a.is_real_beat = a.is_dropped_beat = False
         if self._last_fired is not None:
             nxt = float(self._q[self._q_r]) if self._q_n > 0 else self._last_fired + self._T[(self._n - 1) % RING] / FPS
+            self.next_in = max(0.0, nxt - speaker_now)
             span = max(1e-3, nxt - self._last_fired)
             self.phase = min(0.999, max(0.0, (speaker_now - self._last_fired) / span))
             self.bpm = 60.0 / span

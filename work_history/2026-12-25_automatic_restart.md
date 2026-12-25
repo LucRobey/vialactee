@@ -39,5 +39,5 @@ Two findings on the owner's PC with the merged step 2: a killed app left its pan
 
 ## 5. Open Items & Next Steps
 
-* [ ] The trial on the owner's Windows PC, with `start_show.bat`.
+* [ ] The trial on the owner's Windows PC: passed on 2026-12-25, except that the effects changed 1.4 s after the restart (false drop at the first sound, now ignored for 10 s). Short check again after that repair.
 * [ ] The simple page (task 11) can show the restart status and offer the restart key.
