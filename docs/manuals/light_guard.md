@@ -9,6 +9,7 @@ the light 40 times per second, by its own clock.
 ## Use it
 
 On Windows, double-click `start_show.bat`. It starts Light Guard, which starts the app.
+It uses the Python in the folder `.venv` of the project if there is one.
 Options go to the app: `start_show.bat --song "Palladium.mp3" --loop`. Elsewhere:
 
     python -m light_guard --app --song "Palladium.mp3" --loop

@@ -165,8 +165,9 @@ class Guard:
 def app_programs():
     """The process numbers of the app started by the copy of the project."""
     if sys.platform == "win32":
-        question = ("Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "
-                    "'*Main.py*--show-memory*' } | ForEach-Object { $_.ProcessId }")
+        question = ("Get-CimInstance Win32_Process | Where-Object { $_.Name -like 'python*' "
+                    "-and $_.CommandLine -like '*Main.py*--show-memory*' } "
+                    "| ForEach-Object { $_.ProcessId }")
         command = ["powershell", "-NoProfile", "-Command", question]
     else:
         command = ["pgrep", "-f", "Main.py --light-guard --show-memory"]
