@@ -82,12 +82,14 @@ def resolve_audio_config(infos: dict) -> dict:
     """
     Intelligently resolves audio devices (input, output) and fakeDelay
     based on infos['audio_preset'].
-    Supported presets: 'spotify', 'spotify_aux', 'aux', 'mic', 'custom'.
+    Supported presets: 'spotify', 'spotify_aux', 'aux', 'mic', 'custom',
+    and for live sound with no delay 'live_computer', 'live_aux', 'live_usb'.
     """
     if not isinstance(infos, dict):
         return infos
 
     preset = str(infos.get("audio_preset", "spotify")).lower().strip()
+    infos["live_input"] = preset[5:] if preset.startswith("live_") else None     # computer, aux, usb
     if preset == "custom":
         return infos
 
@@ -205,11 +207,49 @@ def resolve_audio_config(infos: dict) -> dict:
         mic_name = devices[default_in]["name"] if default_in is not None and default_in >= 0 else "Default Mic"
         logger.info(f"[AudioPreset: mic] Using default microphone '{mic_name}' (idx={default_in}), fakeDelay=0.0s")
 
+    elif preset == "live_computer":
+        # connectors/Computer_sound.py finds the output; it is kept here for output_latency_by_device.
+        infos["input_device_id"] = None
+        infos["output_device_id"] = default_out
+        infos["fakeDelay"] = 0.0
+        logger.info("[AudioPreset: live_computer] In: what this computer plays, fakeDelay=0.0s")
+
+    elif preset in ("live_aux", "live_usb"):
+        # connectors/Local_Microphone.py finds the input each time it opens it: an input plugged in again changes number.
+        infos["input_device_id"] = None
+        infos["output_device_id"] = None
+        infos["fakeDelay"] = 0.0
+        infos["audio_output_latency"] = 0.0     # the sound heard does not come from this computer
+        logger.info(f"[AudioPreset: {preset}] In: '{infos.get('live_input_name') or preset[5:]}', fakeDelay=0.0s")
+
     else:
         logger.warning(f"Unknown audio_preset '{preset}'. Keeping raw configuration.")
 
     _apply_output_latency_by_device(infos, devices, logger)
     return infos
+
+
+def find_live_input(devices, kind: str, wanted=None) -> int:
+    """The number of the input for 'aux' or 'usb': the one named `wanted`, or the first that looks like it."""
+    def first(patterns, exclude=()):
+        for idx, dev in enumerate(devices):
+            name = dev["name"].lower()
+            if dev["max_input_channels"] > 0 and any(p in name for p in patterns) and not any(x in name for x in exclude):
+                return idx
+        return None
+
+    line = ["line in", "line-in", "entrée ligne", "entrée de ligne", "aux"]
+    if wanted:
+        found = first([wanted.lower()[:28]])        # Windows cuts some names after 31 characters
+    elif kind == "usb":
+        found = first(["usb"], exclude=["cam"])
+    else:
+        found = first(line, exclude=["usb"])
+        found = first(line) if found is None else found
+    if found is None:
+        inputs = ", ".join(sorted({dev["name"] for dev in devices if dev["max_input_channels"] > 0}))
+        raise RuntimeError(f"No input named '{wanted or kind}'. Give a part of the right name with --live-name. Inputs: {inputs}")
+    return found
 
 
 def _apply_output_latency_by_device(infos: dict, devices, logger) -> None:

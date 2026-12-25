@@ -133,6 +133,17 @@ def parse_arguments(args: Optional[List[str]] = None) -> argparse.Namespace:
         help="Listen to the room through the microphone, with no delay (audio preset 'mic'): the beat is guessed ahead"
     )
     parser.add_argument(
+        "--live",
+        choices=("computer", "aux", "usb"),
+        default=None,
+        help="Listen to the music with no delay: what this computer plays, the aux input, or a USB sound input"
+    )
+    parser.add_argument(
+        "--live-name",
+        default=None,
+        help="Part of the name of the sound device for --live, when the right one is not found alone"
+    )
+    parser.add_argument(
         "--loop",
         action="store_true",
         default=False,
@@ -243,6 +254,10 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
     
     if cli_args.use_microphone and str(infos.get("audio_preset", "spotify")).lower().strip() != "custom":
         infos["audio_preset"] = "mic"       # the presets for Spotify record the PC's own sound and add 5 s of delay
+    if cli_args.live:
+        infos["audio_preset"] = f"live_{cli_args.live}"
+    if cli_args.live_name:
+        infos["live_input_name"] = cli_args.live_name
     infos = Configuration_manager.resolve_audio_config(infos)
 
     # Determine audio source (Local_AudioFile vs Local_Microphone)
@@ -250,7 +265,7 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
     use_audio_file = False
     song_path = None
 
-    if cli_args.use_microphone:
+    if cli_args.use_microphone or cli_args.live:
         use_audio_file = False
         infos["useMicrophone"] = True
     elif target_song is not None:

@@ -1,0 +1,171 @@
+{
+ "play_to": "CABLE Input",
+ "name": "CABLE Output",
+ "latency": 0.11,
+ "average": 87.0,
+ "from_files": 90.6,
+ "shift_ms": -15,
+ "files_shift_ms": -5,
+ "songs": [
+  {
+   "song": "Sweet Child O' Mine.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.587,
+   "score": 96.0,
+   "offset_ms": 1.7,
+   "from_file": 96.7
+  },
+  {
+   "song": "Hotel California - 2013 Remaster.mp3",
+   "sound_age_ms": 174,
+   "loudest": 0.7,
+   "score": 73.9,
+   "offset_ms": -7.8,
+   "from_file": 80.5
+  },
+  {
+   "song": "Come Together - Remastered.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.463,
+   "score": 55.8,
+   "offset_ms": -2.6,
+   "from_file": 63.3
+  },
+  {
+   "song": "Where Is My Mind_.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.379,
+   "score": 83.9,
+   "offset_ms": -3.4,
+   "from_file": 84.2
+  },
+  {
+   "song": "Message In A Bottle - Remastered 2003.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.727,
+   "score": 93.9,
+   "offset_ms": -12.0,
+   "from_file": 98.0
+  },
+  {
+   "song": "Bohemian Rhapsody - Remastered 2011.mp3",
+   "sound_age_ms": 174,
+   "loudest": 0.422,
+   "score": 70.4,
+   "offset_ms": 0.6,
+   "from_file": 82.6
+  },
+  {
+   "song": "Piece of My Heart - Live at The Grande Ballroom, Detroit, MI - March 1968.mp3",
+   "sound_age_ms": 174,
+   "loudest": 0.54,
+   "score": 66.7,
+   "offset_ms": 1.5,
+   "from_file": 81.7
+  },
+  {
+   "song": "Pumped Up Kicks.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.47,
+   "score": 96.0,
+   "offset_ms": 7.2,
+   "from_file": 97.6
+  },
+  {
+   "song": "You Know I'm No Good.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.501,
+   "score": 89.1,
+   "offset_ms": -14.5,
+   "from_file": 96.5
+  },
+  {
+   "song": "Sugar (feat. Francesco Yates).mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.431,
+   "score": 95.0,
+   "offset_ms": -4.0,
+   "from_file": 94.2
+  },
+  {
+   "song": "Sucker for Pain (with Wiz Khalifa, Imagine Dragons, Logic & Ty Dolla $ign feat. X Ambassadors).mp3",
+   "sound_age_ms": 174,
+   "loudest": 0.466,
+   "score": 77.7,
+   "offset_ms": 12.1,
+   "from_file": 78.9
+  },
+  {
+   "song": "Stayin' Alive - From _Saturday Night Fever_ Soundtrack.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.383,
+   "score": 96.6,
+   "offset_ms": -5.2,
+   "from_file": 95.6
+  },
+  {
+   "song": "Another One Bites The Dust - Remastered 2011.mp3",
+   "sound_age_ms": 174,
+   "loudest": 0.582,
+   "score": 96.7,
+   "offset_ms": -6.8,
+   "from_file": 95.8
+  },
+  {
+   "song": "Nightcall.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.479,
+   "score": 93.9,
+   "offset_ms": 5.7,
+   "from_file": 97.2
+  },
+  {
+   "song": "Roadgame.mp3",
+   "sound_age_ms": 174,
+   "loudest": 0.45,
+   "score": 91.2,
+   "offset_ms": -18.9,
+   "from_file": 99.5
+  },
+  {
+   "song": "Flashback.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.503,
+   "score": 97.1,
+   "offset_ms": 9.9,
+   "from_file": 97.9
+  },
+  {
+   "song": "Genesis.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.613,
+   "score": 84.8,
+   "offset_ms": 11.0,
+   "from_file": 95.6
+  },
+  {
+   "song": "Palladium.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.587,
+   "score": 98.7,
+   "offset_ms": -4.2,
+   "from_file": 97.0
+  },
+  {
+   "song": "01-Plastic-People.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.387,
+   "score": 84.4,
+   "offset_ms": 9.8,
+   "from_file": 83.4
+  },
+  {
+   "song": "Nobody Rules the Streets.mp3",
+   "sound_age_ms": 173,
+   "loudest": 0.499,
+   "score": 97.2,
+   "offset_ms": 1.3,
+   "from_file": 96.8
+  }
+ ]
+}
