@@ -55,7 +55,7 @@ class TestBandKickSignals(unittest.TestCase):
     def test_it_writes_exactly_the_produced_slots(self):
         _, sig, _ = _run(3.0, {30, 60, 90})
         filled = tuple(name for name, value in sig.as_dict().items() if value is not None)
-        self.assertEqual(filled, tuple(n for n in MusicSignals.__slots__ if n in PRODUCED and n not in ("brightness", "loudness", "fullness", "kick_level", "beat_strength", "band_sub", "drums_level", "breakdown", "bass_level", "other_level", "vocal_present", "drums_present", "bar_position")))      # those have their own files
+        self.assertEqual(filled, tuple(n for n in MusicSignals.__slots__ if n in PRODUCED and n not in ("brightness", "loudness", "fullness", "kick_level", "beat_strength", "band_sub", "drums_level", "breakdown", "bass_level", "other_level", "vocal_present", "drums_present", "snare", "bar_position")))      # those have their own files
 
     def test_slots_wait_until_the_music_reaches_the_speakers(self):
         _, _, seen = _run(3.0, {30})

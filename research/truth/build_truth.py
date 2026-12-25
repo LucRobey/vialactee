@@ -45,6 +45,7 @@ FORMAT = 1
 PIPELINE = "auto-draft 0.1"
 STEMS = ("drums", "bass", "vocals", "other")
 KICK_AGREE = 0.8   # share of a kick stretch that the second method must cover to call it agreed (and of a breakdown it must leave free of kicks)
+SNARE_AGREE_MIN = 0.5  # the two drum tools must agree on this much of a song (F1) before its snares may grade
 KICK_MATCH_S = 0.07   # a trained-model kick and a measured low-band peak this close are the same kick
 HIT_MATCH_S = 0.05
 ON_BEAT_S = 0.06
@@ -96,10 +97,34 @@ def _near(times: np.ndarray, t: float, tol: float) -> bool:
     return any(0 <= j < len(times) and abs(times[j] - t) <= tol for j in (i - 1, i))
 
 
-def trained_drum_hits(adtof: Optional[dict], measured_kicks: List[float]) -> Optional[dict]:
+def second_snare_opinion(rows: List[list], other: List[list], stem: np.ndarray) -> List[list]:
+    """Snare hits of ADTOF (rows: [time, strength, level]) checked against DrumSep, a second tool (other: [time, dB]).
+
+    M2 when ADTOF finds the hit in the mix and in the drum stem and DrumSep has it too. A hit only one tool gives is kept as W when
+    it was not in the list, so that it counts neither as a snare nor as a false alarm. When the two tools agree on too little of a song
+    (F1 under SNARE_AGREE_MIN) nothing in it is M2.
+    """
+    sep = np.array(sorted(h[0] for h in other))
+    sure = [r for r in rows if r[2] != "W"]
+    known = np.array(sorted([r[0] for r in rows] + list(stem)))
+    a = float(np.mean([_near(sep, r[0], HIT_MATCH_S) for r in sure])) if sure else 0.0
+    b = float(np.mean([_near(known, t, HIT_MATCH_S) for t in sep])) if len(sep) else 0.0
+    if a + b == 0.0 or 2 * a * b / (a + b) < SNARE_AGREE_MIN:
+        return rows
+    out = [[t, s, "M2" if lv != "W" and _near(sep, t, HIT_MATCH_S) else lv] for t, s, lv in rows]
+    have = [r[0] for r in rows]
+    for t in list(stem) + [float(t) for t in sep]:
+        if not _near(np.array(sorted(have)), t, HIT_MATCH_S):
+            have.append(t)
+            out.append([round(float(t), 3), 0.0, "W"])
+    return sorted(out)
+
+
+def trained_drum_hits(adtof: Optional[dict], measured_kicks: List[float], drumsep: Optional[dict] = None) -> Optional[dict]:
     """Hits of the trained drum model, each as [time, strength, level].
 
     kick: M2 when a low-band peak of the drum stem (a direct measurement) sits at the same instant, else M1.
+    snare: M2 when DrumSep, a second tool, has it too, see second_snare_opinion().
     other pieces: M1 when the model finds the hit both in the mix and in the drum stem, W when in the mix only.
     (Mix and stem are two runs of the same model: that is a consistency check, not a second tool.)
     """
@@ -116,6 +141,8 @@ def trained_drum_hits(adtof: Optional[dict], measured_kicks: List[float]) -> Opt
             else:
                 level = "M1" if _near(stem, t, HIT_MATCH_S) else "W"
             rows.append([t, strength, level])
+        if name == "snare" and drumsep:
+            rows = second_snare_opinion(rows, drumsep["snare"], stem)
         out[name] = rows
     return out
 
@@ -172,7 +199,7 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
             "strength": b.get("salience"),
             "drums": b.get("drums", []),
         })
-    trained = trained_drum_hits(_load(OUT / "adtof" / f"{tid}.json"), info.get("kick_times", []))
+    trained = trained_drum_hits(_load(OUT / "adtof" / f"{tid}.json"), info.get("kick_times", []), _load(OUT / "drumsep" / f"{tid}.json"))
     if trained:
         by_piece = {k: np.array([h[0] for h in v if h[2] != "W"]) for k, v in trained.items()}
         for b in beats:

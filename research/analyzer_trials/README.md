@@ -15,6 +15,7 @@ Run everything with `.venv/Scripts/python.exe <script> [track ids]` from this fo
 | `run_demucs.py` | Demucs htdemucs stems (~1.5x track length on CPU) | `output/stems/<id>/*.wav` |
 | `derive_from_stems.py` | heuristics on the stems: vocal on/off segments, kick/snare/hat onset times | `output/vocals/`, `output/drums/` |
 | `run_adtof.py` | ADTOF trained drum model (PyTorch port in `vendor/ADTOF-pytorch`), on the mix and on the drum stem: kick, snare, tom, hat, cymbal | `output/adtof/<id>.json` |
+| `run_drumsep.py` | DrumSep (MIT licence, model file downloaded on 2026-12-25 with the owner's yes): splits the Demucs drum stem into kick, snare, cymbals, toms, then lists the snare hits | `output/drumsep/<id>/`, `output/drumsep/<id>.json` |
 | `run_sections.py` | librosa/scipy novelty-curve boundary baseline (no labels) | `output/sections/<id>.json` |
 
 ## Combined grid

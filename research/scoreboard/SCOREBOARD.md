@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-12-23 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-12-26 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -15,7 +15,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 25 signals it produces today
+### The 26 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -25,6 +25,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | bar_position | 80 | 20 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 80 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 84 | 20 | finds 82% of them; 88% of what it reports is real; typically 4 ms late |
+| snare | 88 | 19 | 85 | 20 | finds 88% of them; 83% of what it reports is real; typically 0 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
 | drop | - | 0 | 5 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
@@ -45,9 +46,9 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 11 empty slots
+### The 10 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `snare`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -56,7 +57,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | Slot <- candidate | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
 | kick <- beat tag | 69 | 20 | 70 | 20 | finds 68% of them; 76% of what it reports is real; typically 1 ms early |
-| snare <- beat tag | - | 0 | 29 | 20 | finds 31% of them; 34% of what it reports is real; typically 2 ms early |
+| snare <- beat tag | 32 | 19 | 30 | 20 | finds 31% of them; 35% of what it reports is real; typically 2 ms early |
 | hat <- beat tag | - | 0 | 0 | 20 | finds 0% of them; 7% of what it reports is real; typically 10 ms early |
 | kick <- sudden rise of the lowest band | 72 | 20 | 75 | 20 | finds 93% of them; 64% of what it reports is real; typically 17 ms late |
 | section_change <- the 'song change' flag | - | 0 | 28 | 20 | finds 25% of them; 36% of what it reports is real; typically 803 ms late |
@@ -71,7 +72,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 25 signals it produces today
+### The 26 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -81,6 +82,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | bar_position | 60 | 20 | 57 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 80 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 84 | 20 | finds 82% of them; 88% of what it reports is real; typically 4 ms late |
+| snare | 88 | 19 | 85 | 20 | finds 88% of them; 83% of what it reports is real; typically 0 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
 | drop | - | 0 | 5 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
@@ -101,9 +103,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 11 empty slots
+### The 10 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `snare`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -112,7 +114,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | Slot <- candidate | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
 | kick <- beat tag | 69 | 20 | 71 | 20 | finds 75% of them; 71% of what it reports is real; typically 5 ms early |
-| snare <- beat tag | - | 0 | 24 | 20 | finds 30% of them; 24% of what it reports is real; typically 7 ms early |
+| snare <- beat tag | 26 | 19 | 24 | 20 | finds 30% of them; 24% of what it reports is real; typically 8 ms early |
 | hat <- beat tag | - | 0 | 0 | 20 | finds 0% of them; 22% of what it reports is real; typically 8 ms early |
 | kick <- sudden rise of the lowest band | 72 | 20 | 75 | 20 | finds 93% of them; 64% of what it reports is real; typically 17 ms late |
 | section_change <- the 'song change' flag | - | 0 | 28 | 20 | finds 25% of them; 36% of what it reports is real; typically 803 ms late |

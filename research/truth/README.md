@@ -67,7 +67,7 @@ the analyzer. M1 is shown by the scoreboard as indicative only ("all truth"); W 
 | `regions.kick_present`, `regions.breakdown`, `moments` | where the kick keeps coming; where it leaves and returns, with the loudness jump | M2 where the trained model agrees with the measurement |
 | `drops` | a kick return with a jump in loudness of 3 dB or more (M1); other places where the music comes back, as possible drops (`buildups.py`, W) | M1 / W until the owner checks them |
 | `regions.buildup` | tension rising before the music comes back: a first guess (`buildups.py`) | W until the owner checks them |
-| `drums.pieces` | kick, snare, tom, hat, cymbal hits from the trained model (ADTOF), each `[time, strength, level]` | kick M2 when a measured low-band peak matches; others M1 / W |
+| `drums.pieces` | kick, snare, tom, hat, cymbal hits from the trained model (ADTOF), each `[time, strength, level]` | kick M2 when a measured low-band peak matches; snare M2 when a second tool, DrumSep, has the hit too (`second_snare_opinion`; since 2026-12-25; not in 18, where they disagree); others M1 / W |
 | `regions.bass_present`, `drums_present`, `vocal_present`, `other_present` | a stem is loud in itself and not far under the mix | M1 |
 | `regions.silence` | mix under -50 dB | X |
 | `regions.riser` | brightness rising for seconds | W |

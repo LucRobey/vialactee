@@ -1,0 +1,53 @@
+{
+ "run": "2026-12-25_snare_net",
+ "started": "2026-12-25",
+ "signals": [
+  "snare"
+ ],
+ "idea": "M40",
+ "candidate": "SnareNetAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-25",
+   "candidate": "SnareNetAudioAnalyzer",
+   "open": {
+    "snare": 0.8628899999999999
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-25",
+   "candidate": "SnareNetAudioAnalyzer",
+   "open": {
+    "snare": 0.8628899999999999
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-25",
+  "candidate": "SnareNetAudioAnalyzer",
+  "signals": {
+   "snare": {
+    "production": null,
+    "candidate": 0.8501899999999999,
+    "open": 0.8628899999999999
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-25",
+  "verdict": "propose",
+  "summary": "a small network hears the snare and the clap: 86 on the open songs, 85 on the check songs, against 39 and less for the drum label of each beat; no other signal moved"
+ },
+ "decision": {
+  "date": "2026-12-26",
+  "decision": "approved",
+  "note": "into the main analyser, on january"
+ },
+ "findings": true
+}
