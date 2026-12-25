@@ -40,7 +40,7 @@ The first time, Windows asks if Python may use the network: say yes for private 
 
 When the page cannot know something, it says "unknown".
 
-To change the PIN, delete `page_pin.json` in the `config` folder and start Light Guard again. Every phone must
+To change the PIN, delete the file `page_pin.json` in the `config` folder and start Light Guard again. Every phone must
 then enter the new one. The page is not encrypted: do not put it on the Wi-Fi of the guests.
 The PIN protects this page only: do not turn on `startServer` in `config/app_config.json` in
 public, because the old web app has no PIN.
