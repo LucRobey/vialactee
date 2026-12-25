@@ -251,6 +251,13 @@ def test_question_and_answer_between_the_two_programs():
         assert app.state() is None      # old news is not shown as true
 
 
+def test_an_old_question_is_never_done():
+    link = make_link()
+    assert asyncio.run(link.answer_in_time(time.time() - 1.1, "tap_beat", {})) is None
+    link.mode_master.process_instruction.assert_not_awaited()
+    assert asyncio.run(link.answer_in_time(time.time(), "tap_beat", {}))["result"] == {"applied": True}
+
+
 def test_sound_heard():
     link = make_link()
     listener = link.mode_master.listener

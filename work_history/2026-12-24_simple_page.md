@@ -35,6 +35,7 @@ Task 11 of the January plan. Its test: the owner alone does 5 actions, each in l
 
 ## 5. Pitfalls & Lessons Learned
 
+* Up to Python 3.12 (the owner's PC), `future.cancel()` does not stop a question that waits for a stuck loop: it ran late. The question now checks its own age. Python 3.13 hid this.
 * Art-Net only tells that the controller is there. A strip unplugged from it is not seen.
 
 ## 6. Open Items & Next Steps
