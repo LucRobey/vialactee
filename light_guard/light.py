@@ -1,13 +1,15 @@
 """Decides what the lamps show at each moment. Knows nothing of the network."""
 import numpy as np
 
+from light_guard import lamp_test
+
 HOLD_S = 2.0            # the last picture stays this long when the app stops
 FADE_TO_PLAIN_S = 3.0   # then it fades to plain light
 SHORT_FADE_S = 1.0      # plain light key, and back to the show
 
 
 class Light:
-    """Order: picture or plain light, then brightness, then Blackout.
+    """Order: lamp test, picture or plain light, then brightness, then Blackout.
 
     Times are seconds from any steady clock.
     """
@@ -18,6 +20,8 @@ class Light:
         self.set_brightness(brightness)
         self.blackout = False
         self.plain_pressed = False
+        self.testing = False
+        self._test_start = None
         self._plain = np.tile(np.array(plain_light, np.float32), lamps)
         self._picture = self._plain.copy()
         self._picture_time = None
@@ -48,7 +52,13 @@ class Light:
 
         if self.blackout:
             return bytes(len(self._plain))
-        mixed = self._picture * self._show + self._plain * (1.0 - self._show)
+        if self.testing:
+            if self._test_start is None:
+                self._test_start = now
+            mixed = lamp_test.picture(len(self._plain) // 3, now - self._test_start)
+        else:
+            self._test_start = None
+            mixed = self._picture * self._show + self._plain * (1.0 - self._show)
         # Cutting the decimals, instead of rounding, never passes the limit.
         return (mixed * (self.brightness / 100)).astype(np.uint8).tobytes()
 
@@ -56,6 +66,9 @@ class Light:
         """What the lamps do, in one word for the screen."""
         if self.blackout:
             return "BLACKOUT"
+        if self.testing:
+            return "LAMP TEST: " + lamp_test.describe(
+                len(self._plain) // 3, now - (self._test_start or now))
         if self.plain_pressed:
             return "PLAIN LIGHT (key)"
         if self.app_is_playing(now):

@@ -21,23 +21,25 @@ from light_guard.page import Desk, open_page
 from light_guard.pictures import BIGGEST_MESSAGE, GUARD_ADDRESS, PictureReader
 from light_guard.pin import Pin
 from light_guard.settings import FILE, WrongSettings, read_settings, strip_sizes
+from light_guard.wiring import Wiring
 
 PICTURES_PER_SECOND = 40        # the most that a common controller accepts
 BRIGHTNESS_STEP = 5
 SECOND_APP_NOTE_S = 5
-HELP = ("Keys: B Blackout   P plain light   + and - brightness   Ctrl+C stop\n"
+HELP = ("Keys: B Blackout   P plain light   T lamp test   + and - brightness   Ctrl+C stop\n"
         "Click in this window first: the keys only work here.")
 
 
 class LightGuard(threading.Thread):
     """Sends the light on its own clock, whatever the app or the screen do."""
 
-    def __init__(self, inbox, reader, light, sender):
+    def __init__(self, inbox, reader, wiring, light, sender):
         super().__init__(daemon=True)
         self.failure = None
         self.sent = b""          # the last light, for the page
         self._inbox = inbox
         self._reader = reader
+        self._wiring = wiring
         self._light = light
         self._sender = sender
         self._stop_asked = threading.Event()
@@ -48,13 +50,16 @@ class LightGuard(threading.Thread):
             while not self._stop_asked.is_set():
                 self._receive_until(next_time)
                 now = time.perf_counter()
-                self.sent = self._light.at(now)
-                self._sender.send(self.sent)
+                self._send(now)
                 self._sender.answers.step(now)
                 next_time = max(next_time + 1 / PICTURES_PER_SECOND, now)
         except Exception as error:
             self.failure = error
             raise
+
+    def _send(self, now):
+        self.sent = self._light.at(now)
+        self._sender.send(self._wiring.to_controller(self.sent))
 
     def _receive_until(self, moment):
         while True:
@@ -64,7 +69,7 @@ class LightGuard(threading.Thread):
             now = time.perf_counter()
             picture = self._reader.read(self._inbox.recv(BIGGEST_MESSAGE), now)
             if picture is not None:
-                self._light.new_picture(picture, now)
+                self._light.new_picture(self._wiring.connected(picture), now)
             if now >= moment:       # a flood of messages must not stop the light
                 return
 
@@ -74,7 +79,7 @@ class LightGuard(threading.Thread):
         self.join()
         self._light.blackout = True
         for _ in range(3):
-            self._sender.send(self._light.at(time.perf_counter()))
+            self._send(time.perf_counter())
             time.sleep(1 / PICTURES_PER_SECOND)
         self._sender.close()
 
@@ -129,6 +134,8 @@ def press(key, light):
         light.blackout = not light.blackout
     elif key in "pP":
         light.plain_pressed = not light.plain_pressed
+    elif key in "tT":
+        light.testing = not light.testing
     elif key in "+=":
         light.set_brightness(light.brightness + BRIGHTNESS_STEP)
     elif key == "-":
@@ -160,7 +167,9 @@ def main():
     try:
         settings = read_settings(chosen.settings)
         strips = strip_sizes(chosen.profile or chosen_profile())
-        addresses = artnet.patch(strips, settings.first_universe)
+        wiring = Wiring(strips, settings.first_universe, settings.colour_order,
+                        None if settings.connected_lamps == "all"
+                        else settings.connected_lamps)
     except (WrongSettings, ValueError) as error:
         sys.exit(f"Wrong settings. {error}")
     try:
@@ -171,17 +180,18 @@ def main():
         send_from = settings.send_from
         if send_from == "auto":
             send_from = artnet.own_address_towards(settings.controller_ip)
-        sender = artnet.Sender(settings.controller_ip, send_from, addresses)
+        sender = artnet.Sender(
+            settings.controller_ip, send_from, wiring.addresses,
+            None if settings.sync_to == "nobody" else settings.sync_to)
     except OSError as error:
         sys.exit(f"Cannot send Art-Net to {settings.controller_ip}: {error}\n"
                  "Is another lighting program open?")
 
-    lamps = sum(strips)
-    light = Light(lamps, settings.plain_light, settings.brightness,
+    light = Light(wiring.lamps, settings.plain_light, settings.brightness,
                   settings.brightness_limit)
-    guard = LightGuard(inbox, PictureReader(lamps, HOLD_S), light, sender)
-    print(f"Light Guard sends {lamps} lamps to {settings.controller_ip}, universes "
-          f"{addresses[0][0]} to {addresses[-1][0]}.\n{HELP}", flush=True)
+    guard = LightGuard(inbox, PictureReader(sum(strips), HOLD_S), wiring, light, sender)
+    print(f"Light Guard sends {wiring.lamps} lamps to {settings.controller_ip}, universes "
+          f"{wiring.addresses[0][0]} to {wiring.addresses[-1][0]}.\n{HELP}", flush=True)
     guard.start()
     app = AppLink()
     app.start()

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from config.Configuration_manager import resolve_segments_file_path
+from light_guard.wiring import is_colour_order
 
 FILE = Path(__file__).resolve().parents[1] / "config" / "light_guard.json"
 
@@ -18,6 +19,9 @@ class Settings:
     controller_ip: str
     send_from: str          # "auto", or the address of one network card
     first_universe: int
+    connected_lamps: object     # "all", or a list with the lamps on each output
+    colour_order: str
+    sync_to: str            # "nobody", or an address
     brightness: int
     brightness_limit: int
     plain_light: tuple
@@ -38,16 +42,24 @@ def read_settings(path=FILE):
     def whole(value, low, high):
         return type(value) is int and low <= value <= high
 
-    for name in ("controller_ip", "send_from"):
+    for name, word in (("controller_ip", None), ("send_from", "auto"),
+                       ("sync_to", "nobody")):
         value = getattr(settings, name)
-        if name == "send_from" and value == "auto":
+        if value == word:
             continue
         try:
             ipaddress.IPv4Address(value)
         except ValueError:
             check(False, f"{name} is not an address such as 192.168.1.20")
-    check(whole(settings.first_universe, 1, 32767),
-          "first_universe must be between 1 and 32767")
+    check(whole(settings.first_universe, 0, 32767),
+          "first_universe must be between 0 and 32767")
+    connected = settings.connected_lamps
+    check(connected == "all" or isinstance(connected, list)
+          and all(whole(lamps, 0, 100_000) for lamps in connected),
+          'connected_lamps must be "all" or the lamps on each output, such as [180]')
+    check(is_colour_order(settings.colour_order),
+          "colour_order must be the letters R, G, B in any order, with W if the "
+          "lamps have white")
     for name in ("brightness", "brightness_limit"):
         check(whole(getattr(settings, name), 0, 100), f"{name} must be between 0 and 100")
     check(whole(settings.page_port, 1024, 65535), "page_port must be between 1024 and 65535")

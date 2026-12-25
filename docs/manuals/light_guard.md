@@ -19,6 +19,7 @@ The keys work only in the Light Guard window, after a click in it:
 |---|---|
 | `B` | Blackout: every lamp off at once. Again to come back |
 | `P` | Plain light instead of the show. Again to come back |
+| `T` | Lamp test: red, green, blue, then one light that walks along all the lamps. Again to stop |
 | `+` `-` | Brightness, by steps of 5%, never above the limit |
 | `Ctrl+C` | Stop. The lamps go dark |
 
@@ -40,7 +41,7 @@ The first time, Windows asks if Python may use the network: say yes for private 
 
 When the page cannot know something, it says "unknown".
 
-To change the PIN, delete `config/page_pin.json` and start Light Guard again. Every phone must
+To change the PIN, delete the file `page_pin.json` in the `config` folder and start Light Guard again. Every phone must
 then enter the new one. The page is not encrypted: do not put it on the Wi-Fi of the guests.
 The PIN protects this page only: do not turn on `startServer` in `config/app_config.json` in
 public, because the old web app has no PIN.
@@ -69,7 +70,10 @@ In `config/light_guard.json`, read when Light Guard starts:
 |---|---|
 | `controller_ip` | address of the controller; `127.0.0.2` is the fake one |
 | `send_from` | address of the network card to use, or `auto` |
-| `first_universe` | universe of the first lamp. Each strip then starts its own universe |
+| `first_universe` | universe of the first lamp, as the controller numbers it. Each output then starts its own universe |
+| `connected_lamps` | `"all"`, or how many lamps are really on each output. `[180]` is a spare strip of 180 lamps on output 1: it plays the first 180 lamps of the show |
+| `colour_order` | order of the colours in the lamps: `"RGB"`, `"GRB"`... With a `W` (`"GRBW"`) for lamps with white |
+| `sync_to` | `"nobody"`, or the address that gets ArtSync, usually the one of every machine (`192.168.1.255`). Only if the controller needs it |
 | `brightness` | brightness at the start, in % |
 | `brightness_limit` | the brightness that nobody can pass, in %. **Keep 30 or less with real lamps until the flash limit exists** |
 | `page_port` | the last part of the page's address |
@@ -82,6 +86,25 @@ Light Guard is the only one that dims: with `--light-guard` the app starts at 10
 its own `luminosity` setting is not used. Moving the brightness on the app's web page
 still dims the picture before Light Guard, but it cannot pass the limit.
 
+## Real lamps
+
+1. Connect the PC and the controller by cable. Give the PC a fixed address that starts
+   like the one of the controller, for example `192.168.1.10` for `192.168.1.20`.
+2. On the page of the controller: Art-Net, the type of the strip, the number of lamps on
+   each output, and **no** colour or brightness correction. Give output 1 the first
+   universe. Each output needs one universe per 170 lamps (128 lamps with white).
+3. Fill in the settings above. Keep `brightness_limit` at 30 or less.
+4. Start Light Guard and press `T`:
+
+| What you see | What to change |
+|---|---|
+| Nothing | `controller_ip`, `send_from`, or the universe |
+| Other colours than red, green, blue | `colour_order` |
+| The walking light is missing at the start of the strip | `first_universe`: some controllers call their first universe 0, others 1 |
+| The walking light jumps to another place | the universes or lamps of an output, on the page of the controller |
+
+5. Pull the network cable and write down what the lamps do. Only the controller decides it.
+
 ## Test it
 
     python tools/light_guard_trial.py
@@ -89,11 +112,17 @@ still dims the picture before Light Guard, but it cannot pass the limit.
 It uses the fake controller, presses Blackout 10 times, kills a small test app and
 writes a result page. The detailed tests are in `tests/test_light_guard.py`.
 
+    python tools/lamp_test_trial.py
+
+It plays the lamp test for 30 minutes on the fake controller, and checks the colour and
+the place of all 1,304 lamps (`--minutes 6` for the shortest).
+
 ## Not done yet
 
 - The number of flashes is not limited.
 - The app is not started again by itself.
-- Each strip must be RGB in that order. There is no ArtSync.
+- No real controller or strip has been used yet, only the fake controller.
+- All outputs have the same colour order.
 - The chandelier with its ESP32 does not use Art-Net, so Light Guard does not protect it.
 
 ## For developers
@@ -113,7 +142,7 @@ writes a result page. The detailed tests are in `tests/test_light_guard.py`.
   (1,188 bytes): `VLG1`, run of the app (uint32), picture number (uint32), part, parts,
   lamps (uint16 each), all little-endian, then R, G, B. A picture with a missing part is
   never shown.
-- Order: picture or plain light, brightness and its limit, Blackout, universes, Art-Net.
+- Order: connected lamps only, picture or plain light or lamp test, brightness and its limit, Blackout, colour order, universes, Art-Net.
   The flash limit will go between the brightness and the Blackout.
 
 Art-Net™ Designed by and Copyright Artistic Licence Holdings Ltd.
