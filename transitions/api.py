@@ -290,6 +290,14 @@ class TransitionService:
         """
         raise NotImplementedError
 
+    def settle(self, seconds: float) -> None:
+        """
+        No automatic transition for this long, and what the music does meanwhile is forgotten: an
+        analyzer that has just started takes the first sound it hears for a drop.
+        Manual requests still work.
+        """
+        raise NotImplementedError
+
     def set_auto_interval(self, seconds: float) -> None:
         """Time between automatic transitions."""
         raise NotImplementedError

@@ -28,6 +28,7 @@ class Transition_Director:
         self.next_change_time: Optional[float] = None  # armed on the first update()
         self.min_time_between_transitions = float(infos.get("min_time_between_transitions", 5.0))
         self.cooldown_remaining = max(0.0, float(infos.get("startup_grace_period", 0.0)))
+        self.settle_remaining = 0.0
         self.is_pending = False
 
         self.state = "PASSATION"
@@ -108,6 +109,11 @@ class Transition_Director:
             self.next_change_time = self._clock + self.configuration_duration
         self._clock += dt
 
+        settling = self.settle_remaining > 0.0
+        if settling:
+            self.settle_remaining = max(0.0, self.settle_remaining - dt)
+            music = None
+
         # Advance lookahead countdowns and cooldown timer
         if self.cooldown_remaining > 0.0:
             self.cooldown_remaining = max(0.0, self.cooldown_remaining - dt)
@@ -138,6 +144,9 @@ class Transition_Director:
                 self.transition_type = None
                 self.cooldown_remaining = self.min_time_between_transitions
                 self.next_change_time = max(self.next_change_time or 0.0, self._clock + self.configuration_duration)
+
+        if settling:
+            return False
 
         # 1. Real-time Drop Impact (speaker time) - urgent bypass
         is_drop_impact = bool(music is not None and getattr(music, "is_drop_impact", False))

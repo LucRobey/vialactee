@@ -8,7 +8,13 @@ the light 40 times per second, by its own clock.
 
 ## Use it
 
-Open two windows in the project folder, and start Light Guard first:
+On Windows, double-click `start_show.bat`. It starts Light Guard, which starts the app.
+It uses the Python in the folder `.venv` of the project if there is one.
+Options go to the app: `start_show.bat --song "Palladium.mp3" --loop`. Elsewhere:
+
+    python -m light_guard --app --song "Palladium.mp3" --loop
+
+To start the app yourself, use two windows, Light Guard first:
 
     python -m light_guard
     python Main.py --light-guard
@@ -21,7 +27,8 @@ The keys work only in the Light Guard window, after a click in it:
 | `P` | Plain light instead of the show. Again to come back |
 | `T` | Lamp test: red, green, blue, then one light that walks along all the lamps. Again to stop |
 | `+` `-` | Brightness, by steps of 5%, never above the limit |
-| `Ctrl+C` | Stop. The lamps go dark |
+| `R` | Start the app again now, also after it stopped too often |
+| `Ctrl+C` | Stop Light Guard and the app. The lamps go dark |
 
 ## The page for the phone
 
@@ -47,7 +54,7 @@ The PIN protects this page only: do not turn on `startServer` in `config/app_con
 public, because the old web app has no PIN.
 
 To see the lamps without any hardware, open the [fake controller](fake_controller.md)
-in a third window. A full chandelier needs 9 universes:
+in another window. A full chandelier needs 9 universes:
 
     python tools/fake_controller --universes 1-9
 
@@ -60,7 +67,26 @@ in a third window. A full chandelier needs 9 universes:
 | The app comes back | Fade to the show in 1 s. If it was away less than 2 s, nothing is seen |
 | A second app starts | No change: it is refused while the first one plays |
 | A second Light Guard starts | No change: it stops with a message |
+| An effect is stuck | As above: hold, then plain light, then the show without this effect |
+| The app stops 3 times in 5 minutes | Plain light until you press `R` |
 | Light Guard itself dies | What the controller is set to do. Light Guard cannot decide it |
+
+## Automatic restart
+
+Only when Light Guard started the app (`start_show.bat` or `--app`):
+
+- The app starts again when it stops, or when no picture comes for 2 seconds. Everything
+  it had opened is closed first.
+- The same Storage Place comes back, with the same effects, and HOLD if it was on.
+  The effects stay for 10 seconds, then the show goes on as usual.
+- An effect that was stuck is left out until you stop Light Guard with `Ctrl+C`.
+- `start_show.bat` starts Light Guard again if it stops by itself. Blackout, plain light and
+  the brightness are remembered. After more than 5 minutes, it is a new evening.
+- What the app printed is in `show_memory/app_output.txt`, and its log in `vialactee.log`.
+
+To start everything with Windows, put a shortcut to `start_show.bat` in the folder that
+opens with `Win+R`, `shell:startup`. Closing the window closes everything, but the lamps
+then keep what the controller decides: prefer `Ctrl+C`.
 
 ## Settings
 
@@ -117,10 +143,15 @@ writes a result page. The detailed tests are in `tests/test_light_guard.py`.
 It plays the lamp test for 30 minutes on the fake controller, and checks the colour and
 the place of all 1,304 lamps (`--minutes 6` for the shortest).
 
+    python tools/restart_trial.py
+
+It kills the real app 20 times, then Light Guard, plays an effect that never ends, and
+stops the app 3 times close together. It takes 55 minutes (`--kills 2` for 9 minutes)
+and is silent.
+
 ## Not done yet
 
 - The number of flashes is not limited.
-- The app is not started again by itself.
 - No real controller or strip has been used yet, only the fake controller.
 - All outputs have the same colour order.
 - The chandelier with its ESP32 does not use Art-Net, so Light Guard does not protect it.
@@ -137,7 +168,13 @@ the place of all 1,304 lamps (`--minutes 6` for the shortest).
 - A tap carries the moment of the press, in the computer's clock, so slow Wi-Fi does not move it.
 
 - `light_guard/` never imports the app (checked by a test). The app imports only
-  `light_guard/pictures.py`, through `hardware/Light_Guard_Sender.py`.
+  `light_guard/pictures.py`, through `hardware/Light_Guard_Sender.py`, and, for the
+  restart, `show_memory.py` and `process_tree.py`, which import nothing else.
+- Restart: `light_guard/app_keeper.py` watches, `core/ShowKeeper.py` saves the show and puts
+  it back. The app writes in shared memory which effect is drawing, so the name can still be
+  read after the app was stuck and killed.
+- Exit codes: 2 from Light Guard means "a person must act", and `start_show.bat` stops. 3 from
+  the app means "start me again", and is not counted as a stop.
 - A picture goes from the app to `127.0.0.1:9010` by UDP, in parts of at most 390 lamps
   (1,188 bytes): `VLG1`, run of the app (uint32), picture number (uint32), part, parts,
   lamps (uint16 each), all little-endian, then R, G, B. A picture with a missing part is

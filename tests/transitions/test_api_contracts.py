@@ -120,7 +120,7 @@ class TestFrontDoor(unittest.TestCase):
     def test_front_door_exposes_every_door(self):
         expected = {
             "set_installation", "set_installation_snapshot", "update", "acknowledge",
-            "request_next", "request_drop", "set_locked", "set_auto_interval",
+            "request_next", "request_drop", "set_locked", "settle", "set_auto_interval",
             "blend", "get_status", "configure", "allocate_initial",
             "set_layers",
         }

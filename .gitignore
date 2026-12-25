@@ -25,3 +25,6 @@ hardware/esp32_firmware/**/secrets.h
 
 # PIN of the simple page (made by Light Guard)
 config/page_pin.json
+
+# What Light Guard keeps to start the show again
+show_memory/

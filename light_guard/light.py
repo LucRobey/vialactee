@@ -36,6 +36,10 @@ class Light:
         self._picture[:] = np.frombuffer(colours, np.uint8)
         self._picture_time = now
 
+    def last_picture(self):
+        """The moment of the last picture of the app, or None."""
+        return self._picture_time
+
     def app_is_playing(self, now):
         return self._picture_time is not None and now - self._picture_time <= HOLD_S
 
