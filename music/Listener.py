@@ -9,6 +9,7 @@ from music.AudioAnalyzer import AudioAnalyzer
 from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
 from music.DyadicMetricalAudioAnalyzer import DyadicMetricalAudioAnalyzer
 from music.MusicalContextEngine import MusicalContextEngine
+from music.SoundPresence import SoundPresence
 from music.MusicSignals import DisplayHold, MusicSignals, BRIDGED
 
 logger = logging.getLogger(__name__)
@@ -69,6 +70,9 @@ class Listener:
         nb_fft = self.ingestion.nb_of_fft_band
         nb_chroma = self.ingestion.nb_of_chroma
 
+        # Is there any music at all; `audio_lost` is set by the audio connector when the sound card stops
+        self.sound, self.audio_lost = SoundPresence(lookahead), False
+
         # Pre-allocated ring arrays (ZERO per-frame allocation)
         self._ring_timestamps = np.zeros(self._ring_capacity, dtype=np.float64)
         self._ring_fft_band = np.zeros((self._ring_capacity, nb_fft), dtype=np.float64)
@@ -104,9 +108,16 @@ class Listener:
         self._delayed_asserved_fft_band = np.zeros(nb_fft)
         self._delayed_band_proportion = np.zeros(nb_fft)
         self._delayed_band_means = np.zeros(nb_fft)
+        self._delayed_band_flux = np.zeros(nb_fft)
+        self._zero_delayed_numbers()
+
+        # Musical Context Engine (6 canonical regimes, Schmitt hysteresis, crossfading)
+        context_cfg = infos.get("musical_context") or infos.get("context_engine")
+        self.context = MusicalContextEngine(self, config=context_cfg)
+
+    def _zero_delayed_numbers(self) -> None:
         self._delayed_smoothed_total_power = 0.0
         self._delayed_asserved_total_power = 0.0
-        self._delayed_band_flux = np.zeros(nb_fft)
         self._delayed_is_song_change = False
         self._delayed_is_verse_chorus_change = False
         self._delayed_asserved_novelty = 0.0
@@ -115,10 +126,6 @@ class Listener:
         self._delayed_novelty_gm = 0.0
         self._delayed_rhythm_salience = 0.0
         self._delayed_beat_trust = 0.0
-
-        # Musical Context Engine (6 canonical regimes, Schmitt hysteresis, crossfading)
-        context_cfg = infos.get("musical_context") or infos.get("context_engine")
-        self.context = MusicalContextEngine(self, config=context_cfg)
 
     def reset(self) -> None:
         """Resets all ring buffers, read/write pointers, delayed state, and underlying analyzer."""
@@ -138,21 +145,13 @@ class Listener:
                       self._delayed_band_means, self._delayed_band_flux, self._prev_coarse_fft, self._coarse_flux):
             d_buf.fill(0)
 
-        self._delayed_smoothed_total_power = 0.0
-        self._delayed_asserved_total_power = 0.0
-        self._delayed_is_song_change = False
-        self._delayed_is_verse_chorus_change = False
-        self._delayed_asserved_novelty = 0.0
-        self._delayed_combined_novelty = 0.0
-        self._delayed_novelty_lm = 0.0
-        self._delayed_novelty_gm = 0.0
-        self._delayed_rhythm_salience = 0.0
-        self._delayed_beat_trust = 0.0
+        self._zero_delayed_numbers()
 
         if hasattr(self, 'context'):
             self.context.reset()
         self._tick_signals.clear()
         self._hold.reset()
+        self.sound.reset()
 
         if hasattr(self.analyzer, 'reset'):
             self.analyzer.reset()
@@ -181,6 +180,7 @@ class Listener:
         self.analyzer.update_structural_novelty(current_time, self.dt, self.fps_ratio)
         self.analyzer.detect_band_peaks(current_time, self.dt, self.fps_ratio)
 
+        self.sound.tick(self.ingestion, self.analyzer, self.audio_lost)
         # ---- WRITE into ring buffer (zero allocation) ----
         self._update_ring_buffers(current_time)
 
@@ -344,6 +344,9 @@ class Listener:
     # ==========================================
 
     # 1. Ingestion properties
+    @property
+    def sound_heard(self) -> bool: return self.sound.heard
+
     @property
     def fft_band_values(self): return self._delayed_fft_band_values
     @fft_band_values.setter
