@@ -18,6 +18,7 @@ from midi_out.port import PortError, open_port, port_names
 
 NO_PORT = 3                 # exit code
 SPIN_S = 0.0015             # the end of each wait is spent looking at the clock: sleeping is not exact enough
+STEP_S = 0.004              # orders are read this often. Not queue.get(timeout=...): on Windows it wakes up to 16 ms late
 
 
 def read(orders):
@@ -40,9 +41,8 @@ def play(player):
     threading.Thread(target=read, args=(orders,), daemon=True).start()
     while True:
         due = player.due
-        wait = None if due is None else due - time.perf_counter() - SPIN_S
         try:
-            order = orders.get(timeout=wait) if wait is None or wait > 0 else orders.get_nowait()
+            order = orders.get() if due is None else orders.get_nowait()
             if order is None:
                 return
             if order:
@@ -50,6 +50,10 @@ def play(player):
             continue
         except queue.Empty:
             pass
+        wait = due - time.perf_counter() - SPIN_S
+        if wait > 0:
+            time.sleep(min(wait, STEP_S))
+            continue
         while (now := time.perf_counter()) < due:
             time.sleep(0)
         player.run(now)
@@ -69,7 +73,9 @@ def main():
         import ctypes
         ctypes.WinDLL("winmm").timeBeginPeriod(1)       # waits of 1 ms instead of 16
         system = ctypes.WinDLL("kernel32")
-        system.GetCurrentThread.restype = ctypes.c_void_p
+        system.GetCurrentThread.restype = system.GetCurrentProcess.restype = ctypes.c_void_p
+        system.SetPriorityClass.argtypes = (ctypes.c_void_p, ctypes.c_uint32)
+        system.SetPriorityClass(system.GetCurrentProcess(), 0x80)   # high; asked here because python.exe of a venv keeps it to itself
         system.SetThreadPriority.argtypes = (ctypes.c_void_p, ctypes.c_int)
         system.SetThreadPriority(system.GetCurrentThread(), 15)     # time critical: before the other programs
     try:

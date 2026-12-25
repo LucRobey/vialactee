@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 SR, CHUNK, NOTE = 44100, 1024, 60
 SONGS = {"Pumped Up Kicks": [("08", 40.0)], "Nightcall": [("14", 60.0)], "Palladium": [("18", 60.0)],
          "Hard cut": [("08", 40.0), ("18", 60.0)]}
-WORSE_LIMIT, JITTER_LIMIT_MS, FOUND_LIMIT_S, CRASHES = 2.0, 2.0, 8.0, 5
+WORSE_LIMIT, JITTER_LIMIT_MS, FOUND_LIMIT_S, CRASHES, OFF_LIMIT_S = 2.0, 2.0, 8.0, 5, 0.5
 
 
 # ---- the program that receives ------------------------------------------------
@@ -140,15 +140,15 @@ def crash(ticks_first=0):
         on += status == 0x90
         if status == 0xF8:
             ticks.append((left_at(data), time.perf_counter()))
-    app.kill()
     began, ended, left_on = time.perf_counter(), None, True
+    app.kill()
     app.wait()
     s.settimeout(3.0)
     try:
         while True:
             data = s.recv(16)
             left_on = left_on if data[0] not in (0x80, 0x90) else data[0] == 0x90
-            ended = ended if left_on or ended is not None else time.perf_counter() - began
+            ended = ended if left_on or ended is not None else left_at(data) - began
     except TimeoutError:
         s.close()
     return (None if left_on else ended), ticks
@@ -214,8 +214,9 @@ def checks(rows, crashes, jitter):
     return [
         ("The notes are as good as the beat", worst <= WORSE_LIMIT, ", ".join(f"{r['notes']:.0f} for {r['app']:.0f}" for r in rows),
          f"{WORSE_LIMIT:.0f} points less"),
-        ("No note stays on", not stuck and all(r["ended"] for r in rows),
-         f"{len(crashes) - len(stuck)} of {len(crashes)} crashes" + ("" if stuck else f", off {1000 * max(crashes):.0f} ms after at worst"), "all"),
+        ("No note stays on", not stuck and max(crashes) <= OFF_LIMIT_S and all(r["ended"] for r in rows),
+         f"{len(crashes) - len(stuck)} of {len(crashes)} crashes" + ("" if stuck else f", off {1000 * max(crashes):.0f} ms after at worst"),
+         f"all, {OFF_LIMIT_S} s"),
         ("The clock is regular", jitter[0] <= JITTER_LIMIT_MS, f"on a steady beat, 99 ticks in 100 leave within {jitter[0]:.2f} ms "
          f"(arrive within {jitter[1]:.2f} ms in the test's own receiver)", f"{JITTER_LIMIT_MS:.0f} ms"),
         ("The clock finds the new song", found is not None and found <= FOUND_LIMIT_S,
