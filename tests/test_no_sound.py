@@ -37,7 +37,8 @@ class _Ears:
         """`wobble`: how much the level moves. Returns (heard, beat let through) for each tick."""
         out = []
         for _ in range(int(seconds * 60)):
-            a = types.SimpleNamespace(is_beat=True, is_real_beat=True, is_dropped_beat=False)
+            a = types.SimpleNamespace(is_beat=True, is_real_beat=True, is_dropped_beat=False,
+                                      is_song_change=False, is_verse_chorus_change=False)
             level = db + self.rng.uniform(-wobble, 0.0)
             self.presence.tick(types.SimpleNamespace(sound_db=level), a, lost)
             out.append((self.presence.heard, a.is_beat))
@@ -53,6 +54,28 @@ def test_silence_stops_the_beats_then_the_show():
     assert not any(h for h, _ in quiet[GONE_TICKS:]) and not any(b for _, b in quiet[HUSH_TICKS:])
     back = ears.play(-20, 2)
     assert [h for h, _ in back].index(True) == BACK_TICKS - 1
+
+
+@pytest.mark.parametrize("lookahead", [0.0, 5.0])
+def test_one_silence_is_at_most_one_change_of_song(lookahead):
+    presence, rng = SoundPresence(lookahead), np.random.default_rng(1)
+
+    def play(db, seconds):
+        """An analyzer that announces a new song and a new verse every second."""
+        songs = verses = 0
+        for tick in range(int(seconds * 60)):
+            flag = tick % 60 == 59
+            a = types.SimpleNamespace(is_beat=False, is_real_beat=False, is_dropped_beat=False,
+                                      is_song_change=flag, is_verse_chorus_change=flag)
+            presence.tick(types.SimpleNamespace(sound_db=db + rng.uniform(-6.0, 0.0)), a, False)
+            songs, verses = songs + a.is_song_change, verses + a.is_verse_chorus_change
+        return songs, verses
+
+    assert play(-100, 60)[0] <= 1       # started with nothing plugged in
+    assert play(-20, 10)[0] >= 9        # music: the analyzer decides
+    songs, verses = play(-100, 60)
+    assert songs == 1 and verses <= 1
+    assert play(-20, 10)[0] >= 9
 
 
 @pytest.mark.parametrize("hum", [-70, -50, -40])

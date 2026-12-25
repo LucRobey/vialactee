@@ -10,6 +10,9 @@ scale; mains hum is mostly lower). A moment is quiet when it is
 After HUSH_TICKS of quiet, or of a level that does not move, no beat is played any more. After GONE_TICKS the sound is declared gone and the calm look
 comes (core/CalmLook.py). It is back after BACK_TICKS well above the quiet, so a click in a cable does not count.
 
+One silence is at most one change of song, and no change of verse: the analyzer alone announces a new song every 5 s of
+silence, and the show would keep changing behind the calm look.
+
 With the 5 s look-ahead the answer waits 5 s, like the music in the speakers. When the sound card itself stops
 (`listener.audio_lost`) the speakers stop too, and it does not wait.
 
@@ -60,6 +63,7 @@ class SoundPresence:
         self._back = 0                  # ticks of sound since it was gone; a quiet tick takes one off
         self._gone = False
         self._lost = False
+        self._change_spent = True       # this silence has had its change of song; True until there is some sound
 
     def tick(self, ingestion: Any, analyzer: Any, lost: bool) -> None:
         """After the analyzer's own tick: takes back the beats that fall in a silence."""
@@ -67,6 +71,7 @@ class SoundPresence:
         if db is None:                  # nothing listens to a sound card or a file
             return
         now = self._listen(db)
+        self._hold_changes(analyzer, now)
         if lost and not self._lost:
             self._ring.fill(_HUSH)      # what was still to be played will never be
         self._lost = lost
@@ -79,6 +84,19 @@ class SoundPresence:
         self.heard = shown != _GONE
         if shown != _MUSIC:
             analyzer.is_beat = analyzer.is_real_beat = analyzer.is_dropped_beat = False
+
+    def _hold_changes(self, analyzer: Any, now: int) -> None:
+        """Changes are flagged at the time of the analyzer, before the look-ahead: `now`, not what is shown."""
+        if now == _MUSIC:
+            if self._quiet == 0:
+                self._change_spent = False
+            return
+        if now == _GONE:
+            analyzer.is_verse_chorus_change = False
+            if self._change_spent:
+                analyzer.is_song_change = False
+        if analyzer.is_song_change:
+            self._change_spent = True
 
     def _listen(self, db: float) -> int:
         self._recent[self._ticks % HUM_TICKS] = self._latest[self._ticks % HUSH_TICKS] = db
