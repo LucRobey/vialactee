@@ -163,6 +163,7 @@ Orchestrator lifecycle methods and internal component references (not visual sig
 | `begin_display_frame` | Method (`begin_display_frame()`) | Called by the display loop once per frame: shows the one-frame signals that fired since the previous frame (§1.1). |
 | `process_raw_audio` | Method (`process_raw_audio(audio_data)`) | Feeds a raw PCM audio chunk into `AudioIngestion`. |
 | `tap_beat` | Method (`tap_beat(at=None)`) | One press of the Tap key at time `at` (`time.time()`). Returns the presses counted, whether the tapped beat is used and its tempo, or `None` when the sound is not live (§1). |
+| `tap_status` | Method (`tap_status()`) | The same answer as `tap_beat`, without a press. |
 | `auto_beat` | Method (`auto_beat()`) | Leaves the tapped beat for the guessed one; `False` when the sound is not live. |
 
 ---

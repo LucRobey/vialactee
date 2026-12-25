@@ -14,6 +14,7 @@ import music.api as Listener
 import connectors.Local_Microphone as Local_Microphone
 import connectors.Local_AudioFile as Local_AudioFile
 import connectors.Connector as Connector
+import connectors.Light_Guard_Link as Light_Guard_Link
 import core.Mode_master as Mode_master
 import hardware.HardwareFactory as HardwareFactory
 import config.Configuration_manager as Configuration_manager
@@ -303,6 +304,9 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         audio_task
     ]
     optional_tasks = []
+    if infos.get("HARDWARE_MODE") == "light_guard":
+        link = Light_Guard_Link.LightGuardLink(mode_master)
+        optional_tasks.append(asyncio.create_task(run_optional("Link with Light Guard", link.run()), name="LightGuardLink"))
     if infos.get("startServer", False):
         optional_tasks.append(asyncio.create_task(run_optional("Web server", connector.start_server()), name="Connector"))
         optional_tasks.append(asyncio.create_task(run_optional("Web app", launch_webapp(infos)), name="WebApp"))

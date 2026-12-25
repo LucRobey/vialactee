@@ -11,6 +11,8 @@ Times are seconds on the clock of the Listener (time.time()), when the sound was
 """
 from __future__ import annotations
 
+from typing import Any, Dict
+
 import numpy as np
 
 MIN_TAPS: int = 4             # presses before the tapped beat is used
@@ -39,6 +41,10 @@ class TapTempo:
         self.active = False
         self.base = 0.0           # a beat, in seconds
         self.period = 0.5
+
+    def status(self) -> Dict[str, Any]:
+        """The presses that count, whether the tapped beat is in use, and its tempo."""
+        return {"taps": self.count, "active": self.active, "bpm": round(60.0 / self.period, 1) if self.active else None}
 
     def press(self, now: float) -> None:
         """One press of the Tap key."""
