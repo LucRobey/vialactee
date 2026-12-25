@@ -25,6 +25,7 @@ class Settings:
     brightness: int
     brightness_limit: int
     plain_light: tuple
+    page_port: int          # the page for the phone
 
 
 def read_settings(path=FILE):
@@ -61,6 +62,7 @@ def read_settings(path=FILE):
           "lamps have white")
     for name in ("brightness", "brightness_limit"):
         check(whole(getattr(settings, name), 0, 100), f"{name} must be between 0 and 100")
+    check(whole(settings.page_port, 1024, 65535), "page_port must be between 1024 and 65535")
     plain = settings.plain_light
     check(isinstance(plain, list) and len(plain) == 3
           and all(whole(value, 0, 255) for value in plain),

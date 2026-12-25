@@ -7,5 +7,6 @@
     "sync_to": "nobody",
     "brightness": 30,
     "brightness_limit": 30,
-    "plain_light": [180, 120, 60]
+    "plain_light": [180, 120, 60],
+    "page_port": 8020
 }

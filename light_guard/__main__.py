@@ -14,9 +14,12 @@ import time
 from pathlib import Path
 
 from light_guard import artnet
+from light_guard.app_link import AppLink
 from light_guard.keyboard import keyboard
 from light_guard.light import HOLD_S, Light
+from light_guard.page import Desk, open_page
 from light_guard.pictures import BIGGEST_MESSAGE, GUARD_ADDRESS, PictureReader
+from light_guard.pin import Pin
 from light_guard.settings import FILE, WrongSettings, read_settings, strip_sizes
 from light_guard.wiring import Wiring
 
@@ -33,6 +36,7 @@ class LightGuard(threading.Thread):
     def __init__(self, inbox, reader, wiring, light, sender):
         super().__init__(daemon=True)
         self.failure = None
+        self.sent = b""          # the last light, for the page
         self._inbox = inbox
         self._reader = reader
         self._wiring = wiring
@@ -47,13 +51,15 @@ class LightGuard(threading.Thread):
                 self._receive_until(next_time)
                 now = time.perf_counter()
                 self._send(now)
+                self._sender.answers.step(now)
                 next_time = max(next_time + 1 / PICTURES_PER_SECOND, now)
         except Exception as error:
             self.failure = error
             raise
 
     def _send(self, now):
-        self._sender.send(self._wiring.to_controller(self._light.at(now)))
+        self.sent = self._light.at(now)
+        self._sender.send(self._wiring.to_controller(self.sent))
 
     def _receive_until(self, moment):
         while True:
@@ -77,12 +83,18 @@ class LightGuard(threading.Thread):
             time.sleep(1 / PICTURES_PER_SECOND)
         self._sender.close()
 
+    def lamps_answer(self, now):
+        """Is the controller there? None when it is too early to know."""
+        return False if self._sender.problem else self._sender.answers.answering(now)
+
     def status(self):
         light = self._light
         lines = [f"{light.describe(time.perf_counter())}, brightness {light.brightness}% "
                  f"(limit {light.brightness_limit}%)"]
         if self._sender.problem:
             lines.append(f"CANNOT SEND to the controller: {self._sender.problem}")
+        elif self.lamps_answer(time.perf_counter()) is False:
+            lines.append("The controller does not answer: look at its cable and its power.")
         if self._reader.wrong_size:
             lines.append(f"The app has {self._reader.wrong_size} lamps and Light Guard "
                          f"{self._reader.lamps}: start both with the same --profile.")
@@ -181,6 +193,9 @@ def main():
     print(f"Light Guard sends {wiring.lamps} lamps to {settings.controller_ip}, universes "
           f"{wiring.addresses[0][0]} to {wiring.addresses[-1][0]}.\n{HELP}", flush=True)
     guard.start()
+    app = AppLink()
+    app.start()
+    print(open_page(Desk(guard, light, app), Pin(), settings.page_port), flush=True)
     stop_asked = threading.Event()
     try:
         with keyboard() as next_key:

@@ -5,6 +5,8 @@ Art-Net(TM) Designed by and Copyright Artistic Licence Holdings Ltd
 import socket
 import sys
 
+from light_guard.answers import ControllerAnswers
+
 PORT = 6454
 CHANNELS_PER_UNIVERSE = 512
 BIGGEST_UNIVERSE = 32767
@@ -67,6 +69,7 @@ class Sender:
             self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
         self._sock.bind((send_from, PORT))
         self._sock.setblocking(False)
+        self.answers = ControllerAnswers(self._sock, self._controller)
 
     def send(self, light):
         self._sequence = self._sequence % 255 + 1       # 0 means "not used"

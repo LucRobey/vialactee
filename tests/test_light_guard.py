@@ -344,4 +344,4 @@ def test_light_guard_never_imports_the_app():
                      else [node.module] if isinstance(node, ast.ImportFrom) else [])
             for name in names:
                 assert (name in allowed or name.startswith("light_guard.")
-                        or name in sys.stdlib_module_names), f"{file.name}: {name}"
+                        or name.split(".")[0] in sys.stdlib_module_names), f"{file.name}: {name}"
