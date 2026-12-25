@@ -3,8 +3,8 @@
     python tools/restart_trial.py               (about 55 minutes)
     python tools/restart_trial.py --kills 2     (about 5 minutes)
 
-It uses the real app, Light Guard and the fake controller. A song plays: the computer
-makes sound. It works on copies of the project. Only the one for part 3 has an effect that
+It uses the real app, Light Guard and the fake controller. A song plays, but silently: the
+copy of the app sends zeros to the speakers. It works on copies of the project. Only the one for part 3 has an effect that
 never ends, because the app could draw it at any time.
 
 1. The app is killed 20 times, with a pause between. Each time, the same show must be
@@ -66,6 +66,16 @@ def copy_project(folder):
                             ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
         else:
             shutil.copy(source, folder / name)
+    make_silent(folder / "connectors" / "Local_AudioFile.py")
+
+
+def make_silent(player):
+    """The song still plays through the sound card at the same speed, but nobody hears it."""
+    code = player.read_text(encoding="utf-8")
+    line = "        self.speaker_sample_pos += frames\n"
+    if code.count(line) != 1:
+        sys.exit("The song player has changed: this test cannot make it silent.")
+    player.write_text(code.replace(line, "        outdata.fill(0)\n" + line), encoding="utf-8")
 
 
 def add_stuck_effect(folder):

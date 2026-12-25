@@ -144,8 +144,8 @@ the place of all 1,304 lamps (`--minutes 6` for the shortest).
     python tools/restart_trial.py
 
 It kills the real app 20 times, then Light Guard, plays an effect that never ends, and
-stops the app 3 times close together. It takes 55 minutes (`--kills 2` for 9 minutes) and
-plays a song aloud.
+stops the app 3 times close together. It takes 55 minutes (`--kills 2` for 9 minutes)
+and is silent.
 
 ## Not done yet
 
