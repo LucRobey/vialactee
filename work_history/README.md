@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-12-24** | [`2026-12-24_simple_page.md`](2026-12-24_simple_page.md) | Claude Opus 5.6 | Task 11 of the January plan: one simple page for the phone, served by Light Guard, with a PIN | IN PROGRESS |
 | **2026-12-24** | [`2026-12-24_light_guard.md`](2026-12-24_light_guard.md) | Claude Opus 5.6 | Task 3 of the January plan: Light Guard, the separate program that sends Art-Net, limits brightness, has Blackout and plain light, and keeps the light when the app dies | COMPLETED |
 | **2026-12-24** | [`2026-12-24_broken_effects.md`](2026-12-24_broken_effects.md) | Claude | Task 5 of the January plan: an effect that breaks is replaced by a safe light on its strip and left out until restart; the show no longer ends when the web app or another step fails | IN PROGRESS |
 | **2026-12-24** | [`2026-12-24_clean_base.md`](2026-12-24_clean_base.md) | Claude | Task 1 of the January plan: Storage Places and the fake app joined with main, and the 5 tests that failed on a fresh copy repaired at the cause (one was a real song lookup bug) | IN PROGRESS |

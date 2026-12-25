@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<title>Vialactée</title>
+<link rel="icon" href="data:,">
+<style>
+/* The light is the only colour. Three signals are kept: lime = on stage,
+   orange = look at this, red = Blackout. */
+:root{color-scheme:dark;--bg:#0d0e10;--panel:#17181b;--button:#27292e;--edge:#454950;
+  --ink:#f1f1ee;--dim:#a6a9ae;--live:#b4e61e;--warn:#ffb454;--red:#c22727}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,"Segoe UI",sans-serif;
+  -webkit-tap-highlight-color:transparent}
+#desk{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{width:100%;max-width:560px;margin:0 auto;padding:0 16px 24px}
+h1{font-size:24px;line-height:1.2;margin:16px 0 4px;overflow-wrap:anywhere}
+h2{font-size:15px;font-weight:600;color:var(--dim);margin:16px 0 8px}
+p{margin:4px 0}
+button,input{font:inherit;color:inherit}
+button{min-height:56px;padding:8px 12px;border:2px solid transparent;border-radius:10px;
+  background:var(--button);font-weight:600;cursor:pointer;touch-action:manipulation;
+  overflow-wrap:anywhere;user-select:none;-webkit-user-select:none}
+button:active{background:var(--edge)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#band{height:56px;margin:0 -16px;background:#050506}
+#now{min-height:104px}        /* room for the help: the buttons never move */
+.signs{display:flex;flex-wrap:wrap;gap:4px 20px}
+.signs span::before{content:"✓ ";color:var(--live)}
+.signs .bad{color:var(--warn)}.signs .bad::before{content:"! ";color:var(--warn);font-weight:700}
+.signs .unknown{color:var(--dim)}.signs .unknown::before{content:"? ";color:var(--dim)}
+.help{color:var(--warn)}
+#places{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#places [aria-pressed=true]{border-color:var(--live)}
+#places.off [aria-pressed=true]{border-color:var(--edge)}
+.line{display:flex;justify-content:space-between;align-items:baseline}
+output{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:48px;margin:0;accent-color:var(--ink);touch-action:pan-y}
+.tap{display:flex;gap:8px}
+#tap{flex:1;min-height:72px;font-size:20px;touch-action:none}
+footer{margin-top:auto;position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--button);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+footer div{max-width:528px;margin:auto;display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+footer button{min-height:64px}
+#blackout{font-size:20px}
+#plain[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#blackout[aria-pressed=true]{background:var(--red);color:#fff;border-color:#ff7a7a}
+#say{position:fixed;left:16px;right:16px;bottom:120px;max-width:528px;margin:auto;padding:12px 16px;
+  border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600}
+.lost main>*:not(#now),.lost footer{opacity:.45}
+#door{max-width:320px;padding-top:72px}
+#door input{width:100%;height:64px;font-size:32px;letter-spacing:.3em;text-align:center;
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px;margin:16px 0 8px}
+#door button{width:100%;background:var(--ink);color:var(--bg)}
+</style>
+
+<main id="door" hidden>
+  <h1>Vialactée</h1>
+  <form>
+    <label for="pin">PIN, shown in the Light Guard window</label>
+    <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">
+    <button>Open</button>
+    <p class="help" id="refused" role="alert"></p>
+  </form>
+</main>
+
+<div id="desk" hidden>
+  <main>
+    <div id="band" role="img" aria-label="The light sent to the lamps"></div>
+    <div id="now">
+      <h1 id="title" aria-live="polite"></h1>
+      <div class="signs"><span id="sound"></span><span id="lamps"></span></div>
+      <p class="help" id="help"></p>
+    </div>
+    <div id="choice" hidden>
+      <h2>Storage Places</h2>
+      <div id="places"></div>
+    </div>
+    <h2 class="line"><label for="master">Master</label><output id="percent"></output></h2>
+    <input type="range" id="master" min="0" step="1">
+    <div id="beat" hidden>
+      <h2 class="line"><span>Beat</span><span id="tempo"></span></h2>
+      <div class="tap"><button id="tap">Tap</button><button id="auto" hidden>Auto</button></div>
+    </div>
+  </main>
+  <footer><div>
+    <button id="plain">Plain light</button>
+    <button id="blackout">Blackout</button>
+  </div></footer>
+</div>
+<p id="say" role="status" hidden></p>
+
+<script>
+const $ = id => document.getElementById(id);
+const EVERY = 500, WAIT = 2500, LOST_AFTER = 3000;
+let state = null, heard = 0, clocks = [], sliding = 0, sayTimer, order = 0, shown = 0;
+
+async function send(path, body) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), WAIT);
+  try {
+    const answer = await fetch(path, body === undefined ? {signal: stop.signal} : {
+      method: 'POST', signal: stop.signal,
+      headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    return {code: answer.status, value: await answer.json()};
+  } finally { clearTimeout(timer) }
+}
+
+function say(text) {
+  $('say').textContent = text;
+  $('say').hidden = !text;
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => $('say').hidden = true, 5000);
+}
+
+/* ---- what is shown ---- */
+function sign(id, value, yes, no, unknown) {
+  $(id).textContent = value === true ? yes : value === false ? no : unknown;
+  $(id).className = value === true ? '' : value === false ? 'bad' : 'unknown';
+}
+
+function title(s) {
+  if (s.blackout) return 'Blackout';
+  if (s.master === 0) return 'Master is at 0';
+  if (s.plain) return 'Plain light';
+  if (!s.playing) return 'Plain light';
+  if (!s.app) return 'The show is playing';
+  return s.app.place || 'Room effect';
+}
+
+function show() {
+  const lost = performance.now() - heard > LOST_AFTER, s = state;
+  if (!s) return;
+  const app = lost ? null : s.app;
+  document.body.classList.toggle('lost', lost);
+  $('title').textContent = lost ? 'No contact with Light Guard' : title(s);
+  sign('sound', app ? app.sound : null, 'Sound heard', 'No sound', 'Sound unknown');
+  sign('lamps', lost ? null : s.lamps, 'Lamps answering', 'Lamps not answering', 'Lamps unknown');
+  $('help').textContent = lost ? 'Look at the Wi-Fi of this phone, then at the Light Guard window.'
+    : s.lamps === false ? 'Look at the network cable and the power of the controller.'
+    : !app ? 'The app does not answer. Blackout, Plain light and Master still work.' : '';
+  $('band').style.background = lost || !s.colours.length ? '' : `linear-gradient(90deg,${s.colours})`;
+  $('blackout').setAttribute('aria-pressed', s.blackout);
+  $('plain').setAttribute('aria-pressed', s.plain);
+  $('places').className = s.blackout || s.plain || !s.playing ? 'off' : '';   // lime = on stage
+  $('master').max = s.limit;
+  if (performance.now() > sliding) $('master').value = s.master;
+  $('percent').textContent = $('master').value + '%';
+  if (s.app) showApp(s.app);
+}
+
+function showApp(app) {
+  const box = $('places');
+  $('choice').hidden = false;
+  if (box.dataset.names !== JSON.stringify(app.places)) {
+    box.dataset.names = JSON.stringify(app.places);
+    box.replaceChildren(...app.places.map(name => {
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.onclick = () => wish({place: name});
+      return button;
+    }));
+  }
+  [...box.children].forEach((button, i) =>
+    button.setAttribute('aria-pressed', app.places[i] === app.place));
+  $('beat').hidden = !app.tap;
+  if (app.tap) {
+    const {taps, active, bpm} = app.tap;
+    $('auto').hidden = !active;
+    $('tempo').textContent = active ? `Tapped: ${Math.round(bpm)} per minute` : 'Automatic';
+  }
+}
+
+/* ---- talking with Light Guard ---- */
+function door(open) { $('door').hidden = !open; $('desk').hidden = open; if (open) $('pin').focus() }
+
+function take(value, number) {
+  heard = performance.now();
+  if (number > shown) { shown = number; state = value }   // an old answer never wins
+  show();
+}
+
+async function look() {
+  const start = performance.now(), number = ++order;
+  try {
+    const {code, value} = await send('/state');
+    if (code === 401) return door(true);
+    if (code !== 200) throw code;
+    const end = performance.now();
+    // The fastest answers tell best how our clock and theirs differ.
+    clocks.push([end - start, value.clock - (start + end) / 2000]);
+    clocks = clocks.slice(-20);
+    door(false);
+    take(value, number);
+  } catch { /* show() says it when it lasts */ }
+  setTimeout(look, EVERY);
+}
+
+async function wish(what) {
+  try {
+    const {code, value} = await send('/do', what);
+    if (code === 401) return door(true);
+    if (code !== 200) throw code;
+    // Its state is newer than any question asked before it was answered.
+    take(value.state, ++order);
+    say(value.why_not);
+    return !value.why_not;
+  } catch { say('Not done: no contact with Light Guard. Press again.') }
+}
+
+$('blackout').onclick = () => wish({blackout: !state.blackout});
+$('plain').onclick = () => wish({plain: !state.plain});
+$('auto').onclick = () => wish({auto: true});
+
+/* Master: one message at a time, and always the last value */
+let sending = false, wanted = null;
+$('master').oninput = async () => {
+  sliding = performance.now() + 1500;
+  wanted = +$('master').value;
+  $('percent').textContent = wanted + '%';
+  if (sending) return;
+  sending = true;
+  while (wanted !== null) { const value = wanted; wanted = null; await wish({master: value}) }
+  sending = false;
+};
+
+/* Tap: the moment of the press counts, not the moment the message arrives */
+let taps = Promise.resolve(), count = 0, last = 0;
+function tap(moment) {
+  const best = clocks.reduce((a, b) => a[0] < b[0] ? a : b);
+  const at = moment / 1000 + best[1];
+  count = moment - last > 2000 ? 1 : count + 1;
+  last = moment;
+  const mine = count;
+  $('tap').textContent = mine < 4 ? `Tap (${4 - mine} more)` : 'Tap';
+  setTimeout(() => { if (last === moment) $('tap').textContent = 'Tap' }, 2000);
+  taps = taps.then(() => wish({tap: at}));
+}
+$('tap').onpointerdown = event => tap(event.timeStamp);
+$('tap').onclick = event => { if (event.detail === 0) tap(event.timeStamp) };  // a keyboard
+
+$('door').querySelector('form').onsubmit = async event => {
+  event.preventDefault();
+  $('refused').textContent = '';
+  try {
+    const {code, value} = await send('/pin', {pin: $('pin').value});
+    if (code === 200) { $('pin').value = ''; return look() }
+    $('pin').value = '';
+    $('refused').textContent = value.wait
+      ? `Too many wrong PINs. Try again in ${value.wait} s.` : 'Wrong PIN.';
+  } catch { $('refused').textContent = 'No contact with Light Guard.' }
+};
+setInterval(show, 500);      // also when nothing answers any more
+look();
+</script>
+</html>

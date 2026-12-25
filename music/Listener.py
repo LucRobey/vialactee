@@ -251,7 +251,12 @@ class Listener:
             return None
         now = time.time()
         tap.press(at if at is not None and 0.0 <= now - at < 1.0 else now)
-        return {"taps": tap.count, "active": tap.active, "bpm": round(60.0 / tap.period, 1) if tap.active else None}
+        return self.tap_status()
+
+    def tap_status(self) -> Optional[Dict[str, Any]]:
+        """What tap_beat() returns, without a press."""
+        tap = self._tap()
+        return None if tap is None else tap.status()
 
     def auto_beat(self) -> bool:
         """Back from the tapped beat to the guessed one. False when the sound is not live."""

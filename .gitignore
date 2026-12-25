@@ -22,3 +22,6 @@ research/experiments/runs/*/telemetry.npz
 
 # Local ESP32 Wi-Fi credentials (templates remain tracked as secrets.h.example)
 hardware/esp32_firmware/**/secrets.h
+
+# PIN of the simple page (made by Light Guard)
+config/page_pin.json
