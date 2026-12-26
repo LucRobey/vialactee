@@ -93,7 +93,8 @@ class Guard:
 
     def __init__(self, folder, memory, *app_options):
         self._program = subprocess.Popen(
-            [sys.executable, "-u", "-m", "light_guard", "--profile", "full", "--memory",
+            [sys.executable, "-u", "-m", "light_guard", "--no-patch", "--profile", "full",
+             "--memory",
              str(memory), "--app", "--song", str(SONG), "--loop", *app_options],
             cwd=folder, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT)

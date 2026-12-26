@@ -112,7 +112,7 @@ def play(record, programs):
             time.sleep(0.2)
 
     times = {}
-    guard = start("-m", "light_guard", "--profile", "full")
+    guard = start("-m", "light_guard", "--no-patch", "--profile", "full")
     programs.append(guard)
     time.sleep(1.5)
     if guard.poll() is not None:
@@ -121,7 +121,7 @@ def play(record, programs):
     programs.append(app)
     time.sleep(3)
 
-    second_guard = start("-m", "light_guard", "--profile", "full")
+    second_guard = start("-m", "light_guard", "--no-patch", "--profile", "full")
     times["second_guard_said"] = second_guard.communicate(timeout=10)[0].strip()
     times["second_guard_code"] = second_guard.returncode
     times["second_app"] = time.perf_counter()
