@@ -31,6 +31,8 @@ With real sound on the owner's PC, "Jessie's House" by Findlay (143 BPM, the own
 | Live beat, DJ mix | 91.0 | 91.0 |
 | Beat with the 5 s look-ahead, the 8 songs that can be halved | 90.8 | 90.8 |
 
+`python -m pytest -q` on Linux, with `january` joined: 1,396 passed, 4 speed limits failed while the tests ran side by side. Alone, three pass; the fourth (Extending Waves, 0.21 ms for 0.20) fails the same way on `january` without this change, on this slower machine. Not run on Windows yet.
+
 Song by song it moves both ways: Come Together 84 to 88, Je l'aime a mourir 57 to 61, Tous les cris 66 to 60, Hotel California 89 to 87.
 
 ## 4. Architecture Decisions & Trade-offs
