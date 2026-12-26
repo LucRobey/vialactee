@@ -3,7 +3,7 @@
 > **Date:** 2026-12-26  
 > **Agent / Model:** Claude Opus 5.6  
 > **Primary Goal:** Choose the controller and the LEDs on the phone, without editing a file.  
-> **Status:** IN PROGRESS (waits for the owner's own try, then for a real controller and strip)  
+> **Status:** IN PROGRESS (waits for a real controller and strip)  
 > **Commits:** on branch `claude/project-thread-zxwp20` (pushed: yes)  
 > **Skills Used:** `vialactee-project`  
 > **Skill Friction:** none
@@ -36,6 +36,6 @@ Part of task 12 of the January plan. The owner asked to choose the LEDs and the 
 
 ## 5. Open Items & Next Steps
 
-* [ ] The owner sets up the simulated NEBULA from a phone in under 3 minutes.
+* [x] The owner set up the simulated NEBULA from a phone on 2026-12-26, on Windows: "everything worked perfectly fine". `tools/patch_trial.py` also passes on that computer (18 of 18).
 * [ ] A real NEBULA and strip: 30 minutes, then the cable is pulled. Is its universe 1 our 1 or our 0? Its manual does not say.
 * [ ] Search on Windows with several network cards.
