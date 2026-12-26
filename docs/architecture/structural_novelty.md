@@ -35,12 +35,12 @@ $$\text{Novelty}_{\text{combined}} = \text{Novelty}_{\text{timbre}} + 0.20 \time
 
 To guarantee robust event detection across varying genres and production volumes without hardcoded thresholds, the engine normalizes the combined novelty inside **Local Max (LM)** and **Global Max (GM)** tracking envelopes:
 
-1. **Verse / Chorus Boundary (`is_verse_chorus_change = True`):**
-   - Fires when raw novelty punches vertically through the Global Max envelope ceiling.
-   - Enforces a 20.0-second cooldown (`structural_cooldown_seconds`) to prevent rapid chatter during chaotic sections.
-2. **Seamless DJ Crossfade (`is_song_change = True`):**
-   - Fires when the normalized asserved novelty breaches `song_novelty_asserved_th` (0.80).
+1. **New part (`is_verse_chorus_change = True`):**
+   - Fires when the normalized asserved novelty breaches `section_novelty_asserved_th` (0.80): the sound of the last second differs clearly from the last 11 s.
+   - At least 20.0 s after the last new part or new song (`structural_cooldown_seconds`).
    - Multiplies Global Max by 1.5x (`gm_shock_multiplier`) to absorb subsequent drop shocks.
-3. **Silence Drop (`is_song_change = True`):**
-   - Fires when audio power remains below `silence_power_threshold` (5.0) for $> 1.5\text{ s}$.
+   - Changes two groups of segments, not the whole chandelier (`PART_REROLL_GROUPS` in `transitions/service.py`). A room effect covers everything, so there everything changes.
+   - The start of another song mixed over this one looks the same, so a DJ mix gives new parts and no new song. Until 2026-12-26 this event was called a new song: 310 false ones in 69 songs.
+2. **New song (`is_song_change = True`):**
+   - Fires when the sound input stays under `silence_db` (-55 dB) for 1.0 s (`silence_threshold_seconds`), once per silence. Inputs that have no level use `silence_power_threshold` (5.0) on the audio power.
    - Triggers `CHILL` scene / mode transition and resets beat phase.

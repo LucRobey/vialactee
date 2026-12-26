@@ -34,6 +34,7 @@ Whenever an agent performs work on this repository:
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **2026-12-26** | [`2026-12-26_patch_page.md`](2026-12-26_patch_page.md) | Claude Opus 5.6 | Task 12 of the January plan: the Patch page, to choose the controller and the LEDs on the phone, with a guided check of the colours and the number of LEDs | IN PROGRESS |
+| **2026-12-26** | [`2026-12-26_new_song.md`](2026-12-26_new_song.md) | Claude Opus 5.6 | The false "new song": only a silence is a new song, a contrast is a new part and changes some of the lights; 310 false ones in 69 songs become 14 | IN REVIEW |
 | **2026-12-25** | [`2026-12-25_flash_limit.md`](2026-12-25_flash_limit.md) | Claude Opus 5.6 | Task 9 of the January plan: Light Guard never shows more than 3 flashes in a second on the whole picture, counted on every effect and 20 songs; two Storage Places for the test day | COMPLETED |
 | **2026-12-25** | [`2026-12-25_automatic_restart.md`](2026-12-25_automatic_restart.md) | Claude Opus 5.6 | Task 7 of the January plan: Light Guard starts the app again with the same show, and without the effect that was stuck; plain light after 3 stops close together | COMPLETED |
 | **2026-12-25** | [`2026-12-25_real_lamps.md`](2026-12-25_real_lamps.md) | Claude Opus 5.6 | Task 6 of the January plan: colour order, white lamps, ArtSync, a spare strip and a lamp test key in Light Guard, checked on the fake controller only | IN PROGRESS |
