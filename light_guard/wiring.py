@@ -27,6 +27,7 @@ class Wiring:
                 real > lamps for real, lamps in zip(connected, strips)):
             raise ValueError(f"connected_lamps is {list(connected)}, but the outputs "
                              f"of this chandelier have {list(strips)} lamps")
+        self.connected_strips = tuple(connected)
         self.lamps = sum(connected)
         if not self.lamps:
             raise ValueError("connected_lamps must name at least one lamp")
@@ -36,6 +37,12 @@ class Wiring:
                                      for start, real in zip(starts, connected)])
         self._has_white = "W" in colour_order
         self._order = ["RGBW".index(colour) for colour in colour_order]
+
+    def places_in(self, before):
+        """For each lamp, its place among the lamps of another wiring, or -1."""
+        places = np.full(max(self._kept.max(), before._kept.max()) + 1, -1)
+        places[before._kept] = np.arange(before.lamps)
+        return places[self._kept]
 
     def connected(self, picture):
         """The colours of the connected lamps, from a whole picture of the app."""

@@ -53,6 +53,34 @@ then enter the new one. The page is not encrypted: do not put it on the Wi-Fi of
 The PIN protects this page only: do not turn on `startServer` in `config/app_config.json` in
 public, because the old web app has no PIN.
 
+## The Patch page: choose the controller and the LEDs
+
+Open **Patch** at the bottom of the phone page. Do it once, when the lamps are installed.
+
+1. **Controller:** press Search, or choose it in the list. Search only finds controllers whose
+   address is in the same network as the computer. Otherwise, type the address in Advanced.
+2. **LEDs:** their type, and how many are on each output. All outputs have the same type.
+3. **On the controller's own page:** the page shows what to choose there. Art-Net cannot do it.
+4. **Check the lamps:** the lamps show one colour, and you say which one you see. The page finds the
+   colour order from your answers, whatever the controller corrects itself. Then the first LED
+   is green and the last one red, to check the number of LEDs.
+
+During the check the show stops. Blackout, the brightness limit and the flash limit still work.
+Nothing is saved before the end: "Stop the check", a restart, or a phone that is gone for 3
+minutes bring the old patch back.
+
+The choice is kept in the file `patch.json` of the `config` folder, on this computer only, and wins over the same
+settings of `config/light_guard.json`. Delete it to go back to them. The brightness limit
+is not on this page: it is only in the file.
+
+An output takes at most the lamps that the show has on it: 785 on output 1 and 519 on output 2
+for the example chandelier. A shorter strip plays the first lamps.
+
+To try it without lamps, two windows:
+
+    python tools/simulated_strips.py
+    python -m light_guard
+
 To see the lamps without any hardware, open the [fake controller](fake_controller.md)
 in another window. A full chandelier needs 9 universes:
 
@@ -107,7 +135,7 @@ In `config/light_guard.json`, read when Light Guard starts:
 |---|---|
 | `controller_ip` | address of the controller; `127.0.0.2` is the fake one |
 | `send_from` | address of the network card to use, or `auto` |
-| `first_universe` | universe of the first lamp, as the controller numbers it. Each output then starts its own universe |
+| `first_universe` | universe of the first lamp, as the controller numbers it. Each output then starts its own universe, right after the one before. Or a list with the first universe of each output: `[1, 5]` |
 | `connected_lamps` | `"all"`, or how many lamps are really on each output. `[180]` is a spare strip of 180 lamps on output 1: it plays the first 180 lamps of the show |
 | `colour_order` | order of the colours in the lamps: `"RGB"`, `"GRB"`... With a `W` (`"GRBW"`) for lamps with white |
 | `sync_to` | `"nobody"`, or the address that gets ArtSync, usually the one of every machine (`192.168.1.255`). Only if the controller needs it |
@@ -130,8 +158,8 @@ still dims the picture before Light Guard, but it cannot pass the limit.
 2. On the page of the controller: Art-Net, the type of the strip, the number of lamps on
    each output, and **no** colour or brightness correction. Give output 1 the first
    universe. Each output needs one universe per 170 lamps (128 lamps with white).
-3. Fill in the settings above. Keep `brightness_limit` at 30 or less.
-4. Start Light Guard and press `T`:
+3. Use the Patch page, or fill in the settings above. Keep `brightness_limit` at 30 or less.
+4. To look again later, press `T`:
 
 | What you see | What to change |
 |---|---|
@@ -165,6 +193,11 @@ and is silent.
 It counts the flashes of every effect at full brightness on 20 songs, without showing
 anything (`--songs 2 --seconds 20` for a short one).
 
+    python tools/patch_trial.py
+
+It plays a person who uses the Patch page on simulated strips: all 30 colour orders, several
+lengths, wrong values, and the limits during the check (about 1 minute).
+
 ## Not done yet
 
 - No real controller or strip has been used yet, only the fake controller.
@@ -178,6 +211,12 @@ anything (`--songs 2 --seconds 20` for a short one).
 - The app: `app_link.py` asks `connectors/Light_Guard_Link.py` by UDP on `127.0.0.1:9011`, twice per
   second and at each press. The actions go through `core/CommandRouter.py`. A stuck app does not
   answer, and a question older than 1 s is thrown away, never done late.
+- The Patch page: `patch.html`, `patch_desk.py` (what it can do), `lamp_patch.py` (what is a good
+  patch), `patch_lists.py` (controllers and LEDs: add one there), `search.py`.
+- A new patch is used between two pictures, by the thread that sends (`connection.py`). If the
+  network refuses it, the old one goes on. Lamps that are left are sent to dark once, because a
+  controller keeps what it got. Changes are at least 0.5 s apart: the flash limit cannot see them.
+- `--no-patch` ignores the saved patch. The trials use it, so they never reach real lamps.
 - The controller: `answers.py` sends an ArtPoll every 2.5 s. No ArtPollReply for 7.5 s means
   "not answering".
 - A tap carries the moment of the press, in the computer's clock, so slow Wi-Fi does not move it.

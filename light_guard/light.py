@@ -10,7 +10,7 @@ SHORT_FADE_S = 1.0      # plain light key, and back to the show
 
 
 class Light:
-    """Order: lamp test, picture or plain light, then brightness, Blackout, flash limit.
+    """Order: check of the patch, lamp test, picture or plain light, then brightness, Blackout, flash limit.
 
     Times are seconds from any steady clock.
     """
@@ -22,13 +22,24 @@ class Light:
         self.blackout = False
         self.plain_pressed = False
         self.testing = False
+        self.check = None       # what the Patch page wants to show, or None
         self._test_start = None
-        self._plain = np.tile(np.array(plain_light, np.float32), lamps)
+        self._plain_light = np.array(plain_light, np.float32)
+        self._plain = np.tile(self._plain_light, lamps)
         self._picture = self._plain.copy()
         self._picture_time = None
         self._show = 0.0        # 0 is plain light, 1 is the app's picture
         self._last_time = None
         self._flash_limit = FlashLimit(lamps)
+
+    def change_lamps(self, places):
+        """Other lamps from now on. `places` says where each one was before, or -1."""
+        picture = self._picture.reshape(-1, 3)
+        self._plain = np.tile(self._plain_light, len(places))
+        self._picture = np.where((places >= 0)[:, None], picture[places],
+                                 self._plain_light).reshape(-1)
+        self._flash_limit.change_lamps(places)
+        self.check = None
 
     def set_brightness(self, percent):
         """The only brightness of the installation, never above its limit."""
@@ -56,7 +67,9 @@ class Light:
             fade = SHORT_FADE_S if self.plain_pressed else FADE_TO_PLAIN_S
             self._show = max(0.0, self._show - elapsed / fade)
 
-        if self.testing:
+        if self.check is not None:
+            mixed = self.check
+        elif self.testing:
             if self._test_start is None:
                 self._test_start = now
             mixed = lamp_test.picture(len(self._plain) // 3, now - self._test_start)
@@ -73,6 +86,8 @@ class Light:
         """What the lamps do, in one word for the screen."""
         if self.blackout:
             return "BLACKOUT"
+        if self.check is not None:
+            return "LAMP CHECK (Patch page)"
         if self.testing:
             return "LAMP TEST: " + lamp_test.describe(
                 len(self._plain) // 3, now - (self._test_start or now))

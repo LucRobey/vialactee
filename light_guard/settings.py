@@ -18,7 +18,7 @@ class WrongSettings(Exception):
 class Settings:
     controller_ip: str
     send_from: str          # "auto", or the address of one network card
-    first_universe: int
+    first_universe: object      # a number, or a list with the first one of each output
     connected_lamps: object     # "all", or a list with the lamps on each output
     colour_order: str
     sync_to: str            # "nobody", or an address
@@ -51,8 +51,11 @@ def read_settings(path=FILE):
             ipaddress.IPv4Address(value)
         except ValueError:
             check(False, f"{name} is not an address such as 192.168.1.20")
-    check(whole(settings.first_universe, 0, 32767),
-          "first_universe must be between 0 and 32767")
+    first = settings.first_universe
+    check(all(whole(number, 0, 32767) for number in (first if isinstance(first, list)
+                                                     else [first])),
+          "first_universe must be between 0 and 32767, or a list with the first one of "
+          "each output, such as [1, 5]")
     connected = settings.connected_lamps
     check(connected == "all" or isinstance(connected, list)
           and all(whole(lamps, 0, 100_000) for lamps in connected),

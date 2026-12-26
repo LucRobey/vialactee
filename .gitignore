@@ -28,3 +28,6 @@ config/page_pin.json
 
 # What Light Guard keeps to start the show again
 show_memory/
+
+# The LEDs and the controller of this computer (chosen on the Patch page)
+config/patch.json
