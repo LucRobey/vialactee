@@ -225,7 +225,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         power = float(getattr(self.ingestion, 'smoothed_total_power', 0.0))
 
         self.novelty_detector.update(current_timbre=timbre, current_power=power, current_time=current_time,
-                                     dt=dt, fps_ratio=fps_ratio)
+                                     dt=dt, fps_ratio=fps_ratio, sound_db=getattr(self.ingestion, 'sound_db', None))
         if self.novelty_detector.is_song_change:
             self.beat_count = self._fly_count = 0
             self.speaker_phase = 0.0

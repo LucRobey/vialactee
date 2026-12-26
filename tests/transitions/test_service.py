@@ -3,6 +3,7 @@ Headless tests of the sealed transition sector through its front door only:
 fake music + fake installation, no Mode_master, no hardware, no audio.
 """
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -154,6 +155,15 @@ class TestFrontDoorBehavior(unittest.TestCase):
         self.assertIsNotNone(orders)
         self.assertEqual(orders.reason, "structural_change")
         self.assertTrue(any(o.start_offset > 0.0 for o in orders.orders))
+
+    def test_a_new_part_asks_for_some_groups_and_a_new_song_for_all(self):
+        for flag, groups, partial in (("is_verse_chorus_change", 2, True), ("is_song_change", None, False)):
+            svc = create_transition_service()
+            svc.set_installation(installation())
+            with mock.patch.object(svc._manager, "schedule_transition") as schedule:
+                svc.update(0.033, MusicSnapshot(**{flag: True}))
+            asked = schedule.call_args.kwargs
+            self.assertEqual((asked["max_reroll_groups"], asked["allow_partial"]), (groups, partial))
 
     def test_pre_drop_buildup_triggers_front_door_orders(self):
         # Buildup with 4.0s countdown -> duration 5.0s (4.0 / 0.80), emits immediately off-beat

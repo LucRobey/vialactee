@@ -33,7 +33,7 @@ class TestRhythmConfig(unittest.TestCase):
         self.assertAlmostEqual(cfg.sweep_interval, 0.2)
         self.assertAlmostEqual(cfg.bpm_min, 40.0)
         self.assertAlmostEqual(cfg.bpm_max, 220.0)
-        self.assertAlmostEqual(cfg.song_novelty_asserved_th, 0.8)
+        self.assertAlmostEqual(cfg.section_novelty_asserved_th, 0.8)
         self.assertAlmostEqual(cfg.structural_cooldown_seconds, 20.0)
 
 
@@ -69,7 +69,7 @@ class TestStructuralNoveltyDetector(unittest.TestCase):
         power = 1.0  # below silence threshold 5.0
         
         song_change_fired = False
-        # Feed enough silence frames to exceed threshold (1.5s * 60 = 90 frames)
+        # Feed enough silence frames to exceed threshold (1 s = 60 frames)
         for i in range(120):
             current_time = i * dt
             self.detector.update(
@@ -84,6 +84,32 @@ class TestStructuralNoveltyDetector(unittest.TestCase):
                 
         self.assertTrue(song_change_fired)
         self.assertEqual(len(self.detector.song_changes_times), 1)
+
+    def _play(self, band, seconds, start, **more):
+        """One loud band. Returns the times of the new songs and of the new parts."""
+        timbre, songs, parts = np.zeros(8), [], []
+        timbre[band] = 1.0
+        for i in range(int(seconds * 60)):
+            t = start + i / 60.0
+            self.detector.update(timbre, more.get("power", 50.0), t, 1 / 60.0, 1.0, more.get("sound_db", -20.0))
+            songs += [t] if self.detector.is_song_change else []
+            parts += [t] if self.detector.is_verse_chorus_change else []
+        return songs, parts
+
+    def test_a_contrast_is_a_new_part_and_not_a_new_song(self):
+        self.assertEqual(self._play(0, 60, 0.0)[0], [])
+        songs, parts = self._play(5, 30, 60.0)
+        self.assertEqual(songs, [])
+        self.assertEqual(len(parts), 1)
+        self.assertLess(parts[0] - 60.0, 2.0)
+
+    def test_one_long_silence_is_one_new_song(self):
+        self._play(0, 60, 0.0)
+        songs, _ = self._play(0, 60, 60.0, sound_db=-90.0)     # the level decides, whatever the power says
+        self.assertEqual(len(songs), 1)
+        self.assertAlmostEqual(songs[0], 61.0, delta=0.05)
+        songs, _ = self._play(5, 15, 120.0)                    # the next song starts
+        self.assertEqual(songs, [])
 
 
 class TestHarmonicMath(unittest.TestCase):

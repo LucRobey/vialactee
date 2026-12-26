@@ -31,6 +31,9 @@ FULL_REROLL_REASONS = frozenset(("request_drop", "drop_impact", "pre_drop_buildu
 # `request_drop`) stay instant unless the caller asks for `staggered=True`.
 STAGGERED_AUTO_REASONS = frozenset(("timer", "song_change", "structural_change"))
 
+# A new part of the same song changes only this many groups of segments, when the policy can keep the others.
+PART_REROLL_GROUPS = 2
+
 
 class DefaultTransitionService(TransitionService):
     """Synchronous front door of the transition sector."""
@@ -94,6 +97,7 @@ class DefaultTransitionService(TransitionService):
                 transition_config=self._director.pending_transition_config,
                 quantize_downbeat=self._director.pending_quantize_downbeat,
                 staggered=self._reason in STAGGERED_AUTO_REASONS,
+                max_reroll_groups=PART_REROLL_GROUPS if self._reason == "structural_change" else None,
                 allow_partial=self._reason not in FULL_REROLL_REASONS,
             )
         self._manager.update(dt, music)

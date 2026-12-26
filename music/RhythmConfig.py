@@ -23,7 +23,7 @@ class RhythmConfig:
     fine_class_radius: float = 0.05
 
     # --- Structural Novelty & Song Change ---
-    song_novelty_asserved_th: float = 0.8
+    section_novelty_asserved_th: float = 0.8
     structural_cooldown_seconds: float = 20.0
     structural_warmup_frames: int = 60
     gm_shock_multiplier: float = 1.5
@@ -35,7 +35,8 @@ class RhythmConfig:
 
     # --- Silence Detection ---
     silence_power_threshold: float = 5.0
-    silence_threshold_seconds: float = 1.5
+    silence_db: float = -55.0              # of the sound input; the power above is for the inputs that have no level
+    silence_threshold_seconds: float = 1.0
     silence_cooldown_seconds: float = 5.0
 
     # --- Onset & Flux Detection ---
