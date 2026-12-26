@@ -14,7 +14,13 @@ from pathlib import Path
 
 import numpy as np
 
-PAGE = Path(__file__).with_name("page.html")
+FOLDER = Path(__file__).parent
+FILES = {       # open to everyone on the Wi-Fi: nothing private in them
+    "/": ("page.html", "text/html; charset=utf-8"),
+    "/patch": ("patch.html", "text/html; charset=utf-8"),
+    "/shared.css": ("shared.css", "text/css; charset=utf-8"),
+    "/shared.js": ("shared.js", "text/javascript; charset=utf-8"),
+}
 COOKIE = "light_guard_pass"
 COOKIE_S = 30 * 24 * 3600
 BIGGEST_REQUEST = 2000
@@ -23,8 +29,8 @@ COLOURS = 48                # in the band of light at the top of the page
 HEADERS = {
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
-    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; "
-                               "script-src 'unsafe-inline'; connect-src 'self'; "
+    "Content-Security-Policy": "default-src 'none'; style-src 'self' 'unsafe-inline'; "
+                               "script-src 'self' 'unsafe-inline'; connect-src 'self'; "
                                "img-src data:; frame-ancestors 'none'",
 }
 
@@ -44,6 +50,7 @@ class Desk:
             "clock": time.time(),
             "blackout": light.blackout,
             "plain": light.plain_pressed,
+            "checking": light.check is not None,
             "playing": light.app_is_playing(now),
             "master": light.brightness,
             "limit": light.brightness_limit,
@@ -98,18 +105,22 @@ def band(sent, limit):
     return [f"#{r:02x}{g:02x}{b:02x}" for r, g, b in bright.tolist()]
 
 
-def page_server(desk, pin, port, address=""):
+def page_server(desk, pin, port, address="", patch_desk=None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
         timeout = 10            # a silent phone gives its place back
 
         def do_GET(self):
-            if self.path == "/":
-                self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
-            elif self.path != "/state":
+            private = {"/state": desk.state}
+            if patch_desk:
+                private |= {"/patch/state": patch_desk.state, "/patch/lists": patch_desk.lists}
+            if self.path in FILES:
+                name, kind = FILES[self.path]
+                self._send(200, (FOLDER / name).read_bytes(), kind)
+            elif self.path not in private:
                 self._json(404, {})
             elif self._has_pass():
-                self._json(200, desk.state())
+                self._json(200, private[self.path]())
             else:
                 self._json(401, {})
 
@@ -120,8 +131,10 @@ def page_server(desk, pin, port, address=""):
                 self._json(400, {})
             elif self.path == "/pin":
                 self._enter(wish.get("pin") if isinstance(wish, dict) else None)
-            elif self.path != "/do":
+            elif self.path not in ("/do", "/patch/do"):
                 self._json(404, {})
+            elif self._has_pass() and self.path == "/patch/do":
+                self._json(200, patch_desk.do(wish) if patch_desk else {})
             elif self._has_pass():
                 why_not = desk.do(wish)
                 self._json(200, {"why_not": why_not, "state": desk.state()})
@@ -210,10 +223,10 @@ def own_address():
             return "127.0.0.1"
 
 
-def open_page(desk, pin, port):
+def open_page(desk, pin, port, patch_desk=None):
     """Start the page. Returns what to tell in the window: the light goes on anyway."""
     try:
-        server = page_server(desk, pin, port)
+        server = page_server(desk, pin, port, patch_desk=patch_desk)
     except OSError as error:
         return f"NO PAGE for the phone: port {port} cannot be used ({error})."
     threading.Thread(target=server.serve_forever, daemon=True).start()
