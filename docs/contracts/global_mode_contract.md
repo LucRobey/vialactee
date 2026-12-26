@@ -528,6 +528,8 @@ class Stalagmites_mode(Ensemble_mode_base):       # modes/Stalagmites_mode.py
                    "treble_rungs": "transient", "canopy": "transient"}
 ```
 
+With its setting `follow_snare` on (off by default), the blue bars read the heard snare (`listener.signals.snare`) instead of the 1.8 to 5 kHz range; still a transient, same job.
+
 Here every part listens to the same driver but to a **different frequency range** of it, which is as valid a split as different drivers: what matters is one job per part. A part may carry a small contribution from a second signal (the stub above) as long as it still passes the per-part mute test of Law E3.
 
 `LEAD` remains mandatory: the registry needs one `lead:` tag per mode and the transition policy reads it. It names the driver whose parts cover the most LEDs. `SECONDARY` keeps its at-most-one limit; `PARTS` is the full picture.
