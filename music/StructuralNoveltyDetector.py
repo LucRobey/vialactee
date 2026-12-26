@@ -1,9 +1,8 @@
 """
 StructuralNoveltyDetector.py - Structural Music Event & Novelty Detection Engine.
 
-Autonomously identifies Verse/Chorus boundaries, Seamless Crossfades, Hard Song Cuts,
-and Silence Drops using Short-Term Memory (STM) vs Long-Term Memory (LTM) tension
-wrapped in asserved self-adjusting mathematical envelopes.
+Announces a new part of the music when Short-Term Memory (STM) moves away from Long-Term Memory (LTM),
+on asserved self-adjusting envelopes, and a new song after a silence.
 """
 
 from typing import List, Optional
@@ -77,11 +76,12 @@ class StructuralNoveltyDetector:
         current_power: float,
         current_time: float,
         dt: float,
-        fps_ratio: float
+        fps_ratio: float,
+        sound_db: Optional[float] = None
     ) -> None:
         """
         Processes instantaneous timbre and power to update memory envelopes
-        and detect structural events.
+        and detect structural events. `sound_db` is the level of the sound input, None when nothing listens to one.
         """
         # 0. First-frame dynamic timestamp anchoring
         if self._is_first_frame:
@@ -120,7 +120,6 @@ class StructuralNoveltyDetector:
                 self.novelty_lm * (self.config.novelty_lm_decay ** fps_ratio)
             )
 
-        passed_gm = self.combined_novelty > self.novelty_gm
         if self.combined_novelty >= self.novelty_gm:
             self.novelty_gm = 1.01 * self.combined_novelty
         else:
@@ -133,40 +132,31 @@ class StructuralNoveltyDetector:
         self.asserved_novelty += min(1.0, 0.4 * fps_ratio) * (target_asserved - self.asserved_novelty)
 
         # 5. Event Classification
-        # A. Seamless Crossfade / Song Drop
-        if self.asserved_novelty > self.config.song_novelty_asserved_th and not in_warmup:
-            if (
-                len(self.song_changes_times) == 0
-                or (current_time - self.song_changes_times[-1]) > self.config.structural_cooldown_seconds
-            ):
-                self.song_changes_times.append(current_time)
-                self.is_song_change = True
-                self.novelty_gm = self.combined_novelty * self.config.gm_shock_multiplier
-                self.asserved_novelty = 0.0
-                self.ltm_timbre = np.copy(self.stm_timbre)
-                self.ltm_power = self.stm_power
+        # A. New part: the sound differs clearly from the last seconds. The start of another song mixed over this one
+        #    looks the same, so it is a new part too (measured: work_history/2026-12-26_new_song.md).
+        if (self.asserved_novelty > self.config.section_novelty_asserved_th and not in_warmup
+                and (current_time - self.last_structural_change_time) > self.config.structural_cooldown_seconds):
+            self.structural_changes_times.append(current_time)
+            self.last_structural_change_time = current_time
+            self.is_verse_chorus_change = True
+            self.novelty_gm = self.combined_novelty * self.config.gm_shock_multiplier
+            self.asserved_novelty = 0.0
+            self.ltm_timbre = np.copy(self.stm_timbre)
+            self.ltm_power = self.stm_power
 
-        # B. Verse / Chorus Boundary
-        elif passed_gm and not in_warmup:
-            if (current_time - self.last_structural_change_time) > self.config.structural_cooldown_seconds:
-                self.structural_changes_times.append(current_time)
-                self.last_structural_change_time = current_time
-                self.is_verse_chorus_change = True
-                self.asserved_novelty = 0.0
-                self.ltm_timbre = np.copy(self.stm_timbre)
-                self.ltm_power = self.stm_power
-
-        # C. Silence Drop
-        if current_power < self.config.silence_power_threshold:
-            self.silence_frames += 1
+        # B. New song: only after a silence, once per silence
+        if sound_db is None:
+            quiet = current_power < self.config.silence_power_threshold
         else:
-            self.silence_frames = 0
+            quiet = sound_db < self.config.silence_db
+        self.silence_frames = self.silence_frames + 1 if quiet else 0
 
-        if self.silence_frames > self.silence_threshold_frames:
+        if self.silence_frames == self.silence_threshold_frames:
             if (
                 len(self.song_changes_times) == 0
                 or (current_time - self.song_changes_times[-1]) > self.config.silence_cooldown_seconds
             ):
                 self.song_changes_times.append(current_time)
+                self.last_structural_change_time = current_time
                 self.is_song_change = True
-                self.silence_frames = 0
+                self.is_verse_chorus_change = False

@@ -402,7 +402,7 @@ class MusicStudioApp:
             {"name": "high_conf", "label": "High Lock Conf", "get": lambda: self.listener.analyzer.config.high_confidence_threshold, "set": lambda v: setattr(self.listener.analyzer.config, "high_confidence_threshold", v), "min": 0.10, "max": 0.60, "step": 0.01, "fmt": "{:.2f}"},
             {"name": "strong_peak", "label": "Strong Peak Mult", "get": lambda: self.listener.analyzer.config.strong_peak_multiplier, "set": lambda v: setattr(self.listener.analyzer.config, "strong_peak_multiplier", v), "min": 1.0, "max": 3.5, "step": 0.1, "fmt": "{:.1f}"},
             {"name": "real_beat_ratio", "label": "Real Beat Ratio", "get": lambda: self.listener.analyzer.config.real_beat_baseline_ratio, "set": lambda v: setattr(self.listener.analyzer.config, "real_beat_baseline_ratio", v), "min": 0.1, "max": 1.5, "step": 0.05, "fmt": "{:.2f}"},
-            {"name": "novelty_th", "label": "Song Novelty Drop Th", "get": lambda: self.listener.analyzer.config.song_novelty_asserved_th, "set": lambda v: setattr(self.listener.analyzer.config, "song_novelty_asserved_th", v), "min": 0.4, "max": 1.2, "step": 0.02, "fmt": "{:.2f}"},
+            {"name": "novelty_th", "label": "Song Novelty Drop Th", "get": lambda: self.listener.analyzer.config.section_novelty_asserved_th, "set": lambda v: setattr(self.listener.analyzer.config, "section_novelty_asserved_th", v), "min": 0.4, "max": 1.2, "step": 0.02, "fmt": "{:.2f}"},
             {"name": "silence_th", "label": "Silence Power Floor", "get": lambda: self.listener.analyzer.config.silence_power_threshold, "set": lambda v: setattr(self.listener.analyzer.config, "silence_power_threshold", v), "min": 1.0, "max": 20.0, "step": 0.5, "fmt": "{:.1f}"},
             {"name": "drop_buildup", "label": "Pre-Drop Gradient Th", "get": lambda: getattr(self.listener.context, "drop_buildup_threshold", 0.40), "set": lambda v: setattr(self.listener.context, "drop_buildup_threshold", v), "min": 0.10, "max": 0.80, "step": 0.02, "fmt": "{:.2f}"},
             {"name": "salience_low", "label": "Salience Low Th", "get": lambda: getattr(self.listener.context, "salience_low", 0.35), "set": lambda v: setattr(self.listener.context, "salience_low", v), "min": 0.10, "max": 0.60, "step": 0.02, "fmt": "{:.2f}"},
@@ -1474,7 +1474,7 @@ class MusicStudioApp:
             pygame.draw.rect(self.screen, an_col, (an_rect.x, an_rect.y, an_fill, an_rect.height), border_radius=3)
 
         # Song cut threshold tick
-        th_val = self.listener.analyzer.config.song_novelty_asserved_th
+        th_val = self.listener.analyzer.config.section_novelty_asserved_th
         th_x = col1_x + int(an_rect.width * min(1.0, th_val))
         pygame.draw.line(self.screen, self.ACCENT_RED, (th_x, y1 - 2), (th_x, y1 + 12), 2)
         th_lbl = self.get_text(self.font_tiny, f"Drop Th: {th_val:.2f}", self.TEXT_MUTED)

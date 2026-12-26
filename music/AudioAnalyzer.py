@@ -403,7 +403,8 @@ class AudioAnalyzer(BaseAudioAnalyzer):
             current_power=self.ingestion.smoothed_total_power,
             current_time=current_time,
             dt=dt,
-            fps_ratio=fps_ratio
+            fps_ratio=fps_ratio,
+            sound_db=getattr(self.ingestion, "sound_db", None)
         )
         if self.novelty_detector.is_song_change:
             self.beat_count = 0

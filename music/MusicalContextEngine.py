@@ -125,6 +125,7 @@ class MusicalContextEngine:
         is_song_change = self._now("is_song_change")
         is_verse_chorus = self._now("is_verse_chorus_change")
         live_is_song_change = self._now("live_is_song_change")
+        live_is_verse_chorus = self._now("live_is_verse_chorus_change")
         raw_bands = getattr(self.listener, "asserved_fft_band", None)
         if raw_bands is None or not hasattr(raw_bands, "__len__") or len(raw_bands) < 8:
             raw_bands = getattr(self.listener, "fft_band_values", None)
@@ -288,6 +289,7 @@ class MusicalContextEngine:
 
         if (lookahead > 0.1
                 and not live_is_song_change
+                and not live_is_verse_chorus
                 and not is_song_change
                 and not is_verse_chorus
                 and self._pre_drop_cooldown <= 0.0
