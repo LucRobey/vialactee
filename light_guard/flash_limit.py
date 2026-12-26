@@ -50,6 +50,23 @@ class Changes:
         self._newest = np.zeros(count, np.intp)
         self._all = np.arange(count)
 
+    def change_values(self, places):
+        """Other values from now on. `places` says where each was before, or -1 for a new
+        one, which was dark. What was already counted is not forgotten."""
+        new = places < 0
+
+        def moved(old, fresh):
+            return np.where(new, np.array(fresh, old.dtype), old[..., places])
+
+        self.number = moved(self.number, 0)
+        self._direction = moved(self._direction, 0)
+        self._moved = moved(self._moved, -np.inf)
+        self._newest = moved(self._newest, 0)
+        self._all = np.arange(len(places))
+        if self._low is not None:
+            self._low = moved(self._low, 0)
+            self._high = moved(self._high, 0)
+
     def forget(self, now):
         self.number = np.count_nonzero(self._moved > now - WINDOW_S, axis=0)
 
@@ -101,6 +118,14 @@ class FlashLimit:
         self._each = [Changes(lamps * 3, RULE_CHANGE, RULE_BRIGHT),
                       Changes(lamps * 3, SMALLEST_BYTES)]
         self._whole = [Changes(3, RULE_CHANGE, RULE_BRIGHT), Changes(3, SMALLEST_BYTES)]
+
+    def change_lamps(self, places):
+        """The whole picture goes on being counted as if nothing had changed."""
+        self._lamps_allowed = int(len(places) * LAMPS_SHARE)
+        values = np.where(places < 0, -1, places * 3)[:, None] + np.arange(3)
+        values[places < 0] = -1
+        for changes in self._each:
+            changes.change_values(values.reshape(-1))
 
     def limit(self, light, now, full):
         """The light that may be shown: `light` (R, G, B of each lamp), or less.

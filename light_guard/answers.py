@@ -10,6 +10,7 @@ GONE_AFTER_S = 7.5      # two questions without an answer
 # Name, message type 0x2000 (low byte first), protocol 14, no option.
 QUESTION = b"Art-Net\x00" + b"\x00\x20" + b"\x00\x0e" + b"\x00\x00"
 ANSWER_START = b"Art-Net\x00" + b"\x00\x21"
+MOST_FOUND = 100
 MESSAGES_PER_STEP = 20  # a flood of messages must not stop the light
 
 
@@ -20,6 +21,7 @@ class ControllerAnswers:
         self._first_question = None
         self._last_question = None
         self._last_answer = None
+        self.found = {}         # every controller that answered: address, message
 
     def step(self, now):
         """Called after each picture. Never waits."""
@@ -30,8 +32,11 @@ class ControllerAnswers:
                 continue
             except OSError:             # nothing more to read
                 break
-            if sender[0] == self._controller[0] and message.startswith(ANSWER_START):
-                self._last_answer = now
+            if message.startswith(ANSWER_START):
+                if len(self.found) < MOST_FOUND:
+                    self.found[sender[0]] = message
+                if sender[0] == self._controller[0]:
+                    self._last_answer = now
         if self._last_question is None or now - self._last_question >= ASK_EVERY_S:
             self._last_question = now
             if self._first_question is None:

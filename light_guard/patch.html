@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<title>Patch · Vialactée</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared.css">
+<style>
+select,input{width:100%;min-height:52px;padding:8px 12px;font:inherit;color:inherit;
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px}
+label{display:block;margin:8px 0}
+label>span{display:block;color:var(--dim);margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wide{width:100%;margin-top:8px}
+.strong{background:var(--ink);color:var(--bg)}
+.strong:active{background:var(--dim)}
+.quiet{color:var(--dim)}
+ul{margin:4px 0;padding-left:20px}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--button);font-weight:400}
+th{color:var(--dim)}
+summary{min-height:48px;padding:12px 0;font-weight:600;color:var(--dim);cursor:pointer}
+#buttons{margin-top:24px}
+#question{min-height:84px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.answers button{min-height:64px}
+.number{display:grid;grid-template-columns:72px 1fr 72px;gap:8px}
+.number input{text-align:center;font-size:24px;font-weight:600}
+.number button{font-size:28px;line-height:1}
+</style>
+
+<main id="form" hidden>
+  <a href="./" id="back">‹ Back</a>
+  <h1>Patch</h1>
+  <p class="quiet">Do this once, when the lamps are installed.</p>
+
+  <h2>1. Controller</h2>
+  <button class="wide" id="search">Search</button>
+  <div id="found"></div>
+  <label><span>Type</span><select id="controller"></select></label>
+  <p id="address"></p>
+
+  <h2>2. LEDs</h2>
+  <label><span>Type</span><select id="led"></select></label>
+  <div class="two" id="lamps"></div>
+
+  <h2>3. On the controller's own page</h2>
+  <p>Open the address of the controller in a browser and choose this. The app cannot do it for you.</p>
+  <ul id="own"></ul>
+  <table><thead><tr><th>Output<th>LEDs<th>Universes</tr></thead><tbody id="table"></tbody></table>
+
+  <details id="advanced">
+    <summary>Advanced</summary>
+    <label><span>Address of the controller</span>
+      <input id="ip" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+    <label><span>Colour order (the check finds it)</span><select id="order"></select></label>
+    <label><span>Universes</span><select id="auto">
+      <option value="1">Automatic, the first one is 1</option>
+      <option value="0">Automatic, the first one is 0</option>
+      <option value="own">I choose</option></select></label>
+    <div class="two" id="universes"></div>
+  </details>
+
+  <p class="help" id="wrong" role="alert"></p>
+  <div id="buttons">
+    <p class="quiet">During the check, the show stops on the lamps.</p>
+    <button class="wide strong" id="check">Check the lamps</button>
+    <button class="wide" id="save">Save without the check</button>
+  </div>
+</main>
+
+<main id="checking" hidden>
+  <h1 id="step"></h1>
+  <div id="question"></div>
+  <p class="help" id="warning" role="alert"></p>
+  <div id="colours" class="answers"></div>
+  <div id="ends">
+    <div class="number"><button id="less" aria-label="One LED less">−</button>
+      <input id="count" inputmode="numeric" aria-label="Number of LEDs">
+      <button id="more" aria-label="One LED more">+</button></div>
+    <button class="wide strong" id="right"></button>
+  </div>
+  <button class="wide" id="trouble"></button>
+  <div id="helpers" hidden>
+    <ul id="hints"></ul>
+    <button class="wide" id="numbering">Try the other universe numbers</button>
+    <button class="wide" id="again">Start the check again</button>
+  </div>
+  <button class="wide" id="stop">Stop the check</button>
+</main>
+<p id="say" role="status" hidden></p>
+
+<script src="shared.js"></script>
+<script>
+const NAMES = {R: 'Red', G: 'Green', B: 'Blue', W: 'White'};
+let lists, draft, table = [], state = null;
+let step = null;            // null, or where the check is
+let changes = 0;            // an old answer never wins over a newer choice
+
+/* ---- talking with Light Guard ---- */
+async function ask(action, more = {}) {
+  try {
+    const {code, value} = await send('patch/do', {action, ...more}, 5000);
+    if (code === 401) { location.href = './'; return null }
+    if (code !== 200) throw code;
+    if (value.state) state = value.state;
+    return value;
+  } catch { return {why_not: 'Not done: no contact with Light Guard. Press again.'} }
+}
+
+/* ---- the form ---- */
+function options(select, pairs) {
+  select.replaceChildren(...pairs.map(([value, text]) => new Option(text, value)));
+}
+
+function orders(letters) {
+  return letters.length === 1 ? [letters]
+    : [...letters].flatMap(one => orders(letters.replace(one, '')).map(rest => one + rest));
+}
+
+function fields(box, names, values, change) {
+  box.replaceChildren(...names.map((name, i) => {
+    const label = document.createElement('label'), text = document.createElement('span');
+    const input = document.createElement('input');
+    text.textContent = name;
+    input.inputMode = 'numeric';
+    input.value = values[i];
+    input.oninput = () => change(i, number(input.value));
+    label.append(text, input);
+    return label;
+  }));
+}
+
+/* What is not a number is refused by Light Guard, with a clear sentence. */
+const number = text => /^\d+$/.test(text.trim()) ? +text : -1;
+
+function showForm() {
+  $('controller').value = draft.controller;
+  $('led').value = draft.led;
+  $('ip').value = draft.controller_ip;
+  options($('order'), orders(draft.colour_order.length === 4 ? 'RGBW' : 'RGB').map(o => [o, o]));
+  $('order').value = draft.colour_order;
+  $('auto').value = draft.universes ? 'own' : draft.numbering;
+  fields($('lamps'), lists.most.map((most, i) => `Output ${i + 1} (0 to ${most})`), draft.lamps,
+    (i, value) => { draft.lamps[i] = value; look() });
+  showUniverses();
+  showText();
+  look();
+}
+
+function showUniverses() {
+  fields($('universes'), draft.universes ? draft.universes.map((_, i) => `First of output ${i + 1}`) : [],
+    draft.universes || [], (i, value) => { draft.universes[i] = value; look() });
+}
+
+function showText() {
+  const {own_page, help} = lists.controllers[draft.controller];
+  $('address').textContent = `Address: ${draft.controller_ip}. ${help}`;
+  $('own').replaceChildren(...own_page.map(line => {
+    const item = document.createElement('li');
+    item.textContent = line;
+    return item;
+  }));
+}
+
+/* Light Guard checks the choices and says the universes, at each change. */
+async function look() {
+  const mine = ++changes;
+  const answer = await ask('look', {patch: draft});
+  if (!answer || mine !== changes) return;
+  $('wrong').textContent = answer.why_not;
+  $('check').disabled = $('save').disabled = !!answer.why_not;
+  table = answer.table || [];
+  $('table').replaceChildren(...table.map(row => {
+    const line = document.createElement('tr');
+    for (const text of [row.output, row.lamps, row.first === row.last ? row.first : `${row.first} to ${row.last}`])
+      line.insertCell().textContent = text;
+    return line;
+  }));
+}
+
+$('controller').onchange = () => { draft.controller = $('controller').value; draft.universes = null; showForm() };
+$('led').onchange = () => {
+  draft.led = $('led').value;
+  draft.colour_order = lists.leds[draft.led].colour_order;
+  showForm();
+};
+$('order').onchange = () => { draft.colour_order = $('order').value; look() };
+$('ip').oninput = () => { draft.controller_ip = $('ip').value.trim(); showText(); look() };
+$('auto').onchange = () => {
+  const own = $('auto').value === 'own';
+  draft.universes = own ? draft.lamps.map((_, i) => (table.find(row => row.output === i + 1) || {first: 0}).first) : null;
+  if (!own) draft.numbering = +$('auto').value;
+  showUniverses();
+  look();
+};
+
+$('search').onclick = async () => {
+  $('search').disabled = true;
+  $('search').textContent = 'Searching...';
+  let value;
+  try { value = (await send('patch/do', {search: true}, 8000)).value }
+  catch { value = {why_not: 'No contact with Light Guard. Press again.'} }
+  $('search').disabled = false;
+  $('search').textContent = 'Search again';
+  if (value.why_not) return say(value.why_not);
+  const found = value.found || [];
+  $('found').replaceChildren(...found.map(one => {
+    const button = document.createElement('button');
+    button.className = 'wide';
+    button.textContent = `${one.name}, ${one.address}`;
+    button.onclick = () => {
+      draft.controller_ip = one.address;
+      if (one.controller) { draft.controller = one.controller; draft.universes = null }
+      showForm();
+      say(`${one.name} chosen.`);
+    };
+    return button;
+  }));
+  if (!found.length) {
+    const text = document.createElement('p');
+    text.className = 'help';
+    text.textContent = 'No controller answered. Look at its cable and its power, or type its address below, in Advanced.';
+    $('found').append(text);
+    $('advanced').open = true;
+  }
+};
+
+$('save').onclick = () => keep();
+async function keep() {
+  const answer = await ask('keep', {patch: draft});
+  if (!answer) return;
+  if (answer.why_not) return say(answer.why_not);
+  view(null);
+  say('Saved. The show is back on the lamps.');
+}
+
+/* ---- the check ---- */
+function view(next) {
+  step = next;
+  $('form').hidden = !!step;
+  $('checking').hidden = !step;
+  if (!step) showForm();
+  scrollTo(0, 0);
+}
+
+$('check').onclick = begin;
+function begin() {
+  step = {colour: 0, order: draft.colour_order, seen: '', first: JSON.stringify(table.map(row => row.first))};
+  showStep();
+}
+
+const outputs = () => draft.lamps.map((lamps, i) => lamps ? i : -1).filter(i => i >= 0);
+
+/* Put the step on the lamps, then on the phone. */
+async function showStep() {
+  const colours = step.output === undefined;
+  const answer = await ask('try', {patch: draft, show: colours ? step.order[step.colour] : step.output});
+  if (!answer || !step) return false;
+  if (answer.why_not) {
+    say(answer.why_not);
+    if ($('checking').hidden) step = null;      // the check could not begin
+    return false;
+  }
+  table = answer.state.table;
+  if ($('checking').hidden) view(step);
+  $('colours').hidden = !colours;
+  $('ends').hidden = colours;
+  $('helpers').hidden = true;
+  if (colours) {
+    for (const button of $('colours').children)
+      button.hidden = !step.order.includes(button.dataset.letter);
+    $('step').textContent = `Colour ${step.colour + 1} of ${step.order.length}`;
+    question('Look at the lamps. What colour do you see?');
+    $('trouble').textContent = 'Nothing, or several colours';
+  } else {
+    const all = outputs(), lamps = draft.lamps[step.output];
+    $('step').textContent = `Output ${step.output + 1}`;
+    question(lamps === 1 ? 'Only the first LED is on, in green.' :
+      'The first LED is green and the last one is red. All the others are off.',
+      'No red one? Press −. LEDs left after the red one? Press +.', moved());
+    if (document.activeElement !== $('count')) $('count').value = lamps;
+    $('right').textContent = all.indexOf(step.output) < all.length - 1 ? 'Yes, next output' : 'Yes, save';
+    $('trouble').textContent = 'I see something else';
+  }
+  warn();
+  return true;
+}
+
+function question(...lines) {
+  $('question').replaceChildren(...lines.filter(Boolean).map(line => {
+    const text = document.createElement('p');
+    text.textContent = line;
+    return text;
+  }));
+}
+
+/* Another number of LEDs can move the universes of the next output. */
+function moved() {
+  if (JSON.stringify(table.map(row => row.first)) === step.first) return '';
+  return 'Change the universes on the controller\'s own page: ' +
+    table.map(row => `output ${row.output} starts at ${row.first}`).join(', ') + '.';
+}
+
+function warn() {
+  $('warning').textContent = !state ? '' : state.blackout ? 'Blackout is on: turn it off on the first page.'
+    : !state.master ? 'Master is at 0: raise it on the first page.'
+    : state.lamps === false ? 'The controller does not answer. Look at its cable, its power and its address.' : '';
+}
+
+$('colours').onclick = async event => {
+  const letter = event.target.dataset.letter;
+  if (!letter || $('colours').dataset.busy) return;
+  $('colours').dataset.busy = 1;                // two quick presses are not two answers
+  try {
+    step.seen += letter;
+    step.colour++;
+    if (step.colour === step.order.length) {
+      const answer = await ask('colours', {patch: draft, seen: step.seen});
+      if (!answer || !step) return;
+      if (answer.why_not) { say(answer.why_not); return begin() }
+      draft = answer.patch;
+      step.output = outputs()[0];
+    }
+    await showStep();
+  } finally { delete $('colours').dataset.busy }
+};
+
+$('right').onclick = () => {
+  const all = outputs(), next = all[all.indexOf(step.output) + 1];
+  if (next === undefined) return keep();
+  step.output = next;
+  showStep();
+};
+
+async function setCount(value) {
+  const before = draft.lamps[step.output];
+  if (value === before) return;
+  draft.lamps[step.output] = value;
+  $('count').value = value;
+  if (await showStep() === false && step) { draft.lamps[step.output] = before; $('count').value = before }
+}
+let typing, counting = Promise.resolve();
+const count = change => { counting = counting.then(() => step && setCount(change())) };
+$('less').onclick = () => count(() => Math.max(1, draft.lamps[step.output] - 1));
+$('more').onclick = () => count(() => draft.lamps[step.output] + 1);
+$('count').oninput = () => {
+  clearTimeout(typing);
+  typing = setTimeout(() => { if (number($('count').value) > 0) count(() => number($('count').value)) }, 700);
+};
+
+$('trouble').onclick = () => {
+  const white = draft.colour_order.length === 4;
+  const hints = ['Nothing: look at the power of the LEDs and at the cable between them and the controller.',
+    `Several colours at once: look at the LED type, here and on the controller's own page. You chose ${
+      lists.leds[draft.led].name}, ${white ? 'with' : 'without'} a white LED.`,
+    'Light in the wrong place: some controllers count their universes from 0 and others from 1.'];
+  $('hints').replaceChildren(...hints.map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+  $('numbering').hidden = !!draft.universes;
+  $('helpers').hidden = !$('helpers').hidden;
+};
+$('numbering').onclick = async () => {
+  draft.numbering = 1 - draft.numbering;
+  if (await showStep()) {
+    step.first = JSON.stringify(table.map(row => row.first));       // only our numbers changed
+    showStep();
+    say(`The first universe is now ${draft.numbering}.`);
+  }
+};
+$('again').onclick = begin;
+
+async function cancel() {
+  const answer = await ask('cancel');
+  if (answer && answer.why_not) return say(answer.why_not);
+  view(null);
+  say('Nothing was saved. The show is back on the lamps.');
+}
+$('stop').onclick = cancel;
+
+/* ---- start, and stay in contact: a phone that is gone ends the check ---- */
+async function beat() {
+  try {
+    const {code, value} = await send('patch/state');
+    if (code === 401) return location.href = './';
+    if (code === 200) {
+      const was = state;
+      state = value;
+      if (step && !$('checking').hidden) {
+        if (was && was.trying && !value.trying) { view(null); say('The check stopped. Nothing was saved.') }
+        else warn();
+      }
+    }
+  } catch { say('No contact with Light Guard.') }
+  setTimeout(beat, 2000);
+}
+
+async function start() {
+  try {
+    const {code, value} = await send('patch/lists');
+    if (code === 401) return location.href = './';
+    lists = value;
+    const answer = await ask('cancel');         // a check that was left open
+    if (!answer || !answer.state) throw 0;
+    draft = answer.state.patch;
+    options($('controller'), Object.entries(lists.controllers).map(([key, one]) => [key, one.name]));
+    options($('led'), Object.entries(lists.leds).map(([key, one]) => [key, one.name]));
+    $('colours').replaceChildren(...Object.entries(NAMES).map(([letter, name]) => {
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.dataset.letter = letter;
+      return button;
+    }));
+    view(null);
+    beat();
+  } catch { say('No contact with Light Guard.'); setTimeout(start, 2000) }
+}
+start();
+</script>
+</html>
