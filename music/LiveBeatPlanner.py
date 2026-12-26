@@ -33,12 +33,11 @@ from typing import Any, Optional
 
 import numpy as np
 
-from music.BeatPlanner import FPS, HALF_MIN_BPM, HALF_SHARE, QUEUE, RING, BeatPlanner
+from music.BeatPlanner import FPS, HALF_MIN_BPM, QUEUE, RING, BeatPlanner
 from music.TapTempo import TapTempo
 
 LIVE_BELOW_S: float = 1.0      # look-ahead under this: BeatPlanner has no time to commit a beat it has heard
 PLAN_EVERY: int = 10           # ticks between two guesses
-HALF_TAU_LIVE_S: float = 10.0  # the judge's "half" is averaged over about this long (15 s with the look-ahead)
 CHAIN_BEATS: int = 32          # beats of the chain read back
 FIT_BEATS: int = 16            # beats the line is fitted on
 FIT_MIN: int = 6               # fewer beats than this: no guess
@@ -69,7 +68,6 @@ class LiveBeatPlanner(BeatPlanner):
     """Guesses the next beats from the ones heard. Its clock is the music's: the time each sound was in the room."""
 
     every = PLAN_EVERY
-    half_tau_s = HALF_TAU_LIVE_S
 
     def __init__(self, enabled: bool = True) -> None:
         self.tap = TapTempo()
@@ -90,6 +88,7 @@ class LiveBeatPlanner(BeatPlanner):
         self._lead = 0.0                                   # seconds between the music clock and the light
         self._vote = 0.0                                   # running log ratio of the check
         self._was_half = False
+        self._half_at = 0.0                                # a beat of the half chosen last
         self._disagree = 0
         self._quiet = 0
         self._real = [False, False]                        # the last two beats heard: onset there or not
@@ -223,7 +222,7 @@ class LiveBeatPlanner(BeatPlanner):
 
     def _halve(self, k: int, n: int, base: float, period: float) -> tuple:
         """Every other beat of the grid while the song is judged doubled, else the grid."""
-        if not (self._H[k % RING] > HALF_SHARE and 60.0 / period >= HALF_MIN_BPM):
+        if not (self._H[k % RING] and 60.0 / period >= HALF_MIN_BPM):
             self._was_half = False
             return base, period
         s0 = s1 = 0.0
@@ -237,10 +236,12 @@ class LiveBeatPlanner(BeatPlanner):
         if n0 == 0 or n1 == 0:
             return base, period
         better = s0 / n0 - s1 / n1
-        if self._was_half and self._last_fired is not None:
-            better += HALF_HOLD if round((self._last_fired - base) / period) % 2 == 0 else -HALF_HOLD
+        if self._was_half:
+            held = self._last_fired if self._last_fired is not None else self._half_at     # no beat played yet
+            better += HALF_HOLD if round((held - base) / period) % 2 == 0 else -HALF_HOLD
         self._was_half = True
-        return (base if better >= 0.0 else base + period), 2.0 * period
+        self._half_at = base if better >= 0.0 else base + period
+        return self._half_at, 2.0 * period
 
     def _fill(self, base: float, period: float, now: float) -> None:
         """Keep the beats already fixed (nearer than the lead); guess the next ones again."""

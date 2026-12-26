@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-12-26** | [`2026-12-26_hold_speed.md`](2026-12-26_hold_speed.md) | Claude Opus 5.6 | The beat no longer jumps between full and half speed: the tempo judge averages and holds its choice; 243 jumps in 69 songs become 60, beat scores unchanged | IN REVIEW |
 | **2026-12-26** | [`2026-12-26_patch_page.md`](2026-12-26_patch_page.md) | Claude Opus 5.6 | Task 12 of the January plan: the Patch page, to choose the controller and the LEDs on the phone, with a guided check of the colours and the number of LEDs | IN PROGRESS |
 | **2026-12-26** | [`2026-12-26_new_song.md`](2026-12-26_new_song.md) | Claude Opus 5.6 | The false "new song": only a silence is a new song, a contrast is a new part and changes some of the lights; 310 false ones in 69 songs become 14 | IN REVIEW |
 | **2026-12-25** | [`2026-12-25_flash_limit.md`](2026-12-25_flash_limit.md) | Claude Opus 5.6 | Task 9 of the January plan: Light Guard never shows more than 3 flashes in a second on the whole picture, counted on every effect and 20 songs; two Storage Places for the test day | COMPLETED |

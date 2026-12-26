@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
-from music.TempoOctaveJudge import MIN_BPM, TempoOctaveJudge
+from music.TempoOctaveJudge import FPS, KEEP_BPM, MIN_BPM, TempoOctaveJudge
 
 
 def _analyzer_after_a_sweep(bpm: float, pulse_bpm: float) -> MultiBandOnsetAudioAnalyzer:
@@ -37,7 +37,7 @@ class TestTempoOctaveJudge(unittest.TestCase):
 
     def test_a_doubled_slow_pulse_is_halved(self):
         a = _analyzer_after_a_sweep(bpm=168.0, pulse_bpm=84.0)     # onsets every slow beat, tempo read at double
-        a._octave.update_from(a)
+        self._sweeps(a._octave, 15, 168.0, 84.0)
         self.assertTrue(a._octave.half)
         self.assertAlmostEqual(a.effective_bpm, 84.0)
         self.assertAlmostEqual(a.standalone_bpm, 84.0)
@@ -45,12 +45,15 @@ class TestTempoOctaveJudge(unittest.TestCase):
 
     def test_a_real_fast_pulse_is_kept(self):
         a = _analyzer_after_a_sweep(bpm=168.0, pulse_bpm=168.0)    # onsets on every fast beat: half fits poorly
-        a._octave.update_from(a)
+        self._sweeps(a._octave, 15, 168.0, 168.0)
         self.assertFalse(a._octave.half)
         self.assertAlmostEqual(a.effective_bpm, 168.0)
 
     def test_a_slow_tempo_is_never_halved(self):
         a = _analyzer_after_a_sweep(bpm=MIN_BPM - 1.0, pulse_bpm=(MIN_BPM - 1.0) / 2.0)
+        a._octave.update_from(a)
+        self.assertFalse(a._octave.half)
+        a = _analyzer_after_a_sweep(bpm=KEEP_BPM - 1.0, pulse_bpm=(KEEP_BPM - 1.0) / 2.0)
         a._octave.half = True
         a._octave.update_from(a)
         self.assertFalse(a._octave.half)
@@ -62,9 +65,31 @@ class TestTempoOctaveJudge(unittest.TestCase):
         a._octave.update_from(a)
         self.assertTrue(a._octave.half)
 
+    def _sweeps(self, judge, seconds, bpm, pulse_bpm):
+        """Sweeps for some seconds. Returns how many times the choice changed."""
+        a, changes = _analyzer_after_a_sweep(bpm=bpm, pulse_bpm=pulse_bpm), 0
+        for _ in range(int(seconds * FPS)):
+            was = judge.half
+            judge.update_from(a)
+            changes += judge.half != was
+        return changes
+
+    def test_the_choice_is_held(self):
+        j = TempoOctaveJudge()
+        self._sweeps(j, 30, 168.0, 84.0)
+        self.assertTrue(j.half)
+        changes = 0
+        for _ in range(10):                                         # the music hesitates, the choice does not
+            changes += self._sweeps(j, 4, 168.0, 168.0) + self._sweeps(j, 4, 168.0, 84.0)
+        self.assertEqual((changes, j.half), (0, True))
+        self.assertEqual(self._sweeps(j, 10, MIN_BPM - 5.0, (MIN_BPM - 5.0) / 2.0), 0)    # just under the limit
+        self.assertTrue(j.half)
+        self.assertEqual(self._sweeps(j, 40, 168.0, 168.0), 1)      # really fast for long enough
+        self.assertFalse(j.half)
+
     def test_reset_of_the_analyzer_clears_it(self):
         a = _analyzer_after_a_sweep(bpm=168.0, pulse_bpm=84.0)
-        a._octave.update_from(a)
+        a._octave.half = True
         a.reset()
         self.assertFalse(a._octave.half)
 
