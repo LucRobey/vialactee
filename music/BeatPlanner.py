@@ -21,8 +21,8 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
 - A committed beat fires when the speakers reach it (the flywheel's delay, latency compensation included), and is
   tested and tagged with the flywheel's own rule (onsets present around it; kick, snare or hat).
 - Doubled slow songs (since 2026-12-09, run 2026-12-09_slow_beats, work list M20, owner approved): while the tempo
-  judge (music/TempoOctaveJudge.py) has said "half" over more than HALF_SHARE of the last HALF_TAU_S, and the beats run
-  at HALF_MIN_BPM or faster, only every other beat of the chain is committed: the half (by the order of the beats)
+  judge (music/TempoOctaveJudge.py), which averages and holds its choice, says "half" and the beats run at
+  HALF_MIN_BPM or faster, only every other beat of the chain is committed: the half (by the order of the beats)
   whose running mean of log high-band rise (bands HIGH_LO..31, hats and snares) plus log low-band rise (bands
   0..LOW_N-1, kick), over about PARITY_TAU beats, is the larger. The phase and tempo handed on then follow the beats
   played. The kick was added the same day (run 2026-12-09_beat_misses, work list M29, owner approved): on hats alone
@@ -47,6 +47,8 @@ from typing import Any, Optional, Tuple
 
 import numpy as np
 
+from music.TempoOctaveJudge import KEEP_BPM
+
 FPS: float = 60.0
 NORM_S: float = 4.0            # running spread of the onset stream over about this long
 ALPHA: float = 100.0           # how much a beat interval that differs from the period costs (log-ratio squared)
@@ -65,9 +67,7 @@ T_MIN, T_MAX = 15.0, 90.0      # beat period bounds, in ticks
 GRID_BPM = np.arange(60.0, 200.5, 1.0)
 RING: int = 1024               # ticks kept (tempo window 600, planner window under 400)
 QUEUE: int = 256               # committed beats waiting for the speakers
-HALF_TAU_S: float = 15.0       # doubled slow songs: the judge's "half" averaged over about this long...
-HALF_SHARE: float = 0.5        # ...must hold more than this share of it,
-HALF_MIN_BPM: float = 140.0    # and the beats run at least this fast (the judge's own bound)
+HALF_MIN_BPM: float = KEEP_BPM # doubled slow songs: the beats run at least this fast (the judge's own bound)
 HIGH_LO: int = 20              # bands HIGH_LO..31 (hats, snares)...
 LOW_N: int = 4                 # ...and bands 0..LOW_N-1 (kick) tell which half of the beats is the right one
 HIGH_NEAR: int = 3             # a beat's rise in those bands: the largest within this many ticks either side
@@ -86,7 +86,6 @@ class BeatPlanner:
     """Plans the beats at arrival time and plays them at speaker time. Live sound: music/LiveBeatPlanner.py."""
 
     every: int = EVERY                          # ticks between two commits
-    half_tau_s: float = HALF_TAU_S
 
     def __init__(self, enabled: bool = True) -> None:
         self.enabled: bool = enabled
@@ -114,7 +113,7 @@ class BeatPlanner:
         self._q = np.zeros(QUEUE)
         self._hi = np.zeros(RING)               # high-band rise of each tick
         self._lo = np.zeros(RING)               # low-band rise of each tick
-        self._H = np.zeros(RING)                # running share of the judge's "half" at each tick
+        self._H = np.zeros(RING, dtype=bool)    # the judge's "half" at each tick
         self._M = np.zeros(2)                   # running mean of log high + log low rise of each half of the beats
         self._Mn = np.zeros(2, dtype=np.int64)
         self.reset()
@@ -133,8 +132,7 @@ class BeatPlanner:
         self.phase = 0.0
         self.bpm = 120.0
         self.next_in: Optional[float] = None       # seconds until a light for the next beat must leave
-        self._hi.fill(0.0); self._lo.fill(0.0); self._H.fill(0.0); self._M.fill(0.0); self._Mn.fill(0)
-        self._h = 0.0                              # running share of the judge's "half"
+        self._hi.fill(0.0); self._lo.fill(0.0); self._H.fill(False); self._M.fill(0.0); self._Mn.fill(0)
         self._parity = 0                           # beats of the chain committed so far (played or not)
 
     @property
@@ -193,8 +191,7 @@ class BeatPlanner:
         x = float(np.sum(rises))
         self._hi[w] = float(np.sum(rises[HIGH_LO:]))
         self._lo[w] = float(np.sum(rises[:LOW_N]))
-        self._h += ((1.0 if half else 0.0) - self._h) / (self.half_tau_s * FPS)
-        self._H[w] = self._h
+        self._H[w] = half
         a = 1.0 / (NORM_S * FPS)
         self._m += a * (x - self._m)
         self._var += a * (x * x - self._var)
@@ -265,7 +262,7 @@ class BeatPlanner:
         f = self._rise_at(b)
         self._Mn[j] += 1
         self._M[j] = f if self._Mn[j] == 1 else self._M[j] + (f - self._M[j]) / PARITY_TAU
-        if not (self._H[b % RING] > HALF_SHARE and 60.0 * FPS / max(Tb, 1e-6) >= HALF_MIN_BPM
+        if not (self._H[b % RING] and 60.0 * FPS / max(Tb, 1e-6) >= HALF_MIN_BPM
                 and self._Mn[0] > 0 and self._Mn[1] > 0):
             return True
         return j == (0 if self._M[0] >= self._M[1] else 1)
