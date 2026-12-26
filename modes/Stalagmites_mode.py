@@ -4,6 +4,11 @@ Ensemble global mode: every bass hit throws a red bar up from the floor, every s
 blue bar down from the ceiling.
 Lead: transient
 Secondary: spectrum
+
+Setting `follow_snare` (off by default): the blue bars follow the snare the analyzer hears (listener.signals.snare,
+music/SnareSignal.py) instead of any rise from 1.8 to 5 kHz. When the analyzer does not know (None), the rise is used.
+This signal is not rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
+Added on 2026-12-26: the owner chose blind between the two on four songs, two each (research/choreography/runs/Stalagmites_snare_mode).
 """
 
 import math
@@ -100,6 +105,7 @@ class Stalagmites_mode(Ensemble_mode_base):
         self.smoothness: float = float(infos.get("smoothness", 0.5))
         self.sparkle_density: float = float(infos.get("sparkle_density", 0.30))
         self.mood_palette: bool = bool(infos.get("mood_palette", False))
+        self.follow_snare: bool = bool(infos.get("follow_snare", False))
 
         self.h_bass: float = 0.0           # displayed bar heights (0..1 of the pillar)
         self.h_treble: float = 0.0
@@ -181,6 +187,8 @@ class Stalagmites_mode(Ensemble_mode_base):
              "min": 0.1, "max": 0.8, "default": 0.30, "step": 0.05, "attr": "sparkle_density"},
             {"key": "mood_palette", "label": "Use Mood Palette (off: red bass, blue treble)",
              "valueType": "boolean", "default": False, "attr": "mood_palette"},
+            {"key": "follow_snare", "label": "Blue Bars Follow the Snare (off: any sharp sound)",
+             "valueType": "boolean", "default": False, "attr": "follow_snare"},
         ]
 
     # State --------------------------------------------------------------------------------
@@ -246,11 +254,14 @@ class Stalagmites_mode(Ensemble_mode_base):
         s_bass = float(self._r_bass.max())
         s_snap = float(self._r_snap.max())
         s_air = float(self._r_air.max())
+        snare = getattr(getattr(self.listener, "signals", None), "snare", None) if self.follow_snare else None
 
         # Bars: a hit throws the bar to a height set by its strength; gravity pulls it back.
         # A snare hits both ranges, a kick only the low one: that difference is the "boum tchak".
         gravity = self.fall_rate * GRAVITY_PER_FALL_RATE / trail
         tchak = min(1.0, self.gain * (max(0.0, s_snap - SNAP_GATE) / (1.0 - SNAP_GATE)) ** SNAP_CURVE)
+        if snare is not None:
+            tchak = min(1.0, self.gain * float(snare))
         boum = min(1.0, self.gain * BASS_BOOST * max(0.0, s_bass - BASS_GATE) / (1.0 - BASS_GATE))
         throw = boum * (1.0 - SNARE_DUCK * tchak)
         if throw > self._hit_bass:

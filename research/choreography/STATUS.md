@@ -7,12 +7,15 @@ Do not edit by hand. The gate's limits are provisional proposals, not decisions 
 
 | Mode | Latest gate | Failed rule | Clips nominated | Still waiting | Against another mode: chosen / not chosen / no difference | Feeds clips: what the owner chose |
 |---|---|---|---|---|---|---|
-| `Avalanche_bands_mode` | passed 2026-11-27 | - | 3 | 3 | - | - |
-| `Band_vu_mode` | passed 2026-11-27 | - | 3 | 3 | - | - |
-| `Beat_blast_kick_mode` | passed 2026-11-27 | - | 3 | 3 | - | - |
-| `Kick_bands_mode` | FAILED 2026-11-27 | 3 (flash safety) | 0 | 0 | - | truth 2 |
-| `Kick_bands_safe_mode` | passed 2026-11-27 | - | 3 | 0 | - | today 1, truth 2 |
-| `Ripple_kick_mode` | passed 2026-11-27 | - | 3 | 3 | - | - |
+| `Avalanche_bands_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Band_vu_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Beat_blast_kick_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Kick_bands_mode` | FAILED 2026-11-27 (the mode has changed since: check it again) | 3 (flash safety) | 0 | 0 | - | truth 2 |
+| `Kick_bands_safe_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 0 | - | today 1, truth 2 |
+| `Ripple_kick_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Stalagmites_mixed_mode` | never checked | - | 0 | 0 | - | - |
+| `Stalagmites_snare_late_mode` | never checked | - | 0 | 0 | - | - |
+| `Stalagmites_snare_mode` | never checked | - | 0 | 0 | - | snare 2, today 3 |
 
 ## Other modes that went through the gate
 

@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "01",
+  "snares": 315,
+  "Stalagmites_mode|0.3": [
+   717,
+   252,
+   448,
+   252
+  ],
+  "Stalagmites_mode|0.5": [
+   580,
+   220,
+   348,
+   220
+  ],
+  "Stalagmites_mode|0.75": [
+   434,
+   184,
+   243,
+   184
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   322,
+   303,
+   7,
+   303
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   320,
+   302,
+   6,
+   302
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   305,
+   287,
+   6,
+   287
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   322,
+   303,
+   7,
+   303
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   320,
+   302,
+   6,
+   302
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   305,
+   287,
+   6,
+   287
+  ]
+ },
+ {
+  "id": "02",
+  "snares": 211,
+  "Stalagmites_mode|0.3": [
+   751,
+   184,
+   519,
+   183
+  ],
+  "Stalagmites_mode|0.5": [
+   606,
+   175,
+   394,
+   174
+  ],
+  "Stalagmites_mode|0.75": [
+   413,
+   143,
+   242,
+   143
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   243,
+   203,
+   23,
+   203
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   240,
+   201,
+   22,
+   201
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   221,
+   190,
+   16,
+   190
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   246,
+   203,
+   26,
+   203
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   243,
+   201,
+   25,
+   201
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   224,
+   190,
+   19,
+   190
+  ]
+ },
+ {
+  "id": "03",
+  "snares": 71,
+  "Stalagmites_mode|0.3": [
+   392,
+   58,
+   287,
+   58
+  ],
+  "Stalagmites_mode|0.5": [
+   324,
+   51,
+   232,
+   51
+  ],
+  "Stalagmites_mode|0.75": [
+   250,
+   44,
+   177,
+   44
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   124,
+   63,
+   35,
+   63
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   121,
+   61,
+   34,
+   61
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   105,
+   55,
+   30,
+   55
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   125,
+   63,
+   36,
+   63
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   122,
+   61,
+   35,
+   61
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   106,
+   55,
+   31,
+   55
+  ]
+ },
+ {
+  "id": "04",
+  "snares": 145,
+  "Stalagmites_mode|0.3": [
+   182,
+   134,
+   47,
+   134
+  ],
+  "Stalagmites_mode|0.5": [
+   169,
+   131,
+   37,
+   131
+  ],
+  "Stalagmites_mode|0.75": [
+   145,
+   120,
+   25,
+   120
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   146,
+   136,
+   9,
+   136
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   146,
+   136,
+   9,
+   136
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   140,
+   134,
+   6,
+   134
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   147,
+   136,
+   10,
+   136
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   147,
+   136,
+   10,
+   136
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   141,
+   134,
+   7,
+   134
+  ]
+ },
+ {
+  "id": "05",
+  "snares": 320,
+  "Stalagmites_mode|0.3": [
+   497,
+   253,
+   207,
+   253
+  ],
+  "Stalagmites_mode|0.5": [
+   384,
+   225,
+   132,
+   225
+  ],
+  "Stalagmites_mode|0.75": [
+   275,
+   186,
+   75,
+   186
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   301,
+   269,
+   16,
+   269
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   300,
+   268,
+   16,
+   268
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   260,
+   241,
+   7,
+   241
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   302,
+   270,
+   16,
+   270
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   301,
+   269,
+   16,
+   269
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   261,
+   242,
+   7,
+   242
+  ]
+ },
+ {
+  "id": "06",
+  "snares": 98,
+  "Stalagmites_mode|0.3": [
+   538,
+   68,
+   454,
+   68
+  ],
+  "Stalagmites_mode|0.5": [
+   451,
+   64,
+   375,
+   64
+  ],
+  "Stalagmites_mode|0.75": [
+   351,
+   46,
+   297,
+   46
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   85,
+   83,
+   1,
+   83
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   85,
+   83,
+   1,
+   83
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   81,
+   79,
+   1,
+   79
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   96,
+   83,
+   12,
+   83
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   96,
+   83,
+   12,
+   83
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   92,
+   79,
+   12,
+   79
+  ]
+ },
+ {
+  "id": "07",
+  "snares": 203,
+  "Stalagmites_mode|0.3": [
+   385,
+   135,
+   207,
+   135
+  ],
+  "Stalagmites_mode|0.5": [
+   313,
+   120,
+   166,
+   120
+  ],
+  "Stalagmites_mode|0.75": [
+   222,
+   88,
+   117,
+   88
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   342,
+   176,
+   93,
+   176
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   301,
+   168,
+   71,
+   168
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   218,
+   132,
+   45,
+   132
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   343,
+   176,
+   94,
+   176
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   302,
+   168,
+   72,
+   168
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   219,
+   132,
+   46,
+   132
+  ]
+ },
+ {
+  "id": "08",
+  "snares": 221,
+  "Stalagmites_mode|0.3": [
+   395,
+   214,
+   173,
+   214
+  ],
+  "Stalagmites_mode|0.5": [
+   357,
+   203,
+   147,
+   203
+  ],
+  "Stalagmites_mode|0.75": [
+   290,
+   169,
+   115,
+   169
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   248,
+   215,
+   22,
+   215
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   247,
+   215,
+   21,
+   215
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   230,
+   201,
+   18,
+   201
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   249,
+   215,
+   23,
+   215
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   248,
+   215,
+   22,
+   215
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   231,
+   201,
+   19,
+   201
+  ]
+ },
+ {
+  "id": "09",
+  "snares": 382,
+  "Stalagmites_mode|0.3": [
+   492,
+   331,
+   123,
+   331
+  ],
+  "Stalagmites_mode|0.5": [
+   437,
+   321,
+   87,
+   321
+  ],
+  "Stalagmites_mode|0.75": [
+   357,
+   281,
+   53,
+   281
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   304,
+   291,
+   4,
+   291
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   299,
+   287,
+   3,
+   287
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   282,
+   275,
+   0,
+   275
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   304,
+   291,
+   4,
+   291
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   299,
+   287,
+   3,
+   287
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   282,
+   275,
+   0,
+   275
+  ]
+ },
+ {
+  "id": "10",
+  "snares": 147,
+  "Stalagmites_mode|0.3": [
+   435,
+   119,
+   277,
+   119
+  ],
+  "Stalagmites_mode|0.5": [
+   385,
+   112,
+   239,
+   112
+  ],
+  "Stalagmites_mode|0.75": [
+   291,
+   83,
+   178,
+   83
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   153,
+   125,
+   13,
+   125
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   153,
+   125,
+   13,
+   125
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   143,
+   120,
+   10,
+   120
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   153,
+   125,
+   13,
+   125
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   153,
+   125,
+   13,
+   125
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   143,
+   120,
+   10,
+   120
+  ]
+ },
+ {
+  "id": "11",
+  "snares": 129,
+  "Stalagmites_mode|0.3": [
+   277,
+   125,
+   140,
+   125
+  ],
+  "Stalagmites_mode|0.5": [
+   231,
+   123,
+   96,
+   123
+  ],
+  "Stalagmites_mode|0.75": [
+   204,
+   119,
+   73,
+   119
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   107,
+   103,
+   3,
+   103
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   106,
+   103,
+   2,
+   103
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   104,
+   103,
+   0,
+   103
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   108,
+   103,
+   4,
+   103
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   107,
+   103,
+   3,
+   103
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   105,
+   103,
+   1,
+   103
+  ]
+ },
+ {
+  "id": "12",
+  "snares": 251,
+  "Stalagmites_mode|0.3": [
+   695,
+   196,
+   376,
+   196
+  ],
+  "Stalagmites_mode|0.5": [
+   607,
+   179,
+   318,
+   179
+  ],
+  "Stalagmites_mode|0.75": [
+   426,
+   141,
+   208,
+   141
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   301,
+   225,
+   39,
+   225
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   301,
+   225,
+   39,
+   225
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   269,
+   211,
+   29,
+   211
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   301,
+   225,
+   39,
+   225
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   301,
+   225,
+   39,
+   225
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   269,
+   211,
+   29,
+   211
+  ]
+ },
+ {
+  "id": "13",
+  "snares": 209,
+  "Stalagmites_mode|0.3": [
+   402,
+   191,
+   200,
+   191
+  ],
+  "Stalagmites_mode|0.5": [
+   364,
+   186,
+   169,
+   186
+  ],
+  "Stalagmites_mode|0.75": [
+   286,
+   166,
+   112,
+   166
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   239,
+   191,
+   38,
+   191
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   236,
+   191,
+   35,
+   191
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   212,
+   179,
+   24,
+   179
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   239,
+   191,
+   38,
+   191
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   236,
+   191,
+   35,
+   191
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   212,
+   179,
+   24,
+   179
+  ]
+ },
+ {
+  "id": "14",
+  "snares": 172,
+  "Stalagmites_mode|0.3": [
+   387,
+   132,
+   249,
+   132
+  ],
+  "Stalagmites_mode|0.5": [
+   320,
+   120,
+   196,
+   120
+  ],
+  "Stalagmites_mode|0.75": [
+   232,
+   91,
+   138,
+   91
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   192,
+   167,
+   21,
+   167
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   189,
+   165,
+   20,
+   165
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   163,
+   145,
+   16,
+   145
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   192,
+   167,
+   21,
+   167
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   189,
+   165,
+   20,
+   165
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   163,
+   145,
+   16,
+   145
+  ]
+ },
+ {
+  "id": "15",
+  "snares": 110,
+  "Stalagmites_mode|0.3": [
+   395,
+   55,
+   323,
+   55
+  ],
+  "Stalagmites_mode|0.5": [
+   316,
+   47,
+   256,
+   47
+  ],
+  "Stalagmites_mode|0.75": [
+   244,
+   37,
+   197,
+   37
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   105,
+   102,
+   1,
+   102
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   105,
+   102,
+   1,
+   102
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   104,
+   101,
+   1,
+   101
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   106,
+   102,
+   2,
+   102
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   106,
+   102,
+   2,
+   102
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   105,
+   101,
+   2,
+   101
+  ]
+ },
+ {
+  "id": "16",
+  "snares": 196,
+  "Stalagmites_mode|0.3": [
+   407,
+   194,
+   180,
+   194
+  ],
+  "Stalagmites_mode|0.5": [
+   342,
+   192,
+   119,
+   192
+  ],
+  "Stalagmites_mode|0.75": [
+   276,
+   180,
+   72,
+   180
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   206,
+   175,
+   22,
+   175
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   201,
+   175,
+   19,
+   175
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   195,
+   173,
+   15,
+   173
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   207,
+   175,
+   23,
+   175
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   202,
+   175,
+   20,
+   175
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   196,
+   173,
+   16,
+   173
+  ]
+ },
+ {
+  "id": "17",
+  "snares": 142,
+  "Stalagmites_mode|0.3": [
+   417,
+   118,
+   223,
+   118
+  ],
+  "Stalagmites_mode|0.5": [
+   362,
+   104,
+   186,
+   104
+  ],
+  "Stalagmites_mode|0.75": [
+   286,
+   74,
+   154,
+   74
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   212,
+   138,
+   47,
+   138
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   211,
+   138,
+   46,
+   138
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   173,
+   129,
+   21,
+   129
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   213,
+   138,
+   48,
+   138
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   212,
+   138,
+   47,
+   138
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   174,
+   129,
+   22,
+   129
+  ]
+ },
+ {
+  "id": "18",
+  "snares": 283,
+  "Stalagmites_mode|0.3": [
+   805,
+   282,
+   480,
+   282
+  ],
+  "Stalagmites_mode|0.5": [
+   742,
+   281,
+   422,
+   281
+  ],
+  "Stalagmites_mode|0.75": [
+   637,
+   267,
+   335,
+   267
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   390,
+   161,
+   201,
+   161
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   384,
+   161,
+   195,
+   161
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   312,
+   161,
+   125,
+   161
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   390,
+   161,
+   201,
+   161
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   384,
+   161,
+   195,
+   161
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   312,
+   161,
+   125,
+   161
+  ]
+ },
+ {
+  "id": "19",
+  "snares": 522,
+  "Stalagmites_mode|0.3": [
+   1204,
+   499,
+   620,
+   499
+  ],
+  "Stalagmites_mode|0.5": [
+   1107,
+   498,
+   529,
+   498
+  ],
+  "Stalagmites_mode|0.75": [
+   817,
+   491,
+   277,
+   491
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   649,
+   493,
+   119,
+   493
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   648,
+   493,
+   118,
+   493
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   583,
+   492,
+   66,
+   492
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   650,
+   493,
+   120,
+   493
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   649,
+   493,
+   119,
+   493
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   584,
+   492,
+   67,
+   492
+  ]
+ },
+ {
+  "id": "20",
+  "snares": 204,
+  "Stalagmites_mode|0.3": [
+   407,
+   178,
+   146,
+   180
+  ],
+  "Stalagmites_mode|0.5": [
+   345,
+   178,
+   102,
+   180
+  ],
+  "Stalagmites_mode|0.75": [
+   302,
+   173,
+   84,
+   175
+  ],
+  "Stalagmites_snare_mode|0.3": [
+   263,
+   164,
+   59,
+   164
+  ],
+  "Stalagmites_snare_mode|0.5": [
+   247,
+   164,
+   45,
+   164
+  ],
+  "Stalagmites_snare_mode|0.75": [
+   219,
+   163,
+   30,
+   163
+  ],
+  "Stalagmites_snare_late_mode|0.3": [
+   264,
+   164,
+   60,
+   164
+  ],
+  "Stalagmites_snare_late_mode|0.5": [
+   248,
+   164,
+   46,
+   164
+  ],
+  "Stalagmites_snare_late_mode|0.75": [
+   220,
+   163,
+   31,
+   163
+  ]
+ }
+]

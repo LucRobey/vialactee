@@ -123,7 +123,7 @@ The 16 Global Modes (`IS_GLOBAL = True`) draw one picture on the whole chandelie
 | 9 | **Flip-Flop** | [`Flip_flop_mode`](../../modes/Flip_flop_mode.py) | cast | `beat` | `transient` | `look`, `checker` |
 | 10 | **Negative Space** | [`Negative_space_mode`](../../modes/Negative_space_mode.py) | cast | `transient` | `level` | `look`, `cut_beats` |
 | 11 | **Mosaic** | [`Mosaic_mode`](../../modes/Mosaic_mode.py) | cast | `beat` | `none` | `look` |
-| 12 | **Stalagmites** | [`Stalagmites_mode`](../../modes/Stalagmites_mode.py) | ensemble | `transient` | `spectrum` | `gain`, `fall_rate`, `smoothness`, `sparkle_density`, `mood_palette` |
+| 12 | **Stalagmites** | [`Stalagmites_mode`](../../modes/Stalagmites_mode.py) | ensemble | `transient` | `spectrum` | `gain`, `fall_rate`, `smoothness`, `sparkle_density`, `mood_palette`, `follow_snare` (off: the blue bars follow any sharp sound; on: the heard snare) |
 | 13 | **Beat Blast Kick** | [`Beat_blast_kick_mode`](../../modes/Beat_blast_kick_mode.py) | field | `transient` | `spectrum` | `wave_speed`, `wave_width` |
 | 14 | **Ripple Kick** | [`Ripple_kick_mode`](../../modes/Ripple_kick_mode.py) | field | `transient` | `spectrum` | `ring_speed` |
 | 15 | **Band VU** | [`Band_vu_mode`](../../modes/Band_vu_mode.py) | field | `spectrum` | `transient` | none |

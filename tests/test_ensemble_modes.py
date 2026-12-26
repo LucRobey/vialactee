@@ -307,6 +307,26 @@ class TestStalagmitesRules(unittest.TestCase):
         self._hit(b7=45.0)                                 # hi-hat leak / voice in the snare range
         self.assertLess(self._lit("v1").mean(), 0.2, "a weak snap barely moves the blue bar")
 
+    def test_blue_bars_can_follow_the_heard_snare(self):
+        """`follow_snare` on: only the heard snare throws the blue bar. Unknown (None) or off: any sharp sound does."""
+        from types import SimpleNamespace
+        self.listener.signals = SimpleNamespace(snare=0.0)
+        for on, snare, sharp, thrown in ((True, 1.0, 0.0, True), (True, 0.0, 500.0, False), (True, None, 500.0, True),
+                                         (False, 1.0, 0.0, False), (False, 0.0, 500.0, True)):
+            with self.subTest(on=on, snare=snare, sharp=sharp):
+                for m in self.modes.values():
+                    m.apply_settings({"follow_snare": on})
+                self.listener.signals.snare = snare
+                self._hit(b7=sharp)
+                self.listener.signals.snare = 0.0
+                for seg in ("v1", "v4"):
+                    self.assertEqual(bool(self._lit(seg).all()), thrown, seg)
+                self.assertFalse(self._lit("v2").any(), "the red bar does not hear the snare")
+                _run(self.modes, 60)
+
+    def test_follow_snare_is_off_by_default(self):
+        self.assertFalse(Stalagmites_mode("m", "v1", self.listener, None, list(range(48)), np.zeros((48, 3), dtype=np.int32), {}).follow_snare)
+
     def test_held_note_keeps_only_a_stub(self):
         self.listener.asserved_fft_band[:2] = 0.9          # sustained bass, no onset
         _run(self.modes, 60)
