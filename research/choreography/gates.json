@@ -244,5 +244,32 @@
   "source": "modes",
   "source_sha": "e01dc1fc8de3",
   "thresholds_provisional": true
+ },
+ "Stalagmites_hat_mode": {
+  "date": "2026-12-27",
+  "passed": false,
+  "failed_rules": [
+   3,
+   4
+  ],
+  "rules": {
+   "1": "pass",
+   "2": "pass",
+   "3": "fail",
+   "4": "fail",
+   "5": "pass"
+  },
+  "numbers": {
+   "renders_ok": 9,
+   "renders": 9,
+   "today_dark_share_max": 0.0306,
+   "today_movement_min": 0.8094,
+   "flashes_per_second_max": 6.0,
+   "tied_gap_min": 0.006900000000000017,
+   "draw_ms": 0.543
+  },
+  "source": "candidates",
+  "source_sha": "6c7f3f00ca13",
+  "thresholds_provisional": true
  }
 }
