@@ -32,6 +32,7 @@ from music.BassLevelSignal import BassLevelSignal
 from music.OtherLevelSignal import OtherLevelSignal
 from music.VocalPresentSignal import VocalPresentSignal
 from music.DrumsPresentSignal import DrumsPresentSignal
+from music.BassPresentSignal import BassPresentSignal
 from music.HatSignal import HatSignal
 from music.SnareSignal import SnareSignal
 
@@ -47,7 +48,7 @@ OWNERS = {"Listener": Listener, "MusicalContextEngine": MusicalContextEngine, "B
           "BeatStrengthSignal": BeatStrengthSignal, "BarPositionSignal": BarPositionSignal,
           "SubLevelSignal": SubLevelSignal, "DrumsLevelSignal": DrumsLevelSignal,
           "BreakdownSignal": BreakdownSignal, "BassLevelSignal": BassLevelSignal, "OtherLevelSignal": OtherLevelSignal,
-          "VocalPresentSignal": VocalPresentSignal, "DrumsPresentSignal": DrumsPresentSignal, "SnareSignal": SnareSignal, "HatSignal": HatSignal}
+          "VocalPresentSignal": VocalPresentSignal, "DrumsPresentSignal": DrumsPresentSignal, "SnareSignal": SnareSignal, "HatSignal": HatSignal, "BassPresentSignal": BassPresentSignal}
 PRODUCING_MODEL = "MultiBandOnsetAudioAnalyzer"                                   # the main analyzer
 PRODUCING_MODELS = ("MultiBandOnsetAudioAnalyzer", "DyadicMetricalAudioAnalyzer")  # and the model built on it
 

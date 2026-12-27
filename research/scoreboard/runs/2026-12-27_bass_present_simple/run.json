@@ -7,7 +7,7 @@
  "idea": "M42",
  "candidate": "BassPresentAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-27",
@@ -36,6 +36,10 @@
   "verdict": "propose",
   "summary": "is a bass line playing, from the level of the bass line: 81 on the open songs, 87 on the check songs; a low guitar or keyboard passes for a bass"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-27",
+  "decision": "approved",
+  "note": "owner, 2026-12-27: yes, into the main analyser and pushed to january"
+ },
  "findings": true
 }

@@ -93,9 +93,9 @@
      "status": "bridged", "source": "MusicalContextEngine.is_silent"},
 
     {"name": "bass_present", "group": "players", "kind": "state", "type": "bool", "range": "true / false",
-     "meaning": "A bass line is playing.",
+     "meaning": "A bass line is playing. A low guitar or keyboard can pass for one.",
      "truth": "regions.bass_present", "graded": "share of the time correct; delay at each edge",
-     "status": "empty", "source": null},
+     "status": "produced", "source": "BassPresentSignal.update"},
     {"name": "drums_present", "group": "players", "kind": "state", "type": "bool", "range": "true / false",
      "meaning": "Drums are playing. They are heard through their kick: hi-hats or percussion alone read as no drums.",
      "truth": "regions.drums_present", "graded": "share of the time correct; delay at each edge",

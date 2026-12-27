@@ -54,6 +54,7 @@ class BassLevelSignal:
         self._time.fill(0.0)
         self._value.fill(0.0)
         self._db = LOW_DB
+        self.heard: float = 0.0                                      # the level of the audio that has just arrived
         self._tick = self._write = self._read = self._count = 0
 
     def _level(self, dt: float) -> float:
@@ -70,7 +71,8 @@ class BassLevelSignal:
         if not self.available:
             return
         w = self._write
-        self._time[w], self._value[w] = now, self._level(dt)
+        self.heard = self._level(dt)
+        self._time[w], self._value[w] = now, self.heard
         self._write = (w + 1) % self._cap
         if self._count < self._cap:
             self._count += 1
