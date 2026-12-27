@@ -159,8 +159,8 @@
      "status": "produced", "source": "FullnessSignal.update"},
 
     {"name": "chord", "group": "harmony", "kind": "state", "type": "str", "range": "a chord name such as G#:min, or N for no chord",
-     "meaning": "The chord being played.",
+     "meaning": "The chord being played, as a major or minor chord.",
      "truth": "chords.items", "graded": "share of the time with the right chord",
-     "status": "empty", "source": null}
+     "status": "produced", "source": "ChordSignal.update"}
   ]
 }

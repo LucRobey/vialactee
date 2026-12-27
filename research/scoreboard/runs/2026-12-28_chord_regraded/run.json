@@ -7,7 +7,7 @@
  "idea": "M43",
  "candidate": "ChordNetAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-28",
@@ -36,6 +36,10 @@
   "verdict": "propose",
   "summary": "which chord is playing, a small network used once for each of the 12 roots: right 88% of the time on the check songs where two tools agree (simple matching: 67)"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-28",
+  "decision": "approved",
+  "note": "owner: yes, into the main analyser and pushed to january, with the grading fix (2026-12-28)"
+ },
  "findings": true
 }

@@ -1,4 +1,4 @@
-"""How the scoreboard grades `chord`: over the whole song, as plain major / minor chords, checked only where two tools agree. Also the candidate's list of chords."""
+"""How the scoreboard grades `chord`: over the whole song, as plain major / minor chords, checked only where two tools agree."""
 import unittest
 
 import numpy as np
@@ -30,23 +30,14 @@ class TestChordGrading(unittest.TestCase):
         self.assertTrue(np.isnan(graded(["C"] * 600, items, [])["checked"]))
 
 
-class TestChordCandidate(unittest.TestCase):
-    def test_moving_the_music_by_a_semitone_moves_the_chord_by_a_semitone(self):
-        from research.experiments.models.ChordNetAudioAnalyzer import CHORDS, SEMITONES, Chord
+class TestPromotedCandidate(unittest.TestCase):
+    def test_the_lab_class_adds_nothing_to_the_main_analyzer(self):
+        """Promoted on 2026-12-28 into music/ChordSignal.py, tested in tests/test_chord_signal.py."""
+        from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
+        from research.experiments.models.ChordNetAudioAnalyzer import ChordNetAudioAnalyzer
 
-        self.assertEqual(len(set(CHORDS)), 25)
-        self.assertTrue(all(grade.plain_chord(c) == c for c in CHORDS))
-
-        def heard(shift):
-            bands = np.full(SEMITONES, 0.5)
-            for note in (0, 12, 16, 19, 24, 28, 31, 36):          # E major, in the bass and above
-                bands[note + shift] = 60.0
-            chord = Chord(0.0)
-            for _ in range(300):
-                chord.hear(bands)
-            return CHORDS[chord.now]
-
-        self.assertEqual([heard(k) for k in (0, 1, 5)], ["E", "F", "A"])
+        self.assertTrue(issubclass(ChordNetAudioAnalyzer, MultiBandOnsetAudioAnalyzer))
+        self.assertEqual([n for n in vars(ChordNetAudioAnalyzer) if not n.startswith("_")], [])
 
 
 if __name__ == "__main__":

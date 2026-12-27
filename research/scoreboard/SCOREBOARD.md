@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-12-27 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-12-28 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -15,7 +15,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 28 signals it produces today
+### The 29 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -47,10 +47,11 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | band_high | 93 | 20 | 93 | 20 | 0 ms early |
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
+| chord | 90 | 19 | 79 | 20 | checked only while two tools hear the same chord; the other column is against one tool |
 
-### The 8 empty slots
+### The 7 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`, `other_present`, `vocal_level`, `layers`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`, `other_present`, `vocal_level`, `layers`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -74,7 +75,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 28 signals it produces today
+### The 29 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -106,10 +107,11 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | band_high | 93 | 20 | 93 | 20 | 0 ms early |
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
+| chord | 90 | 19 | 79 | 20 | checked only while two tools hear the same chord; the other column is against one tool |
 
-### The 8 empty slots
+### The 7 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`, `other_present`, `vocal_level`, `layers`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`, `other_present`, `vocal_level`, `layers`.
 
 ### Existing signals tried as candidates for an empty slot
 

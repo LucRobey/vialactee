@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-27 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-28 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -41,13 +41,13 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `band_high` | produced | 93 | checked | 1 | 94 (`2026-11-27_bands_kick`) |
 | `brightness` | produced | 95 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
 | `fullness` | produced | 90 | checked | 2 | 88 (`2026-11-30_fullness_bands`) |
-| `chord` | empty | - | - | 2 | 100 (`2026-12-27_chord_net`) |
+| `chord` | produced | 87 | checked | 2 | 100 (`2026-12-27_chord_net`) |
 
 ## Runs
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
-| `2026-12-28_chord_regraded` | chord | ChordNetAudioAnalyzer | chord 87 | chord 88 | **waiting for the owner** | which chord is playing, a small network used once for each of the 12 roots: right 88% of the time on the check songs where two tools agree (simple matching: 67) |
+| `2026-12-28_chord_regraded` | chord | ChordNetAudioAnalyzer | chord 87 | chord 88 | decided | approved by the owner 2026-12-28. owner: yes, into the main analyser and pushed to january, with the grading fix (2026-12-28) |
 | `2026-12-27_hat_net` | hat | HatNetAudioAnalyzer | hat 79 | hat 79 | decided | approved by the owner 2026-12-27. luc, 2026-12-27: 'great! let's continue', answering whether hat should go into the main analyser, be committed and pushed to january with its lab files and the updated truth |
 | `2026-12-27_chord_net` | chord | ChordNetAudioAnalyzer | chord 80 | chord 100 | dropped | chord: the grading read only the first instant of each song (its 80 and 100 mean nothing). Same candidate, graded again after the fix in 2026-12-28_chord_regraded |
 | `2026-12-27_bass_present_simple` | bass_present | BassPresentAudioAnalyzer | bass_present 81 | bass_present 87 | decided | approved by the owner 2026-12-27. owner, 2026-12-27: yes, into the main analyser and pushed to january |

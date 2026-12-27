@@ -65,6 +65,13 @@ class AudioIngestion:
         self._note_matrix: np.ndarray = np.ascontiguousarray(notes[:, self._note_lo:self._note_hi]) * (150.0 / (self.buffer_size / 1024.0))
         self.note_bands: np.ndarray = np.zeros(len(notes))                          # read by music/VocalPresentSignal.py
 
+        # 80 bands, one per semitone from E1 (41 Hz) to B7. Filled in place.
+        tones = self._build_semitone_matrix(freqs)
+        used = np.flatnonzero(tones.any(axis=0))
+        self._tone_lo, self._tone_hi = int(used[0]), int(used[-1]) + 1
+        self._tone_matrix: np.ndarray = np.ascontiguousarray(tones[:, self._tone_lo:self._tone_hi]) * (150.0 / (self.buffer_size / 1024.0))
+        self.semitone_bands: np.ndarray = np.zeros(len(tones))                      # read by music/ChordSignal.py
+
         # 16-band Mel filterbank (for visual modes and ring buffer)
         self.weight_matrix = build_mel_matrix(self.nb_of_fft_band)
         # 32-band high-resolution Mel filterbank (for MultiBandOnsetAudioAnalyzer)
@@ -97,6 +104,17 @@ class AudioIngestion:
                 a, c = min(a, b - step), max(c, b + step)
                 row = np.maximum(0.0, np.minimum((freqs - a) / (b - a), (c - freqs) / (c - b)))
                 rows.append(row / row.sum())
+        return np.array(rows)
+
+    @staticmethod
+    def _build_semitone_matrix(freqs: np.ndarray) -> np.ndarray:
+        """One triangle of area 1 per semitone (MIDI notes 28 to 107), each side at least one frequency of the spectrum wide."""
+        step, rows = freqs[1], []
+        edges = 440.0 * 2.0 ** ((np.arange(27, 109) - 69) / 12.0)
+        for a, b, c in zip(edges, edges[1:], edges[2:]):
+            a, c = min(a, b - step), max(c, b + step)
+            row = np.maximum(0.0, np.minimum((freqs - a) / (b - a), (c - freqs) / (c - b)))
+            rows.append(row / row.sum())
         return np.array(rows)
 
     def build_asserved_fft_lists(self) -> None:
@@ -207,6 +225,7 @@ class AudioIngestion:
         np.square(fft_result[self._bass_lo:self._bass_hi], out=self.bass_powers)
         self.bass_powers *= self._sub_scale
         np.dot(self._note_matrix, fft_result[self._note_lo:self._note_hi], out=self.note_bands)
+        np.dot(self._tone_matrix, fft_result[self._tone_lo:self._tone_hi], out=self.semitone_bands)
 
 
 
