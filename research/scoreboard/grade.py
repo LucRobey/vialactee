@@ -69,6 +69,25 @@ def regions_to_mask(regions: Sequence[Sequence[float]], n: int, fps: float) -> n
     return mask
 
 
+MINOR_KINDS = ("min", "min7", "min6", "dim", "dim7", "hdim7", "minmaj7")
+
+
+def plain_chord(name: str) -> str:
+    """A chord as its major or minor one: G#:7 is G#, D:min7 is D:min; X and N are N."""
+    if name in ("N", "X", ""):
+        return "N"
+    root, _, kind = name.partition(":")
+    return root + (":min" if kind in MINOR_KINDS else "")
+
+
+def chord_track(items: Sequence[Sequence], n: int, fps: float) -> np.ndarray:
+    """[start, end, name] stretches as one plain chord per frame."""
+    out = np.full(n, "N", dtype=object)
+    for a, b, name in items:
+        out[int(a * fps) : int(b * fps)] = plain_chord(name)
+    return out
+
+
 def state_score(est: np.ndarray, ref: np.ndarray, fps: float, valid: Optional[np.ndarray] = None, edge_window: float = 5.0) -> Dict[str, float]:
     """A yes/no signal against a yes/no truth, frame by frame.
 

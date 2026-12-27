@@ -1,0 +1,21 @@
+always the commonest chord: two tools 50.7, BTC 38.9 | BTC changes a minute 32
+one {'h': 32, 'steps': 1000} lead 0 | against BTC: folder 73.1 Jamendo 71.0 open 69.3 | open, two tools 81.6 | 83 86 68 84 79 72 83 82 82 96 | changes a minute 47
+one {'h': 32, 'steps': 1000} lead 0.5 | against BTC: folder 72.1 Jamendo 69.8 open 68.2 | open, two tools 80.0 | 82 86 66 83 77 69 81 81 79 95 | changes a minute 35
+one {'h': 32, 'steps': 1000} lead 1.0 | against BTC: folder 71.2 Jamendo 68.5 open 66.9 | open, two tools 78.3 | 81 85 63 82 75 67 79 79 75 94 | changes a minute 31
+one {'h': 32, 'steps': 1000} lead 2.0 | against BTC: folder 68.7 Jamendo 65.6 open 64.1 | open, two tools 75.8 | 78 86 59 78 72 61 80 78 73 93 | changes a minute 27
+all {'h': 64, 'steps': 1500} lead 0 | against BTC: folder 72.2 Jamendo 69.3 open 68.8 | open, two tools 81.1 | 83 86 73 82 76 67 94 80 74 97 | changes a minute 55
+all {'h': 64, 'steps': 1500} lead 0.5 | against BTC: folder 71.2 Jamendo 68.1 open 67.6 | open, two tools 79.6 | 81 86 70 80 75 64 93 78 72 97 | changes a minute 38
+all {'h': 64, 'steps': 1500} lead 1.0 | against BTC: folder 70.0 Jamendo 66.6 open 66.0 | open, two tools 77.6 | 80 86 67 79 72 60 90 77 68 96 | changes a minute 33
+all {'h': 64, 'steps': 1500} lead 2.0 | against BTC: folder 67.1 Jamendo 63.2 open 61.8 | open, two tools 73.3 | 78 85 60 73 66 49 88 72 65 95 | changes a minute 27
+one {'h': 64, 'steps': 1500} lead 0 | against BTC: folder 74.0 Jamendo 71.9 open 69.6 | open, two tools 82.3 | 85 81 68 86 80 71 92 79 84 96 | changes a minute 45
+one {'h': 64, 'steps': 1500} lead 0.5 | against BTC: folder 73.2 Jamendo 70.8 open 68.7 | open, two tools 80.9 | 84 82 66 85 79 68 90 78 82 96 | changes a minute 34
+one {'h': 64, 'steps': 1500} lead 1.0 | against BTC: folder 72.1 Jamendo 69.6 open 67.7 | open, two tools 79.7 | 83 82 64 84 78 65 90 78 78 95 | changes a minute 30
+one {'h': 64, 'steps': 1500} lead 2.0 | against BTC: folder 69.6 Jamendo 67.0 open 65.5 | open, two tools 77.2 | 81 81 59 81 75 61 88 76 75 94 | changes a minute 26
+one {'h': 32, 'steps': 2000, 'drop': 0.1} lead 0 | against BTC: folder 73.8 Jamendo 71.2 open 68.7 | open, two tools 81.9 | 83 79 69 86 79 71 91 83 82 96 | changes a minute 47
+one {'h': 32, 'steps': 2000, 'drop': 0.1} lead 0.5 | against BTC: folder 72.9 Jamendo 70.2 open 67.6 | open, two tools 80.2 | 83 79 66 84 78 68 87 82 79 95 | changes a minute 35
+one {'h': 32, 'steps': 2000, 'drop': 0.1} lead 1.0 | against BTC: folder 71.9 Jamendo 69.0 open 66.7 | open, two tools 78.9 | 81 79 64 84 76 66 85 82 78 94 | changes a minute 31
+one {'h': 32, 'steps': 2000, 'drop': 0.1} lead 2.0 | against BTC: folder 69.3 Jamendo 66.3 open 63.8 | open, two tools 75.9 | 79 77 59 80 73 60 83 80 75 92 | changes a minute 27
+one {'h': 48, 'steps': 1500, 'late': 10} lead 0 | against BTC: folder 66.4 Jamendo 64.1 open 63.5 | open, two tools 74.5 | 76 82 47 77 74 57 87 74 77 94 | changes a minute 40
+one {'h': 48, 'steps': 1500, 'late': 10} lead 0.5 | against BTC: folder 65.3 Jamendo 63.0 open 62.4 | open, two tools 73.0 | 75 82 45 76 72 54 86 73 74 93 | changes a minute 31
+one {'h': 48, 'steps': 1500, 'late': 10} lead 1.0 | against BTC: folder 64.3 Jamendo 61.7 open 61.4 | open, two tools 71.9 | 74 83 43 75 71 51 86 71 72 93 | changes a minute 28
+one {'h': 48, 'steps': 1500, 'late': 10} lead 2.0 | against BTC: folder 61.8 Jamendo 59.2 open 59.0 | open, two tools 69.4 | 71 82 38 72 68 46 85 70 72 91 | changes a minute 25

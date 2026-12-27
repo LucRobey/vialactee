@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-27_chord_net",
+ "started": "2026-12-27",
+ "signals": [
+  "chord"
+ ],
+ "idea": "M43",
+ "candidate": "ChordNetAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [
+  {
+   "date": "2026-12-28",
+   "candidate": "ChordNetAudioAnalyzer",
+   "open": {
+    "chord": 0.8
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-28",
+  "candidate": "ChordNetAudioAnalyzer",
+  "signals": {
+   "chord": {
+    "production": null,
+    "candidate": 1.0,
+    "open": 0.8
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-28",
+  "verdict": "archive",
+  "summary": "chord: the grading read only the first instant of each song (its 80 and 100 mean nothing). Same candidate, graded again after the fix in 2026-12-28_chord_regraded"
+ },
+ "decision": null,
+ "findings": true
+}

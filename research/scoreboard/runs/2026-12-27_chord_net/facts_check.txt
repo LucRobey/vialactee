@@ -1,0 +1,11 @@
+02 two tools 96 | BTC 92 | root 93 | commonest 29 | real time 86 | changes a minute 25, BTC 22 | tools agree 76% | F# heard as B:min 3 s, E:min heard as E 2 s
+04 two tools 93 | BTC 90 | root 94 | commonest 26 | real time 78 | changes a minute 35, BTC 37 | tools agree 62% | E heard as A 2 s, C#:min heard as C# 2 s
+06 two tools 90 | BTC 79 | root 83 | commonest 32 | real time 79 | changes a minute 35, BTC 36 | tools agree 65% | A# heard as N 3 s, A# heard as D# 2 s
+08 two tools 82 | BTC 71 | root 79 | commonest 23 | real time 63 | changes a minute 51, BTC 58 | tools agree 52% | F:min heard as F 4 s, A#:min heard as A# 3 s
+10 two tools 86 | BTC 79 | root 89 | commonest 42 | real time 72 | changes a minute 40, BTC 36 | tools agree 73% | A#:min heard as A# 9 s, F:min heard as A#:min 7 s
+12 two tools 96 | BTC 82 | root 83 | commonest 57 | real time 90 | changes a minute 20, BTC 22 | tools agree 80% | F:min heard as A#:min 2 s, F:min heard as A# 2 s
+14 two tools 98 | BTC 86 | root 87 | commonest 43 | real time 90 | changes a minute 25, BTC 20 | tools agree 81% | E:min heard as G 1 s, E:min heard as F 0 s
+16 two tools 88 | BTC 82 | root 82 | commonest 23 | real time 69 | changes a minute 42, BTC 42 | tools agree 73% | N heard as A# 7 s, N heard as D# 4 s
+18 two tools 67 | BTC 65 | root 67 | commonest 30 | real time 60 | changes a minute 42, BTC 32 | tools agree 64% | G# heard as G 28 s, F:min heard as G 11 s
+20 two tools 83 | BTC 62 | root 70 | commonest 68 | real time 81 | changes a minute 15, BTC 19 | tools agree 32% | A:min heard as A 10 s, A heard as A:min 2 s
+mean two tools 87.9 | BTC 78.9 | root 82.8 | commonest 37.3 | real time 76.8 | changes a minute 33, BTC 32 | tools agree 66%

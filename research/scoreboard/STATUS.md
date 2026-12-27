@@ -41,13 +41,15 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `band_high` | produced | 93 | checked | 1 | 94 (`2026-11-27_bands_kick`) |
 | `brightness` | produced | 95 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
 | `fullness` | produced | 90 | checked | 2 | 88 (`2026-11-30_fullness_bands`) |
-| `chord` | empty | - | - | - | - |
+| `chord` | empty | - | - | 2 | 100 (`2026-12-27_chord_net`) |
 
 ## Runs
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-28_chord_regraded` | chord | ChordNetAudioAnalyzer | chord 87 | chord 88 | **waiting for the owner** | which chord is playing, a small network used once for each of the 12 roots: right 88% of the time on the check songs where two tools agree (simple matching: 67) |
 | `2026-12-27_hat_net` | hat | HatNetAudioAnalyzer | hat 79 | hat 79 | decided | approved by the owner 2026-12-27. luc, 2026-12-27: 'great! let's continue', answering whether hat should go into the main analyser, be committed and pushed to january with its lab files and the updated truth |
+| `2026-12-27_chord_net` | chord | ChordNetAudioAnalyzer | chord 80 | chord 100 | dropped | chord: the grading read only the first instant of each song (its 80 and 100 mean nothing). Same candidate, graded again after the fix in 2026-12-28_chord_regraded |
 | `2026-12-27_bass_present_simple` | bass_present | BassPresentAudioAnalyzer | bass_present 81 | bass_present 87 | decided | approved by the owner 2026-12-27. owner, 2026-12-27: yes, into the main analyser and pushed to january |
 | `2026-12-27_bass_present_level` | bass_present | BassPresentAudioAnalyzer | bass_present 86 | bass_present 86 | dropped | A small network plus the bass level: 86.2 on the check songs, no better than the bass level alone (86.5). Dropped for the simple rule. |
 | `2026-12-25_snare_net` | snare | SnareNetAudioAnalyzer | snare 86 | snare 85 | decided | approved by the owner 2026-12-26. into the main analyser, on january |

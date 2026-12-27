@@ -1,0 +1,12 @@
+mean 0.5 s lead 0 | open, two tools 61.6, BTC 46.7 | 69 63 63 71 65 59 4 73 59 89 | changes a minute 114
+mean 0.5 s lead 0.05 | open, two tools 59.6, BTC 45.4 | 67 64 58 67 63 54 3 71 60 89 | changes a minute 54
+mean 0.5 s lead 0.1 | open, two tools 56.7, BTC 43.4 | 66 66 53 64 58 44 3 66 60 88 | changes a minute 37
+mean 0.5 s lead 0.2 | open, two tools 48.3, BTC 38.1 | 57 55 44 60 52 29 2 49 50 86 | changes a minute 21
+mean 1.0 s lead 0 | open, two tools 56.8, BTC 43.5 | 61 71 51 61 60 50 3 65 57 89 | changes a minute 73
+mean 1.0 s lead 0.05 | open, two tools 52.0, BTC 39.9 | 58 68 44 56 54 41 2 58 50 88 | changes a minute 32
+mean 1.0 s lead 0.1 | open, two tools 47.5, BTC 37.5 | 54 65 38 53 47 33 2 51 47 85 | changes a minute 22
+mean 1.0 s lead 0.2 | open, two tools 37.3, BTC 29.5 | 45 34 32 41 43 23 2 39 28 86 | changes a minute 12
+mean 2.0 s lead 0 | open, two tools 48.2, BTC 37.2 | 50 71 37 48 48 43 3 48 45 88 | changes a minute 48
+mean 2.0 s lead 0.05 | open, two tools 42.7, BTC 33.4 | 45 72 33 43 40 32 2 41 34 86 | changes a minute 17
+mean 2.0 s lead 0.1 | open, two tools 37.7, BTC 29.2 | 40 58 31 37 35 27 2 30 30 86 | changes a minute 10
+mean 2.0 s lead 0.2 | open, two tools 34.2, BTC 26.3 | 34 53 30 32 33 29 1 20 24 86 | changes a minute 4

@@ -1,12 +1,15 @@
 # Waiting for you
 
-Built 2026-12-27 by `python -m research.inbox`. Do not edit by hand.
+Built 2026-12-28 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **chord** (run `2026-12-28_chord_regraded`, 2026-12-28): which chord is playing, a small network used once for each of the 12 roots: right 88% of the time on the check songs where two tools agree (simple matching: 67)
+  - On the tracks nobody tuned on: chord 88 (a new signal).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-28_chord_regraded/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-28_chord_regraded/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 
@@ -47,9 +50,9 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 ## Recently closed
 
 - `2026-12-27_hat_net` (hat): approved by you on 2026-12-27
+- `2026-12-27_chord_net` (chord): dropped by the lab: chord: the grading read only the first instant of each song (its 80 and 100 mean nothing). Same candidate, graded again after the fix in 2026-12-28_chord_regraded
 - `2026-12-27_bass_present_simple` (bass_present): approved by you on 2026-12-27
 - `2026-12-27_bass_present_level` (bass_present): dropped by the lab: A small network plus the bass level: 86.2 on the check songs, no better than the bass level alone (86.5). Dropped for the simple rule.
 - `2026-12-25_snare_net` (snare): approved by you on 2026-12-26
-- `2026-12-23_vocal_present_more_songs` (vocal_present): approved by you on 2026-12-23
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-28_chord_regraded",
+ "started": "2026-12-28",
+ "signals": [
+  "chord"
+ ],
+ "idea": "M43",
+ "candidate": "ChordNetAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "proposed",
+ "grades": [
+  {
+   "date": "2026-12-28",
+   "candidate": "ChordNetAudioAnalyzer",
+   "open": {
+    "chord": 0.86969
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-28",
+  "candidate": "ChordNetAudioAnalyzer",
+  "signals": {
+   "chord": {
+    "production": null,
+    "candidate": 0.87924,
+    "open": 0.86969
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-28",
+  "verdict": "propose",
+  "summary": "which chord is playing, a small network used once for each of the 12 roots: right 88% of the time on the check songs where two tools agree (simple matching: 67)"
+ },
+ "decision": null,
+ "findings": true
+}

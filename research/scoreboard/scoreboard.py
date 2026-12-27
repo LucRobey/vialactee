@@ -169,11 +169,13 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
                     checked = grade.follow_score(est, fps, curve, 20.0, ok)["corr"]
             out.update(checked=checked, all=res["corr"], detail=res)
     elif ref == "chords.items" and chord is not None:
-        want = np.full(n, "N", dtype=object)
-        for a, b, label in truth["chords"]["items"]:
-            want[int(a * fps) : int(b * fps)] = label
-        said = chord[:n] != ""
-        out.update(all=float(np.mean(chord[:n][said] == want[said])) if said.any() else NAN)
+        n = len(chord)                               # `est` is not used for a name
+        want, second = (grade.chord_track(truth["chords"].get(k, []), n, fps) for k in ("items", "second"))
+        est = np.array([grade.plain_chord(c) if c else "" for c in chord[:n]], dtype=object)
+        right, said = est == want, est != ""
+        both = (want == second) & said               # checked only where two tools agree, on enough of the song
+        enough = bool(truth["chords"].get("second")) and both.sum() >= AGREED_MIN_SHARE * max(1, said.sum())
+        out.update(all=float(right[said].mean()) if said.any() else NAN, checked=float(right[both].mean()) if enough else NAN)
     return out
 
 

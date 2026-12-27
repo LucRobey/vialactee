@@ -279,7 +279,8 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
         },
         "drum_hits_old_rule": {"level": "W", "note": "times usable, kick / snare / hat split is not", "hits": drums.get("hits", [])},
         "kick_times_measured": {"level": "M1", "ref_db": info.get("kick_ref_db"), "times": info.get("kick_times", [])},
-        "chords": {"level": "M1", "items": (_load(OUT / "chords" / f"{tid}.json") or {}).get("chords", [])},
+        "chords": {"level": "M1", "items": (_load(OUT / "chords" / f"{tid}.json") or {}).get("chords", []),
+                   "second": (_load(OUT / "chords_by_notes" / f"{tid}.json") or {}).get("chords", [])},      # chords_by_notes.py: graded where both agree
         "sections": {"level": "M1", "boundaries": [], "items": []},     # filled just below, from the measurements
         "sections_old_rule": {"level": "W", "boundaries": (_load(OUT / "sections" / f"{tid}.json") or {}).get("boundaries", [])},
         "curves": {"file": f"{tid}.curves.npz", "hz": measures.CURVE_HZ, "names": sorted(curves),
