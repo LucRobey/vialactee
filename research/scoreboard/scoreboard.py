@@ -46,7 +46,7 @@ AGREED_CURVES = {"kick_db": "kick_agree", "stem_drums_db": "drums_agree", "stem_
 AGREED_MIN_SHARE = 0.25
 # Stretches where a family plays, asked of two separation models: graded, as checked, only where both give the same answer,
 # unless the owner has checked the lane by ear: then the whole song counts.
-AGREED_PRESENCE = {"vocal_present": "vocals", "drums_present": "drums"}
+AGREED_PRESENCE = {"vocal_present": "vocals", "drums_present": "drums", "bass_present": "bass"}
 ALSO_AGREES = {"drums_present": "kick_present"}      # this lane must say the same too: the two tools miss quiet drums together
 AGREED_MIN_S = 5.0          # and only with this much of both answers in the track, yes and no
 SILENT_DB = -50.0

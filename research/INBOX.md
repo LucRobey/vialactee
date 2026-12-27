@@ -2,11 +2,14 @@
 
 Built 2026-12-27 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **bass_present** (run `2026-12-27_bass_present_simple`, 2026-12-27): is a bass line playing, from the level of the bass line: 81 on the open songs, 87 on the check songs; a low guitar or keyboard passes for a bass
+  - On the tracks nobody tuned on: bass_present 87 (a new signal).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-27_bass_present_simple/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-27_bass_present_simple/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 
@@ -47,9 +50,9 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 ## Recently closed
 
 - `2026-12-27_hat_net` (hat): approved by you on 2026-12-27
+- `2026-12-27_bass_present_level` (bass_present): dropped by the lab: A small network plus the bass level: 86.2 on the check songs, no better than the bass level alone (86.5). Dropped for the simple rule.
 - `2026-12-25_snare_net` (snare): approved by you on 2026-12-26
 - `2026-12-23_vocal_present_more_songs` (vocal_present): approved by you on 2026-12-23
 - `2026-12-23_vocal_present_held_notes` (vocal_present): dropped by the lab: 800 made-up held voices and 800 held instruments mixed into the learning songs: at today's false voices the end of Where Is My Mind goes from 6% to 15% heard at best (30% asked), or more singing is missed elsewhere; dropped before the check
-- `2026-12-23_vocal_present_fine_notes` (vocal_present): approved by you on 2026-12-23
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

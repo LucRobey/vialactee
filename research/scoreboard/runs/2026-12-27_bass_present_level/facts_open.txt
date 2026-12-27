@@ -1,0 +1,15 @@
+01 candidate 50/5 | simple rule 4/53 | agreed yes 60 s no 164 s | switches 20, truth 28
+03 candidate 0/10 | simple rule 1/4 | agreed yes 238 s no 13 s | switches 16, truth 16
+05 candidate 1/7 | simple rule 5/3 | agreed yes 220 s no 30 s | switches 6, truth 6
+07 candidate 32/10 | simple rule 29/89 | agreed yes 23 s no 11 s | switches 22, truth 12
+09 candidate 0/26 | simple rule 2/22 | agreed yes 215 s no 26 s | switches 24, truth 12
+11 candidate 0/7 | simple rule 3/10 | agreed yes 140 s no 88 s | switches 14, truth 22
+13 candidate 14/16 | simple rule 27/13 | agreed yes 87 s no 91 s | switches 98, truth 98
+15 candidate 0/0 | simple rule 2/0 | agreed yes 164 s no 19 s | switches 2, truth 12
+17 candidate 0/60 | simple rule 2/59 | agreed yes 115 s no 30 s | switches 32, truth 28
+19 candidate 0/52 | simple rule 0/54 | agreed yes 340 s no 72 s | switches 8, truth 12
+candidate                  missed 9.8 wrongly on 19.2 balanced 85.5
+simple rule                missed 7.5 wrongly on 30.9 balanced 80.8
+candidate, real time       missed 11.6 wrongly on 23.1 balanced 82.6
+candidate, long rests      missed 13.9 wrongly on 13.5 balanced 85.5
+simple rule, long rests    missed 12.0 wrongly on 19.6 balanced 84.1

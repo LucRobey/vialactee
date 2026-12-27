@@ -1,0 +1,49 @@
+{
+ "run": "2026-12-27_bass_present_level",
+ "started": "2026-12-27",
+ "signals": [
+  "bass_present"
+ ],
+ "idea": "M42",
+ "candidate": "BassPresentAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [
+  {
+   "date": "2026-12-27",
+   "candidate": "BassPresentAudioAnalyzer",
+   "open": {
+    "bass_present": 0.8600199999999999
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-27",
+   "candidate": "BassPresentAudioAnalyzer",
+   "open": {
+    "bass_present": 0.85565
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-27",
+  "candidate": "BassPresentAudioAnalyzer",
+  "signals": {
+   "bass_present": {
+    "production": null,
+    "candidate": 0.8622099999999999,
+    "open": 0.85565
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-27",
+  "verdict": "archive",
+  "summary": "A small network plus the bass level: 86.2 on the check songs, no better than the bass level alone (86.5). Dropped for the simple rule."
+ },
+ "decision": null,
+ "findings": true
+}

@@ -1,0 +1,32 @@
+--- rests 0.6
+few, no bass-less copies     over -0.25 | folder 78.5 missed 17 wrongly on 28 | open 77.4 missed 12 wrongly on 34 | 40/38 0/65 2/4 23/9 2/47 6/5 11/45 1/4 1/68 31/50
+fewb                         over  0.00 | folder 83.8 missed 16 wrongly on 18 | open 75.9 missed 22 wrongly on 26 | 100/0 0/69 1/2 65/0 0/36 6/9 36/22 1/6 5/79 5/40
+fewb, no bass-less copies    over -1.25 | folder 83.8 missed 9 wrongly on 28 | open 76.7 missed 20 wrongly on 26 | 89/1 1/32 0/8 69/3 0/63 3/8 36/27 1/1 4/59 0/64
+fewb seed 1                  over -1.00 | folder 84.6 missed 11 wrongly on 23 | open 75.4 missed 22 wrongly on 27 | 100/0 0/66 1/6 52/4 0/44 5/7 50/13 3/6 5/84 4/40
+fewb seed 2                  over -0.75 | folder 85.6 missed 12 wrongly on 21 | open 74.2 missed 23 wrongly on 29 | 100/0 0/80 4/5 69/3 1/60 4/4 38/20 5/6 3/63 2/51
+fewb more dropout            over -1.75 | folder 85.7 missed 9 wrongly on 25 | open 73.6 missed 16 wrongly on 37 | 100/0 0/97 0/5 34/5 0/72 2/13 16/34 2/6 2/78 1/61
+low                          over -2.25 | folder 82.9 missed 10 wrongly on 30 | open 72.3 missed 18 wrongly on 38 | 77/1 0/100 0/12 81/3 1/57 9/5 6/56 0/6 0/100 0/42
+few                          over -0.75 | folder 81.8 missed 15 wrongly on 25 | open 75.7 missed 12 wrongly on 37 | 72/2 0/84 2/4 5/65 2/26 6/7 24/39 0/1 0/100 3/45
+fewb late 10                 over -1.75 | folder 85.3 missed 9 wrongly on 26 | open 74.0 missed 17 wrongly on 35 | 100/0 0/97 3/5 40/5 1/50 4/11 15/39 8/6 1/81 2/52
+rule                         over -0.25 | folder 79.5 missed 15 wrongly on 27 | open 79.0 missed 9 wrongly on 33 | 4/54 2/13 5/3 33/86 2/26 4/11 35/19 2/0 2/63 0/55
+fewb x3                      over -0.75 | folder 85.3 missed 12 wrongly on 21 | open 74.8 missed 21 wrongly on 29 | 100/0 0/85 1/5 60/2 0/48 4/7 38/20 1/6 4/76 3/43
+fewb x3 + few + low          over -1.50 | folder 85.7 missed 9 wrongly on 26 | open 74.3 missed 16 wrongly on 35 | 97/0 0/96 1/8 48/5 1/51 4/6 12/38 0/6 0/97 1/42
+fewb x3 + rule               over -0.50 | folder 85.7 missed 11 wrongly on 20 | open 78.0 missed 20 wrongly on 24 | 100/0 1/46 2/4 62/0 0/40 4/5 33/19 1/1 2/73 1/47
+few + rule                   over -0.25 | folder 82.2 missed 16 wrongly on 21 | open 77.2 missed 12 wrongly on 33 | 63/2 1/66 3/3 21/65 1/21 5/5 30/25 1/0 0/91 0/53
+all + rule                   over -1.00 | folder 86.6 missed 7 wrongly on 24 | open 76.8 missed 13 wrongly on 34 | 73/0 0/71 1/7 31/32 0/44 2/6 22/28 0/1 0/90 0/56
+--- rests 2.0
+few, no bass-less copies     over -1.25 | folder 81.5 missed 12 wrongly on 30 | open 80.7 missed 6 wrongly on 39 | 22/62 1/77 0/10 5/nan 2/59 5/4 8/36 1/6 4/nan 15/61
+fewb                         over -2.75 | folder 87.3 missed 7 wrongly on 24 | open 76.3 missed 17 wrongly on 33 | 99/0 0/99 0/19 44/nan 0/58 1/10 19/19 0/6 2/nan 1/49
+fewb, no bass-less copies    over -2.75 | folder 87.7 missed 5 wrongly on 26 | open 76.4 missed 17 wrongly on 31 | 79/7 1/53 0/21 52/nan 0/66 3/7 27/23 0/3 5/nan 0/67
+fewb seed 1                  over -1.75 | folder 87.0 missed 11 wrongly on 17 | open 76.7 missed 22 wrongly on 25 | 100/0 1/78 1/6 45/nan 0/43 6/5 55/15 3/6 4/nan 3/42
+fewb seed 2                  over -3.00 | folder 86.8 missed 6 wrongly on 30 | open 77.2 missed 15 wrongly on 34 | 97/0 0/99 2/9 34/nan 0/66 3/5 10/24 0/6 2/nan 1/63
+fewb more dropout            over -2.50 | folder 88.0 missed 8 wrongly on 21 | open 76.7 missed 15 wrongly on 35 | 100/0 0/99 0/14 33/nan 0/69 1/9 17/19 1/6 2/nan 0/63
+low                          over -3.00 | folder 85.4 missed 9 wrongly on 28 | open 75.7 missed 16 wrongly on 33 | 70/4 0/99 0/15 70/nan 0/47 7/3 6/41 0/6 0/nan 0/47
+few                          over -1.25 | folder 83.7 missed 13 wrongly on 24 | open 85.0 missed 10 wrongly on 25 | 62/3 0/87 3/6 1/nan 2/23 7/4 22/26 0/2 0/nan 1/52
+fewb late 10                 over -2.75 | folder 88.0 missed 7 wrongly on 22 | open 77.2 missed 16 wrongly on 32 | 100/0 0/99 1/10 37/nan 0/53 3/9 12/23 6/6 1/nan 1/56
+rule                         over -0.75 | folder 81.5 missed 12 wrongly on 28 | open 83.4 missed 9 wrongly on 28 | 3/70 3/19 4/8 22/nan 1/28 4/15 44/19 1/0 4/nan 0/62
+fewb x3                      over -3.00 | folder 87.5 missed 6 wrongly on 27 | open 77.4 missed 16 wrongly on 32 | 99/0 0/99 0/8 36/nan 0/63 2/8 16/21 0/6 2/nan 1/54
+fewb x3 + few + low          over -3.00 | folder 87.1 missed 5 wrongly on 31 | open 81.0 missed 9 wrongly on 34 | 67/0 0/99 0/11 16/nan 0/54 3/7 6/34 0/6 0/nan 0/60
+fewb x3 + rule               over -2.00 | folder 88.6 missed 4 wrongly on 25 | open 82.0 missed 12 wrongly on 28 | 78/4 1/74 1/7 13/nan 0/47 2/5 27/21 0/3 1/nan 0/60
+few + rule                   over -1.00 | folder 84.0 missed 11 wrongly on 24 | open 84.8 missed 10 wrongly on 25 | 52/12 1/71 3/6 5/nan 0/22 4/5 31/24 0/0 0/nan 0/62
+all + rule                   over -1.50 | folder 88.3 missed 7 wrongly on 22 | open 83.6 missed 10 wrongly on 26 | 58/5 1/74 2/8 14/nan 0/36 3/4 26/24 0/2 1/nan 0/58

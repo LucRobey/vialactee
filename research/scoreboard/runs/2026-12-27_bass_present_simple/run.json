@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-27_bass_present_simple",
+ "started": "2026-12-27",
+ "signals": [
+  "bass_present"
+ ],
+ "idea": "M42",
+ "candidate": "BassPresentAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "proposed",
+ "grades": [
+  {
+   "date": "2026-12-27",
+   "candidate": "BassPresentAudioAnalyzer",
+   "open": {
+    "bass_present": 0.8078200000000001
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-27",
+  "candidate": "BassPresentAudioAnalyzer",
+  "signals": {
+   "bass_present": {
+    "production": null,
+    "candidate": 0.87253,
+    "open": 0.8078200000000001
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-27",
+  "verdict": "propose",
+  "summary": "is a bass line playing, from the level of the bass line: 81 on the open songs, 87 on the check songs; a low guitar or keyboard passes for a bass"
+ },
+ "decision": null,
+ "findings": true
+}

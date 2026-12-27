@@ -25,7 +25,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `buildup` | bridged | - | - | - | - |
 | `riser` | empty | - | - | - | - |
 | `silence` | bridged | 98 | checked | - | - |
-| `bass_present` | empty | - | - | - | - |
+| `bass_present` | empty | - | - | 2 | 87 (`2026-12-27_bass_present_simple`) |
 | `drums_present` | produced | 92 | checked | 2 | 89 (`2026-12-23_drums_present_kick_runs`) |
 | `vocal_present` | produced | 82 | checked | 4 | 81 (`2026-12-23_vocal_present_fine_notes`) |
 | `other_present` | empty | - | - | - | - |
@@ -48,6 +48,8 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-27_hat_net` | hat | HatNetAudioAnalyzer | hat 79 | hat 79 | decided | approved by the owner 2026-12-27. luc, 2026-12-27: 'great! let's continue', answering whether hat should go into the main analyser, be committed and pushed to january with its lab files and the updated truth |
+| `2026-12-27_bass_present_simple` | bass_present | BassPresentAudioAnalyzer | bass_present 81 | bass_present 87 | **waiting for the owner** | is a bass line playing, from the level of the bass line: 81 on the open songs, 87 on the check songs; a low guitar or keyboard passes for a bass |
+| `2026-12-27_bass_present_level` | bass_present | BassPresentAudioAnalyzer | bass_present 86 | bass_present 86 | dropped | A small network plus the bass level: 86.2 on the check songs, no better than the bass level alone (86.5). Dropped for the simple rule. |
 | `2026-12-25_snare_net` | snare | SnareNetAudioAnalyzer | snare 86 | snare 85 | decided | approved by the owner 2026-12-26. into the main analyser, on january |
 | `2026-12-23_vocal_present_more_songs` | vocal_present | VocalPresentMoreAudioAnalyzer | vocal_present 84 | vocal_present 79 | decided | approved by the owner 2026-12-23. into the main analyser as it is; next, finer notes so it misses less |
 | `2026-12-23_vocal_present_held_notes` | vocal_present | - | - | - | dropped | 800 made-up held voices and 800 held instruments mixed into the learning songs: at today's false voices the end of Where Is My Mind goes from 6% to 15% heard at best (30% asked), or more singing is missed elsewhere; dropped before the check |
