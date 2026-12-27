@@ -483,7 +483,7 @@ class Rehearsal:
                 back = time.perf_counter() - since
             time.sleep(0.02)
         self.check(back and back <= BACK_S, f"{seconds(back)}, plain light "
-                   + (f"at {plain_at:.1f} s" if plain_at else "not needed"), "10 s, alone",
+                   + (f"at {plain_at:.1f} s" if plain_at else "not fully reached"), "10 s, alone",
                    "back to the show")
         self.check(self.nebula.longest_gap <= 0.2, f"{self.nebula.longest_gap:.2f} s", "0.2 s",
                    "longest gap in the light")

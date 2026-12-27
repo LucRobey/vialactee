@@ -198,6 +198,13 @@ anything (`--songs 2 --seconds 20` for a short one).
 It plays a person who uses the Patch page on simulated strips: all 30 colour orders, several
 lengths, wrong values, and the limits during the check (about 1 minute).
 
+    python tools/rehearsal.py
+
+It rehearses the failure evening of the January plan on a simulated MADRIX NEBULA: broken and
+stuck effects, no music, network cable, controller off, programs killed or started twice, power
+cut (about 12 minutes, silent, no window). `--hours 4` plays a long show with a failure every 8
+minutes, and keeps Windows awake.
+
 ## Not done yet
 
 - No real controller or strip has been used yet, only the fake controller.
