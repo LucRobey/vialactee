@@ -13,6 +13,7 @@ Do not edit by hand. The gate's limits are provisional proposals, not decisions 
 | `Kick_bands_mode` | FAILED 2026-11-27 (the mode has changed since: check it again) | 3 (flash safety) | 0 | 0 | - | truth 2 |
 | `Kick_bands_safe_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 0 | - | today 1, truth 2 |
 | `Ripple_kick_mode` | passed 2026-11-27 (the mode has changed since: check it again) | - | 3 | 3 | - | - |
+| `Stalagmites_hat_mode` | FAILED 2026-12-27 | 3 (flash safety), 4 (tied to the music) | 0 | 0 | - | hat 1, no difference 4, today 1 |
 | `Stalagmites_mixed_mode` | never checked | - | 0 | 0 | - | - |
 | `Stalagmites_snare_late_mode` | never checked | - | 0 | 0 | - | - |
 | `Stalagmites_snare_mode` | never checked | - | 0 | 0 | - | snare 2, today 3 |
