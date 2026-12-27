@@ -1,12 +1,15 @@
 # Waiting for you
 
-Built 2026-12-26 by `python -m research.inbox`. Do not edit by hand.
+Built 2026-12-27 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **hat** (run `2026-12-27_hat_net`, 2026-12-27): the hi-hat, read from the network already installed for the snare: 87 on the open songs and 86 on the check songs where two drum tools agree (9 of 10 in each set)
+  - On the tracks nobody tuned on: hat 79 (a new signal).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-27_hat_net/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-27_hat_net/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 
@@ -30,7 +33,7 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 - **Which tracks are kept aside?** We have 20 songs with a source of truth, and that is all of them. An agent tunes its idea on some songs; to know the idea is not just fitted to those, it must be checked on songs it never looked at. With only 20, the labs split them: 10 to tune on, 10 to check (`scoreboard/split.json`, odd and even numbers). Asked again on 2026-11-27 ("I thought we had 20"). Two ways to settle it: keep this split, or add new songs (the techno tracks below) and keep those aside so that all 20 can be tuned on.
 - **Techno tracks.** The 20 truth tracks have 7 electronic ones, none of them hard techno. Pick the tracks you want the labs to be good on.
 - **Drops, build-ups and section changes by ear.** (The no-beat lane is done: checked on all 20 songs on 2026-11-27.) No tool settles these, so the labs cannot grade them reliably. A first version is drawn for all three in the review tool (`truth-review`, port 8766), and `truth/REVIEW_LIST.md` says song by song what to look at. The owner agreed on 2026-11-27 to correct them there. Each lane you check unlocks the matching line of the music work list.
-- **Hi-hat.** One tool only (the snare has a second one since 2026-12-25). A second tool, or your ear on a few passages, is needed before the labs can propose them.
+- **Hi-hat: answered by a second tool** (2026-12-27, run `2026-12-27_hat_net`). DrumSep hears metal where ADTOF hears a hi-hat on 18 songs of 20. Still open: only ADTOF tells a hi-hat from a ride or a crash. Your ear on a passage of Sweet Child O' Mine, where they are often mixed up, would settle it.
 - **The gate limits of the choreography lab** (flash limit 3 per second, "follows the music" by 20 points, and the others in `choreography/check_mode.py`) are proposals. Say if one is wrong.
 - **Papers P2, P3 and P4** (`analyzer_trials/papers/`) are still drafts you have not answered. The labs were built on their proposals.
 - **Cost on the Raspberry Pi** of the six signals promoted on 2026-11-27 (`kick`, `kick_present`, `band_bass`, `band_mid`, `band_high`, then `no_beat`), of `brightness`, promoted on 2026-11-29, of `loudness` and of `fullness`, promoted on 2026-11-30, of the kick decay test (2026-12-01), of `kick_level` (2026-12-02) and of `beat_strength` (2026-12-04), is not measured. `fullness` is the heaviest of these three (about 46 microseconds a tick on the PC).

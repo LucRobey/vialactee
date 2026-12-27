@@ -6,7 +6,8 @@ output/drumsep_model/. It is read with weights_only: nothing in the file can run
 
 Then the hits of the snare part -> output/drumsep/<id>.json, read by research/truth/build_truth.py: the level over 10 ms rises by RISE_DB in 30 ms above
 the mean of the 50 ms before, up to at most UNDER_TOP_DB under the loud hits of the song (99.5th percentile). The limits were chosen on the agreement
-with ADTOF over the 20 songs.
+with ADTOF over the 20 songs. The hits of the metal part (hi-hats, rides and crashes together: DrumSep does not tell them apart) are found the same way,
+with limits of their own chosen the same way (scoreboard/runs/2026-12-27_hat_net/agree.py).
 
 PY research/analyzer_trials/run_drumsep.py <processes> [track ids...]"""
 from __future__ import annotations
@@ -24,6 +25,15 @@ def snare_hits(y,sr):
     before=np.array([L[max(0,i-6):max(1,i-1)].mean() for i in range(n)]); peak=np.maximum.reduce([np.r_[L[k:],np.full(k,-100.0)] for k in range(4)]); ok=(peak-before>RISE_DB)&(peak>top-UNDER_TOP_DB); step=np.diff(L,prepend=L[:1]); o=[]; i=0
     while i<n:
         if ok[i]: j=i+int(np.argmax(step[i:i+6])); o.append([j/100,round(float(peak[i]-top),1)]); i=j+APART
+        else: i+=1
+    return o
+
+def metal_hits(y,sr,rise=9.0,under=20.0,apart=6):
+    """The same for the metal part, whose hits are closer together: 9 dB over the lowest level of the 50 ms before, up to 20 dB under the loud hits."""
+    h=sr//100; n=len(y)//h; L=10*np.log10((y[:n*h].reshape(n,h)**2).mean(1)+1e-10); top=np.percentile(L,99.5)
+    before=np.array([L[max(0,i-5):max(1,i)].min() for i in range(n)]); peak=np.maximum.reduce([np.r_[L[k:],np.full(k,-100.0)] for k in range(3)]); ok=(peak-before>rise)&(peak>top-under); step=np.diff(L,prepend=L[:1]); o=[]; i=0
+    while i<n:
+        if ok[i]: j=i+int(np.argmax(step[i:i+4])); o.append([j/100,round(float(peak[i]-top),1)]); i=j+apart
         else: i+=1
     return o
 
@@ -45,7 +55,8 @@ def one(t):
 
 def write_hits(t):
     import soundfile as sf
-    y,sr=sf.read(OUT/'drumsep'/t/'snare.flac',dtype='float32'); (OUT/'drumsep'/f'{t}.json').write_text(json.dumps({'id':t,'snare':snare_hits(y,sr)}),encoding='utf-8')
+    y,sr=sf.read(OUT/'drumsep'/t/'snare.flac',dtype='float32'); c,_=sf.read(OUT/'drumsep'/t/'cymbals.flac',dtype='float32')
+    (OUT/'drumsep'/f'{t}.json').write_text(json.dumps({'id':t,'snare':snare_hits(y,sr),'cymbals':metal_hits(c,sr)}),encoding='utf-8')
 
 if __name__=='__main__':
     ids=sys.argv[2:] or [f'{i:02d}' for i in range(1,21)]

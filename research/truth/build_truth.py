@@ -45,7 +45,7 @@ FORMAT = 1
 PIPELINE = "auto-draft 0.1"
 STEMS = ("drums", "bass", "vocals", "other")
 KICK_AGREE = 0.8   # share of a kick stretch that the second method must cover to call it agreed (and of a breakdown it must leave free of kicks)
-SNARE_AGREE_MIN = 0.5  # the two drum tools must agree on this much of a song (F1) before its snares may grade
+SNARE_AGREE_MIN = 0.5  # the two drum tools must agree on this much of a song (F1) before its snares (or its hi-hats) may grade
 KICK_MATCH_S = 0.07   # a trained-model kick and a measured low-band peak this close are the same kick
 HIT_MATCH_S = 0.05
 ON_BEAT_S = 0.06
@@ -120,11 +120,22 @@ def second_snare_opinion(rows: List[list], other: List[list], stem: np.ndarray) 
     return sorted(out)
 
 
+def second_hat_opinion(rows: List[list], other: List[list], stem: np.ndarray, metal: np.ndarray) -> List[list]:
+    """Hi-hat hits of ADTOF checked against the metal part of DrumSep, by the rule of second_snare_opinion().
+
+    DrumSep hears that metal was hit, not which one: that it is a hi-hat and not a ride or a crash rests on ADTOF alone. `metal`: the
+    rides and crashes of ADTOF. They explain a hit of DrumSep, and are kept as W: answering on one is neither right nor wrong.
+    """
+    checked = second_snare_opinion(rows, other, np.concatenate([stem, metal]))
+    return checked if any(r[2] == "M2" for r in checked) else rows
+
+
 def trained_drum_hits(adtof: Optional[dict], measured_kicks: List[float], drumsep: Optional[dict] = None) -> Optional[dict]:
     """Hits of the trained drum model, each as [time, strength, level].
 
     kick: M2 when a low-band peak of the drum stem (a direct measurement) sits at the same instant, else M1.
     snare: M2 when DrumSep, a second tool, has it too, see second_snare_opinion().
+    hat: M2 when DrumSep hears metal there too, see second_hat_opinion().
     other pieces: M1 when the model finds the hit both in the mix and in the drum stem, W when in the mix only.
     (Mix and stem are two runs of the same model: that is a consistency check, not a second tool.)
     """
@@ -143,6 +154,9 @@ def trained_drum_hits(adtof: Optional[dict], measured_kicks: List[float], drumse
             rows.append([t, strength, level])
         if name == "snare" and drumsep:
             rows = second_snare_opinion(rows, drumsep["snare"], stem)
+        if name == "hat" and drumsep and "cymbals" in drumsep:
+            metal = [h[0] for run in ("mix", "stem") for h in adtof.get(run, {}).get("cymbal", [])]
+            rows = second_hat_opinion(rows, drumsep["cymbals"], stem, np.array(sorted(metal)))
         out[name] = rows
     return out
 

@@ -1,0 +1,49 @@
+{
+ "run": "2026-12-27_hat_net",
+ "started": "2026-12-27",
+ "signals": [
+  "hat"
+ ],
+ "idea": "M41",
+ "candidate": "HatNetAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "proposed",
+ "grades": [
+  {
+   "date": "2026-12-27",
+   "candidate": "HatNetAudioAnalyzer",
+   "open": {
+    "hat": 0.78703
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-27",
+   "candidate": "HatNetAudioAnalyzer",
+   "open": {
+    "hat": 0.78703
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-27",
+  "candidate": "HatNetAudioAnalyzer",
+  "signals": {
+   "hat": {
+    "production": null,
+    "candidate": 0.7873300000000001,
+    "open": 0.78703
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-27",
+  "verdict": "propose",
+  "summary": "the hi-hat, read from the network already installed for the snare: 87 on the open songs and 86 on the check songs where two drum tools agree (9 of 10 in each set)"
+ },
+ "decision": null,
+ "findings": true
+}
