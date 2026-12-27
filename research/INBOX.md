@@ -2,14 +2,11 @@
 
 Built 2026-12-27 by `python -m research.inbox`. Do not edit by hand.
 
-**1 proposal(s) to answer, 12 clip(s) to watch.**
+**0 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-- **hat** (run `2026-12-27_hat_net`, 2026-12-27): the hi-hat, read from the network already installed for the snare: 87 on the open songs and 86 on the check songs where two drum tools agree (9 of 10 in each set)
-  - On the tracks nobody tuned on: hat 79 (a new signal).
-  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-27_hat_net/PROPOSAL.md), then answer yes or no.
-  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-27_hat_net/FINDINGS.md).
+Nothing is waiting.
 
 ## Choreography lab: clips waiting for your choice
 
@@ -49,10 +46,10 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 ## Recently closed
 
+- `2026-12-27_hat_net` (hat): approved by you on 2026-12-27
 - `2026-12-25_snare_net` (snare): approved by you on 2026-12-26
 - `2026-12-23_vocal_present_more_songs` (vocal_present): approved by you on 2026-12-23
 - `2026-12-23_vocal_present_held_notes` (vocal_present): dropped by the lab: 800 made-up held voices and 800 held instruments mixed into the learning songs: at today's false voices the end of Where Is My Mind goes from 6% to 15% heard at best (30% asked), or more singing is missed elsewhere; dropped before the check
 - `2026-12-23_vocal_present_fine_notes` (vocal_present): approved by you on 2026-12-23
-- `2026-12-23_drums_present_kick_runs` (drums_present): approved by you on 2026-12-23
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

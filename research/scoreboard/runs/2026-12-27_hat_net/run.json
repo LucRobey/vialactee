@@ -7,7 +7,7 @@
  "idea": "M41",
  "candidate": "HatNetAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-27",
@@ -44,6 +44,10 @@
   "verdict": "propose",
   "summary": "the hi-hat, read from the network already installed for the snare: 87 on the open songs and 86 on the check songs where two drum tools agree (9 of 10 in each set)"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-27",
+  "decision": "approved",
+  "note": "luc, 2026-12-27: 'great! let's continue', answering whether hat should go into the main analyser, be committed and pushed to january with its lab files and the updated truth"
+ },
  "findings": true
 }

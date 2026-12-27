@@ -32,6 +32,7 @@ from music.BassLevelSignal import BassLevelSignal
 from music.OtherLevelSignal import OtherLevelSignal
 from music.VocalPresentSignal import VocalPresentSignal
 from music.DrumsPresentSignal import DrumsPresentSignal
+from music.HatSignal import HatSignal
 from music.SnareSignal import SnareSignal
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -46,7 +47,7 @@ OWNERS = {"Listener": Listener, "MusicalContextEngine": MusicalContextEngine, "B
           "BeatStrengthSignal": BeatStrengthSignal, "BarPositionSignal": BarPositionSignal,
           "SubLevelSignal": SubLevelSignal, "DrumsLevelSignal": DrumsLevelSignal,
           "BreakdownSignal": BreakdownSignal, "BassLevelSignal": BassLevelSignal, "OtherLevelSignal": OtherLevelSignal,
-          "VocalPresentSignal": VocalPresentSignal, "DrumsPresentSignal": DrumsPresentSignal, "SnareSignal": SnareSignal}
+          "VocalPresentSignal": VocalPresentSignal, "DrumsPresentSignal": DrumsPresentSignal, "SnareSignal": SnareSignal, "HatSignal": HatSignal}
 PRODUCING_MODEL = "MultiBandOnsetAudioAnalyzer"                                   # the main analyzer
 PRODUCING_MODELS = ("MultiBandOnsetAudioAnalyzer", "DyadicMetricalAudioAnalyzer")  # and the model built on it
 
@@ -160,10 +161,10 @@ class TestMusicSignalsContract(unittest.TestCase):
 
     def test_a_slot_written_by_the_analyzer_is_seen_through_the_listener(self):
         listener = Listener({"useMicrophone": False})
-        listener.analyzer.signals.hat = 0.7                # two slots that nothing produces yet
+        listener.analyzer.signals.tom = 0.7                # two slots that nothing produces yet
         listener.analyzer.signals.vocal_present = True
         listener.update(1.0 / 60.0)
-        self.assertEqual(listener.signals.hat, 0.7)
+        self.assertEqual(listener.signals.tom, 0.7)
         self.assertIs(listener.signals.vocal_present, True)
 
     def test_a_model_can_claim_a_bridged_slot(self):

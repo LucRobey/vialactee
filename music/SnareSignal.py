@@ -75,6 +75,11 @@ class SnareSignal:
         self._q_t, self._q_s = np.zeros(QUEUE), np.zeros(QUEUE)
         self.reset()
 
+    @property
+    def memory(self) -> np.ndarray:
+        """The memory cells of the network after this tick; music/HatSignal.py reads the hi-hat from them. Not to be written."""
+        return self._h
+
     def reset(self) -> None:
         if not self.available:
             return

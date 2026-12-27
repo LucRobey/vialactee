@@ -33,7 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **2026-12-27** | [`2026-12-27_music_lab_cycle_hat.md`](2026-12-27_music_lab_cycle_hat.md) | Claude | Music lab, `hat` (M41): the hi-hat, read from the network installed for the snare; 87 on the tuning songs, 86 on the check songs where two drum tools agree | PROPOSED |
+| **2026-12-27** | [`2026-12-27_music_lab_cycle_hat.md`](2026-12-27_music_lab_cycle_hat.md) | Claude | Music lab, `hat` (M41): the hi-hat, read from the network installed for the snare; 87 on the tuning songs, 86 on the check songs where two drum tools agree; approved, in `music/HatSignal.py` | COMPLETED |
 | **2026-12-26** | [`2026-12-26_hold_speed.md`](2026-12-26_hold_speed.md) | Claude Opus 5.6 | The beat no longer jumps between full and half speed: the tempo judge averages and holds its choice; 243 jumps in 69 songs become 60, beat scores unchanged | IN REVIEW |
 | **2026-12-26** | [`2026-12-26_patch_page.md`](2026-12-26_patch_page.md) | Claude Opus 5.6 | Task 12 of the January plan: the Patch page, to choose the controller and the LEDs on the phone, with a guided check of the colours and the number of LEDs | IN PROGRESS |
 | **2026-12-26** | [`2026-12-26_new_song.md`](2026-12-26_new_song.md) | Claude Opus 5.6 | The false "new song": only a silence is a new song, a contrast is a new part and changes some of the lights; 310 false ones in 69 songs become 14 | IN REVIEW |

@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-12-26 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-12-27 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -15,23 +15,24 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 26 signals it produces today
+### The 27 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
-| beat | 95 | 20 | 94 | 20 | finds 93% of them; 95% of what it reports is real; typically 14 ms early |
-| bpm | 84 | 20 | 83 | 20 | double tempo 4% of the time, half tempo 6% |
-| no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
+| beat | 95 | 20 | 94 | 20 | finds 93% of them; 96% of what it reports is real; typically 14 ms early |
+| bpm | 84 | 20 | 84 | 20 | double tempo 1% of the time, half tempo 7% |
+| no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.2 s early |
 | bar_position | 80 | 20 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 80 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 84 | 20 | finds 82% of them; 88% of what it reports is real; typically 4 ms late |
 | snare | 88 | 19 | 85 | 20 | finds 88% of them; 83% of what it reports is real; typically 0 ms late |
+| hat | 86 | 18 | 79 | 20 | finds 79% of them; 81% of what it reports is real; typically 1 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
-| drop | - | 0 | 5 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
-| section_change | - | 0 | 0 | 20 | it never fires on these tracks |
+| drop | - | 0 | 4 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
+| section_change | - | 0 | 26 | 20 | finds 21% of them; 37% of what it reports is real; typically 479 ms late |
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
-| buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
+| buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 9% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
@@ -46,9 +47,9 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 10 empty slots
+### The 9 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -56,13 +57,13 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 | Slot <- candidate | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
-| kick <- beat tag | 69 | 20 | 70 | 20 | finds 68% of them; 76% of what it reports is real; typically 1 ms early |
+| kick <- beat tag | 69 | 20 | 69 | 20 | finds 68% of them; 76% of what it reports is real; typically 1 ms early |
 | snare <- beat tag | 32 | 19 | 30 | 20 | finds 31% of them; 35% of what it reports is real; typically 2 ms early |
-| hat <- beat tag | - | 0 | 0 | 20 | finds 0% of them; 7% of what it reports is real; typically 10 ms early |
+| hat <- beat tag | 0 | 18 | 0 | 20 | finds 0% of them; 10% of what it reports is real; typically 2 ms early |
 | kick <- sudden rise of the lowest band | 72 | 20 | 75 | 20 | finds 93% of them; 64% of what it reports is real; typically 17 ms late |
-| section_change <- the 'song change' flag | - | 0 | 28 | 20 | finds 25% of them; 36% of what it reports is real; typically 803 ms late |
-| no_beat <- not locked | 71 | 14 | 71 | 14 | right 70% of the time while it is on, 70% while it is off; edges 2.5 s late |
-| no_beat <- beat trust under 0.35 | 71 | 14 | 71 | 14 | right 55% of the time while it is on, 86% while it is off; edges 1.5 s late |
+| section_change <- the 'song change' flag | - | 0 | 16 | 20 | finds 10% of them; 67% of what it reports is real; typically 504 ms late |
+| no_beat <- not locked | 71 | 14 | 71 | 14 | right 71% of the time while it is on, 68% while it is off; edges 2.0 s late |
+| no_beat <- beat trust under 0.35 | 70 | 14 | 70 | 14 | right 56% of the time while it is on, 83% while it is off; edges 1.2 s late |
 | band_bass <- 1 of the 16 bands | 84 | 20 | 84 | 20 | 50 ms late |
 | band_mid <- 8 of the 16 bands | 85 | 20 | 85 | 20 | 50 ms late |
 | band_high <- 7 of the 16 bands | 75 | 20 | 75 | 20 | 50 ms late |
@@ -72,23 +73,24 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 26 signals it produces today
+### The 27 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
-| beat | 78 | 20 | 78 | 20 | finds 87% of them; 73% of what it reports is real; typically 17 ms early |
-| bpm | 67 | 20 | 67 | 20 | double tempo 26% of the time, half tempo 0% |
-| no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.1 s early |
-| bar_position | 60 | 20 | 57 | 20 | the truth has none on these tracks; the signal is on -% of the time |
+| beat | 77 | 20 | 77 | 20 | finds 86% of them; 72% of what it reports is real; typically 17 ms early |
+| bpm | 66 | 20 | 66 | 20 | double tempo 25% of the time, half tempo 0% |
+| no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.2 s early |
+| bar_position | 61 | 20 | 57 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | beat_strength | - | 0 | 80 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 84 | 20 | finds 82% of them; 88% of what it reports is real; typically 4 ms late |
 | snare | 88 | 19 | 85 | 20 | finds 88% of them; 83% of what it reports is real; typically 0 ms late |
+| hat | 86 | 18 | 79 | 20 | finds 79% of them; 81% of what it reports is real; typically 1 ms late |
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
-| drop | - | 0 | 5 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
-| section_change | - | 0 | 0 | 20 | it never fires on these tracks |
+| drop | - | 0 | 4 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
+| section_change | - | 0 | 26 | 20 | finds 21% of them; 37% of what it reports is real; typically 479 ms late |
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
-| buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 8% of the time |
+| buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 9% of the time |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
@@ -103,9 +105,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 
-### The 10 empty slots
+### The 9 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `hat`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`, `bass_present`, `other_present`, `vocal_level`, `layers`, `chord`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -113,13 +115,13 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 | Slot <- candidate | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
-| kick <- beat tag | 69 | 20 | 71 | 20 | finds 75% of them; 71% of what it reports is real; typically 5 ms early |
-| snare <- beat tag | 26 | 19 | 24 | 20 | finds 30% of them; 24% of what it reports is real; typically 8 ms early |
-| hat <- beat tag | - | 0 | 0 | 20 | finds 0% of them; 22% of what it reports is real; typically 8 ms early |
+| kick <- beat tag | 68 | 20 | 70 | 20 | finds 74% of them; 70% of what it reports is real; typically 6 ms early |
+| snare <- beat tag | 26 | 19 | 24 | 20 | finds 30% of them; 25% of what it reports is real; typically 7 ms early |
+| hat <- beat tag | 0 | 18 | 0 | 20 | finds 0% of them; 25% of what it reports is real; typically 6 ms late |
 | kick <- sudden rise of the lowest band | 72 | 20 | 75 | 20 | finds 93% of them; 64% of what it reports is real; typically 17 ms late |
-| section_change <- the 'song change' flag | - | 0 | 28 | 20 | finds 25% of them; 36% of what it reports is real; typically 803 ms late |
-| no_beat <- not locked | 71 | 14 | 71 | 14 | right 70% of the time while it is on, 70% while it is off; edges 2.5 s late |
-| no_beat <- beat trust under 0.35 | 71 | 14 | 71 | 14 | right 55% of the time while it is on, 86% while it is off; edges 1.5 s late |
+| section_change <- the 'song change' flag | - | 0 | 16 | 20 | finds 10% of them; 67% of what it reports is real; typically 504 ms late |
+| no_beat <- not locked | 71 | 14 | 71 | 14 | right 71% of the time while it is on, 68% while it is off; edges 2.0 s late |
+| no_beat <- beat trust under 0.35 | 70 | 14 | 70 | 14 | right 56% of the time while it is on, 83% while it is off; edges 1.2 s late |
 | band_bass <- 1 of the 16 bands | 84 | 20 | 84 | 20 | 50 ms late |
 | band_mid <- 8 of the 16 bands | 85 | 20 | 85 | 20 | 50 ms late |
 | band_high <- 7 of the 16 bands | 75 | 20 | 75 | 20 | 50 ms late |
@@ -129,26 +131,26 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 | # | Track | Group | beat MultiBandOns | tempo MultiBandOns | beat DyadicMetric | tempo DyadicMetric |
 |---|---|---|---|---|---|---|
-| 01 | Sweet Child O' Mine | rock | 98 | 97 | 79 | 83 |
-| 02 | Hotel California - 2013 Remaster | rock | 88 | 72 | 64 | 23 |
-| 03 | Come Together - Remastered | rock | 92 | 60 | 65 | 23 |
-| 04 | Where Is My Mind_ | rock | 91 | 70 | 53 | 2 |
-| 05 | Message In A Bottle - Remastered 2 | rock | 98 | 86 | 89 | 100 |
-| 06 | Bohemian Rhapsody - Remastered 201 | rock | 84 | 62 | 69 | 60 |
-| 07 | Piece of My Heart - Live at The Gr | rock | 78 | 21 | 65 | 68 |
-| 08 | Pumped Up Kicks | pop | 99 | 99 | 73 | 34 |
-| 09 | You Know I'm No Good | pop | 96 | 98 | 65 | 98 |
-| 10 | Sugar (feat. Francesco Yates) | pop | 92 | 97 | 77 | 97 |
-| 11 | Sucker for Pain (with Wiz Khalifa, | pop | 98 | 86 | 65 | 0 |
+| 01 | Sweet Child O' Mine | rock | 99 | 100 | 80 | 85 |
+| 02 | Hotel California - 2013 Remaster | rock | 88 | 43 | 49 | 17 |
+| 03 | Come Together - Remastered | rock | 96 | 89 | 65 | 22 |
+| 04 | Where Is My Mind_ | rock | 91 | 89 | 54 | 1 |
+| 05 | Message In A Bottle - Remastered 2 | rock | 98 | 100 | 89 | 100 |
+| 06 | Bohemian Rhapsody - Remastered 201 | rock | 84 | 52 | 69 | 60 |
+| 07 | Piece of My Heart - Live at The Gr | rock | 76 | 12 | 66 | 68 |
+| 08 | Pumped Up Kicks | pop | 99 | 99 | 72 | 34 |
+| 09 | You Know I'm No Good | pop | 96 | 99 | 65 | 99 |
+| 10 | Sugar (feat. Francesco Yates) | pop | 92 | 97 | 78 | 97 |
+| 11 | Sucker for Pain (with Wiz Khalifa, | pop | 98 | 99 | 66 | 0 |
 | 12 | Stayin' Alive - From _Saturday Nig | pop | 100 | 100 | 100 | 100 |
 | 13 | Another One Bites The Dust - Remas | pop | 99 | 99 | 96 | 99 |
 | 14 | Nightcall | electro | 100 | 100 | 74 | 29 |
 | 15 | Roadgame | electro | 99 | 98 | 96 | 98 |
 | 16 | Flashback | electro | 99 | 98 | 96 | 98 |
-| 17 | Genesis | electro | 91 | 84 | 81 | 83 |
+| 17 | Genesis | electro | 91 | 85 | 82 | 84 |
 | 18 | Palladium | electro | 100 | 100 | 99 | 100 |
-| 19 | 01-Plastic-People | electro | 95 | 45 | 60 | 45 |
-| 20 | Nobody Rules the Streets | electro | 98 | 100 | 98 | 100 |
+| 19 | 01-Plastic-People | electro | 95 | 22 | 45 | 22 |
+| 20 | Nobody Rules the Streets | electro | 97 | 100 | 98 | 100 |
 
 ## What each signal is graded against
 

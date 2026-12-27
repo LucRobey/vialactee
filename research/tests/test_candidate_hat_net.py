@@ -1,50 +1,19 @@
-"""Candidate `hat` (run 2026-12-27_hat_net): waits for the speakers, stays in range, forgets on reset. And its truth: two tools (research/truth/build_truth.py)."""
+"""HatNetAudioAnalyzer was promoted into the main analyzer on 2026-12-27 (run 2026-12-27_hat_net): the lab class must stay an empty subclass
+of it. The signal itself is tested in tests/test_hat_signal.py. Here too: its truth, two tools (research/truth/build_truth.py)."""
 import unittest
 
 import numpy as np
 
-from music.SnareSignal import LATE
-from research.experiments.models.HatNetAudioAnalyzer import Hat
 from research.truth.build_truth import second_hat_opinion
 
-FPS = 60
 
+class TestPromotedCandidate(unittest.TestCase):
+    def test_it_adds_nothing_to_the_main_analyzer(self):
+        from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
+        from research.experiments.models.HatNetAudioAnalyzer import HatNetAudioAnalyzer
 
-class Record:
-    hat = None
-
-
-def play(hat, seconds, hits=()):
-    """The memory of the network is made up so that the score is -5, and +3 four ticks after each hit (what the network was taught)."""
-    rec, out, bands = Record(), [], np.full(32, 2.0)
-    unit = hat._out / float(hat._out @ hat._out)
-    at = {round(h * FPS) + LATE for h in hits}
-    for k in range(int(seconds * FPS)):
-        score = 3.0 if k in at else -5.0
-        hat.update(k / FPS, 1 / FPS, bands, unit * (score - hat._out_b), rec)
-        out.append(rec.hat)
-    return out
-
-
-class TestHat(unittest.TestCase):
-    HITS = (4.0, 4.25, 4.5, 4.55)              # the last one comes too soon after the one before
-
-    def test_none_until_the_speakers_play_then_each_hit_at_its_instant(self):
-        for lookahead, late in ((1.0, 0.0), (0.0, 5 / FPS)):
-            out = play(Hat(32, lookahead), 7.0, self.HITS)
-            first = int(lookahead * FPS)
-            self.assertTrue(all(v is None for v in out[: max(0, first - 1)]))
-            self.assertTrue(all(0.0 <= v <= 1.0 for v in out[first + 2:]))
-            at = [k / FPS - lookahead for k, v in enumerate(out) if v]
-            self.assertEqual(len(at), 3, at)
-            for t, h in zip(at, self.HITS):
-                self.assertLess(abs(t - h - late), 0.02)
-
-    def test_reset_forgets(self):
-        hat = Hat(32, 0.0)
-        first = play(hat, 3.0, (2.0,))
-        hat.reset()
-        self.assertEqual(play(hat, 3.0, (2.0,)), first)
+        self.assertTrue(issubclass(HatNetAudioAnalyzer, MultiBandOnsetAudioAnalyzer))
+        self.assertEqual([n for n in vars(HatNetAudioAnalyzer) if not n.startswith("_")], [])
 
 
 class TestSecondHatOpinion(unittest.TestCase):
