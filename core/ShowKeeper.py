@@ -13,6 +13,7 @@ import logging
 from pathlib import Path
 from typing import Any, Dict
 
+import core.ByHand as ByHand
 import core.PanelCommands as PanelCommands
 from core.EffectGuard import SAFE_LIGHT
 from light_guard import show_memory
@@ -55,8 +56,13 @@ class ShowKeeper:
         if show.get("deck") in ("A", "B"):
             mm.decks.start_on(show["deck"])
         all_back = self._put_effects_back(mm, effects)
-        place = show.get("place")
-        if place:
+        place, held = show.get("place"), show.get("by_hand")
+        if isinstance(held, dict):
+            before = mm._storage_places.find(held.get("scene"))
+            if before is not None:      # its settings, and the way back
+                PanelCommands.start_storage_place(mm, before.name, start=False)
+            ByHand.put_back(mm, held)
+        elif place:
             # If an effect is missing, the place draws another one.
             problem = PanelCommands.start_storage_place(mm, place, start=not all_back)
             if problem:
@@ -98,6 +104,7 @@ class ShowKeeper:
         place = mm._storage_place
         return {
             "place": place,
+            "by_hand": dict(mm.decks.live.by_hand) if mm.decks.live.by_hand else None,
             "room_effect": "" if place else next(iter(effects.values()), ""),
             "locked": bool(mm.transitions.get_status().is_locked),
             "effects": effects,

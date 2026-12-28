@@ -23,10 +23,12 @@ export const deckLight = name => ({
   },
 });
 
-/** Draws in this canvas until the returned function is called. */
-export function preview(canvas, source = OUTPUT) {
+/** Draws in this canvas until the returned function is called.
+    `choice` lets a person choose strips there: framed() gives the ids to frame, pick(id) is a press on a strip,
+    pick(null) a press beside them. */
+export function preview(canvas, source = OUTPUT, choice = null) {
   const pen = canvas.getContext('2d');
-  let going = true;
+  let going = true, seen = null;      // seen: how the strips are placed in the canvas
 
   async function turn() {
     if (!going) return;
@@ -55,6 +57,7 @@ export function preview(canvas, source = OUTPUT) {
     const across = Math.max(1, Math.max(...xs) - left), down = Math.max(1, Math.max(...ys) - top);
     const k = Math.min((wide - 2 * MARGIN) / across, (high - 2 * MARGIN) / down);
     const ox = (wide - across * k) / 2, oy = (high - down * k) / 2, size = Math.max(2.5, k * 1.6);
+    seen = {left, top, k, ox, oy};
     const more = source.more();
     let lamp = 0;
     for (const s of strips) for (let i = 0; i < s.lamps; i++, lamp++) {
@@ -67,7 +70,29 @@ export function preview(canvas, source = OUTPUT) {
       pen.fillStyle = r + g + b ? `rgb(${r},${g},${b})` : '#1b1d20';
       pen.fillRect(x - size / 2, y - size / 2, size, size);
     }
+    if (!choice) return;
+    pen.strokeStyle = '#f1f1ee';
+    for (const s of strips) if (choice.framed().includes(s.id)) {
+      const xs = [s.x, s.x + s.dx * (s.lamps - 1)].map(x => ox + (x - left) * k), ys = [s.y, s.y + s.dy * (s.lamps - 1)].map(y => oy + (y - top) * k);
+      const wide = Math.hypot(xs[1] - xs[0], ys[1] - ys[0]);
+      pen.save();
+      pen.translate(xs[0], ys[0]);
+      pen.rotate(Math.atan2(ys[1] - ys[0], xs[1] - xs[0]));
+      pen.strokeRect(-7, -7, wide + 14, 14);
+      pen.restore();
+    }
   }
+  if (choice) canvas.onclick = event => {
+    if (!seen || !strips) return;
+    const x = (event.offsetX - seen.ox) / seen.k + seen.left, y = (event.offsetY - seen.oy) / seen.k + seen.top;
+    let best = 22 / seen.k, hit = null;       // a finger
+    for (const s of strips) {
+      const long = s.dx ** 2 + s.dy ** 2 || 1, i = Math.max(0, Math.min(s.lamps - 1, ((x - s.x) * s.dx + (y - s.y) * s.dy) / long));
+      const far = Math.hypot(x - s.x - s.dx * i, y - s.y - s.dy * i);
+      if (far < best) { best = far; hit = s.id }
+    }
+    choice.pick(hit);
+  };
   turn();
   return () => { going = false };
 }

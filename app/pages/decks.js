@@ -30,7 +30,7 @@ export function openDeck(box, name) {
   at.edit.onclick = () => { location.hash = `builder/${id}` };
 
   function update({engine}) {
-    at.look.disabled = !engine;
+    at.look.disabled = !engine || engine.desk.decks[name].by_hand;
     for (const button of at.list.children) button.disabled = !engine;
     if (!engine) return;
     const {desk} = engine, deck = desk.decks[name], live = desk.live === name;
@@ -38,7 +38,7 @@ export function openDeck(box, name) {
     at.badge.textContent = live ? 'On stage' : 'Next';
     at.badge.className = live ? 'live' : '';
     at.look.title = live ? 'The engine draws other effects, from the next beat' : 'The engine draws other effects here. No lamp changes';
-    at.scene.textContent = deck.scene || 'Room effect';
+    at.scene.textContent = deck.scene || (deck.by_hand ? 'By hand' : 'Room effect');
     id = engine.scenes.find(scene => scene.name === deck.scene)?.id ?? '';
     at.edit.hidden = !id.startsWith('s-');       // the scenes of the app cannot be changed
     show(engine.places, deck.scene, desk.decks[name === 'A' ? 'B' : 'A'].scene);

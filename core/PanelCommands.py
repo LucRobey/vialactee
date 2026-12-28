@@ -20,6 +20,7 @@ start_storage_place() is shared with the web UI in the same way (live_deck/start
 """
 from typing import Any, Callable, Dict
 
+import core.ByHand as ByHand
 import core.ScenePlay as ScenePlay
 import core.StoragePlaces as StoragePlaces
 import core.TransitionBridge as TransitionBridge
@@ -191,6 +192,7 @@ def start_storage_place(mode_master: Any, name: Any, start: bool = True) -> str:
         return str(exc)
     ScenePlay.ScenePlayer.of(mode_master).leave()
     mode_master._storage_place = name
+    ByHand.end(mode_master)
     return ""
 
 
@@ -204,6 +206,7 @@ def _start_scene(mode_master: Any, scene: ScenePlay.Scene, start: bool) -> str:
         sync_mode_scope(mode_master, False)
         ScenePlay.play_scene(mode_master, scene, start)
     mode_master._storage_place = scene.name
+    ByHand.end(mode_master)
     return ""
 
 

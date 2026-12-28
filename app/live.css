@@ -1,0 +1,17 @@
+/* The Live page. */
+.livepage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.livepage .pv{--ph:min(52vh,460px)}.livepage canvas{cursor:pointer}
+.livepage>.pn:first-child{position:sticky;top:0}
+.livepage .chips{gap:8px;margin-top:12px}.livepage button{min-height:44px}
+.livepage .hand{flex-wrap:wrap;min-height:44px}.livepage .hand b{font-size:17px}
+.livepage .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.livepage .fx button{white-space:normal;line-height:1.2;text-align:left;font-weight:600;overflow-wrap:anywhere}
+.livepage .fx [aria-pressed=true]{background:var(--live);color:var(--livei);border-color:var(--live)}
+.livepage.off .fx [aria-pressed=true]{background:var(--pick);color:var(--ink);border-color:var(--ink)}
+.livepage .fx .sw{height:10px;margin:2px 0 6px}
+.livepage .colors [aria-pressed=true]{background:var(--pick)!important;color:var(--ink)!important;border-color:var(--ink)!important}
+@media(max-width:900px){
+  .livepage{grid-template-columns:minmax(0,1fr)}.livepage .pv{--ph:200px}.livepage .fx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .livepage>.pn:first-child{position:static}
+}
+.livepage [data-id=roomPart] h3{margin-top:16px}

@@ -131,7 +131,7 @@ class ScenePlayer:
 
     def refresh(self) -> str:
         """The scene, a combination, a colour list or a zone was changed: follow it. Returns why it cannot."""
-        if self.scene is None:
+        if self.scene is None or getattr(self._owner, "by_hand", None) is not None:
             return ""
         now = self._book.item("scenes", self.scene["id"])
         if now is None:

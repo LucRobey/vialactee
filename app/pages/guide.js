@@ -30,6 +30,7 @@ const FIT = [['Strips', 'the LEDs of the chandelier'], ['Zones', 'groups of stri
 const PAGES = [
   ['chandelier', 'Chandelier', 'Draw the real chandelier.', 'First its strips, with their place, their length and their wire. Then its zones, such as Top or Standing. You do this once, when the chandelier is installed or changed.'],
   ['scenes', 'Scene List', 'Run the evening.', 'Two decks: one on stage, and one that prepares what comes next. Between them, the fade, the Cue List and the tempo. This is the page to keep open during the night.'],
+  ['live', 'Live', 'Play the light by hand.', 'Choose where, then an effect or colors: the lamps change at once and stay so. The Cue List waits until you press **Back to the show**.'],
   ['builder', 'Scene Builder', 'Make the scenes.', 'Four parts: **Scenes**, **Combinations**, **Effects** and **Colors**. A scene picks from the three others. A scene that is not on stage never reaches the room.'],
   ['music', 'Music Analyser', 'See what the app hears.', 'Voice, melody, bass and drums move across the page, and a heart beats with them. Come here to choose the sound input, or when the lights miss the beat.'],
 ];
@@ -42,6 +43,7 @@ const HOW = [
   ['Keep the look I see now', 'In the Scene Builder, open a scene and press **Save this look as a combination**. Your scenes can then pick it.'],
   ['Prepare a whole evening', 'In the Scene List, press **Edit cues**, then **+ New list** and **+ Add a cue**. A cue with a duration moves on by itself. A cue without one waits for **Go ▶**. If the scene of a cue was deleted, the cue is skipped. The list goes on when you close the page.'],
   ['Change something by hand during the evening', 'Bring another scene on stage, as on any night. The Cue List pauses, and the bottom line says at which cue. **▶ Resume** brings that cue back.'],
+  ['Put an effect on by hand', 'On the Live page, choose **Everything**, a zone, or press a strip in the picture. Then choose an effect. It stays until you press **Back to the show**, or bring a scene on stage. **Hold this look** keeps what plays now.'],
   ['Stop the light at once', 'Press **Blackout** in the bottom line. The line turns red and says why the lights are off. Press it again to bring them back. The clock of the Cue List waits meanwhile.'],
   ['Choose where the sound comes from', 'In the Music Analyser, use **Sound input**: what this computer plays, or a cable. When the input changes, the show goes on.'],
   ['Correct the beat', 'Press **Tap** in time with the music, 4 times or more. **Automatic tempo** gives the tempo back to the app.'],
@@ -89,6 +91,7 @@ const WORDS = [
     ['Cue List', 'The steps of an evening, in order.', 'scenes'],
     ['Run', 'Starts the Cue List. Nothing moves on before.', 'scenes'],
     ['Go', 'Moves to the next cue now.', 'scenes'],
+    ['By hand', 'You hold the light on the Live page. Nothing changes by itself until you go back to the show.', 'live'],
     ['Resume', 'Goes back to the Cue List after you took the lights by hand.', 'scenes'],
     ['Master', 'The brightness of everything. It is in the bottom line of every page, and never passes the limit of the installation.', 'scenes'],
     ['Blackout', 'All lights off at once.', 'scenes'],

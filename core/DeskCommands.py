@@ -19,7 +19,8 @@ def desk_state(mode_master: Any) -> Dict[str, Any]:
     """For the state read twice a second."""
     decks = mode_master.decks
     return {
-        "decks": {deck.name: {"scene": deck._storage_place, "playing": _effects(deck)} for deck in decks},
+        "decks": {deck.name: {"scene": deck._storage_place, "by_hand": deck.by_hand is not None,
+                              "playing": _effects(deck)} for deck in decks},
         "live": decks.live.name, "position": round(decks.position, 3), "fading": decks.fade is not None,
         "failed": decks.failed, **decks.saved_fade(), "cues": mode_master.cues.state(),
     }

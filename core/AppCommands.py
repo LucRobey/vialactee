@@ -13,5 +13,5 @@ async def _handle_new_look(mm: Any, payload: Dict[str, Any]) -> Dict[str, Any]:
     """Draw other effects, from the next beat."""
     if mm.transitions.get_status().is_locked:
         return {"applied": False, "reason": "locked", "message": "The look is on HOLD."}
-    mm.transitions.request_next()
-    return {"applied": True}
+    problem = mm.decks.new_look(mm.decks.live)
+    return {"applied": False, "message": problem} if problem else {"applied": True}

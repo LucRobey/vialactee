@@ -98,6 +98,7 @@ class LightGuardLink:
         master = self.mode_master
         return {
             "place": master._storage_place,
+            "by_hand": master.decks.live.by_hand is not None,
             "places": list(master._storage_places),
             "sound": self.sound_heard(now),
             "tap": master.listener.tap_status(),
