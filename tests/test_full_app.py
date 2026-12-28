@@ -100,7 +100,7 @@ def test_every_file_that_the_pages_name_exists():
 
 
 def test_an_engine_that_is_not_there_is_told():
-    code, body = FullApp(None, [], ("127.0.0.1", 1)).ask_engine("GET", "/state")
+    code, body = FullApp(None, [], engine=("127.0.0.1", 1)).ask_engine("GET", "/state")
     assert code == 503 and json.loads(body)["applied"] is False
 
 

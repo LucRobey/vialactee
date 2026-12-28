@@ -32,6 +32,7 @@ function openPage() {
     const on = button.dataset.page === chosen();
     button.classList.toggle('on', on);
     button.setAttribute('aria-current', on ? 'page' : 'false');
+    if (on) button.scrollIntoView({block: 'nearest', inline: 'center'});        // on a phone the bar is wider than the screen
   }
   page.update?.(now);
 }
