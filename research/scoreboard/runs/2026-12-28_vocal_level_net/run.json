@@ -7,7 +7,7 @@
  "idea": "M38",
  "candidate": "VocalLevelNetAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-28",
@@ -44,6 +44,10 @@
   "verdict": "propose",
   "summary": "how loud the singer is, read from the patterns of vocal_present by one more small memory: 70 on the eight check songs with singing (earlier version 61); songs with almost no singing are no longer graded"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-28",
+  "decision": "approved",
+  "note": "owner: add it (2026-12-28)"
+ },
  "findings": true
 }

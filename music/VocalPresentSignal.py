@@ -149,8 +149,8 @@ class VocalPresentSignal:
         self._n_column = self._n_x.reshape(m, 1)
         self._f1 = _Patterns(notes["c1_w"], notes["c1_b"], m, 3)
         self._f2 = _Patterns(notes["c2_w"], notes["c2_b"], m // 3, 4)
-        self._found = np.zeros(self._f2.out.size)
-        self._found_view = self._found.reshape(self._f2.out.shape[::-1])      # pattern by pattern, as it was learned
+        self.found = np.zeros(self._f2.out.size)                             # read by music/VocalLevelSignal.py
+        self._found_view = self.found.reshape(self._f2.out.shape[::-1])      # pattern by pattern, as it was learned
         self._cap: int = max(16, int(lookahead_seconds * 60 * 1.5) + 2)
         self._time: np.ndarray = np.zeros(self._cap)
         self._value: np.ndarray = np.zeros(self._cap, dtype=bool)
@@ -162,7 +162,9 @@ class VocalPresentSignal:
         for part in (self._memory, self._n_memory, self._f1, self._f2):
             part.reset()
         self._ticks = self._write = self._read = self._count = 0
-        self._age, self._level, self._n_level = 0.0, -1.0, -1.0
+        self._age, self._level, self.fine_level_3s = 0.0, -1.0, -1.0
+        self.fine_level: float = 0.0
+        self.stepped: bool = False                                  # this tick made a step
         self.score: float = -10.0
         self.on: bool = False
 
@@ -181,12 +183,13 @@ class VocalPresentSignal:
     def _fine_step(self) -> float:
         np.divide(self._n_sum_log, self._ticks, out=self._n_x)
         np.exp(self._n_x, out=self._n_log)
-        self._n_level = self._follow(self._n_level, math.log(float(self._n_log.mean())))
-        self._n_x -= self._n_level
+        self.fine_level = math.log(float(self._n_log.mean()))
+        self.fine_level_3s = self._follow(self.fine_level_3s, self.fine_level)
+        self._n_x -= self.fine_level_3s
         self._n_x -= self._n_mean
         self._n_x /= self._n_scale
         np.copyto(self._found_view, self._f2.step(self._f1.step(self._n_column)).T)
-        return self._n_memory.step(self._found)
+        return self._n_memory.step(self.found)
 
     def _listen(self, dt: float) -> None:
         bands, notes = self.ingestion.multiband_fft_values, self.ingestion.note_bands
@@ -198,7 +201,8 @@ class VocalPresentSignal:
             self._n_sum_log += self._n_log
             self._ticks += 1
         self._age += min(max(dt, 0.0), 0.1)
-        if self._age >= STEP_S - 0.004 and self._ticks:
+        self.stepped = self._age >= STEP_S - 0.004 and self._ticks > 0
+        if self.stepped:
             self.score = 0.5 * (self._wide_step() + self._fine_step())
             self.on = self.score > THRESHOLD
             self._sum_log.fill(0.0)
