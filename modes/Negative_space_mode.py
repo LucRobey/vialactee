@@ -9,13 +9,12 @@ rated by the owner yet. Read by Cast_mode_base only, for its shared clock; this 
 clock, so they do not change its picture.
 """
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 from modes.Cast_mode_base import Cast_mode_base
-from utils.cast import CANOPY, OFF, PILLARS, RUNGS, topology_slot
+from utils.cast import OFF
+from utils.room import CANOPY, PILLAR, RUNG, Cast, Part
 
-GROUPS = (PILLARS, RUNGS, CANOPY)
-_GROUP_OF = {seg: g for g, members in enumerate(GROUPS) for seg in members}
 _TAG_GROUP = {"Bass/Kick": 0, "Snare/Mid": 1, "Hi-hat/Cymbal": 2}
 ONSET_THRESHOLD: float = 0.30
 REFRACTORY_S: float = 0.12
@@ -25,7 +24,8 @@ class Negative_space_mode(Cast_mode_base):
     """
     Negative Space: darkness is the event. Every segment holds its structural colour; each hit
     blacks out one group for about one beat (kick -> pillars, snare -> rungs, hi-hat -> canopy),
-    and the group re-strikes when it comes back.
+    and the group re-strikes when it comes back. On a chandelier without one of the three groups, its
+    hits cut one of the others, so that no hit is lost.
     Lead: transient (validated beats tagged by beat_tag, band_flux onsets as fallback)
     Secondary: level (loud passages cut two groups at once)
     """
@@ -40,6 +40,7 @@ class Negative_space_mode(Cast_mode_base):
         self._cut_mask: int = 0
         self._cut_timer: float = 0.0
         self._since_hit: float = 99.0
+        self._families: Tuple[int, ...] = (PILLAR, RUNG, CANOPY)
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
 
     def cast_settings(self) -> List[Dict[str, Any]]:
@@ -55,6 +56,9 @@ class Negative_space_mode(Cast_mode_base):
                 "attr": "cut_beats",
             },
         ]
+
+    def on_cast(self, cast: Cast) -> None:
+        self._families = cast.families
 
     def on_reset(self) -> None:
         self._cut_mask = 0
@@ -94,17 +98,17 @@ class Negative_space_mode(Cast_mode_base):
         if group < 0:
             return
 
-        mask = 1 << group
-        if self.energy > 0.70:
-            mask |= 1 << ((group + 1) % 3)
+        families = self._families
+        mask = 1 << families[group % len(families)]
+        if self.energy > 0.70 and len(families) == 3:       # with two groups, everything would go dark
+            mask |= 1 << families[(group + 1) % 3]
         bpm = float(getattr(self.listener, "bpm", 120.0)) or 120.0
         self._cut_mask = mask
         self._cut_timer = min(1.2, max(0.10, self.cut_beats * 60.0 / max(40.0, bpm)))
         self._since_hit = 0.0
 
-    def segment_slot(self, seg_id: str) -> int:
-        group = _GROUP_OF.get(seg_id, 0)
-        return OFF if (self._cut_mask >> group) & 1 else topology_slot(seg_id)
+    def part_slot(self, part: Part) -> int:
+        return OFF if (self._cut_mask >> part.family) & 1 else part.family
 
 
 NegativeSpace = Negative_space_mode

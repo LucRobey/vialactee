@@ -216,6 +216,7 @@ class SegmentSpatialProfile:
 ```
 
 #### Physical Coordinate System & Architectural Bounding Box
+The numbers below are those of the `full` chandelier, as an example. On another one, `utils/room.py` works out the size, the middle and the roles from its drawing.
 - **Room Width:** $X \in [0.0, 431.0]$ ($\text{ROOM\_MAX\_X} = 431.0$, spanning 432 columns).
 - **Room Height:** $Y \in [0.0, 245.0]$ ($\text{ROOM\_MAX\_Y} = 245.0$, spanning 246 rows).
 - **Altitude Coordinate:** $Z = 1.0 - y_{\text{norm}}$ ($0.0 = \text{physical floor}$, $1.0 = \text{ceiling canopy}$).
@@ -240,9 +241,9 @@ From `config/segments_full.json`:
 | `h10` | `segs_2`: 9002 (GPIO 18) | 86 | `bridge` | `low` | $(205, 189)$ | $(1, 0)$ | $0.232$ (fixed) | Low bridge (`v1` $\leftrightarrow$ `v2`) |
 | `h31` | `segs_1`: 9001 (GPIO 21) | 48 | `bridge` | `low` | $(383, 171)$ | $(1, 0)$ | $0.305$ (fixed) | Low bridge (`v3` $\leftrightarrow$ `v4`) |
 
-#### Cast Topology, Clock & Fixture Looks (`utils/cast.py`, cast family only)
+#### Cast Topology, Clock & Fixture Looks (`utils/room.py` and `utils/cast.py`, cast family only)
 
-[`utils/cast.py`](../../utils/cast.py) gives every canonical segment an architectural identity and provides the shared cast machinery (all zero-allocation in the hot path):
+[`utils/room.py`](../../utils/room.py) gives every strip an architectural identity from its position, and [`utils/cast.py`](../../utils/cast.py) provides the shared cast machinery (all zero-allocation in the hot path). For the `full` chandelier this gives:
 
 | Segment | Group | Colour slot | Mirror | Build order |
 | :---: | :--- | :---: | :---: | :---: |
@@ -253,7 +254,7 @@ From `config/segments_full.json`:
 | `h00` / `h30` | `wing` | 2 (canopy) | each other | 8 / 9 |
 | `h20` | `crown` | 2 | — | 10 |
 
-- **Fixtures (`build_fixtures`):** a canonical segment renders 1 fixture (itself). A small-profile strip (`s1` canopy, `s2` pillars, `s3` rungs) or tag-only strip renders its group, split into one sub-fixture per member. A composite studio/test strip renders a miniature 11-fixture chandelier (pillars bottom third, rungs middle, canopy top).
+- **Fixtures (`build_fixtures`):** a strip renders 1 fixture (itself), unless its family is too small: 1 or 2 pillars or rungs are cut into 4 parts, and 1 canopy strip into 3, so that four beats can still be counted. A chandelier with only standing or only lying strips still gets the three families (`utils/room.py`, `_families`). A studio/test strip, which hangs in no drawing, plays a whole chandelier alone (pillars first third, rungs middle, canopy last).
 - **`CastClock`:** counts `step`, `bar = step // 4`, `phrase = step // 16`. Locked (`rhythm_lock` $\ge 0.45$, exit $< 0.30$): one step per `beat_count` increment. Unlocked: one step per bass `band_flux` onset (0.25 s refractory) or, failing that, an energy-scaled timer (1.25 s → 0.55 s). `music/` exposes no downbeat, so bar alignment is arbitrary; spectators perceive the 4-cycle. While `listener.signals.no_beat` is true (and `kick` is filled), `Cast_mode_base` gives the clock neither lock nor onsets: it steps on that timer alone, at 0.6 of the mood's pace.
 - **Fixture looks (`render_fixture`, the `look` list setting):** `snap` (white strike frame, then solid), `neon` (deterministic strike flicker seeded by `Mode.segment_phase_offset`, release flutter), `rise` (pillars fill from the floor, other fixtures from the centre, over ≈ ¼ beat), `flash` (white strike then exponential decay scaled by `mood_trail`), `steady` (plain on/off colour, no strike crest).
 
@@ -466,20 +467,20 @@ Modes must maximize physical LED punch across the room:
 
 Global modes must respect the physical electrical and geometric assembly of the chandelier:
 1. **The Vertical Invariant (AXIOM-03):**
-   All 4 vertical pillars (`v1`, `v2`, `v3`, `v4`) are wired **bottom-to-top** (`step.y = -1`, start coordinate at the floor, index 0 at the bottom).
+   Index 0 of a standing strip is at the floor, and index 0 of a lying strip is at the left, on every chandelier and whatever the wire does. No effect may name a strip or count on a number of strips: roles come from `utils/room.py`.
 2. **Direction Inversion Bypass:**
    In `core/Segment.py`, when `IS_GLOBAL == True`, `Segment.update_leds()` **must bypass the user `way == "DOWN"` inversion**, ensuring index 0 is always at the physical floor across all segments.
 3. **Concentric Core / Flank Symmetry:**
-   Pillars `v2` and `v3` form the inner core ($X \in [292, 383]$), flanked symmetrically by outer pillars `v1` ($X = 205$) and `v4` ($X = 431$). Wave propagations and sweeps must maintain geometric continuity across segment boundaries without tearing. *(Field family only; see Cast Law C6 and Ensemble Law E5.)*
+   On the chandelier of the example below, pillars `v2` and `v3` form the inner core ($X \in [292, 383]$), flanked symmetrically by outer pillars `v1` ($X = 205$) and `v4` ($X = 431$). Wave propagations and sweeps must maintain geometric continuity across segment boundaries without tearing. *(Field family only; see Cast Law C6 and Ensemble Law E5.)*
 
 ---
 
 # Part B2 — Cast Mode Laws (`FAMILY = "cast"`)
 
-Cast modes treat the chandelier as 11 fixtures with an identity. The laws below replace the field-only clauses noted in Laws 1, 8 and 10. **Laws 2, 3, 4, 5, 6, 7, 9 and 10.1–10.2 apply unchanged.**
+Cast modes treat the chandelier as a few fixtures with an identity (11 on the example of Part A). The laws below replace the field-only clauses noted in Laws 1, 8 and 10. **Laws 2, 3, 4, 5, 6, 7, 9 and 10.1–10.2 apply unchanged.**
 
 ### Law C1: The Segment Is the Unit
-A cast rule decides per **segment** (`segment_slot(seg_id)` → colour slot or `OFF`), never per LED. Variation *inside* a fixture comes only from the shared fixture look (`u` / `u_center` fill, strike flicker, decay), never from room coordinates (`x_norm`, `y_norm`, polar). A lit fixture shows one solid colour slot from `self.mood_colors`; pillars, rungs and canopy use distinct slots (Law 9 complementary segregation by structure).
+A cast rule decides per **segment** (`part_slot(part)` → colour slot or `OFF`), never per LED. Variation *inside* a fixture comes only from the shared fixture look (`u` / `u_center` fill, strike flicker, decay), never from room coordinates (`x_norm`, `y_norm`, polar). A lit fixture shows one solid colour slot from `self.mood_colors`; pillars, rungs and canopy use distinct slots (Law 9 complementary segregation by structure).
 
 ### Law C2: Quantized Time (Hold Still Between Steps)
 Fixture state changes only on `CastClock` steps (beat / bar / phrase) or on a 1-frame transient event (Law 3), and is **held** between them. Continuous kinetic accumulation (Law 1.3) does not apply: there is nothing to accumulate. A held state is not a "full-strip flash" (Law 3.2): only the strike frame may be white.
@@ -491,7 +492,7 @@ When `rhythm_lock` drops, the clock must keep stepping from acoustic onsets or t
 The whole chandelier obeys **one legible rule** driven by **one lead driver**. Structural groups may play different *roles of that same driver* (Bar Clock: pillars count beats, rungs count bars, canopy marks the phrase — all the beat driver). What remains banned is Law 8.2's real hazard: different *drivers* on different tiers. A spectator must be able to state the rule within 2 bars: *"each beat adds a piece"*, *"the chandelier is counting"*, *"every kick cuts the pillars out"*.
 
 ### Law C5: Deterministic Agreement
-Segment instances share no state. Every decision is a pure function of `(seg_id, CastClock counters, shared listener signals)`: no unseeded randomness, no per-instance history that could diverge. Pseudo-random choices use `utils.cast.mix_index`. Every cast mode resets its clock and fixture state in `start()` and in silence, so all segments restart on the same frame.
+Segment instances share no state. Every decision is a pure function of `(part, CastClock counters, shared listener signals)`: no unseeded randomness, no per-instance history that could diverge. Pseudo-random choices use `utils.cast.mix_index`. Every cast mode resets its clock and fixture state in `start()` and in silence, so all segments restart on the same frame.
 
 ### Law C6: Boundaries Are Features
 Law 10.3 continuity does not apply. A fixture switching on or off at a segment boundary is the intended visual event, not tearing.
@@ -534,7 +535,7 @@ Here every part listens to the same driver but to a **different frequency range*
 
 `LEAD` remains mandatory: the registry needs one `lead:` tag per mode and the transition policy reads it. It names the driver whose parts cover the most LEDs. `SECONDARY` keeps its at-most-one limit; `PARTS` is the full picture.
 
-[`modes/Ensemble_mode_base.py`](../../modes/Ensemble_mode_base.py) (`ABSTRACT = True`, `IS_GLOBAL = True`, `FAMILY = "ensemble"`) owns part resolution, the silence protocol and the final clip / copy. A concrete mode implements `part_of(seg_id)` (the part a canonical segment belongs to), `on_frame(ctx, dt)` (shared per-frame state, computed once), `render_part(part, fx, out)` (draw one part), plus the optional `on_bind()` and `on_reset()`. Shared mechanics: `draw_bar` (solid bar grown from either end of the part) and `draw_solid` (whole part at a level, with an optional white strike frame). Part resolution reuses `utils.cast.build_fixtures`: a canonical segment is one part, a small-profile strip stands for its group, and a composite studio/test strip renders a miniature 11-segment chandelier.
+[`modes/Ensemble_mode_base.py`](../../modes/Ensemble_mode_base.py) (`ABSTRACT = True`, `IS_GLOBAL = True`, `FAMILY = "ensemble"`) owns part resolution, the silence protocol and the final clip / copy. A concrete mode implements `part_of(part)` (the job of a part of the cast, from `utils/room.py`), `on_frame(ctx, dt)` (shared per-frame state, computed once), `render_part(part, fx, out)` (draw one part), plus the optional `on_bind()` and `on_reset()`. Shared mechanics: `draw_bar` (solid bar grown from either end of the part) and `draw_solid` (whole part at a level, with an optional white strike frame). Part resolution reuses `utils.cast.build_fixtures`: a strip is one part, a strip of a family that is too small is cut into several, and a studio/test strip renders a miniature chandelier.
 
 ### Law E3: One Job Per Part (the Per-Part Mute Test)
 Law 7 is enforced inside each part instead of over the whole chandelier. Measured on that part's LEDs only:
@@ -816,7 +817,7 @@ class Compliant_global_template_mode(Mode):
 
 ## Cast Family Template
 
-A cast mode implements only its rule; [`modes/Cast_mode_base.py`](../../modes/Cast_mode_base.py) owns the clock, fixtures, looks, silence protocol, the heard no-beat state ([`utils/heard.py`](../../utils/heard.py)) and the `look` setting. Hooks: `on_step(clock)` (once per musical step and on the first frame), `on_frame(ctx)` (optional per-frame events), `segment_slot(seg_id)` (colour slot or `OFF`), `on_reset()`, `cast_settings()`, and `request_restrike()` (re-strike every lit fixture, e.g. on `drop_hit`). Reference: [`modes/Construction_mode.py`](../../modes/Construction_mode.py).
+A cast mode implements only its rule; [`modes/Cast_mode_base.py`](../../modes/Cast_mode_base.py) owns the clock, fixtures, looks, silence protocol, the heard no-beat state ([`utils/heard.py`](../../utils/heard.py)) and the `look` setting. Hooks: `on_step(clock)` (once per musical step and on the first frame), `on_frame(ctx)` (optional per-frame events), `part_slot(part)` (colour slot or `OFF`), `on_cast(cast)` (read the roles, at bind time), `on_reset()`, `cast_settings()`, and `request_restrike()` (re-strike every lit fixture, e.g. on `drop_hit`). Reference: [`modes/Construction_mode.py`](../../modes/Construction_mode.py).
 
 ```python
 """
@@ -826,12 +827,13 @@ Lead: beat
 from typing import Any, Dict, List
 
 from modes.Cast_mode_base import Cast_mode_base
-from utils.cast import OFF, PILLARS, topology_slot
+from utils.room import Part
+from utils.cast import OFF
 
 
 class Compliant_cast_template_mode(Cast_mode_base):
     """
-    One pillar per beat, walking v1 -> v4 (Laws C1-C6).
+    One pillar per beat, from left to right (Laws C1-C6).
     Lead: beat
     """
     LEAD: str = "beat"
@@ -848,16 +850,16 @@ class Compliant_cast_template_mode(Cast_mode_base):
                  "default": False, "attr": "walk_back"}]
 
     def on_step(self, clock) -> None:          # C2: state changes only here
-        self._beat = (3 - clock.beat_in_bar) if self.walk_back else clock.beat_in_bar
+        beat = (3 - clock.beat_in_bar) if self.walk_back else clock.beat_in_bar
+        self._beat = beat % max(1, len(self.cast.pillars))
 
     def on_frame(self, ctx) -> None:           # Law 3: 1-frame transient accent
         if self.drop_hit:
             self.request_restrike()
 
-    def segment_slot(self, seg_id: str) -> int:  # C1 + C5: pure function of (seg_id, counters)
-        if seg_id in PILLARS and PILLARS.index(seg_id) == self._beat:
-            return topology_slot(seg_id)
-        return OFF
+    def part_slot(self, part: Part) -> int:    # C1 + C5: pure function of (part, counters)
+        pillars = self.cast.pillars
+        return part.family if pillars and part.key == pillars[self._beat] else OFF
 ```
 
 ---

@@ -30,8 +30,6 @@ class Horizon_scanning_blade_mode(Mode):
     LEAD: str = "beat"
     SECONDARY: tuple = ("transient",)
 
-    CORE_X: float = 0.620
-    CORE_Y: float = 0.450
 
     def __init__(
         self,
@@ -75,8 +73,8 @@ class Horizon_scanning_blade_mode(Mode):
     def _update_angles(self) -> None:
         """Compute polar angles around the architectural centroid in place."""
         n = max(1, self.nb_of_leds)
-        np.subtract(self.spatial.x_norm[:n], self.CORE_X, out=self._intensity[:n])
-        np.subtract(self.spatial.y_norm[:n], self.CORE_Y, out=self._ang_diff[:n])
+        np.subtract(self.spatial.x_norm[:n], self.spatial.middle_x, out=self._intensity[:n])
+        np.subtract(self.spatial.y_norm[:n], self.spatial.middle_y, out=self._ang_diff[:n])
         np.arctan2(self._ang_diff[:n], self._intensity[:n], out=self._angles[:n])
         self._intensity.fill(0.0)
         self._ang_diff.fill(0.0)

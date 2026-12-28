@@ -34,3 +34,6 @@ config/patch.json
 
 # The setups made in the full app: scenes, colours, cue lists, zones
 config/setups/
+
+# The sound input of this computer (chosen on the Music Analyser page)
+config/sound_input.json

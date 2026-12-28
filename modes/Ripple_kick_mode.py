@@ -116,7 +116,7 @@ class Ripple_kick_mode(Mode):
         self._visible = 1.0
 
     def _recompute_spatial_buffers(self) -> None:
-        np.hypot(self.spatial.x_norm - 0.620, self.spatial.y_norm - 0.450, out=self._radius)
+        np.hypot(self.spatial.x_norm - self.spatial.middle_x, self.spatial.y_norm - self.spatial.middle_y, out=self._radius)
         r = np.clip(self._radius / RIM, 0.0, 1.0)
         np.clip(1.0 - r / 0.35, 0.0, 1.0, out=self._core)
         np.clip((r - 0.60) / 0.35, 0.0, 1.0, out=self._rim)

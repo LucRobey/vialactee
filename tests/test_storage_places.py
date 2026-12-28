@@ -41,9 +41,10 @@ def make_mode_master():
     infos = {"onRaspberry": False, "HARDWARE_MODE": "simulation", "printCpuFpsInfo": False,
              "hardware_profile": "full", "auto_transition_time": 20.0}
     mm = Mode_master(listener, infos, np.zeros((785, 3), dtype=np.int32), np.zeros((519, 3), dtype=np.int32))
-    for seg in mm.segments_list:
-        for mode in seg.modes.values():
-            mode.update = mode.render = _still
+    for deck in mm.decks:
+        for seg in deck.segments_list:
+            for mode in seg.modes.values():
+                mode.update = mode.render = _still
     return mm
 
 
@@ -76,6 +77,7 @@ def frame(mm, music, dt=1.0 / FPS):
     orders = mm.transitions.update(dt, music)
     if orders is not None:
         mm.transitions.acknowledge(TransitionBridge.apply_orders(mm, orders))
+    mm.decks._move_on(dt)       # the crossfader, when a scene comes in with a fade
     return orders
 
 

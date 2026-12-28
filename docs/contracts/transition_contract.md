@@ -22,6 +22,7 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 | 6 | Blending | out | `blend(dest, incoming, progress, technique, coords)` | **In place**, returns nothing, zero allocation per frame. |
 | 7 | Progress | out | `TransitionStatus.progress` | Used by the optional mode enter/exit hooks and the UI. |
 | 8 | Status | out | `get_status()` → `TransitionStatus` | State, progress, locked, interval, current technique, `is_pending`. |
+| 8b | Interval | in | `restart_interval()` | The time before the next AUTO change starts again: the scene has just come on stage. |
 | 9 | Palette request | out | `TransitionOrders.palette` (`PaletteRequest`) | The mood sector (`mood/`, see [`mood_contract.md`](mood_contract.md)) stays **outside** the room; `TransitionBridge.apply_orders` forwards the request to `mood.api`. |
 
 **Ownership.** The room owns: when to transition, what to play where, how it looks, and timing. The outside owns: segments and their buffers, modes, the palette manager, and the UI. Modes never decide when or how they are replaced; the `on_transition_enter/exit` hooks stay on the mode side and receive progress from the caller.

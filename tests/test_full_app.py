@@ -95,11 +95,12 @@ def test_every_file_that_the_pages_name_exists():
         for name in filter(None, (part for found in named for part in found)):
             if name != "/patch":
                 assert (file.parent / name).is_file(), f"{file.name} names {name}"
+        text = text.replace("'http://www.w3.org/2000/svg'", "")      # the name of the SVG format: nothing is fetched
         assert "http://" not in text and "https://" not in text, f"{file.name}: a venue may have no internet"
 
 
 def test_an_engine_that_is_not_there_is_told():
-    code, body = FullApp(None, [], ("127.0.0.1", 1)).ask_engine("GET", "/state")
+    code, body = FullApp(None, [], engine=("127.0.0.1", 1)).ask_engine("GET", "/state")
     assert code == 503 and json.loads(body)["applied"] is False
 
 
@@ -156,6 +157,16 @@ def test_new_look_and_an_unknown_action(mode_master):
     mode_master.transitions.set_locked(True)
     assert not ask(mode_master, "POST", "/do", '{"action": "new_look"}')[1]["result"]["applied"]
     assert not ask(mode_master, "POST", "/do", '{"action": "restart_raspberry_pi"}')[1]["result"]["applied"]
+
+
+def test_the_light_of_both_decks(mode_master):
+    async def go():
+        async with TestClient(TestServer(AppDoor(mode_master).application())) as client:
+            answer = await client.get("/pictures", headers={"X-Sent": str(time.time())})
+            return answer.status, await answer.read()
+    code, light = asyncio.run(go())
+    assert code == 200 and light == mode_master.decks.pictures()
+    assert len(light) == 2 * 3 * sum(strip_sizes("full"))
 
 
 def test_old_foreign_and_strange_questions_do_nothing(mode_master):

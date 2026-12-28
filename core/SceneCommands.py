@@ -13,7 +13,6 @@ A saved change reaches at once every deck that plays the scene.
 import asyncio
 from typing import Any, Dict, List
 
-import core.PanelCommands as PanelCommands
 import core.StoragePlaces as StoragePlaces
 from config.coherence_loader import load_coherence_config
 from core.CommandRouter import router
@@ -40,8 +39,7 @@ def _book(mm: Any) -> SceneBook:
 
 def decks_of(mm: Any) -> List[Any]:
     """Every set of segments that can play a scene."""
-    decks = getattr(mm, "decks", None)
-    return [mm] if decks is None else list(decks)
+    return list(mm.decks)
 
 
 def scene_state(mm: Any) -> Answer:
@@ -147,7 +145,7 @@ def _kinds(mm: Any) -> Dict[str, bool]:
     return {name: effect.room for name, effect in effects_of(mm.segments_list).items()}
 
 
-def _refresh(mm: Any, renamed: Dict[str, str]) -> str:
+def refresh_scenes(mm: Any, renamed: Dict[str, str]) -> str:
     """Every deck follows. Returns why the scene on stage cannot, "" otherwise."""
     problem = ""
     for deck in decks_of(mm):
@@ -169,20 +167,23 @@ async def _save(mm: Any, section: str, raw: Any) -> Answer:
     except SetupError as exc:
         return _refused(str(exc))
     renamed = {before["name"]: item["name"]} if section == "scenes" and before is not None else {}
-    problem = _refresh(mm, renamed)
+    problem = refresh_scenes(mm, renamed)
     return {"applied": True, "item": item, "revision": mm.setup.revision,
             "warning": f"Saved. The stage keeps the scene as it was before: {problem}" if problem else ""}
 
 
 async def _delete(mm: Any, section: str, item_id: Any) -> Answer:
     item = _book(mm).item(section, item_id)
-    if section == "scenes" and item is not None and any(d._storage_place == item["name"] for d in decks_of(mm)):
+    decks = [d for d in decks_of(mm) if section == "scenes" and item is not None and d._storage_place == item["name"]]
+    if any(d is mm.decks.live for d in decks) or (decks and not mm.decks.at_rest):
         return _refused(f"{item['name']} is on stage. Start another scene first.")
     try:
         _book(mm).delete(section, item_id)
     except SetupError as exc:
         return _refused(str(exc))
-    _refresh(mm, {})
+    for deck in decks:          # nobody sees it there
+        deck.load(StoragePlaces.FREE.name)
+    refresh_scenes(mm, {})
     return {"applied": True, "revision": mm.setup.revision}
 
 
@@ -205,7 +206,7 @@ async def _scene_play(mm: Any, payload: Answer) -> Answer:
     place = _book(mm).find(payload.get("id"))
     if place is None:
         return _refused("This scene was deleted.")
-    problem = PanelCommands.start_storage_place(mm, place.name)
+    problem = mm.cues.play_by_hand(place.name)      # with the fade of the desk
     return _refused(problem) if problem else {"applied": True}
 
 

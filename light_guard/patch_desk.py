@@ -7,11 +7,12 @@ import threading
 import time
 
 from light_guard import patch_check, search, show_memory
-from light_guard.lamp_patch import (WrongPatch, order_seen, read_patch, table, usual_patch,
-                                    with_patch)
+from light_guard.lamp_patch import (WrongPatch, fit, limits, order_seen, read_patch, table,
+                                    usual_patch, with_patch)
 from light_guard.patch_lists import CONTROLLERS, LEDS
 
 PHONE_LOST_S = 180.0    # long enough to walk to the lamps with a sleeping phone
+STRIP_SHOWN_S = 6.0     # from the Chandelier page
 
 
 class PatchDesk:
@@ -26,6 +27,7 @@ class PatchDesk:
         self._saved = saved or usual_patch(settings, strips)
         self._trying = None
         self._heard = 0.0
+        self._shown_until = None    # one strip is lit for the Chandelier page
         self._lock = threading.RLock()
         self._searching = threading.Lock()
 
@@ -91,10 +93,11 @@ class PatchDesk:
             return patch_check.ends(show)
         raise WrongPatch("Not understood.")
 
-    def _use(self, patch, check=None):
-        why_not = self._guard.change(with_patch(self._settings, patch), check)
+    def _use(self, patch, check=None, strips=None):
+        why_not = self._guard.change(with_patch(self._settings, patch), check, strips)
         if why_not:
             raise WrongPatch(why_not)
+        self._shown_until = None
 
     def _keep(self, patch):
         self._use(patch)
@@ -113,11 +116,42 @@ class PatchDesk:
     def forget_lost_phone(self):
         """Called again and again: a check must not stay on the lamps for ever."""
         with self._lock:
-            if self._trying and time.perf_counter() - self._heard > PHONE_LOST_S:
+            lost = self._trying and time.perf_counter() - self._heard > PHONE_LOST_S
+            if lost or self._shown_until and time.perf_counter() > self._shown_until:
                 try:
                     self._go_back()
                 except WrongPatch:      # tried again at the next call
                     pass
+
+    # ---- for the Chandelier page ---------------------------------------------------
+
+    def limits(self):
+        return limits(self._trying or self._saved)
+
+    def show_strip(self, output, first, lamps):
+        """Light one strip alone for a few seconds. Returns why not, or ""."""
+        with self._lock:
+            if self._trying:
+                return "The Patch page is checking the lamps. Finish there first."
+            lamps = min(lamps, self._saved.lamps[output - 1] - first)
+            if lamps < 1:
+                return "These LEDs are not connected. Look at the Patch page."
+            try:
+                self._use(self._saved, patch_check.strip(output - 1, first, lamps))
+            except WrongPatch as error:
+                return str(error)
+            self._shown_until = time.perf_counter() + STRIP_SHOWN_S
+            return ""
+
+    def change_strips(self, strips):
+        """Another chandelier, or other strips on this one. Raises WrongPatch: then nothing changed."""
+        with self._lock:
+            patch = (fit(self._saved, strips, self._strips) if self._in_file
+                     else usual_patch(self._settings, strips))
+            self._use(patch, strips=strips)
+            self._strips, self._saved, self._trying = strips, patch, None
+            if self._in_file:
+                show_memory.write(self._file, patch.as_dict())
 
     def _search(self):
         if not self._searching.acquire(blocking=False):

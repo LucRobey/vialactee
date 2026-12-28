@@ -250,6 +250,10 @@ _HANDLERS: Dict[str, Callable[[Any, Dict[str, Any]], bool]] = {
 }
 
 
+# A person who does one of these wants to see it stay: a Cue List that runs is paused.
+TAKES_THE_LIGHTS = ("set_segment_mode", "set_global_mode", "set_mode_scope", "start_storage_place")
+
+
 def apply_panel_command(mode_master: Any, command: Dict[str, Any]) -> bool:
     """Apply a desktop control panel command; marks the state dirty when it was applied."""
     handler = _HANDLERS.get(command.get("type"))

@@ -40,16 +40,21 @@ class Changer:
         self._strips = strips
         self._last_change = float("-inf")
 
-    def do(self, before, settings, light, check):
-        """Returns the connection to use from now on. If it raises, nothing has changed."""
+    def do(self, before, settings, light, check, strips=None):
+        """`strips`: the lamps of the app on each output, when the chandelier changes.
+
+        Returns the connection to use from now on. If it raises, nothing has changed."""
         connection = before
-        if settings != before.settings:
-            connection = Connection(settings, self._strips, before)
+        strips = self._strips if strips is None else strips
+        if settings != before.settings or strips != self._strips:
+            connection = Connection(settings, strips, before)
             connection.replace(before)
+            self._strips = strips
             light.change_lamps(connection.wiring.places_in(before.wiring))
             self._last_change = time.perf_counter()
         light.check = check(connection.wiring.connected_strips) if check else None
         return connection
 
-    def must_wait(self, before, settings, now):
-        return settings != before.settings and now - self._last_change < CHANGE_EVERY_S
+    def must_wait(self, before, settings, now, strips=None):
+        changes = settings != before.settings or strips not in (None, self._strips)
+        return changes and now - self._last_change < CHANGE_EVERY_S

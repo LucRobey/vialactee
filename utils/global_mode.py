@@ -4,37 +4,17 @@ utils/global_mode.py - Spatial geometry and architectural role resolver for Glob
 Provides pre-allocated 2D room coordinates (x_norm, y_norm, altitude), strip-intrinsic
 coordinates (u, u_center), and architectural roles ('pillar', 'bridge', 'canopy', or
 'composite' in single-strip studio/test previews) so Global Modes can orchestrate all
-11 segments of the chandelier as a single cohesive instrument with zero runtime allocations.
+the segments of any chandelier as a single cohesive instrument with zero runtime allocations.
+The chandelier itself is described in utils/room.py.
 """
 
-from typing import Any, Dict, Optional, Sequence, Tuple
+from typing import Optional, Sequence
 import numpy as np
 
-ROOM_MAX_X: float = 431.0
-ROOM_MAX_Y: float = 245.0
-
-# Canonical full-profile segment geometry (start_x, start_y, step_x, step_y, role, tier, half, pillar_idx)
-_CANONICAL_SEGMENTS: Dict[str, Tuple[int, int, int, int, str, str, str, int]] = {
-    "v1":  (205, 188, 0, -1, "pillar", "pillar", "left",  0),
-    "v2":  (292, 245, 0, -1, "pillar", "pillar", "left",  1),
-    "v3":  (383, 245, 0, -1, "pillar", "pillar", "right", 2),
-    "v4":  (431, 204, 0, -1, "pillar", "pillar", "right", 3),
-    "h00": (0,   16,  1,  0, "canopy", "canopy", "left",  0),
-    "h20": (292, 16,  1,  0, "canopy", "canopy", "right", 2),
-    "h30": (383, 1,   1,  0, "canopy", "canopy", "right", 3),
-    "h11": (205, 73,  1,  0, "bridge", "mid",    "left",  1),
-    "h32": (383, 85,  1,  0, "bridge", "mid",    "right", 3),
-    "h10": (205, 189, 1,  0, "bridge", "low",    "left",  0),
-    "h31": (383, 171, 1,  0, "bridge", "low",    "right", 2),
-    # Small profile (3 vertical strips -> mapped across the 3 architectural roles)
-    "s1":  (100, 49,  0, -1, "canopy", "canopy", "left",  0),
-    "s2":  (215, 108, 0, -1, "pillar", "pillar", "left",  1),
-    "s3":  (330, 92,  0, -1, "bridge", "mid",    "right", 2),
-}
-
+from utils.room import room_of
 
 def normalize_segment_id(segment_name: str) -> str:
-    """Extract canonical segment id (e.g. 'v4', 'h00', 's1') from segment name."""
+    """Extract canonical segment id (what follows "Segment ") from segment name."""
     raw = str(segment_name or "").strip()
     if raw.lower().startswith("segment "):
         raw = raw[8:].strip()
@@ -70,6 +50,10 @@ class SegmentSpatialProfile:
         self.y_norm: np.ndarray = np.zeros(n, dtype=np.float64)
         self.altitude: np.ndarray = np.zeros(n, dtype=np.float64)
 
+        # The middle of the chandelier, where the waves start, in the same coordinates
+        self.middle_x: float = 0.5
+        self.middle_y: float = 0.5
+
         # Architectural classification
         self.role: str = "composite"
         self.tier: str = "composite"
@@ -96,17 +80,17 @@ class SegmentSpatialProfile:
 
         n = max(1, self.nb_of_leds)
         tag_set = {str(t) for t in (tags or ())}
+        room = room_of(self.seg_id)
+        self.middle_x, self.middle_y = room.middle
+        place = room.places.get(self.seg_id)
 
-        if self.seg_id in _CANONICAL_SEGMENTS:
-            sx, sy, dx, dy, role, tier, half, p_idx = _CANONICAL_SEGMENTS[self.seg_id]
-            self.role = role
-            self.tier = tier
-            self.half = half
-            self.pillar_index = p_idx
-            self.is_inner_pillar = self.seg_id in ("v2", "v3", "s2")
+        if place is not None:
+            self.role, self.tier, self.half = place.role, place.tier, place.half
+            self.pillar_index = place.column
+            self.is_inner_pillar = place.inner
             idx = np.arange(n, dtype=np.float64)
-            self.x_norm[:] = np.clip((sx + idx * dx) / ROOM_MAX_X, 0.0, 1.0)
-            self.y_norm[:] = np.clip((sy + idx * dy) / ROOM_MAX_Y, 0.0, 1.0)
+            self.x_norm[:] = np.clip((place.x + idx * place.dx) / room.max_x, 0.0, 1.0)
+            self.y_norm[:] = np.clip((place.y + idx * place.dy) / room.max_y, 0.0, 1.0)
         elif tag_set or orientation in ("vertical", "horizontal"):
             is_vert = (orientation == "vertical") or ("orientation:vertical" in tag_set)
             if is_vert:
@@ -134,7 +118,12 @@ class SegmentSpatialProfile:
             self.y_norm[:] = 1.0 - self.u
 
         if coords_array is not None and len(coords_array) >= self.nb_of_leds and self.nb_of_leds > 0:
-            self.x_norm[:self.nb_of_leds] = np.clip(coords_array[:self.nb_of_leds, 0] / ROOM_MAX_X, 0.0, 1.0)
-            self.y_norm[:self.nb_of_leds] = np.clip(coords_array[:self.nb_of_leds, 1] / ROOM_MAX_Y, 0.0, 1.0)
+            self.x_norm[:self.nb_of_leds] = np.clip(coords_array[:self.nb_of_leds, 0] / room.max_x, 0.0, 1.0)
+            self.y_norm[:self.nb_of_leds] = np.clip(coords_array[:self.nb_of_leds, 1] / room.max_y, 0.0, 1.0)
+
+        if place is not None and room.is_row:           # nothing is higher: "up" becomes "to the right"
+            np.subtract(1.0, self.x_norm, out=self.y_norm)
+        elif place is not None and room.is_column:
+            np.subtract(1.0, self.y_norm, out=self.x_norm)
 
         np.subtract(1.0, self.y_norm, out=self.altitude)

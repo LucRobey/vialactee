@@ -251,6 +251,27 @@ def test_question_and_answer_between_the_two_programs():
         assert app.state() is None      # old news is not shown as true
 
 
+def test_the_engine_knows_when_the_show_is_hidden():
+    """The clock of a Cue List waits during Blackout and Plain light."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+        probe.bind(("127.0.0.1", 0))
+        address = probe.getsockname()
+    link, hidden = make_link(), [False]
+    app = AppLink(address, held=lambda: hidden[0])
+
+    async def play():
+        with patch.object(Light_Guard_Link, "ADDRESS", address):
+            task = asyncio.create_task(link.run())
+            await asyncio.sleep(0.05)
+            for hidden[0] in (False, True, False):
+                await asyncio.to_thread(app.ask)
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+
+    asyncio.run(play())
+    assert [call.args for call in link.mode_master.cues.hold.call_args_list] == [(False,), (True,), (False,)]
+
+
 def test_an_old_question_is_never_done():
     link = make_link()
     assert asyncio.run(link.answer_in_time(time.time() - 1.1, "tap_beat", {})) is None

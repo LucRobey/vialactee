@@ -87,7 +87,7 @@ class Light:
         if self.blackout:
             return "BLACKOUT"
         if self.check is not None:
-            return "LAMP CHECK (Patch page)"
+            return "LAMP CHECK"
         if self.testing:
             return "LAMP TEST: " + lamp_test.describe(
                 len(self._plain) // 3, now - (self._test_start or now))

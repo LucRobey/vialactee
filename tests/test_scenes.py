@@ -330,8 +330,11 @@ def test_delete(mm):
     assert mm._storage_places.item("scenes", scene["id"])["combinations"] == []
     assert ask(mm, "scene_save", item=scene)["applied"], "a page that still names it can save"
     ask(mm, "scene_play", id="place:Free")
+    settle(mm, show(seed=4))
+    assert mm.decks.hidden._storage_place == "Friday groove"
     assert ask(mm, "scene_delete", id=scene["id"])["applied"]
     assert "Friday groove" not in mm._storage_places and mm._storage_places.find(scene["id"]) is None
+    assert mm.decks.hidden._storage_place == "Free"
     assert not ask(mm, "scene_play", id=scene["id"])["applied"]
 
 
@@ -351,6 +354,7 @@ def test_the_shape_in_the_contract_is_the_one_of_the_code():
     import re
     from pathlib import Path
     text = (Path(__file__).parents[1] / "docs/contracts/app_contract.md").read_text(encoding="utf-8")
+    text = text[text.index("## 5. The shape of a scene"):text.index("## 6.")]
     scene, combinations = re.findall(r"```json\n(.*?)```", text, re.S)
     example = json.loads(scene)
     assert check_scene(example) == example
@@ -405,6 +409,7 @@ def test_settings_of_the_effects_page_and_of_a_scene(mm):
     assert value() == high
     assert ask(mm, "effect_setting", effect=effect, key=key, value=low)["applied"]
     assert value() == high, "the scene keeps its own"
+    settle(mm, show(seed=5), 3.0)       # the fade of the desk ends
     ask(mm, "scene_play", id="place:Free")
     assert value() == low
     assert ask(mm, "effect_factory", effect=effect)["applied"]

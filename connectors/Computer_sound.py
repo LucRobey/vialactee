@@ -11,7 +11,7 @@ The stream looks like a `sounddevice.InputStream` to connectors/Local_Microphone
 import logging
 import math
 import types
-from typing import Any, Callable, Optional
+from typing import Any, Callable, List, Optional
 
 import numpy as np
 
@@ -53,6 +53,17 @@ class StreamResampler:
         self._next = (int(at[-1]) + self.down if len(at) else self._next) - used * self.up
         self._held = x[used:]
         return out
+
+
+def output_names() -> List[str]:
+    """The outputs of this computer that can be listened to."""
+    if pyaudiowpatch is None:
+        return []
+    audio = pyaudiowpatch.PyAudio()
+    try:
+        return sorted({device["name"] for device in audio.get_loopback_device_info_generator()})
+    finally:
+        audio.terminate()
 
 
 class ComputerSoundStream:

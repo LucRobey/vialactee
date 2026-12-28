@@ -138,7 +138,9 @@ def page_server(desk, pin, port, address="", patch_desk=None, full_app=None):
                 self._json(400, {})
             elif self.path == "/pin":
                 self._enter(wish.get("pin") if isinstance(wish, dict) else None)
-            elif self.path not in ("/do", "/patch/do"):
+            elif self.path == "/app/show" and full_app and self._has_pass():
+                self._json(200, {"why_not": full_app.show(wish)})
+            elif self.path not in ("/do", "/patch/do", "/app/show"):
                 self._json(404, {})
             elif self._has_pass() and self.path == "/patch/do":
                 self._json(200, patch_desk.do(wish) if patch_desk else {})
@@ -152,11 +154,13 @@ def page_server(desk, pin, port, address="", patch_desk=None, full_app=None):
             """The files are open to everyone, like the simple page. The rest needs the PIN."""
             if path == "/app":
                 self._send(302, b"", "text/plain", {"Location": "/app/"})
-            elif path in ("/app/strips", "/app/picture") or path.startswith("/app/engine/"):
+            elif path in ("/app/strips", "/app/picture", "/app/limits") or path.startswith("/app/engine/"):
                 if not self._has_pass():
                     self._json(401, {})
                 elif path == "/app/strips":
                     self._json(200, full_app.strips())
+                elif path == "/app/limits":
+                    self._json(200, full_app.limits())
                 elif path == "/app/picture":
                     self._send(200, full_app.picture(), "application/octet-stream")
                 else:
@@ -181,7 +185,8 @@ def page_server(desk, pin, port, address="", patch_desk=None, full_app=None):
         def _send_engine(self, method, body=None):
             path = self.path.removeprefix("/app/engine")
             code, answer = full_app.ask_engine(method, path, body)
-            self._send(code, answer, "application/json")
+            binary = path == "/pictures" and code == 200
+            self._send(code, answer, "application/octet-stream" if binary else "application/json")
 
         def _enter(self, typed):
             card, wait = pin.enter(typed)

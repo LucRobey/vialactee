@@ -15,9 +15,10 @@ ANSWER_WITHIN_S = 1.0
 
 
 class AppLink(threading.Thread):
-    def __init__(self, address=APP_ADDRESS):
+    def __init__(self, address=APP_ADDRESS, held=lambda: False):
         super().__init__(daemon=True)
         self._address = address
+        self._held = held           # Blackout or Plain light: the clock of a Cue List waits
         self._state = None
         self._state_time = 0.0
 
@@ -33,7 +34,8 @@ class AppLink(threading.Thread):
 
     def ask(self, action=None, **payload):
         """Do an action in the app, or only read its state. None: no answer."""
-        question = json.dumps({"sent": time.time(), "action": action, "payload": payload})
+        question = json.dumps({"sent": time.time(), "action": action, "payload": payload,
+                               "held": self._held()})
         # A new socket each time, so that a late answer is never taken for this one.
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
             sock.settimeout(ANSWER_WITHIN_S)

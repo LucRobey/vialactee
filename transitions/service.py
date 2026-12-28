@@ -178,6 +178,9 @@ class DefaultTransitionService(TransitionService):
     def settle(self, seconds: float) -> None:
         self._director.settle_remaining = float(seconds)
 
+    def restart_interval(self) -> None:
+        self._director.restart_interval()
+
     def set_auto_interval(self, seconds: float) -> None:
         self._usual_interval = float(seconds)
         if self._manager.scene is None:             # a scene has its own

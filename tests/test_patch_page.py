@@ -171,7 +171,7 @@ class Guard:
         self.asked = []
         self.why_not = ""
 
-    def change(self, settings, check=None):
+    def change(self, settings, check=None, strips=None):
         if not self.why_not:
             self.asked.append(settings)
             self.light.check = check and check(tuple(settings.connected_lamps))

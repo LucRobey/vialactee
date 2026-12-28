@@ -65,8 +65,8 @@ class Monolithic_beat_blast_mode(Mode):
 
     def _recompute_spatial_buffers(self) -> None:
         """Compute normalized radial distance from architectural centroid and LUT indices in place."""
-        dx = self.spatial.x_norm - 0.620
-        dy = self.spatial.y_norm - 0.450
+        dx = self.spatial.x_norm - self.spatial.middle_x
+        dy = self.spatial.y_norm - self.spatial.middle_y
         np.hypot(dx, dy, out=self._radius)
         np.clip((self._radius / 0.70 * 255.0).astype(np.int32), 0, 255, out=self._lut_indices)
 

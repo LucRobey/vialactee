@@ -19,8 +19,10 @@ import connectors.Light_Guard_Link as Light_Guard_Link
 import connectors.Midi_beat as Midi_beat
 import core.Mode_master as Mode_master
 import core.ShowKeeper as ShowKeeper
+import core.SoundInput as SoundInput
 import hardware.HardwareFactory as HardwareFactory
 import config.Configuration_manager as Configuration_manager
+from config import chandeliers
 from light_guard.process_tree import stop_with_light_guard
 from light_guard.show_memory import RESTART_CODE
 
@@ -248,6 +250,9 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
 
     if cli_args.profile:
         infos["hardware_profile"] = cli_args.profile
+        infos["profile_is_fixed"] = True
+    else:       # the one opened last on the Chandelier page
+        infos["hardware_profile"] = chandeliers.open_id(infos.get("hardware_profile"))
     if cli_args.model:
         infos["analyzer_model"] = cli_args.model
     if cli_args.server:
@@ -281,14 +286,17 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         infos["audio_preset"] = f"live_{cli_args.live}"
     if cli_args.live_name:
         infos["live_input_name"] = cli_args.live_name
+    target_song = cli_args.song if cli_args.song is not None else cli_args.song_pos
+    started_with = json.dumps([infos.get("audio_preset"), infos.get("live_input_name"), target_song, infos.get("song"), infos.get("audio_file")])
+    plays_a_song = not (cli_args.use_microphone or cli_args.live) and bool(target_song is not None or infos.get("song") or infos.get("audio_file"))
+    sound_input = SoundInput.SoundInput(started_with, plays_a_song, infos)
     infos = Configuration_manager.resolve_audio_config(infos)
 
     # Determine audio source (Local_AudioFile vs Local_Microphone)
-    target_song = cli_args.song if cli_args.song is not None else cli_args.song_pos
     use_audio_file = False
     song_path = None
 
-    if cli_args.use_microphone or cli_args.live:
+    if cli_args.use_microphone or cli_args.live or sound_input.replaces_the_start:
         use_audio_file = False
         infos["useMicrophone"] = True
     elif target_song is not None:
@@ -343,6 +351,8 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         midi.start()
         listener.on_tick = midi.tick
 
+    sound_input.connect(listener, None if use_audio_file else local_microphone)
+    mode_master.sound_input = sound_input
     connector = Connector.Connector(mode_master, infos)
     mode_master.set_connector(connector)
 

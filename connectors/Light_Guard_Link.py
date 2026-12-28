@@ -58,9 +58,10 @@ class LightGuardLink:
             try:
                 question = json.loads(message)
                 sent, action, payload = float(question["sent"]), question["action"], question["payload"]
+                held = question.get("held") is True
             except (ValueError, KeyError, TypeError):
                 continue
-            work = self.answer_in_time(sent, action, payload)
+            work = self.answer_in_time(sent, action, payload, held)
             try:
                 future = asyncio.run_coroutine_threadsafe(work, loop)
             except RuntimeError:                        # the show has ended
@@ -74,13 +75,14 @@ class LightGuardLink:
                 future.cancel()
                 logger.debug("(LGL) No answer given to Light Guard: %r", exc)
 
-    async def answer_in_time(self, sent: float, action: Any, payload: Any) -> Optional[Dict[str, Any]]:
+    async def answer_in_time(self, sent: float, action: Any, payload: Any, held: bool = False) -> Optional[Dict[str, Any]]:
         """
         None, and nothing done, when the show was stuck and the question is now too old. It is checked here,
         on the show's loop, because up to Python 3.12 a cancelled question still runs when the loop is free again.
         """
         if abs(time.time() - sent) > TOO_LATE_S:
             return None
+        self.mode_master.cues.hold(held)
         return await self.answer(action, payload)
 
     async def answer(self, action: Any, payload: Any) -> Dict[str, Any]:

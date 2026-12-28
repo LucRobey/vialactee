@@ -352,6 +352,7 @@ def _refresh() -> None:
     from research.scoreboard import status
 
     status.write()
+    status.write_app_signals()
     inbox.write()
 
 

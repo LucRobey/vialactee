@@ -7,6 +7,7 @@ import * as scenes from './pages/scenes.js';
 import * as builder from './pages/builder.js';
 import * as music from './pages/music.js';
 import * as guide from './pages/guide.js';
+import {openCueBar} from './pages/cues.js';
 
 const $ = id => document.getElementById(id);
 const PAGES = {
@@ -16,6 +17,7 @@ const PAGES = {
   music: ['Music Analyser', 'what it hears', music],
   guide: ['Guide', 'words and ideas', guide],
 };
+const showCues = openCueBar($('cues'));
 let page = null, sliding = 0, sayTimer;
 
 /* ---- pages ---- */
@@ -30,6 +32,7 @@ function openPage() {
     const on = button.dataset.page === chosen();
     button.classList.toggle('on', on);
     button.setAttribute('aria-current', on ? 'page' : 'false');
+    if (on) button.scrollIntoView({block: 'nearest', inline: 'center'});        // on a phone the bar is wider than the screen
   }
   page.update?.(now);
 }
@@ -47,7 +50,7 @@ addEventListener('hashchange', () => { if (!$('desk').hidden) openPage() });
 export function onStage({guard, engine}) {
   if (guard.blackout) return ['', 'Blackout: the lights are off'];
   if (guard.master === 0) return ['', 'Master is at 0: the lights are off'];
-  if (guard.checking) return ['', 'Lamp check, from the Patch page'];
+  if (guard.checking) return ['', 'Lamp check'];
   if (guard.plain) return ['', 'Plain light'];
   if (!guard.playing) return ['', 'Plain light: the show is not playing'];
   if (engine?.calm) return ['On stage: ', `${engine.place || 'Room effect'}, waiting for music`];
@@ -74,6 +77,7 @@ function update() {
   $('master').max = guard.limit;
   if (performance.now() > sliding) $('master').value = guard.master;
   $('percent').textContent = $('master').value + '%';
+  showCues(now);
   page?.update?.(now);
 }
 $('blackout').onclick = () => wish({blackout: !now.guard.blackout});

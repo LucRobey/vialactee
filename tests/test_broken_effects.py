@@ -75,6 +75,9 @@ class ShowCase(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.addCleanup(Mode.reset_mood_colors)
+        # One loop per test, as in the show. One per frame used up the local ports of Windows.
+        self.loop = asyncio.new_event_loop()
+        self.addCleanup(self.loop.close)
         logging.getLogger("EffectGuard").disabled = True
         self.addCleanup(setattr, logging.getLogger("EffectGuard"), "disabled", False)
         listener = Listener({"useMicrophone": False})
@@ -102,7 +105,7 @@ class ShowCase(unittest.TestCase):
         for _ in range(times):
             self.count += 1
             self.clock.now += DT
-            asyncio.run(self.mm.update())
+            self.loop.run_until_complete(self.mm.update())
 
     def break_effect(self, name, way, segments=None):
         for seg in segments or self.mm.segments_list:
@@ -245,7 +248,7 @@ class TestLeftOut(ShowCase):
             for _ in range(40):
                 self.clock.now += DT * 3
                 self.count += 1
-                asyncio.run(self.mm.update())
+                self.loop.run_until_complete(self.mm.update())
             for seg in self.mm.segments_list:
                 seen[seg.id].add(seg.target_mode_name or seg.activ_mode)
         return seen

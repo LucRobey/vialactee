@@ -1,12 +1,13 @@
 """
 modes/Cast_mode_base.py
-Abstract base for "cast" Global Modes: each segment is a light fixture, not a strip of pixels.
+Abstract base for "cast" Global Modes: each part of the chandelier is a light fixture, not a strip of pixels.
 Lead: declared by each concrete subclass
 
 Concrete cast modes implement only the cast rule:
   * ``on_step(clock)``   - called once per quantized musical step (and on the first frame),
   * ``on_frame(ctx)``    - optional per-frame event hook (transient-led modes),
-  * ``segment_slot(id)`` - colour slot (0 pillar, 1 rung, 2 canopy) for a segment, or ``OFF``.
+  * ``part_slot(part)``   - colour slot (0 pillar, 1 rung, 2 canopy) for a part of the cast, or ``OFF``,
+  * ``on_cast(cast)``    - optional: the roles of all the parts of the chandelier (utils/room.py), at bind time.
 The base class owns the shared clock, fixture resolution, look rendering, and the silence protocol.
 Not registered in config/modes.json (ABSTRACT = True).
 
@@ -23,6 +24,7 @@ from modes.Mode import Mode
 from utils.cast import OFF, CastClock, build_fixtures, look_setting, render_fixture, LOOKS
 from utils.global_mode import SegmentSpatialProfile
 from utils.heard import Heard
+from utils.room import Cast, Part, cast_of
 
 # Silence shorter than this is a gap between hits: fixtures hold instead of fading.
 SILENCE_FADE_S: float = 0.6
@@ -82,10 +84,11 @@ class Cast_mode_base(Mode):
 
     # Geometry -----------------------------------------------------------------------------
     def _bind_fixtures(self) -> None:
-        sp = self.spatial
-        self.fixtures = build_fixtures(
-            sp.seg_id, sp.role, self.nb_of_leds, sp.split_1, sp.split_2, self._coord, self.segment_phase_offset
-        )
+        seg_id = self.spatial.seg_id
+        self.cast = cast_of(seg_id)
+        parts = self.cast.by_strip.get(seg_id) or self.cast.by_strip[""]
+        self.fixtures = build_fixtures(parts, self.nb_of_leds, self._coord, self.segment_phase_offset)
+        self.on_cast(self.cast)
 
     def bind_segment_geometry(
         self,
@@ -115,7 +118,10 @@ class Cast_mode_base(Mode):
     def on_frame(self, ctx: Any) -> None:
         pass
 
-    def segment_slot(self, seg_id: str) -> int:
+    def on_cast(self, cast: Cast) -> None:
+        pass
+
+    def part_slot(self, part: Part) -> int:
         return OFF
 
     def request_restrike(self) -> None:
@@ -182,7 +188,7 @@ class Cast_mode_base(Mode):
         self._restrike = False
 
         for fx in self.fixtures:
-            slot = self.segment_slot(fx.seg)
+            slot = self.part_slot(fx.part)
             if slot != OFF:
                 if not fx.on or restrike or slot != fx.slot:
                     fx.on = True

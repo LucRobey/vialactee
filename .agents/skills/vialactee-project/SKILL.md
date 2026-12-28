@@ -34,7 +34,7 @@ Use this skill as the primary architectural authority for the Vialactée music-r
 ### 1. Hardware Profiles (`full` vs `small`)
 * **`full` (Default)**: 1,304 LEDs across 11 segments on 2 channels (`segs_1`: 785 LEDs, `segs_2`: 519 LEDs). Uses `segments_full.json`.
 * **`small`**: 249 LEDs across 3 segments on 1 channel (`segs_1`: `s1` 49, `s2` 108, `s3` 92). Uses `segments_small.json`.
-* **Path Resolution**: Never hardcode file paths for segments. Always use `Configuration_manager.resolve_segments_file_path(infos)`.
+* **Path Resolution**: Never hardcode file paths for segments. Always use `config.chandeliers.load_layout(infos)`: the open chandelier may also be one drawn on the Chandelier page.
 
 ### 2. PyGame Threading on Windows
 PyGame is strictly bound to the **main thread** on Windows.
@@ -69,11 +69,12 @@ Git history is the second half of the project's memory (`work_history/` explains
    * Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`.
    * Scopes: `dsp`, `transitions`, `mood`, `modes`, `web`, `hardware`, `research`, `docs`.
    * Multi-step efforts put the step in the message, e.g. `refactor(mood): phase 2 - ...`.
-3. **Test before committing:** run `python -m pytest -q`. Never commit with failing tests unless the commit message says `wip`.
+3. **Test before pushing:** the push lock runs the tests (`python tools/locks.py` runs them now, and the push is then quick). It leaves out the tests marked `speed`: run `python -m pytest -q -m speed` yourself, on a quiet computer, when you change code that runs in the show.
 4. **Commit the session log with the code** (same commit, or a final `docs(history): ...` commit). Then add the hash(es) to the log's `Commits` field.
-5. **Push** at the end of every session and after every completed phase or feature: `git push`.
+5. **Push your branch** at the end of every session and after every completed phase or feature, then open a pull request into `january`. Never push to `january` or `main`: only the owner merges.
 6. **Never** use `git push --force`, `git reset --hard`, or `git add -A` blindly. Stage files explicitly and check that no logs, caches or scratch files slip in.
 7. **Lab agents do not commit or push.** An agent running one cycle of a lab (`vialactee-researcher`, `vialactee-choreographer`) changes only what `python -m research.guard check <lab>` allows, writes its session log with "Commits: none (the supervisor commits)", and stops; the supervisor (`vialactee-research-manager`) checks and commits.
+8. **The locks refuse what breaks these rules** ([`tools/locks.py`](../../../tools/locks.py), [`guard.py`](../../../.claude/hooks/guard.py)). Turn them on once in each copy of the project: `git config core.hooksPath .githooks`. When a lock refuses good work, do not work around it: tell the owner, so that it is fixed or removed.
 
 ### 8. `IDEAS.md` Protocol (Non-Authoritative User Scratchpad)
 [`IDEAS.md`](../../../docs/ideas/IDEAS.md) in `docs/ideas/` is the user's personal reminder pad for future sessions:

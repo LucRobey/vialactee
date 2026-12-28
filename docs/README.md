@@ -39,7 +39,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 - **[`docs/axioms/README.md`](./axioms/README.md)** — Master Index of the 9 Golden Axioms
   1. **[`AXIOM-01_FRAME_BUDGET.md`](./axioms/AXIOM-01_FRAME_BUDGET.md)** — 30 FPS Visual Loop, two 60 Hz analyzer steps per frame ($\le 23.5\text{ ms}$ budget)
   2. **[`AXIOM-02_ZERO_ALLOCATION.md`](./axioms/AXIOM-02_ZERO_ALLOCATION.md)** — Zero Dynamic Heap Allocations in Hot Path & Decoupled Telemetry
-  3. **[`AXIOM-03_HARDWARE_GEOMETRY.md`](./axioms/AXIOM-03_HARDWARE_GEOMETRY.md)** — Physical Chandelier Geometry & Vertical Bottom-Up Invariant
+  3. **[`AXIOM-03_HARDWARE_GEOMETRY.md`](./axioms/AXIOM-03_HARDWARE_GEOMETRY.md)** — Any Chandelier, Described in Its File, Wired Either Way
   4. **[`AXIOM-04_NETWORK_PROTOCOLS.md`](./axioms/AXIOM-04_NETWORK_PROTOCOLS.md)** — UDP Packet MTU Safety ($\le 1,202\text{ B}$) & WebSocket Throttling ($\le 10\text{ Hz}$)
   5. **[`AXIOM-05_LOOKAHEAD_SYNC.md`](./axioms/AXIOM-05_LOOKAHEAD_SYNC.md)** — 5.0s Lookahead Buffer & Speaker Cone Back-Projection, or beats predicted ahead with live sound ($< 50\text{ ms}$)
   6. **[`AXIOM-06_PERCEPTUAL_RHYTHM.md`](./axioms/AXIOM-06_PERCEPTUAL_RHYTHM.md)** — Perceptual Invariance, Graceful Confidence Decay & `is_real_beat` Strobe Gating
@@ -89,6 +89,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 - **[`developer_tools.md`](./manuals/developer_tools.md)** — Using `Fake_leds.py`, `tools/mode_studio.py`, `tools/music_studio.py`, `run_benchmark.py` & Where the Research Lab Tools Are
 - **[`fake_controller.md`](./manuals/fake_controller.md)** — The Fake Art-Net LED Controller That Checks Our Light Output & Counts Flashes
 - **[`light_guard.md`](./manuals/light_guard.md)** — Light Guard, the Program That Sends the Light by Art-Net & Keeps It When the App Stops
+- **[`chandelier.md`](./manuals/chandelier.md)** — The Chandelier Page: Draw the Strips, Make the Zones, Go From One Chandelier to Another
 - **[`midi.md`](./manuals/midi.md)** — MIDI: a Note on Each Beat, and the Clock, for a Lighting Console
 - **[`web_interface_manual.md`](./manuals/web_interface_manual.md)** — Operating & Connecting to the React `wabb-interface` (Live Deck, Topology, Mode Settings, System)
 - **[`web_ui_design_system.md`](./manuals/web_ui_design_system.md)** — Tactile Lego Design System, `LEGO_MATH` 30px Stud Grid, `<FitBoard>` & Component Architecture

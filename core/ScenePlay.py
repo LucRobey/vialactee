@@ -1,7 +1,7 @@
 """
 core/ScenePlay.py - Plays a scene made by a person on one set of segments.
 
-The owner is whatever holds the segments: Mode_master today, one deck tomorrow. It needs segments_list,
+The owner is whatever holds the segments: one deck (core/Decks.py). It needs segments_list,
 transitions, broken_effects, mood, _storage_places (a core/SceneBook.py) and _get_effective_mode_settings().
 Everything that a playing scene remembers is in the ScenePlayer of its owner, so two decks never mix.
 
@@ -94,6 +94,8 @@ class ScenePlayer:
 
     @staticmethod
     def of(owner: Any) -> "ScenePlayer":
+        """The player of a deck. For Mode_master, the one of the deck on stage."""
+        owner = getattr(getattr(owner, "decks", None), "live", owner)
         player = getattr(owner, "_scene_player", None)
         if not isinstance(player, ScenePlayer):
             player = owner._scene_player = ScenePlayer(owner)

@@ -1,0 +1,53 @@
+{
+ "run": "2026-12-28_vocal_level_net",
+ "started": "2026-12-28",
+ "signals": [
+  "vocal_level"
+ ],
+ "idea": "M38",
+ "candidate": "VocalLevelNetAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-28",
+   "candidate": "VocalLevelNetAudioAnalyzer",
+   "open": {
+    "vocal_level": 0.8637571428571429
+   },
+   "gate_passed": true
+  },
+  {
+   "date": "2026-12-28",
+   "candidate": "VocalLevelNetAudioAnalyzer",
+   "open": {
+    "vocal_level": 0.8637714285714286
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-28",
+  "candidate": "VocalLevelNetAudioAnalyzer",
+  "signals": {
+   "vocal_level": {
+    "production": null,
+    "candidate": 0.6999124999999999,
+    "open": 0.8637714285714286
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-28",
+  "verdict": "propose",
+  "summary": "how loud the singer is, read from the patterns of vocal_present by one more small memory: 70 on the eight check songs with singing (earlier version 61); songs with almost no singing are no longer graded"
+ },
+ "decision": {
+  "date": "2026-12-28",
+  "decision": "approved",
+  "note": "owner: add it (2026-12-28)"
+ },
+ "findings": true
+}

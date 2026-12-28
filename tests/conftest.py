@@ -53,6 +53,26 @@ def _app_config_isolation(tmp_path_factory):
     )
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _chandelier_isolation(tmp_path_factory):
+    """The chandeliers drawn on this computer do not change the tests."""
+    from config import chandeliers
+
+    original, chandeliers.SETUPS = chandeliers.SETUPS, tmp_path_factory.mktemp("setups")
+    yield
+    chandeliers.SETUPS = original
+
+
+@pytest.fixture(autouse=True)
+def _room_that_comes_with_the_app():
+    """A Mode_master gives its chandelier to the room effects of the whole program."""
+    from utils.room import use_room
+
+    use_room(None)
+    yield
+    use_room(None)
+
+
 @pytest.fixture
 def anyio_backend():
     return "asyncio"

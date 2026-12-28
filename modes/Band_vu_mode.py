@@ -115,7 +115,7 @@ class Band_vu_mode(Mode):
             self._band = 1 if sp.is_inner_pillar else 0
             alt = sp.altitude                            # each pillar is its own full meter: v1 spans 0.23 to
             lo, hi = float(alt.min()), float(alt.max())  # 0.93 of the height, v3 0.0 to 0.7
-            np.copyto(self._pos, (alt - lo) / max(1e-6, hi - lo))
+            np.copyto(self._pos, (alt - lo) / (hi - lo) if hi - lo > 0.02 else np.linspace(0.0, 1.0, n))
         else:
             if sp.role == "canopy":
                 self._band = 2

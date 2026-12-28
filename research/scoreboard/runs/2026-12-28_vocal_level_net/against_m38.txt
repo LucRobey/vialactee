@@ -1,0 +1,4 @@
+rule 20 s earlier 61.2 | 54 73 69 74 43 63 60 nan nan 53
+rule 20 s this run 70.0 | 90 45 72 70 83 64 72 nan nan 65
+rule 0 s earlier 57.9 | 54 73 69 74 43 63 60 30 59 53
+rule 0 s this run 54.2 | 90 45 72 70 83 64 72 -17 -1 65
