@@ -7,7 +7,7 @@ JSON specifically designed for AI agents to analyze patterns and suggest mathema
 """
 
 from __future__ import annotations
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 import numpy as np
 
 

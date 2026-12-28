@@ -14,6 +14,7 @@ import tracemalloc
 import unittest
 
 import numpy as np
+import pytest
 
 from modes.Mode import Mode as BaseMode
 from modes.Cast_mode_base import Cast_mode_base
@@ -258,6 +259,7 @@ class TestCastModes(unittest.TestCase):
                             lit_any = lit_any or int(m.rgb_list.max()) > 0
                     self.assertTrue(lit_any)
 
+    @pytest.mark.speed
     def test_axiom_01_and_02(self):
         files = ("Cast_mode_base.py", "cast.py")
         for name, cls, _ in CAST_MODE_SPECS:

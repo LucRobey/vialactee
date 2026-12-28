@@ -13,6 +13,7 @@ import tracemalloc
 import unittest
 
 import numpy as np
+import pytest
 
 import mood.api
 from mood.api import DEFAULT_MANUAL_HOLD, MoodStatus, create_mood_service
@@ -77,6 +78,7 @@ class TestMoodService(unittest.TestCase):
         self.assertEqual(status.progress, 1.0)
         np.testing.assert_array_equal(self.mood.colors(), PALETTES["Solar Ember"])
 
+    @pytest.mark.speed
     def test_axiom_01_frame_budget(self):
         """update() must execute in <= 0.01 ms per frame (including auto_scene cycling all 4 scenes)."""
         self.mood.set_auto_scene(True)

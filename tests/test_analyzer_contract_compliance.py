@@ -12,6 +12,7 @@ import time
 import unittest
 
 import numpy as np
+import pytest
 
 from music.BaseAudioAnalyzer import BaseAudioAnalyzer
 from music.DyadicMetricalAudioAnalyzer import DyadicMetricalAudioAnalyzer
@@ -221,6 +222,7 @@ class TestSharedAnalyzerContract(unittest.TestCase):
                             "is_dropped_beat", "beat_tag", "rhythm_salience"):
                     self.assertIn(key, tel)
 
+    @pytest.mark.speed
     def test_per_frame_cpu_budget(self):
         for name in PRODUCTION_ANALYZERS:
             with self.subTest(model=name):
