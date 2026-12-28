@@ -8,7 +8,7 @@
  "idea": "M44",
  "candidate": "LayersCountAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-28",
@@ -43,6 +43,10 @@
   "verdict": "propose",
   "summary": "how many of drums, bass, voice and other instruments play: exact 60% of the time on the check songs, within one 96% (commonest number: 49); needs other_present, a rule on other_level: 82"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-28",
+  "decision": "approved",
+  "note": "both go in it (2026-12-28)"
+ },
  "findings": true
 }
