@@ -13,6 +13,7 @@ import music.api as Listener
 import core.TransitionBridge as TransitionBridge
 import core.PanelCommands as PanelCommands
 import core.StoragePlaces as StoragePlaces
+from core.SetupStore import SetupStore
 import core.EffectGuard as EffectGuard
 from core.CalmLook import CalmLook
 from config.room_bounds import compute_room_bounds
@@ -67,6 +68,7 @@ class Mode_master:
 
         self._room_bounds = compute_room_bounds(infos)
 
+        self.setup = SetupStore(self.hardware_profile)
         self._storage_places = StoragePlaces.load_places()
         self._storage_place: str = StoragePlaces.FREE.name  # "" while a room effect picked by hand is playing
 

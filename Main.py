@@ -11,6 +11,7 @@ import subprocess
 import argparse
 
 import music.api as Listener
+import connectors.App_Door as App_Door
 import connectors.Local_Microphone as Local_Microphone
 import connectors.Local_AudioFile as Local_AudioFile
 import connectors.Connector as Connector
@@ -357,6 +358,8 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
     if infos.get("HARDWARE_MODE") == "light_guard":
         link = Light_Guard_Link.LightGuardLink(mode_master)
         optional_tasks.append(asyncio.create_task(run_optional("Link with Light Guard", link.run()), name="LightGuardLink"))
+        door = App_Door.AppDoor(mode_master)
+        optional_tasks.append(asyncio.create_task(run_optional("Full app", door.run()), name="AppDoor"))
     if show_keeper:
         optional_tasks.append(asyncio.create_task(run_optional("Show memory", show_keeper.save_forever()), name="ShowMemory"))
     if infos.get("startServer", False):

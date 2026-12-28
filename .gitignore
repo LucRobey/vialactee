@@ -31,3 +31,6 @@ show_memory/
 
 # The LEDs and the controller of this computer (chosen on the Patch page)
 config/patch.json
+
+# The setups made in the full app: scenes, colours, cue lists, zones
+config/setups/

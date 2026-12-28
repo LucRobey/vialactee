@@ -1,0 +1,42 @@
+/* What the real app adds to the two sheets of the fake one. */
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/plex-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/plex-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/plex-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+#app{padding-top:8px}#app a{color:var(--ink)}
+#door{max-width:320px;margin:0 auto;padding:72px 16px}
+#door input{width:100%;height:64px;font-size:32px;letter-spacing:.3em;text-align:center;margin:12px 0}
+#door button{width:100%;min-height:52px}
+#trouble{background:var(--p);border-left:3px solid var(--warn);border-radius:6px;padding:10px 14px;margin:0 0 12px;max-width:none}
+
+.scenes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr);gap:12px;align-items:start}
+.scenes .mid{gap:12px}
+.scenes .st.sim{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scenes .st.sim button[aria-pressed=true]{background:var(--live);color:var(--livei);border-color:var(--live)}
+.scenes.off .st.sim button[aria-pressed=true]{background:var(--pick);color:var(--ink);border-color:var(--ink)}
+.scenes .pv{--ph:min(46vh,420px)}
+.signs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:13px}
+.signs span::before{content:"✓ ";color:var(--ok)}
+.signs .bad{color:var(--warn)}.signs .bad::before{content:"! ";color:var(--warn);font-weight:700}
+.signs .unknown{color:var(--dim)}.signs .unknown::before{content:"? ";color:var(--dim)}
+.fxl{display:grid;gap:10px;margin:0}.fxl b{display:block;font-size:15px}
+#tap{touch-action:none;user-select:none;-webkit-user-select:none}
+.later{max-width:560px}.later p{font-size:15px}
+.lost #here,.lost #show{opacity:.45}
+
+@media(max-width:900px){
+  .scenes{grid-template-columns:minmax(0,1fr)}
+  .scenes .mid{order:-1}
+  .scenes .pv{--ph:200px}
+  .scenes .st.sim button{height:60px;font-size:16px}
+  .r button{min-height:48px}
+}
+@media(max-width:760px){
+  .secs{flex-wrap:nowrap;overflow-x:auto}.sec{flex:none}
+  footer{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  #msg:empty{display:none}
+  body #show .nowp,body.dark #show .nowp{display:block;flex:1 0 100%;max-width:none}
+  #show #blackout{min-height:52px}
+}
+
+@media(min-width:901px){#bar{margin-inline:12px}}
