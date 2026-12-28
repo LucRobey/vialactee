@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-12-28** | [`2026-12-28_music_lab_cycle_layers.md`](2026-12-28_music_lab_cycle_layers.md) | Claude | Music lab, `layers` and `other_present` (M44): how many players; within one 96% of the time on the check songs; `cymbal` set aside, its truth is too weak | COMPLETED |
 | **2026-12-28** | [`2026-12-28_git_locks.md`](2026-12-28_git_locks.md) | Claude | Git locks: what the commit protocol forbids is now refused before a commit and before a push; two test runs at the same time no longer fail on Windows | COMPLETED |
 | **2026-12-28** | [`2026-12-28_music_lab_cycle_vocal_level.md`](2026-12-28_music_lab_cycle_vocal_level.md) | Claude | Music lab, `vocal_level` (M38): how loud the singer is; 70 on the check songs with singing; songs with almost none are no longer graded | COMPLETED |
 | **2026-12-28** | [`2026-12-28_music_lab_cycle_chord.md`](2026-12-28_music_lab_cycle_chord.md) | Claude | Music lab, `chord` (M43): which chord is playing; right 88% of the time on the check songs where two tools agree; the grading of chords fixed | COMPLETED |

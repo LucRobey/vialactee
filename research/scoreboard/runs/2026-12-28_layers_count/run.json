@@ -1,0 +1,52 @@
+{
+ "run": "2026-12-28_layers_count",
+ "started": "2026-12-28",
+ "signals": [
+  "layers",
+  "other_present"
+ ],
+ "idea": "M44",
+ "candidate": "LayersCountAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-28",
+   "candidate": "LayersCountAudioAnalyzer",
+   "open": {
+    "layers": 0.67209,
+    "other_present": 0.8553555555555555
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-28",
+  "candidate": "LayersCountAudioAnalyzer",
+  "signals": {
+   "layers": {
+    "production": null,
+    "candidate": 0.60833,
+    "open": 0.67209
+   },
+   "other_present": {
+    "production": null,
+    "candidate": 0.8244999999999999,
+    "open": 0.8553555555555555
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-28",
+  "verdict": "propose",
+  "summary": "how many of drums, bass, voice and other instruments play: exact 60% of the time on the check songs, within one 96% (commonest number: 49); needs other_present, a rule on other_level: 82"
+ },
+ "decision": {
+  "date": "2026-12-28",
+  "decision": "approved",
+  "note": "both go in it (2026-12-28)"
+ },
+ "findings": true
+}

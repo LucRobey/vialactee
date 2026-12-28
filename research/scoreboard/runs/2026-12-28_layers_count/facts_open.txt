@@ -1,0 +1,11 @@
+01 exact 57, commonest 45, within one 100, 0.5 s later 54, changes a minute 17 | other on nan off nan | 3 said 4: 36 s, 2 said 3: 29 s
+03 exact 67, commonest 71, within one 98, 0.5 s later 56, changes a minute 46 | other on 92 off 81 | 3 said 2: 25 s, 2 said 3: 8 s
+05 exact 91, commonest 71, within one 99, 0.5 s later 83, changes a minute 28 | other on 97 off 100 | 4 said 3: 14 s, 3 said 2: 2 s
+07 exact nan, commonest nan, within one nan, 0.5 s later nan, changes a minute 47 | other on nan off nan | 4 said 3: 8 s, 3 said 4: 8 s
+09 exact 83, commonest 54, within one 99, 0.5 s later 75, changes a minute 39 | other on 98 off 83 | 4 said 3: 15 s, 2 said 3: 6 s
+11 exact 58, commonest 48, within one 96, 0.5 s later 56, changes a minute 26 | other on 83 off 32 | 3 said 4: 25 s, 2 said 1: 18 s
+13 exact 52, commonest 36, within one 97, 0.5 s later 43, changes a minute 72 | other on 92 off 72 | 3 said 4: 17 s, 2 said 1: 17 s
+15 exact 98, commonest 56, within one 100, 0.5 s later 99, changes a minute 3 | other on nan off nan | 1 said 0: 2 s, 2 said 1: 1 s
+17 exact nan, commonest nan, within one nan, 0.5 s later nan, changes a minute 15 | other on nan off nan | 3 said 2: 7 s, 1 said 2: 5 s
+19 exact 87, commonest 79, within one 100, 0.5 s later 87, changes a minute 3 | other on 100 off 100 | 2 said 3: 22 s, 1 said 2: 16 s
+mean exact 74.1, commonest 57.5, within one 98.5, 0.5 s later 69.1, changes a minute 30 | other on 94 off 78 | other balanced 85.8

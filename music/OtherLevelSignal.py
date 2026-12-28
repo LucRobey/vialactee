@@ -69,6 +69,7 @@ class OtherLevelSignal:
             a.fill(0.0)
         self._db: float = 0.0
         self.gap_db: float = 0.0
+        self.heard: float = 0.0
         self._tick = self._write = self._read = self._count = 0
 
     def _average(self, into: np.ndarray, x: np.ndarray, share: float) -> None:
@@ -107,7 +108,8 @@ class OtherLevelSignal:
         if not self.available:
             return
         w = self._write
-        self._time[w], self._value[w] = now, self._level(max(dt, 0.0))
+        self.heard = self._level(max(dt, 0.0))                       # read by music/LayersSignal.py
+        self._time[w], self._value[w] = now, self.heard
         self._write = (w + 1) % self._cap
         if self._count < self._cap:
             self._count += 1

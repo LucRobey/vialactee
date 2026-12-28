@@ -15,7 +15,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 30 signals it produces today
+### The 32 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -37,10 +37,12 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | bass_present | 84 | 20 | 78 | 20 | right 94% of the time while it is on, 74% while it is off; edges 0.0 s late |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
+| other_present | 83 | 14 | 83 | 19 | right 93% of the time while it is on, 81% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
 | vocal_level | 78 | 15 | 78 | 15 | 13 ms late |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
+| layers | 67 | 17 | 60 | 20 |  |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
 | band_sub | 97 | 20 | 97 | 20 | 0 ms early |
 | band_bass | 83 | 20 | 83 | 20 | 0 ms early |
@@ -50,9 +52,9 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 | chord | 90 | 19 | 79 | 20 | checked only while two tools hear the same chord; the other column is against one tool |
 
-### The 6 empty slots
+### The 4 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`, `other_present`, `layers`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -76,7 +78,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 30 signals it produces today
+### The 32 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -98,10 +100,12 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | bass_present | 84 | 20 | 78 | 20 | right 94% of the time while it is on, 74% while it is off; edges 0.0 s late |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
+| other_present | 83 | 14 | 83 | 19 | right 93% of the time while it is on, 81% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
 | vocal_level | 78 | 15 | 78 | 15 | 13 ms late |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
+| layers | 67 | 17 | 60 | 20 |  |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
 | band_sub | 97 | 20 | 97 | 20 | 0 ms early |
 | band_bass | 83 | 20 | 83 | 20 | 0 ms early |
@@ -111,9 +115,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 | chord | 90 | 19 | 79 | 20 | checked only while two tools hear the same chord; the other column is against one tool |
 
-### The 6 empty slots
+### The 4 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`, `other_present`, `layers`.
+Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`.
 
 ### Existing signals tried as candidates for an empty slot
 
