@@ -18,7 +18,7 @@ def test_every_button_that_it_names_is_in_the_app(name):
 
 
 def test_every_link_leads_to_a_page():
-    pages = {"chandelier", "scenes", "live", "builder", "music"} | {f"builder/{tab}" for tab in ("combinations", "effects", "colors")}
+    pages = {"chandelier", "scenes", "live", "builder", "music", "devices"} | {f"builder/{tab}" for tab in ("combinations", "effects", "colors")}
     linked = re.findall(r"', '([a-z/]+)'(?:, '(?:deep|Go to [^']+)')?\]", TEXTS)
     assert len(linked) > 40 and set(linked) <= pages
     assert pages <= set(linked)

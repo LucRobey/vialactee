@@ -197,3 +197,4 @@ Whenever an agent performs work on this repository:
 | **2026-12-25** | [`2026-12-25_music_lab_cycle_snare.md`](2026-12-25_music_lab_cycle_snare.md) | Claude | Music lab M40: `snare` from a small network, a second drum tool in the truth; 86.3 open, 85.0 check |
 | **2026-12-25** | [`2026-12-25_snare_promoted.md`](2026-12-25_snare_promoted.md) | Claude | Owner approved M40: `snare` in the main analyzer (`music/SnareSignal.py`), on `january`; as graded on the 20 songs, nothing else moved |
 | **2026-12-26** | [`2026-12-26_stalagmites_follow_snare.md`](2026-12-26_stalagmites_follow_snare.md) | Claude | Stalagmites: setting `follow_snare`, off by default; the owner chose blind between the two, two songs each |
+| **2026-12-29** | [`2026-12-29_device_manager.md`](2026-12-29_device_manager.md) | Claude Opus 5.6 | The Device Manager page of the full app: sound input, controller and LEDs in one place; replaces the Patch page |

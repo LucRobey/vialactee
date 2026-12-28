@@ -18,7 +18,7 @@ Open the app, then **Chandelier**. The page describes the strips as they hang, s
 
 Nothing changes on the lamps before Save. The drawing you are changing stays if you go to another page.
 
-The page says when the controller of the Patch page cannot take all the LEDs. The others stay dark.
+The page says when the controller of the Device Manager page cannot take all the LEDs. The others stay dark.
 
 ## 2. Zones
 

@@ -7,6 +7,7 @@ import * as scenes from './pages/scenes.js';
 import * as live from './pages/live.js';
 import * as builder from './pages/builder.js';
 import * as music from './pages/music.js';
+import * as devices from './pages/devices.js';
 import * as guide from './pages/guide.js';
 import {openCueBar} from './pages/cues.js';
 
@@ -17,6 +18,7 @@ const PAGES = {
   live: ['Live', 'play by hand', live],
   builder: ['Scene Builder', 'make the scenes', builder],
   music: ['Music Analyser', 'what it hears', music],
+  devices: ['Device Manager', 'sound in, light out', devices],
   guide: ['Guide', 'words and ideas', guide],
 };
 const showCues = openCueBar($('cues'));
@@ -62,7 +64,7 @@ export function onStage({guard, engine}) {
 function trouble({guard, engine, lost}) {
   if (lost) return 'No contact with Light Guard. Look at the Wi-Fi, then at the Light Guard window.';
   if (!engine) return 'The engine does not answer. If it stopped, Light Guard starts it again. Master and Blackout still work.';
-  if (guard.lamps === false) return 'The controller does not answer. Look at its network cable and its power.';
+  if (guard.lamps === false && !guard.simulated) return 'The controller does not answer. Look at its network cable and its power.';
   return '';
 }
 function update() {

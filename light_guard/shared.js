@@ -1,4 +1,4 @@
-/* What the simple page and the Patch page have in common. */
+/* What the simple page asks and shows. */
 const $ = id => document.getElementById(id);
 const WAIT = 2500;
 let sayTimer;

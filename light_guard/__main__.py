@@ -183,7 +183,7 @@ def options():
     parser.add_argument("--app", nargs=argparse.REMAINDER,
                         help="start the app too, with the options that follow")
     parser.add_argument("--no-patch", action="store_true",
-                        help="ignore what the Patch page saved; for the trials")
+                        help="ignore the controller and the LEDs chosen in the app; for the trials")
     return parser.parse_args()
 
 
@@ -245,9 +245,9 @@ def use_saved_patch(chosen, settings, strips):
     try:
         patch = lamp_patch.saved_patch(file, strips)
     except lamp_patch.WrongPatch as error:
-        # Start anyway: the Patch page, where it is repaired, is served by this program.
+        # Start anyway: the Device Manager page, where it is repaired, is served by this program.
         print(f"THE PATCH IS NOT USED. {file}: {error}\n"
-              "Choose the LEDs and the controller again on the Patch page.", flush=True)
+              "Choose the LEDs and the controller again in the Device Manager of the app.", flush=True)
         patch = None
     return patch, (lamp_patch.with_patch(settings, patch) if patch
                    else lamp_patch.fit_settings(settings, strips))
@@ -294,8 +294,8 @@ def main():
     patch_desk = PatchDesk(guard, light, settings, strips,
                            chosen.settings.with_name(lamp_patch.FILE_NAME), patch)
     full_app = FullApp(guard, chandelier.places, patch_desk)
-    print(open_page(Desk(guard, light, app), Pin(), settings.page_port, patch_desk, full_app),
-          flush=True)
+    print(open_page(Desk(guard, light, app, lambda: patch_desk.simulated), Pin(), settings.page_port,
+                    patch_desk, full_app), flush=True)
     stop_asked = threading.Event()
     signal.signal(signal.SIGTERM, signal.default_int_handler)
     try:

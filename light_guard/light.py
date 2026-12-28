@@ -22,7 +22,7 @@ class Light:
         self.blackout = False
         self.plain_pressed = False
         self.testing = False
-        self.check = None       # what the Patch page wants to show, or None
+        self.check = None       # what the Device Manager page wants to show, or None
         self._test_start = None
         self._plain_light = np.array(plain_light, np.float32)
         self._plain = np.tile(self._plain_light, lamps)

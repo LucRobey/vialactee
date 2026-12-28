@@ -1,5 +1,5 @@
 @echo off
-rem Opens the whole app on simulated lamps, with the sound that this computer plays. See tools\try_app.py.
+rem Opens the whole app with the sound that this computer plays, on simulated lamps until a controller is chosen. See tools\try_app.py.
 cd /d "%~dp0"
 set "PYTHON=python"
 if exist ".venv\Scripts\python.exe" set "PYTHON=.venv\Scripts\python.exe"

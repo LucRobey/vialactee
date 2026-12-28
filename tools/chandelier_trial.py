@@ -40,7 +40,7 @@ QUICK = ("Bar Clock", "Mosaic", "Rainbow", "Stalagmites", "Tableaux", "Flip-Flop
 
 
 class Strips(rehearsal.Nebula):
-    """The strips as the Patch page says they are connected."""
+    """The strips as the Device Manager page says they are connected."""
 
     table = []
 

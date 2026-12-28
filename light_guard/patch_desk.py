@@ -1,15 +1,16 @@
-"""What the Patch page can see and do.
+"""What the LED output of the Device Manager page can see and do.
 
 A patch is first tried on the lamps, and only written on the disk when the person keeps
-it. Until then, Cancel, a lost phone or a restart bring the old one back.
+it. Until then, Cancel, a lost phone or a restart bring the old one back. Several screens can
+have the page open: only the one that does the check keeps it alive.
 """
 import threading
 import time
 
 from light_guard import patch_check, search, show_memory
-from light_guard.lamp_patch import (WrongPatch, fit, limits, order_seen, read_patch, table,
-                                    usual_patch, with_patch)
-from light_guard.patch_lists import CONTROLLERS, LEDS
+from light_guard.lamp_patch import (WrongPatch, fit, limits, order_seen, per_universe, read_patch,
+                                    table, usual_patch, with_patch)
+from light_guard.patch_lists import CONTROLLERS, LEDS, SIMULATED, SIMULATED_IP
 
 PHONE_LOST_S = 180.0    # long enough to walk to the lamps with a sleeping phone
 STRIP_SHOWN_S = 6.0     # from the Chandelier page
@@ -34,19 +35,27 @@ class PatchDesk:
     def lists(self):
         """What never changes: asked once by the page."""
         return {
-            "controllers": {key: {"name": c.name, "own_page": c.own_page, "help": c.help}
+            "controllers": {key: {"name": c.name, "own_page": c.own_page, "help": c.help,
+                                  "outputs": c.outputs,
+                                  "address": SIMULATED_IP if key == SIMULATED else None}
                             for key, c in CONTROLLERS.items()},
             "leds": {key: {"name": name, "colour_order": order}
                      for key, (name, order) in LEDS.items()},
-            "most": self._strips,
+            "per_output": {key: {led: c.most_per_output * per_universe(order)
+                                 for led, (_, order) in LEDS.items()}
+                           for key, c in CONTROLLERS.items()},
         }
+
+    @property
+    def simulated(self):
+        return self._saved.controller == SIMULATED
 
     def state(self):
         with self._lock:
-            self._heard = time.perf_counter()
             patch = self._trying or self._saved
             light = self._light
-            return {"patch": patch.as_dict(), "saved": self._in_file,
+            return {"patch": patch.as_dict(), "kept": self._saved.as_dict(),
+                    "saved": self._in_file, "most": self._strips,
                     "trying": self._trying is not None, "table": table(patch),
                     "lamps": self._guard.lamps_answer(time.perf_counter()),
                     "blackout": light.blackout, "master": light.brightness}
@@ -59,7 +68,8 @@ class PatchDesk:
             return self._search()
         try:
             with self._lock:
-                self._heard = time.perf_counter()
+                if wish.get("action") in ("here", "try", "colours"):
+                    self._heard = time.perf_counter()
                 answer = self._do(**wish)
                 return {"why_not": "", **answer, "state": self.state()}
         except WrongPatch as error:
@@ -68,6 +78,8 @@ class PatchDesk:
             return {"why_not": "Not understood.", "state": self.state()}
 
     def _do(self, action, patch=None, show=None, seen=None):
+        if action == "here":        # the screen that does the check is still there
+            return {}
         if action == "cancel":
             self._go_back()
             return {}
@@ -132,10 +144,10 @@ class PatchDesk:
         """Light one strip alone for a few seconds. Returns why not, or ""."""
         with self._lock:
             if self._trying:
-                return "The Patch page is checking the lamps. Finish there first."
+                return "The Device Manager is checking the lamps. Finish there first."
             lamps = min(lamps, self._saved.lamps[output - 1] - first)
             if lamps < 1:
-                return "These LEDs are not connected. Look at the Patch page."
+                return "These LEDs are not connected. Look at the Device Manager."
             try:
                 self._use(self._saved, patch_check.strip(output - 1, first, lamps))
             except WrongPatch as error:

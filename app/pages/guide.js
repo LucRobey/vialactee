@@ -17,7 +17,7 @@ const SPIRIT = [
 ];
 
 const START = [
-  ['Play some music.', 'Any music that this computer plays, or that comes in by a cable. The Scene List then says **Sound heard**.', 'music', 'Go to the Music Analyser'],
+  ['Play some music.', 'Any music that this computer plays, or that comes in by a cable. The Device Manager then says **Sound heard**.', 'devices', 'Go to the Device Manager'],
   ['Put a scene on stage.', 'In the Scene List, click a scene on the deck marked **Next**, then press **Auto Fade**. It comes in slowly. On a phone, tap a scene: it comes on stage.', 'scenes', 'Go to the Scene List'],
   ['Look at what the app hears.', 'In the Music Analyser, watch the drums, the bass and the voice, and the lights that follow.', 'music', 'Go to the Music Analyser'],
   ['Build your own scene.', 'In the Scene Builder, press **+ Build a new scene**. Start from **Calm** or **Party**, then take out what you do not like. **What it would do** shows the result before anybody else sees it.', 'builder', 'Go to the Scene Builder'],
@@ -32,7 +32,8 @@ const PAGES = [
   ['scenes', 'Scene List', 'Run the evening.', 'Two decks: one on stage, and one that prepares what comes next. Between them, the fade, the Cue List and the tempo. This is the page to keep open during the night.'],
   ['live', 'Live', 'Play the light by hand.', 'Choose where, then an effect or colors: the lamps change at once and stay so. The Cue List waits until you press **Back to the show**.'],
   ['builder', 'Scene Builder', 'Make the scenes.', 'Four parts: **Scenes**, **Combinations**, **Effects** and **Colors**. A scene picks from the three others. A scene that is not on stage never reaches the room.'],
-  ['music', 'Music Analyser', 'See what the app hears.', 'Voice, melody, bass and drums move across the page, and a heart beats with them. Come here to choose the sound input, or when the lights miss the beat.'],
+  ['music', 'Music Analyser', 'See what the app hears.', 'Voice, melody, bass and drums move across the page, and a heart beats with them. Come here when the lights miss the beat.'],
+  ['devices', 'Device Manager', 'Sound in, light out.', 'Choose where the music comes from, and which controller and LEDs receive the light. It says if music arrives and if the controller answers. **Check the lamps** corrects the colors and the number of LEDs with your help.'],
 ];
 
 const HOW = [
@@ -45,7 +46,8 @@ const HOW = [
   ['Change something by hand during the evening', 'Bring another scene on stage, as on any night. The Cue List pauses, and the bottom line says at which cue. **▶ Resume** brings that cue back.'],
   ['Put an effect on by hand', 'On the Live page, choose **Everything**, a zone, or press a strip in the picture. Then choose an effect. It stays until you press **Back to the show**, or bring a scene on stage. **Hold this look** keeps what plays now.'],
   ['Stop the light at once', 'Press **Blackout** in the bottom line. The line turns red and says why the lights are off. Press it again to bring them back. The clock of the Cue List waits meanwhile.'],
-  ['Choose where the sound comes from', 'In the Music Analyser, use **Sound input**: what this computer plays, or a cable. When the input changes, the show goes on.'],
+  ['Choose where the sound comes from', 'In the Device Manager, under **Where the music comes from**: what this computer plays, or a cable. When the input changes, the show goes on.'],
+  ['Connect an LED controller', 'In the Device Manager, press **Search for controllers** and choose yours, then the type of your LEDs. Press **Check the lamps, then save** and say what you see. **Deep settings** shows what to choose on the page of the controller itself.'],
   ['Correct the beat', 'Press **Tap** in time with the music, 4 times or more. **Automatic tempo** gives the tempo back to the app.'],
   ['Set up a new chandelier', 'On the Chandelier page, press **Another chandelier...** and give the new one a name. Press **+ Add a strip** for each strip, and place it. **Show it on the lamps** lights one strip alone, to check it. Then open **2. Zones**: the app suggests some from the positions. The controller and the kind of LEDs are chosen in **Choose the controller**.'],
   ['Use the app on a phone', 'Take the same Wi-Fi as the computer of the show. Its Light Guard window gives the address and the PIN. Several screens can be open at once, and all of them show the same evening.'],
@@ -60,8 +62,10 @@ const WORDS = [
     ['Strip', 'One line of LEDs. MADRIX calls everything that lights a fixture.', 'chandelier'],
     ['Zone', 'A group of strips with a name, such as Top or Standing. A scene plays on zones. A strip can be in several zones.', 'chandelier'],
     ['The rest', 'In a scene, the strips that its other zones have not taken.', 'builder'],
-    ['Controller', 'The box between the computer and the LEDs, such as a MADRIX NEBULA. Each of its outputs feeds some strips.', 'chandelier'],
-    ['Patch', 'The page that says which controller and which LEDs you have.', 'chandelier'],
+    ['Controller', 'The box between the computer and the LEDs, such as a MADRIX NEBULA. Each of its outputs feeds some strips.', 'devices'],
+    ['Device Manager', 'The page where you choose the sound input, the controller and the LEDs. MADRIX has the same word.', 'devices'],
+    ['Universe', 'A group of 512 values sent to a controller, enough for 170 LEDs of three colors.', 'devices', 'deep'],
+    ['Simulated lamps', 'A choice without a controller: the app works, and no real lamp receives the light.', 'devices'],
   ]],
   ['The scenes', [
     ['Scene', 'What may play on the chandelier: zones, effects, colors. It has a name, such as Warm-up.', 'builder'],

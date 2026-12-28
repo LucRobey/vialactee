@@ -1,4 +1,4 @@
-"""The controllers and the LEDs that the Patch page offers.
+"""The controllers and the LEDs that the Device Manager page offers.
 
 To add one, add a line here. The colour order of an LED is only where the check starts:
 the check finds the real one, whoever corrects it.
@@ -6,6 +6,8 @@ the check finds the real one, whoever corrects it.
 from dataclasses import dataclass
 
 NUMBER_OF_LEDS = "Number of LEDs: as below"
+SIMULATED = "simulated"
+SIMULATED_IP = "127.0.0.2"      # on this computer: tools/simulated_strips.py answers there
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,7 @@ CONTROLLERS = {
     "pixlite": Controller("Advatek PixLite E4-S Mk3", 4, 24, 24, GENERAL),
     "eurolite": Controller("Eurolite DXT Pixel Node IV", 1, 4, 4, GENERAL),
     "other": Controller("Other Art-Net controller", 64, 32768, 32768, GENERAL),
+    SIMULATED: Controller("Simulated lamps, no controller", 64, 32768, 32768, ()),
 }
 
 LEDS = {        # name, usual colour order

@@ -152,7 +152,7 @@ def test_one_strip_is_shown_on_the_lamps(show, monkeypatch):
     for wrong in ({"strip": "c"}, {}, [], None, {"strip": ["b"]}):
         assert "not saved" in show.app.show(wrong)
     show.desk._trying = show.desk._saved
-    assert "Patch page" in show.app.show({"strip": "a"})
+    assert "Device Manager" in show.app.show({"strip": "a"})
 
 
 def test_the_changer_makes_the_new_wiring():

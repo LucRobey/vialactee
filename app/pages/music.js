@@ -5,12 +5,11 @@ import {act, ask, showClock, wish} from '../link.js';
 import {preview} from '../preview.js';
 import {river} from '../river.js';
 import {MEASURED, SIGNALS} from '../signals.js';
+import {COLUMNS, arrival, inputName} from '../sound.js';
 
 const EVERY = 125;          // AXIOM-04: at most 10 questions a second
 const SHOWN = 0.4;          // seconds: how long an instant event stays in the table
 const DEEP = 'vialactee-music-deep';
-const INPUTS = {computer: 'What this computer plays', aux: 'Aux input (line in)', usb: 'USB sound input'};
-const COLUMNS = ['t', 'voice', 'melody', 'bass', 'drums', 'loudness', 'beat', 'bar', 'kick', 'snare', 'hat', 'drop', 'section_change'];
 const LIVE_BEAT = 92;       // research/scoreboard/live_beat.py, on the same songs
 
 const HTML = `
@@ -24,10 +23,7 @@ const HTML = `
 <section class="bx"><header><h3>What the lights do with it</h3><span class="dim" data-id="place"></span></header>
   <div class="pv lit"><canvas data-id="light" role="img" aria-label="The light sent to the lamps"></canvas></div></section>
 <section class="bx w2"><header><h3>Sound input</h3></header>
-  <label class="f"><span>Listen to</span><select data-id="input"></select></label>
-  <label class="f" data-id="devices"><span>Device</span><select data-id="device"></select></label>
-  <div class="again" data-id="again" hidden><p>To change to this sound, the engine starts again. The lamps show plain light for about 6 seconds.</p>
-    <div class="r"><button class="pri" data-id="restart">Change now</button><button data-id="stay">Keep the sound of now</button></div></div>
+  <div class="r"><span class="g">Listening to <b data-id="input"></b></span><button data-id="change">Change</button></div>
   <div class="f"><span>Loudness</span><span class="bar"><i data-id="loudness"></i></span></div>
   <p data-id="arrives" role="status"></p></section>
 <div class="w2 deep" data-id="deep" hidden>
@@ -105,7 +101,7 @@ export function open(box) {
   box.innerHTML = HTML;
   const at = Object.fromEntries([...box.querySelectorAll('[data-id]')].map(e => [e.dataset.id, e]));
   const stopLight = preview(at.light), flow = river(at.river);
-  let ears = listener(), going = true, run = null, number = 0, input = null, silentSince = 0, dragged = 0, last = {};
+  let ears = listener(), going = true, run = null, number = 0, silentSince = 0, dragged = 0, last = {};
 
   /* ---- the table ---- */
   const cells = {};
@@ -162,7 +158,7 @@ export function open(box) {
       for (const [name, [cell, kind]] of Object.entries(cells)) put(cell, written(heard.signals[name], kind, moment - last[name] < SHOWN));
       at.signals.dataset.number = heard.number;
     }
-    showInput(heard.input, heard.heard);
+    showInput(heard);
   }
   function nothing() {
     silentSince ||= performance.now();
@@ -173,44 +169,18 @@ export function open(box) {
     put(at.words, 'The engine does not answer. What it hears is not known.');
     for (const name of ['loudness', 'band_bass', 'band_mid', 'band_high']) width(at[name], 0);
     for (const [cell] of Object.values(cells)) put(cell, '–');
+    put(at.input, 'an input that is not known');
     put(at.arrives, '');
-    at.input.disabled = at.device.disabled = at.delay.disabled = true;
+    at.delay.disabled = true;
   }
 
   /* ---- the sound input ---- */
-  let choices = '', devices = '', asked = null;
-  function showInput(value, heard) {
-    input = value;
-    at.input.disabled = at.device.disabled = !value;
-    if (!value) { put(at.arrives, heard ? 'Sound arrives.' : 'No sound.'); return }
-    const wanted = JSON.stringify([value.start, value.computer]);
-    if (choices !== wanted) {
-      choices = wanted;
-      at.input.replaceChildren(...Object.entries({...INPUTS, ...(value.start ? {started: value.start} : {})}).map(([key, text]) => {
-        const absent = key === 'computer' && !value.computer;
-        const option = make('option', absent ? `${text} (PyAudioWPatch is not installed)` : text);
-        option.value = key;
-        option.disabled = absent;
-        return option;
-      }));
-    }
-    if (!asked && document.activeElement !== at.input) at.input.value = value.input;
-    at.devices.hidden = !value.live || !!asked;
-    const names = value.name && !value.names.includes(value.name) ? [value.name, ...value.names] : value.names;
-    if (devices !== JSON.stringify(names)) {
-      devices = JSON.stringify(names);
-      at.device.replaceChildren(...['', ...names].map(name => {
-        const option = make('option', name.replace(' [Loopback]', '') || (value.input === 'computer' ? 'The one Windows uses' : 'Found by itself'));
-        option.value = name;
-        return option;
-      }));
-    }
-    if (document.activeElement !== at.device) at.device.value = value.name;
-    const absent = value.stream === 'disconnected', opening = value.stream === 'starting';
-    put(at.arrives, absent ? 'This input is not found, or it stopped. Plug it in, or choose another one. It is tried again every second.'
-      : opening ? 'Opening the input.'
-      : heard ? 'Sound arrives.' : 'No sound. The input is open, but nothing is playing or the level is too low.');
-    at.arrives.className = absent || (!heard && !opening) ? 'problem' : 'dim';
+  function showInput(heard) {
+    const [kind, short, more] = arrival(heard), value = heard.input;
+    put(at.arrives, `${short} ${more}`.trim());
+    at.arrives.className = kind === 'bad' ? 'problem' : 'dim';
+    if (!value) return;
+    put(at.input, inputName(value));
     at.delay.disabled = !value.live;
     if (performance.now() > dragged) {
       at.delay.value = Math.round((value.delay ?? 0) * 1000);
@@ -219,28 +189,7 @@ export function open(box) {
     put(at.delaytext, value.live ? 'If the beat comes after the drums you hear, move it to the right until both fall together. It is kept for this input.'
       : 'Only for a live input. This sound is played later by the app, which already knows the beats.');
   }
-  const forget = () => {
-    asked = null;
-    at.again.hidden = true;
-    if (input) at.input.value = input.input;
-  };
-  const choose = async (kind, name = '') => {
-    await act('choose_sound_input', {input: kind, name});
-    at.input.blur();
-    at.device.blur();
-    forget();
-  };
-  at.input.onchange = () => {
-    const kind = at.input.value;
-    if (!input || kind === input.input) return forget();
-    if (input.live && kind !== 'started') return void choose(kind);
-    asked = kind;
-    at.again.hidden = false;
-    at.devices.hidden = true;
-  };
-  at.restart.onclick = () => { if (asked) choose(asked) };
-  at.stay.onclick = forget;
-  at.device.onchange = () => choose(input.input, at.device.value);
+  at.change.onclick = () => { location.hash = 'devices' };
   at.delay.oninput = () => { dragged = performance.now() + 1500; put(at.late, `${at.delay.value} ms`) };
   at.delay.onchange = () => act('set_sound_delay', {seconds: at.delay.value / 1000});
 
