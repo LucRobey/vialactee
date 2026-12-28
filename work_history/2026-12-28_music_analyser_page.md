@@ -32,7 +32,9 @@
 * `python tools/music_trial.py` (real browser, 3 known songs, live input): 12 of 12 in the last run, 11 of 12 in the run just before with the same code. The miss was one song, Sugar: 4 points under the engine's own beat, limit 2. On that song the engine itself finds 76 to 82 of 100 beats.
 * The values in the table are the engine's: 3,792 compared, 0 different.
 * Full automatic tests on Linux, Python 3.12: 977 passed. `python tools/app_trial.py`: 19 of 19.
-* Not tested: Windows, a real aux or USB cable, "What this computer plays", a real phone.
+* On the owner's Windows PC, before the list of devices was shortened: 12 of 12, 94 tests, `app_trial` 19 of 19. The check of the page against the engine passed just at its limit (95 of 100 beats shown, limit 95).
+* The list of devices had 12 names there, most of them Windows' own doubles. Only those that the engine opens are listed now.
+* Not tested: real music through "What this computer plays" (it opens), a real aux or USB cable, a real phone.
 
 ---
 
@@ -52,5 +54,5 @@
 
 ## 6. Open Items & Next Steps
 
-* [ ] Run on the Windows PC, then the owner tries the page with 3 known songs.
+* [ ] The owner tries the page with 3 known songs.
 * [ ] Repair `bar_position` with a live input (music lab).
