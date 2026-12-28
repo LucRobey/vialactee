@@ -54,5 +54,5 @@ Faults that Git did not show, because the lines did not touch:
 
 ## 6. Open Items & Next Steps
 
-* [ ] The Guide page.
+* [x] The Guide page: see [`2026-12-28_guide_page.md`](2026-12-28_guide_page.md).
 * [ ] Everything on the real NEBULA (planned by 10 January), and the failure evening on 17 January.
