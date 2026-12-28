@@ -108,7 +108,6 @@ def create_hardware(infos):
         _set_runtime_flags(infos, configured_mode, mode)
         import hardware.Light_Guard_Sender as Light_Guard_Sender
 
-        _launch_control_panel()
         return Light_Guard_Sender.create_strips([spec["count"] for spec in channel_specs])
 
     elif mode == "rpi":

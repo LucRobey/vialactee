@@ -160,7 +160,7 @@ The `HARDWARE_MODE` setting in `app_config.json` dictates how frames generated b
 | `"simulation"` | Spawns `Fake_ESP32` subprocess listening on `127.0.0.1:9001/9002` + Pygame GUI. | Same as Windows (launches X11 Pygame GUI). | Forced local visualizer. |
 | `"esp32"` | Sends UDP packets over network to `esp32_ip` ports 9001/9002 and spawns the compact `Fake_ESP32 --hud-only` control panel (Segment Modes with per-segment `<` `>` mode pickers + Transition Tester + Show Control HOLD / LIVE switch, hotkey `H`). | Sends UDP packets over network to `esp32_ip` ports 9001/9002 (skips GUI when headless). | Production network streaming to microcontroller. |
 | `"rpi"` | Falls back to simulation with warning. | Uses direct GPIO DMA NeoPixels (`board.D21`, `board.D18`) via `rpi_ws281x`. | Legacy direct GPIO connection on Raspberry Pi. |
-| `"light_guard"` | Hands pictures to Light Guard, a separate program (`python -m light_guard`), and opens the same control panel as `"esp32"`. The engine starts at 100% brightness. | Same (not tested). | Art-Net controllers. Also `Main.py --light-guard`. Settings in `config/light_guard.json`: see [`docs/manuals/light_guard.md`](../manuals/light_guard.md). |
+| `"light_guard"` | Hands pictures to Light Guard, a separate program (`python -m light_guard`). No control panel opens: the full app (`app/`) and the phone page do that work. The engine starts at 100% brightness. | Same (not tested). | Art-Net controllers. Also `Main.py --light-guard`. Settings in `config/light_guard.json`: see [`docs/manuals/light_guard.md`](../manuals/light_guard.md). |
 
 ### Channel Specification Overrides
 When using multiple LED channels, `HardwareFactory` defaults to:
