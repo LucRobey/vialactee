@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell|mcp__.*([mM]erge_?[pP]ull|[aA]uto_?[mM]erge).*)$",
+        "hooks": [
+          { "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py\"" }
+        ]
+      }
+    ]
+  }
+}

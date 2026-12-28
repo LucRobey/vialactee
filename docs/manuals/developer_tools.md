@@ -215,6 +215,24 @@ Modes not yet in `CONFORMING_MODES_PHASE_4A` are pre-redesign modes tracked diag
 2. Run `python -m tools.choreography_matrix` (with `PYTHONHASHSEED=0`), inspect the `13 x 4` tables across all 3 profiles, and verify `CALIBRATED_LEAD_FRACTION_F` and `CALIBRATED_SEC_RETAINED_G` across all modes in `CONFORMING_MODES_PHASE_4A`.
 3. Update `CALIBRATED_FOR` (and `f` / `g` if required) in `tests/governance/test_mode_choreography.py`.
 
+## 8. Git Locks (`tools/locks.py`)
+
+Checks that Git runs by itself, on every computer where they are on. They never touch the show: it uses no Git command.
+
+| When | What is refused | Time |
+|:---|:---|:---|
+| Commit | On `january` or `main`; broken syntax or an unknown name in the Python files of the commit | 1 or 2 s |
+| Push | To `january` or `main`; a branch without a `work_history/` entry; a failing test, except those marked `speed` | about 3 min, or a few seconds when only documents changed |
+| Any command, in Claude Code only | Merging a pull request, a forced push, `reset --hard`, `clean -f`, `branch -D`, skipping the locks | none |
+
+- **On, in one copy and its worktrees:** `git config core.hooksPath .githooks`. **Off:** `git config --unset core.hooksPath`.
+- `python tools/locks.py` runs the tests of the push lock now. The next push of the same content is then quick.
+- The tests need a Python with `requirements-dev.txt`: the lock uses the `.venv` of the copy, else that of the main folder.
+- The commands of the third row are read by `.claude/hooks/guard.py`, which Claude Code loads from the folder where the session started.
+- The locks themselves are tested in `tests/test_locks.py`.
+
+---
+
 ## 9. Coherence Policy Helper (`tools/coherence_helper.html`)
 
 Offline, standalone single-file editor for `config/coherence_<profile>.json` (no server, no build step: open it in Chrome or Edge).

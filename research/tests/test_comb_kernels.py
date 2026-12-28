@@ -5,6 +5,7 @@ research/tests/test_comb_kernels.py - Unit tests for research/dsp/comb_kernels.p
 import unittest
 import time
 import numpy as np
+import pytest
 
 from music.comb_kernels import build_dense_phase_bank as build_prod_dense_phase_bank
 from research.dsp.comb_kernels import (
@@ -122,6 +123,7 @@ class TestCombKernels(unittest.TestCase):
         self.assertEqual(out.dtype, np.complex128)
         self.assertTrue(np.all(np.abs(out) < 1e-10))
 
+    @pytest.mark.speed
     def test_zero_allocation_and_latency_budget(self):
         W_I, W_Q = build_sparse_impulse_comb_bank(self.bpms, fps=self.fps, buffer_len=self.M)
         y = np.random.randn(self.M)

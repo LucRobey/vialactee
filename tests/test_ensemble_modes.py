@@ -13,6 +13,7 @@ import tracemalloc
 import unittest
 
 import numpy as np
+import pytest
 
 from modes.Mode import Mode as BaseMode
 from modes.Ensemble_mode_base import Ensemble_mode_base, SILENCE_FADE_S
@@ -152,6 +153,7 @@ class TestEnsembleFamily(unittest.TestCase):
                 problems = part_violations(report)
                 self.assertEqual(problems, [], format_part_report(name, report))
 
+    @pytest.mark.speed
     def test_axiom_01_and_02(self):
         files = ("Ensemble_mode_base.py", "cast.py")
         for name, cls, _ in ENSEMBLE_MODE_SPECS:

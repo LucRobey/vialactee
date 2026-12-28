@@ -11,6 +11,7 @@ Verifies:
 """
 import unittest
 import numpy as np
+import pytest
 import time
 import gc
 import tracemalloc
@@ -177,6 +178,7 @@ class TestAllModesMusicalContext(unittest.TestCase):
             mode_no_ctx = mode_cls(mode_cls.__name__, "seg_no_ctx", listener_no_ctx, None, [0, 1, 2], np.zeros((3, 3), dtype=np.int32), {})
             mode_no_ctx.run()
 
+    @pytest.mark.speed
     def test_axiom_01_frame_execution_time(self):
         """AXIOM-01: Every mode must execute run() within the frame budget."""
         num_leds = 80

@@ -10,6 +10,7 @@ import time
 import tracemalloc
 import unittest
 import numpy as np
+import pytest
 
 from music.MusicalContextEngine import MusicalContextEngine, MusicalScene
 from mood.api import create_mood_service
@@ -105,6 +106,7 @@ class TestGlobalModes(unittest.TestCase):
                     mode.run()
                 self.assertTrue(np.all(rgb == 0), f"{mode_name} failed to decay to black in silence")
 
+    @pytest.mark.speed
     def test_axiom_01_and_02_performance_and_zero_allocation(self):
         """All 5 Global Modes satisfy AXIOM-01 (<= 0.20 ms) and AXIOM-02 (0 heap allocations in run)."""
         self.engine._current_scene = MusicalScene.GROOVE
