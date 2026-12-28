@@ -222,7 +222,7 @@ Checks that Git runs by itself, on every computer where they are on. They never 
 | When | What is refused | Time |
 |:---|:---|:---|
 | Commit | On `january` or `main`; broken syntax or an unknown name in the Python files of the commit | 1 or 2 s |
-| Push | To `january` or `main`; a branch without a `work_history/` entry; a failing test, except those marked `speed` | about 3 min, or a few seconds when only documents changed |
+| Push | To `january` or `main`; a branch without a `work_history/` entry; a failing test, except those marked `speed` | 3 to 5 min, or about 15 s when only documents changed |
 | Any command, in Claude Code only | Merging a pull request, a forced push, `reset --hard`, `clean -f`, `branch -D`, skipping the locks | none |
 
 - **On, in one copy and its worktrees:** `git config core.hooksPath .githooks`. **Off:** `git config --unset core.hooksPath`.

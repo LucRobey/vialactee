@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 GIT = r"\bgit(?:\.exe)?(?:\s+-[cC]\s+\S+|\s+--\S+)*\s+"
+TURN_ON = "the locks are off in this copy. Run this, then try again: git config core.hooksPath .githooks"
 REST = r"[^;&|\n]*"                                                       # the same command, not the next one
 DESTRUCTIVE = {                                                          # from the git-guardrails-claude-code skill
     rf"push\b{REST}(\s--force\b|\s--force-with-lease\b|\s-f\b|\s\+\S)": "a force push",
@@ -50,7 +51,7 @@ def refuse_command(command, cwd):
                 r"--get\s+core\.hookspath|config\s+core\.hookspath\s*($|[;&|\n])", bare, re.I):
             return "it changes where the locks live"
     elif re.search(GIT + r"(commit|push)\b", bare) and locks_are_off(cwd):
-        return "the locks are off in this copy. Run: git config core.hooksPath .githooks"
+        return TURN_ON
     return None
 
 
@@ -60,7 +61,7 @@ def main():
     merges = data.get("tool_name", "").startswith("mcp__")
     reason = "only the owner merges a pull request" if merges else refuse_command(command, data.get("cwd"))
     if reason:
-        print(f"REFUSED: {reason}. Do not work around this: tell the owner.", file=sys.stderr)
+        print(f"REFUSED: {reason}." + (" Do not work around this: tell the owner." if reason != TURN_ON else ""), file=sys.stderr)
         return 2
     return 0
 

@@ -82,7 +82,7 @@ def tests_problem(commit, base):
     unsaved = lines("status", "--porcelain")
     if unsaved:
         print(f"note: the tests also see {len(unsaved)} change(s) that are not in the commit", file=sys.stderr)
-    print("documents only: a few seconds" if documents_only else "running the tests, about 3 minutes",
+    print("documents only: about 15 seconds" if documents_only else "running the tests, 3 to 5 minutes",
           file=sys.stderr, flush=True)
     # Inside a hook, Git sets variables that would confuse the tests that use Git themselves.
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
