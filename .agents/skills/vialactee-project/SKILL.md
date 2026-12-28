@@ -34,7 +34,7 @@ Use this skill as the primary architectural authority for the Vialactée music-r
 ### 1. Hardware Profiles (`full` vs `small`)
 * **`full` (Default)**: 1,304 LEDs across 11 segments on 2 channels (`segs_1`: 785 LEDs, `segs_2`: 519 LEDs). Uses `segments_full.json`.
 * **`small`**: 249 LEDs across 3 segments on 1 channel (`segs_1`: `s1` 49, `s2` 108, `s3` 92). Uses `segments_small.json`.
-* **Path Resolution**: Never hardcode file paths for segments. Always use `Configuration_manager.resolve_segments_file_path(infos)`.
+* **Path Resolution**: Never hardcode file paths for segments. Always use `config.chandeliers.load_layout(infos)`: the open chandelier may also be one drawn on the Chandelier page.
 
 ### 2. PyGame Threading on Windows
 PyGame is strictly bound to the **main thread** on Windows.

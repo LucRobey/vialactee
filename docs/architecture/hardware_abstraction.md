@@ -2,7 +2,7 @@
 
 > **Location:** `docs/architecture/hardware_abstraction.md` (Tier 1 Canonical Specification)  
 > **Source Directory:** [`hardware/`](../../hardware/)  
-> **Enforcing Axioms:** [AXIOM-03: Physical Chandelier Geometry](../axioms/AXIOM-03_HARDWARE_GEOMETRY.md), [AXIOM-04: Network Protocols](../axioms/AXIOM-04_NETWORK_PROTOCOLS.md), [AXIOM-09: Scoped DSP Math Invariance](../axioms/AXIOM-09_PLATFORM_AGNOSTIC_DSP.md)
+> **Enforcing Axioms:** [AXIOM-03: Any Chandelier, Wired Either Way](../axioms/AXIOM-03_HARDWARE_GEOMETRY.md), [AXIOM-04: Network Protocols](../axioms/AXIOM-04_NETWORK_PROTOCOLS.md), [AXIOM-09: Scoped DSP Math Invariance](../axioms/AXIOM-09_PLATFORM_AGNOSTIC_DSP.md)
 
 ---
 
@@ -90,7 +90,7 @@ graph TD
 
 ## 5. The Vertical Orientation Invariant (AXIOM-03)
 
-All vertical chandelier segments (`v1`, `v2`, `v3`, `v4`, and `s1`–`s3`) are physically wired **from bottom to top**:
+Whatever the wire does, an effect sees a standing strip **from the floor up**. The strips of the two chandeliers that come with the app are wired that way. A strip wired from the top is turned over once, in `core/ChandelierSegments.py`:
 - Index `0` is at the bottom-most physical point (`start.y` is maximum Y).
 - Index `N - 1` is at the top-most ceiling attachment (`step.y = -1`).
 - In `Fake_leds.py`, vertical strips render upward (`y -= 2` per pixel).

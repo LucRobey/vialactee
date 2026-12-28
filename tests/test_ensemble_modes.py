@@ -20,8 +20,11 @@ from modes.Stalagmites_mode import Stalagmites_mode
 from tests.test_mode_helpers import TestDeadSettingsRatchet
 from tools.choreography_matrix import SyntheticListener, step_synthetic_music
 from tools.ensemble_matrix import format_part_report, measure_parts, part_violations
-from utils.cast import ALL_SEGMENTS, CANOPY, PILLARS, RUNGS
 from utils.choreography import DRIVERS
+from utils.room import cast_of
+
+CAST = cast_of("v1")        # the living room, from its drawing
+PILLARS, RUNGS, CANOPY, ALL_SEGMENTS = CAST.pillars, CAST.rungs, CAST.canopy, CAST.all
 
 ENSEMBLE_MODE_SPECS = [
     ("Stalagmites", Stalagmites_mode, "transient"),
@@ -87,7 +90,7 @@ class TestEnsembleFamily(unittest.TestCase):
                 probe = _make(cls, "Segment v1", SyntheticListener())
                 leds_by_driver = {}
                 for seg, n in FULL_PROFILE_LEDS.items():
-                    part = probe.part_of(seg)
+                    part = probe.part_of(CAST.parts[seg])
                     self.assertIn(part, cls.PARTS, f"{seg} is cast in undeclared part {part!r}")
                     leds_by_driver[cls.PARTS[part]] = leds_by_driver.get(cls.PARTS[part], 0) + n
                 # E2: LEAD names the driver whose parts cover the most LEDs.
@@ -99,9 +102,9 @@ class TestEnsembleFamily(unittest.TestCase):
             with self.subTest(mode=name):
                 listener = SyntheticListener()
                 one = _make(cls, "Segment v2", listener)
-                self.assertEqual(one.part_slices(), [(one.part_of("v2"), 0, 48)])
+                self.assertEqual(one.part_slices(), [(one.part_of(CAST.parts["v2"]), 0, 48)])
                 small = _make(cls, "Segment s2", listener)
-                self.assertEqual([p for p, _, _ in small.part_slices()], [small.part_of(s) for s in PILLARS])
+                self.assertEqual([p for p, _, _ in small.part_slices()], [small.part_of(p) for p in cast_of("s2").by_strip["s2"]])
                 composite = _make(cls, "studio_preview", listener, n=60)
                 slices = composite.part_slices()
                 self.assertEqual(len(slices), 11)
@@ -196,7 +199,7 @@ class TestEnsembleFamily(unittest.TestCase):
                 for descriptor in mode.get_settings_schema():
                     self.assertIn(descriptor["attr"], used, f"{name} declares dead setting {descriptor['attr']!r}")
                 mode.bind_segment_geometry("h00", "horizontal", ("tier:canopy", "half:left"), None)
-                self.assertEqual(mode.part_slices(), [(mode.part_of("h00"), 0, 48)])
+                self.assertEqual(mode.part_slices(), [(mode.part_of(CAST.parts["h00"]), 0, 48)])
                 mode.run()
 
 
@@ -220,7 +223,7 @@ class TestEnsembleFamily(unittest.TestCase):
                 for seg in mm.segments_list:
                     self.assertEqual(seg.get_current_mode(), name)
                     mode = seg.modes[name]
-                    self.assertEqual(mode.part_slices(), [(mode.part_of(seg.id), 0, FULL_PROFILE_LEDS[seg.id])])
+                    self.assertEqual(mode.part_slices(), [(mode.part_of(CAST.parts[seg.id]), 0, FULL_PROFILE_LEDS[seg.id])])
                     mode.run()
 
 

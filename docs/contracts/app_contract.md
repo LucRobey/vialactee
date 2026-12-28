@@ -48,7 +48,7 @@ A question that reaches the engine more than 2 s late is refused (408), never do
 
 ## 4. The saved setup
 
-`mode_master.setup` is one `SetupStore`: `config/setups/<profile>.json`, one for each chandelier, on that computer only (not in git).
+`mode_master.setup` is one `SetupStore`: `config/setups/<id>.json`, one for each chandelier, on that computer only (not in git). The file `open.txt` beside them holds the id of the open one.
 
 - `get(section, default)` gives a copy. `save(section, value, made_from=revision)` writes everything or nothing. It raises `SetupError`, whose text is for a person.
 - A page sends the `revision` it was made from. If another screen saved in the meantime, the save is refused.
@@ -61,7 +61,44 @@ A question that reaches the engine more than 2 s late is refused (408), never do
 | `color_lists` | Scene Builder | Lists of colours |
 | `cue_lists` | Cue List | Cues, their fades and durations |
 | `desk` | Decks | What the desk remembers: fade time and type |
-| `chandelier` | Chandelier | Strips, wiring direction, zones |
+| `chandelier` | Chandelier | Its name, its strips, its zones (section 6) |
 
 The names are reserved. The shape of each value is written here by the part that builds it. Any other new section gets a row here first.
 `config/storage_places.json` stays the list of scenes that come with the app. It is never written by it.
+
+## 6. The chandelier
+
+One reader: [`config/chandeliers.py`](../../config/chandeliers.py) (AXIOM-03). `full` and `small` come with the app. The others are `chandelier-1`, `chandelier-2`... Each one has its own setup, so its own scenes.
+
+```json
+{"name": "Bar", "version": 3, "strips": [
+   {"id": "left", "lamps": 60, "x": 0, "y": 60, "angle": 90, "output": 1},
+   {"id": "top", "lamps": 100, "x": 0, "y": 0, "angle": 0, "output": 1}],
+ "zones": [{"id": "z1", "name": "Pillars", "color": "#ffb000", "start": true, "strips": ["left"]}], "zones_made": 1}
+```
+
+| Field | Meaning |
+|---|---|
+| `version` | Counts the saves. A save made from an older version is refused |
+| `strips` | In the order of the wire on each output |
+| `x`, `y`, `angle` | The first LED of the wire, and where the wire goes: 0 to the right, 90 up. 1 is the space between two LEDs, and `y` grows downward |
+| `output` | 1 to 16. An output may be left out |
+| `zones` | `id` never changes and is never used again (`zones_made` counts them), the name may change. A strip may be in several zones, or in none. A zone may be empty. `start`: new scenes start with this zone |
+
+**What the rest of the engine reads:**
+
+- `mode_master.chandelier_zones()`: the zones above.
+- `segment.tags` and `segment.orientation`: on every chandelier, from the positions. A tag may have no strip: skip that group, never fail.
+- `utils.room.room_of(id)` and `cast_of(id)`: the size and the middle of the room, and the role of each strip for the room effects.
+- The coherence zones `pillars` and `horizontals` exist when the chandelier has standing and lying strips.
+
+**What the page asks** ([`core/ChandelierCommands.py`](../../core/ChandelierCommands.py)): `chandelier`, `chandelier_check`, `chandelier_save`, `chandelier_new`, `chandelier_open`, `chandelier_remove`.
+
+- Saving only the name or the zones changes them at once.
+- Saving other strips, or opening another chandelier, **starts the engine again** (about 5 seconds, with plain light). It comes back with the same scene if that chandelier has it. Do not keep the only copy of something in the engine's memory.
+- Light Guard looks at the drawing twice a second and follows by itself: the lamps, the preview, the patch.
+
+| Address of Light Guard | Answer |
+|---|---|
+| `GET limits` | What the controller of the Patch page takes: `{"controller", "outputs", "lamps"}`, the last one for each output |
+| `POST show` | `{"strip": "left"}` lights this strip alone for a few seconds, its first LED green and its last one red. Answers `{"why_not"}` |

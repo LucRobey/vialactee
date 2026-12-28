@@ -4,7 +4,7 @@ Abstract base for "ensemble" Global Modes: each part of the chandelier is an ins
 Lead: declared by each concrete subclass
 
 Concrete ensemble modes declare ``PARTS`` (part name -> driver) and implement:
-  * ``part_of(seg_id)``            - the part a canonical segment belongs to,
+  * ``part_of(part)``              - the job of a part of the cast (utils/room.py),
   * ``on_frame(ctx, dt)``          - compute the shared per-frame state once (envelopes, onsets),
   * ``render_part(part, fx, out)`` - draw one part into ``out[fx.start:fx.stop]`` (float64, 0..255).
 The base class owns part resolution, the silence protocol and the final clip / copy.
@@ -18,6 +18,7 @@ import numpy as np
 from modes.Mode import Mode
 from utils.cast import Fixture, build_fixtures
 from utils.global_mode import SegmentSpatialProfile
+from utils.room import Part, cast_of
 
 # Silence shorter than this is a gap between hits: parts keep rendering (Ensemble Law E4).
 SILENCE_FADE_S: float = 0.6
@@ -72,11 +73,10 @@ class Ensemble_mode_base(Mode):
     def _bind_parts(self) -> None:
         """Resolve the parts this segment instance renders (init / bind time only)."""
         sp = self.spatial
-        self.fixtures = build_fixtures(
-            sp.seg_id, sp.role, self.nb_of_leds, sp.split_1, sp.split_2,
-            self._fixture_coord, self.segment_phase_offset,
-        )
-        self.fixture_parts = [self.part_of(fx.seg) for fx in self.fixtures]
+        cast = cast_of(sp.seg_id)
+        parts = cast.by_strip.get(sp.seg_id) or cast.by_strip[""]
+        self.fixtures = build_fixtures(parts, self.nb_of_leds, self._fixture_coord, self.segment_phase_offset)
+        self.fixture_parts = [self.part_of(fx.part) for fx in self.fixtures]
         for fx in self.fixtures:
             length = fx.stop - fx.start
             rank = np.arange(length, dtype=np.float64)
@@ -100,7 +100,7 @@ class Ensemble_mode_base(Mode):
         return [(self.fixture_parts[i], fx.start, fx.stop) for i, fx in enumerate(self.fixtures)]
 
     # Hooks (overridden by concrete modes) -------------------------------------------------
-    def part_of(self, seg_id: str) -> str:
+    def part_of(self, part: Part) -> str:
         return ""
 
     def on_bind(self) -> None:

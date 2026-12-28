@@ -1,76 +1,51 @@
 """
 tests/governance/test_axiom_03_geometry.py
-Enforces AXIOM-03: Physical Chandelier Geometry & The Vertical Invariant
-- Exact LED pixel counts (1,304 full, 249 small)
-- Vertical strips wired bottom-up (step.y = -1 or vertical_up)
-- Dynamic path resolution via Configuration_manager
+Enforces AXIOM-03: Any Chandelier, Described in Its File, Wired Either Way
+- One reader of the drawings: config/chandeliers.py
+- The two chandeliers that come with the app keep their strips and their LEDs
+- No effect names a strip
+- The LEDs of a strip are turned over in one place
 """
-import json
-import os
-import unittest
+import re
+from pathlib import Path
 
-from config.Configuration_manager import (
-    resolve_segments_file_path,
-)
+import pytest
 
+from config import chandeliers
 
-class TestAxiom03Geometry(unittest.TestCase):
-    def setUp(self):
-        self.repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-
-    def test_full_profile_geometry_and_counts(self):
-        """Verify full profile has 1,304 LEDs across 11 segments on 2 channels."""
-        path = resolve_segments_file_path({"hardware_profile": "full"})
-        self.assertTrue(os.path.isfile(path))
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-
-        segs_1 = data.get("segs_1", [])
-        segs_2 = data.get("segs_2", [])
-        count_1 = sum(s["size"] for s in segs_1)
-        count_2 = sum(s["size"] for s in segs_2)
-
-        self.assertEqual(count_1, 785, f"Channel 1 must have 785 LEDs, got {count_1}")
-        self.assertEqual(count_2, 519, f"Channel 2 must have 519 LEDs, got {count_2}")
-        self.assertEqual(count_1 + count_2, 1304, "Total LEDs must equal 1,304")
-        self.assertEqual(len(segs_1) + len(segs_2), 11, "Total segments must equal 11")
-
-    def test_small_profile_geometry_and_counts(self):
-        """Verify small profile has 249 LEDs across 3 segments on 1 channel."""
-        path = resolve_segments_file_path({"hardware_profile": "small"})
-        self.assertTrue(os.path.isfile(path))
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-
-        segs_1 = data.get("segs_1", [])
-        count_1 = sum(s["size"] for s in segs_1)
-
-        self.assertEqual(count_1, 249, f"Channel 1 must have 249 LEDs, got {count_1}")
-        self.assertEqual(len(segs_1), 3, "Total segments must equal 3")
-
-    def test_vertical_invariant_bottom_up(self):
-        """Verify vertical strips are wired bottom-to-top (vertical_up / step.y = -1)."""
-        for profile in ["full", "small"]:
-            path = resolve_segments_file_path({"hardware_profile": profile})
-            with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-
-            for key, val in data.items():
-                if key.startswith("segs_") and isinstance(val, list):
-                    for seg in val:
-                        orientation = seg.get("orientation", "")
-                        step = seg.get("step", {})
-                        if "vertical" in orientation:
-                            self.assertIn(
-                                orientation, ["vertical", "vertical_up"],
-                                f"Segment {seg.get('name')} orientation invalid: {orientation}"
-                            )
-                            # step.y must be -1 for physical ascending wiring
-                            self.assertEqual(
-                                step.get("y"), -1,
-                                f"AXIOM-03 violation in {profile}: Segment {seg.get('name')} step.y must be -1"
-                            )
+ROOT = Path(__file__).resolve().parents[2]
+ENGINE = ("config", "connectors", "core", "hardware", "light_guard", "modes", "mood", "transitions", "utils")
 
 
-if __name__ == "__main__":
-    unittest.main()
+def engine_files():
+    return [file for folder in ENGINE for file in (ROOT / folder).rglob("*.py")
+            if file.name != "fakes.py"]
+
+
+@pytest.mark.parametrize("profile, outputs, strips", [("full", [785, 519], 11), ("small", [249], 3)])
+def test_the_chandeliers_that_come_with_the_app(profile, outputs, strips):
+    layout = chandeliers.original(profile)
+    assert chandeliers.outputs_of(layout) == outputs
+    found = [strip for _, strip in chandeliers.strips_of(layout)]
+    assert len(found) == strips
+    assert not any(strip.get("flip") for strip in found)
+    assert all(strip["step"]["y"] == -1 for strip in found if strip["orientation"] == "vertical")
+
+
+def test_one_reader_of_the_drawings():
+    readers = [file.relative_to(ROOT).as_posix() for file in engine_files()
+               if re.search(r"segments_(full|small|\{)", file.read_text(encoding="utf-8"))]
+    assert readers == ["config/chandeliers.py"]
+
+
+def test_no_effect_names_a_strip():
+    for folder in ("modes", "utils"):
+        for file in (ROOT / folder).glob("*.py"):
+            named = re.findall(r"[\"'](?:v[1-4]|h[0-3][0-2]|s[1-3])[\"']", file.read_text(encoding="utf-8"))
+            assert not named, f"{file.name} is written for one chandelier: {named}"
+
+
+def test_the_leds_are_turned_over_in_one_place():
+    users = [file.relative_to(ROOT).as_posix() for file in engine_files()
+             if re.search(r"[\"']flip[\"']", file.read_text(encoding="utf-8"))]
+    assert sorted(users) == ["config/chandeliers.py", "core/ChandelierSegments.py", "utils/room.py"]

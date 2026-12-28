@@ -17,7 +17,8 @@ from typing import Any, Dict, List
 import numpy as np
 
 from modes.Ensemble_mode_base import Ensemble_mode_base
-from utils.cast import CAST_TOPOLOGY, Fixture
+from utils.cast import Fixture
+from utils.room import Part
 
 STALAGMITES: str = "stalagmites"
 STALACTITES: str = "stalactites"
@@ -25,7 +26,7 @@ BASS_RUNGS: str = "bass_rungs"
 TREBLE_RUNGS: str = "treble_rungs"
 CANOPY: str = "canopy"
 
-# The physical chandelier decides the casting: the inner pillars stand on the floor and stop at the
+# The positions decide the casting (utils/room.py): the core pillars stand on the floor and stop at the
 # mid rungs; the outer pillars hang from the canopy and stop at the low rungs.
 _GROUP_PART: Dict[str, str] = {
     "core_pillar": STALAGMITES,
@@ -152,9 +153,8 @@ class Stalagmites_mode(Ensemble_mode_base):
         self._r_snap = self._ratio[self._ranges[1][0]:self._ranges[1][1]]
         self._r_air = self._ratio[self._ranges[2][0]:self._ranges[2][1]]
 
-    def part_of(self, seg_id: str) -> str:
-        entry = CAST_TOPOLOGY.get(seg_id)
-        return _GROUP_PART[entry[0]] if entry is not None else CANOPY
+    def part_of(self, part: Part) -> str:
+        return _GROUP_PART[part.group]
 
     def on_bind(self) -> None:
         """Cut the canopy into sparkle cells and build the deterministic sparkle table (bind time)."""

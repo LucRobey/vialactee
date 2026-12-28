@@ -1,8 +1,7 @@
 import subprocess
 import sys
 import os
-import json
-from config.Configuration_manager import resolve_segments_file_path
+from config.chandeliers import load_layout, outputs_of
 
 
 def _set_runtime_flags(infos, configured_mode, resolved_mode):
@@ -14,47 +13,15 @@ def _set_runtime_flags(infos, configured_mode, resolved_mode):
 
 def _get_channel_specs(infos=None):
     """
-    Read active segment JSON and determine channel count and LED sizes dynamically.
+    The outputs of the open chandelier and the LEDs on each one.
     Returns list of dicts: [{'channel': 1, 'count': 785, 'port': 9001, 'pin': 'D21'}, ...]
     """
     if infos is None:
         infos = {}
-    segments_path = resolve_segments_file_path(infos)
-    channel_specs = []
-
-    try:
-        with open(segments_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-
-        idx = 1
-        while f"segs_{idx}" in data:
-            channel_segments = data[f"segs_{idx}"]
-            channel_count = sum(seg.get("size", 0) for seg in channel_segments if isinstance(seg, dict))
-            port = infos.get(f"led_port{idx}", 9000 + idx)
-            default_pin = "D21" if idx == 1 else "D18"
-            pin = infos.get(f"led_pin{idx}", default_pin)
-            channel_specs.append({
-                "channel": idx,
-                "count": channel_count if channel_count > 0 else infos.get(f"led_count{idx}", 100),
-                "port": port,
-                "pin": pin
-            })
-            idx += 1
-    except Exception as e:
-        # Fallback to default 2 channels
-        count1 = infos.get("led_count1", 785)
-        count2 = infos.get("led_count2", 519)
-        channel_specs = [
-            {"channel": 1, "count": count1, "port": infos.get("led_port1", 9001), "pin": infos.get("led_pin1", "D21")},
-            {"channel": 2, "count": count2, "port": infos.get("led_port2", 9002), "pin": infos.get("led_pin2", "D18")},
-        ]
-
-    if not channel_specs:
-        channel_specs = [
-            {"channel": 1, "count": infos.get("led_count1", 100), "port": 9001, "pin": "D21"}
-        ]
-
-    return channel_specs
+    pins = {1: "D21"}
+    return [{"channel": output, "count": count, "port": infos.get(f"led_port{output}", 9000 + output),
+             "pin": infos.get(f"led_pin{output}", pins.get(output, "D18"))}
+            for output, count in enumerate(outputs_of(load_layout(infos)), 1)]
 
 
 def _launch_control_panel():

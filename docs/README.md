@@ -39,7 +39,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 - **[`docs/axioms/README.md`](./axioms/README.md)** — Master Index of the 9 Golden Axioms
   1. **[`AXIOM-01_FRAME_BUDGET.md`](./axioms/AXIOM-01_FRAME_BUDGET.md)** — 30 FPS Visual Loop, two 60 Hz analyzer steps per frame ($\le 23.5\text{ ms}$ budget)
   2. **[`AXIOM-02_ZERO_ALLOCATION.md`](./axioms/AXIOM-02_ZERO_ALLOCATION.md)** — Zero Dynamic Heap Allocations in Hot Path & Decoupled Telemetry
-  3. **[`AXIOM-03_HARDWARE_GEOMETRY.md`](./axioms/AXIOM-03_HARDWARE_GEOMETRY.md)** — Physical Chandelier Geometry & Vertical Bottom-Up Invariant
+  3. **[`AXIOM-03_HARDWARE_GEOMETRY.md`](./axioms/AXIOM-03_HARDWARE_GEOMETRY.md)** — Any Chandelier, Described in Its File, Wired Either Way
   4. **[`AXIOM-04_NETWORK_PROTOCOLS.md`](./axioms/AXIOM-04_NETWORK_PROTOCOLS.md)** — UDP Packet MTU Safety ($\le 1,202\text{ B}$) & WebSocket Throttling ($\le 10\text{ Hz}$)
   5. **[`AXIOM-05_LOOKAHEAD_SYNC.md`](./axioms/AXIOM-05_LOOKAHEAD_SYNC.md)** — 5.0s Lookahead Buffer & Speaker Cone Back-Projection, or beats predicted ahead with live sound ($< 50\text{ ms}$)
   6. **[`AXIOM-06_PERCEPTUAL_RHYTHM.md`](./axioms/AXIOM-06_PERCEPTUAL_RHYTHM.md)** — Perceptual Invariance, Graceful Confidence Decay & `is_real_beat` Strobe Gating

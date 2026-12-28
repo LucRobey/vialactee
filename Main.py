@@ -21,6 +21,7 @@ import core.Mode_master as Mode_master
 import core.ShowKeeper as ShowKeeper
 import hardware.HardwareFactory as HardwareFactory
 import config.Configuration_manager as Configuration_manager
+from config import chandeliers
 from light_guard.process_tree import stop_with_light_guard
 from light_guard.show_memory import RESTART_CODE
 
@@ -248,6 +249,9 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
 
     if cli_args.profile:
         infos["hardware_profile"] = cli_args.profile
+        infos["profile_is_fixed"] = True
+    else:       # the one opened last on the Chandelier page
+        infos["hardware_profile"] = chandeliers.open_id(infos.get("hardware_profile"))
     if cli_args.model:
         infos["analyzer_model"] = cli_args.model
     if cli_args.server:

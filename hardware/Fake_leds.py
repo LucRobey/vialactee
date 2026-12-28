@@ -106,14 +106,11 @@ class FakeLedsVisualizer:
     def _load_visualizer_segments_def(cls, infos=None):
         """
         Build segments_def dynamically based on active hardware profile.
-        Reconstructs the layout directly from the active segment JSON file
-        (resolved via resolve_segments_file_path) to maintain a single source of truth.
+        Reads the layout from config/chandeliers.py to maintain a single source of truth.
         """
         try:
-            from config.Configuration_manager import resolve_segments_file_path
-            seg_path = resolve_segments_file_path(infos)
-            with open(seg_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+            from config.chandeliers import load_layout
+            data = load_layout(infos)
 
             channel_keys = [k for k in data.keys() if k.startswith("segs_")]
             channel_keys.sort(key=lambda k: int(k.split("_")[1]) if k.split("_")[1].isdigit() else 0)

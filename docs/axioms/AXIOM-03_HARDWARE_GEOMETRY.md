@@ -1,50 +1,45 @@
-# AXIOM-03: Physical Chandelier Geometry & The Vertical Invariant
+# AXIOM-03: Any Chandelier, Described in Its File, Wired Either Way
 
 **Tier:** Tier 0 (Untouchable Golden Axiom)  
-**Status:** Inviolable Law  
-**Enforcement:** `tests/governance/test_axiom_03_geometry.py`, `config/Configuration_manager.py`  
+**Status:** Inviolable Law. Rewritten on 2026-12-28 with luc's go: it used to accept two chandeliers only, wired from the bottom up.  
+**Enforcement:** `tests/governance/test_axiom_03_geometry.py`, `config/chandeliers.py`  
 
 ---
 
 ## 1. Specification
 
-1. **Single Source of Truth:**
-   All hardware strip geometry, physical LED pixel counts, cable channels, and 2D visual layout coordinates are defined exclusively in:
-   - `config/segments_full.json` (Full Profile: 1,304 LEDs, 11 segments, 2 SPI/UDP channels)
-   - `config/segments_small.json` (Small Profile: 249 LEDs, 3 segments, 1 channel)
-2. **Dynamic Path Resolution:**
-   No code in the repository may hardcode path strings to `segments_full.json` or `segments_small.json`. All segment layout paths must be dynamically resolved via `config/Configuration_manager.py`:
-   - `resolve_segments_file_path(infos)`
-3. **The Vertical Invariant:**
-   Physical vertical chandelier strips (`v1` through `v4` in full profile, `s1` through `s3` in small profile) are physically wired **bottom-to-top**:
-   - Starting point: Lowest physical altitude ($Y_{\text{start}}$).
-   - Progression: `vertical_up` direction with coordinate step `step.y = -1` (moving upwards in the 2D matrix, index decrement $Y$).
-   - Inverting or mirroring this invariant inverts the spatial physics of the room, corrupting wave propagation, gravity falls, and matrix rain animations.
-4. **Channel Segregation:**
-   - In the `full` profile:
-     - Channel 1 (`segs_1`): 785 LEDs.
-     - Channel 2 (`segs_2`): 519 LEDs.
-     - Total: 1,304 physical LEDs.
-   - In the `small` profile:
-     - Channel 1 (`segs_1`): 249 LEDs (`s1`: 49, `s2`: 108, `s3`: 92).
+1. **One reader:**
+   What a chandelier is (its strips, their places, their LEDs, their outputs, the way of the wire) comes only from `config/chandeliers.py`. It reads two sources, and nothing else reads them:
+   - the drawing that comes with the app: `config/segments_full.json` and `config/segments_small.json`;
+   - the drawing made on the Chandelier page: the section `chandelier` of `config/setups/<id>.json` ([shape](../contracts/app_contract.md)). It wins over the first.
+2. **Nothing is written for one chandelier:**
+   No effect, transition or page names a strip (`v1`, `h20`), a number of strips, a number of LEDs or a number of outputs. Who plays what is worked out from positions, in `utils/room.py`.
+3. **Wired either way, seen one way:**
+   A wire may start at either end of a strip. `config/chandeliers.py` marks with `flip` a standing strip wired from the top, and a lying strip wired from the right. `core/ChandelierSegments.py` is the only place of the engine that turns them over. For every effect and transition, LED 0 is **the lowest one** of a standing strip and **the leftmost one** of a lying strip. Changing the order anywhere else would corrupt gravity falls, waves and rain.
+4. **The outputs are those of the wire:**
+   `segs_1`, `segs_2`... hold the strips of each output of the controller, in the order of the wire. An output may be empty. Light Guard sends the picture in this order.
+5. **A wrong file never stops the show:**
+   A drawing that cannot be used is refused with a sentence for a person when it is saved. When it is read, the drawing that comes with the app plays instead.
 
 ---
 
 ## 2. Geometric Mapping Reference
 
 ```
-Visual Top (Matrix Y = 0)
-    ▲
-    │   step.y = -1 (physical wiring ascends)
+Visual Top (Y = 0)
+    ▲                                   wire from the top (step.y = 1): flip, turned over once
+    │   LED 0 is the lowest one         wire from the bottom (step.y = -1): as it is
     │
-Visual Bottom (Matrix Y = 246)
-Physical Connector / Base
+Visual Bottom (Y grows downward)
 ```
+
+A strip stands when it rises at about 53 degrees or more. Otherwise it lies.
 
 ---
 
 ## 3. Violation Conditions
 
-- Hardcoding file paths to configuration JSONs outside `Configuration_manager.py`.
-- Declaring vertical strip mappings with positive Y-steps (`step.y > 0` or top-to-bottom indices).
-- Desynchronization between `segments_*.json` and runtime `HardwareFactory` channel counts.
+- Reading `segments_*.json` or the section `chandelier` outside `config/chandeliers.py`.
+- An effect that names a strip, or that only works with a given number of strips.
+- Turning the LEDs of a strip over anywhere else than in `core/ChandelierSegments.py`.
+- A number of LEDs in `HardwareFactory` or in Light Guard that does not come from the drawing.

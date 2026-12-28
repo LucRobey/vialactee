@@ -32,7 +32,7 @@ graph TD
 
 ### Invariant Rules
 1. **Never Hardcode File Paths:** Never import static strings like `"config/segments_full.json"`. Always use:
-   * `Configuration_manager.resolve_segments_file_path(infos)`
+   * `config.chandeliers.load_layout(infos)`: the drawing of the open chandelier (AXIOM-03)
 2. **Synchronized `infos` Dictionary:** In `Main.py`, `app_config.json` is loaded into a dictionary (`infos`), passed to `Configuration_manager.resolve_audio_config(infos)`, and then passed into subsystems (`Listener`, `Local_Microphone`, `Mode_master`, `HardwareFactory`).
 3. **Live Persistence:** Changes made to `luminosity`, `sensibility`, `auto_transition_time` or the per-mode `mode_settings` via the Web UI are persisted back to `config/app_config.json` by `Mode_master` (debounced atomic write through `AppConfigStore`).
 
@@ -230,7 +230,7 @@ Maps human-readable visual mode names to Python module/class names in `/modes/`,
 
 ## 7. Physical Geometry, Tags & UI Topology: `segments_full.json` & `segments_small.json`
 
-These files represent the **single source of truth** uniting physical LED mapping, geometry tags, and the Wabb Topology Web UI.
+The two chandeliers that come with the app. A drawing made on the Chandelier page has the same content once read, but is saved on that computer only ([shape](../contracts/app_contract.md)). `config/chandeliers.py` is the only reader. `middle`, `room` and `column` are optional: worked out from the positions when they are missing.
 
 ### Segment Definition Schema
 
@@ -261,7 +261,7 @@ These files represent the **single source of truth** uniting physical LED mappin
 
 * **Physical Geometry & Tags (for spatial transitions, coherence rules & visualizer):**
   * `size` (or `length`): Number of physical LEDs on this strip.
-  * `orientation`: `"horizontal"`, `"vertical"`, `"vertical_up"`. (Vertical strips strictly follow the Vertical Invariant: AXIOM-03). Also exposed implicitly as `orientation:vertical` / `orientation:horizontal` to coherence rules.
+  * `orientation`: `"horizontal"`, `"vertical"`, `"vertical_up"`. (LED 0 is the lowest one, whatever the wire: AXIOM-03). Also exposed implicitly as `orientation:vertical` / `orientation:horizontal` to coherence rules.
   * `tags`: Controlled geometry tags (`tier:canopy|mid|low`, `half:left|right`, `pos:outer|inner`, `size:long|medium|short`) used by `transitions/policy.py` and `transitions/stagger.py`.
   * `start` & `step`: 2D spatial coordinate vectors used by `Configuration_manager.get_segment_coordinates()` to compute spatial wave effects across strips.
   * `channel`: Hardware output channel (1 or 2).

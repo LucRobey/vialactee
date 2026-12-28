@@ -8,7 +8,7 @@ import json
 import time
 from pathlib import Path
 
-from config.Configuration_manager import resolve_segments_file_path
+from config.chandeliers import load_layout, strips_of
 
 FOLDER = Path(__file__).resolve().parents[1] / "app"
 KINDS = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -30,16 +30,10 @@ def page_file(path):
 
 def strip_places(profile):
     """Where each strip is, in the order of the lamps of the picture. y grows downward."""
-    path = resolve_segments_file_path({"hardware_profile": profile})
-    segments = json.loads(Path(path).read_text(encoding="utf-8"))
-    places, output = [], 1
-    while f"segs_{output}" in segments:
-        places += [{"id": strip["id"], "output": output, "lamps": strip["size"],
-                    "x": strip["start"]["x"], "y": strip["start"]["y"],
-                    "dx": strip["step"]["x"], "dy": strip["step"]["y"]}
-                   for strip in segments[f"segs_{output}"]]
-        output += 1
-    return places
+    return [{"id": strip["id"], "output": output, "lamps": strip["size"],
+             "x": strip["start"]["x"], "y": strip["start"]["y"],
+             "dx": strip["step"]["x"], "dy": strip["step"]["y"]}
+            for output, strip in strips_of(load_layout({"hardware_profile": profile}))]
 
 
 class FullApp:

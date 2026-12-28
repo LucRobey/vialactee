@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from config.Configuration_manager import resolve_segments_file_path
+from config.chandeliers import load_layout, outputs_of
 from light_guard.wiring import is_colour_order
 
 FILE = Path(__file__).resolve().parents[1] / "config" / "light_guard.json"
@@ -75,9 +75,4 @@ def read_settings(path=FILE):
 
 def strip_sizes(profile):
     """Lamps on each output, from the description of the chandelier."""
-    path = resolve_segments_file_path({"hardware_profile": profile})
-    segments = json.loads(Path(path).read_text(encoding="utf-8"))
-    strips = []
-    while f"segs_{len(strips) + 1}" in segments:
-        strips.append(sum(s["size"] for s in segments[f"segs_{len(strips) + 1}"]))
-    return strips
+    return outputs_of(load_layout({"hardware_profile": profile}))

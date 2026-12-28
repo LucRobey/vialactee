@@ -1,9 +1,9 @@
 # Physical Matrix Coordinates & Channel Mapping
 
 > **Location:** `docs/reference/coordinates_matrix.md` (Tier 1 Canonical Specification)  
-> **Enforcing Axioms:** [AXIOM-03: Physical Chandelier Geometry & Vertical Invariant](../axioms/AXIOM-03_HARDWARE_GEOMETRY.md)
+> **Enforcing Axioms:** [AXIOM-03: Any Chandelier, Wired Either Way](../axioms/AXIOM-03_HARDWARE_GEOMETRY.md)
 
-This document specifies the exact physical coordinates, 2D matrix projections, and hardware channel assignments for all LED segments on the Vialactée chandelier.
+This document specifies the exact physical coordinates, 2D matrix projections, and hardware channel assignments for all LED segments of the two chandeliers that come with the app. Others are drawn on the Chandelier page.
 
 ---
 
@@ -12,7 +12,7 @@ This document specifies the exact physical coordinates, 2D matrix projections, a
 The global chandelier layout is mapped onto a 2D coordinate space spanning **432 columns (X)** by **246 rows (Y)**:
 - **Origin `(0, 0)`:** Top-left corner of the spatial bounding box.
 - **Horizontal Segments:** Step horizontally from left to right (`step.x = 1, step.y = 0`).
-- **Vertical Segments:** Strictly adhere to the **Vertical Invariant (AXIOM-03)**: physically wired from **bottom to top** (`"vertical_up"`, `step.x = 0, step.y = -1`).
+- **Vertical Segments:** On these two, physically wired from **bottom to top** (`"vertical_up"`, `step.x = 0, step.y = -1`).
 
 ---
 

@@ -120,7 +120,7 @@ class Beat_blast_kick_mode(Mode):
 
     def _recompute_spatial_buffers(self) -> None:
         """Distance from the installation's centre (as the original), band weights by distance, thirds of height."""
-        np.hypot(self.spatial.x_norm - 0.620, self.spatial.y_norm - 0.450, out=self._radius)
+        np.hypot(self.spatial.x_norm - self.spatial.middle_x, self.spatial.y_norm - self.spatial.middle_y, out=self._radius)
         np.clip((self._radius / 0.70 * 255.0).astype(np.int32), 0, 255, out=self._lut_indices)
         r = np.clip(self._radius / 0.70, 0.0, 1.0)
         np.clip(1.0 - r / 0.45, 0.0, 1.0, out=self._w_bass)
