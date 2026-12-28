@@ -29,7 +29,7 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
-from research.truth import buildups, measures, meter
+from research.truth import buildups, measures, meter, risers, third_opinion
 from research.truth.labels import apply_labels, finalize
 from research.truth.report import write_report
 from research.truth.sections import section_changes
@@ -136,7 +136,8 @@ def trained_drum_hits(adtof: Optional[dict], measured_kicks: List[float], drumse
     kick: M2 when a low-band peak of the drum stem (a direct measurement) sits at the same instant, else M1.
     snare: M2 when DrumSep, a second tool, has it too, see second_snare_opinion().
     hat: M2 when DrumSep hears metal there too, see second_hat_opinion().
-    other pieces: M1 when the model finds the hit both in the mix and in the drum stem, W when in the mix only.
+    tom, cymbal: M2 when LarsNet hears them too, see third_opinion.py (applied afterwards).
+    without a second tool: M1 when the model finds the hit both in the mix and in the drum stem, W when in the mix only.
     (Mix and stem are two runs of the same model: that is a consistency check, not a second tool.)
     """
     if not adtof:
@@ -214,6 +215,8 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
             "drums": b.get("drums", []),
         })
     trained = trained_drum_hits(_load(OUT / "adtof" / f"{tid}.json"), info.get("kick_times", []), _load(OUT / "drumsep" / f"{tid}.json"))
+    if trained is not None and third_opinion.ready(OUT, tid):
+        trained.update(third_opinion.of_track(OUT, tid))
     if trained:
         by_piece = {k: np.array([h[0] for h in v if h[2] != "W"]) for k, v in trained.items()}
         for b in beats:
@@ -265,7 +268,8 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
                 for a, e in vocal_old.get("segments", [])
             ],
             "other_present": plain("other_present", "M1", "other stem level"),
-            "riser": [{**r, "level": "W", "source": "brightness rising"} for r in regs.get("riser", [])],
+            "riser": risers.of_track(OUT, tid) if all((OUT / m / tid / "drums.wav").exists() for m in risers.MODELS)
+            else [{**r, "level": "W", "source": "brightness rising"} for r in regs.get("riser", [])],
         },
         "moments": [{**m, "level": "M1"} for m in info.get("moments", [])],
         "drops": [

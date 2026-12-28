@@ -1,0 +1,45 @@
+{
+ "run": "2026-12-28_riser_climb",
+ "started": "2026-12-28",
+ "signals": [
+  "riser"
+ ],
+ "idea": "M45",
+ "candidate": "RiserClimbAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "decided",
+ "grades": [
+  {
+   "date": "2026-12-28",
+   "candidate": "RiserClimbAudioAnalyzer",
+   "open": {
+    "riser": 0.6678111111111111
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-28",
+  "candidate": "RiserClimbAudioAnalyzer",
+  "signals": {
+   "riser": {
+    "production": null,
+    "candidate": 0.65625,
+    "open": 0.6678111111111111
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-28",
+  "verdict": "propose",
+  "summary": "a steady climb of the sound above the bass: 13 of 18 clear climbs of the check songs, 4 false alarms in 48 minutes (F1 74, by chance 24); sure only 3.5 s after the start"
+ },
+ "decision": {
+  "date": "2026-12-28",
+  "decision": "approved",
+  "note": "luc, 2026-12-28: yes"
+ },
+ "findings": true
+}

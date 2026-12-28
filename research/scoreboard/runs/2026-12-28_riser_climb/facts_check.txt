@@ -1,0 +1,4 @@
+F1 74: 13 of 18 found, 4 false alarms in 48 minutes, heard 0.5 s after the start
+02 1/1 false 0 answers 3 | 04 3/5 false 0 answers 18 | 06 2/3 false 3 answers 14 | 08 0/0 false 0 answers 0 | 10 5/5 false 0 answers 8 | 12 0/1 false 1 answers 3 | 14 0/1 false 0 answers 5 | 16 1/1 false 0 answers 4 | 18 0/0 false 0 answers 2 | 20 1/1 false 0 answers 3
+with live sound (3.5 s later): F1 76: 13 of 18, 3 false
+by chance (moved by 20 to 115 s): F1 24

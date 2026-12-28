@@ -41,6 +41,8 @@ def _note(kind: str, name: str, details: List[dict]) -> str:
         off = avg("offset_ms")
         return (f"finds {_pct(avg('found'))}% of them; {_pct(avg('right'))}% of what it reports is real"
                 + ("" if off != off else f"; typically {abs(off):.0f} ms {'late' if off > 0 else 'early'}"))
+    if avg("heard_after_s") == avg("heard_after_s"):
+        return f"finds {_pct(avg('found'))}% of them; {_pct(avg('right'))}% of what can be judged is real"
     if kind == "state":
         if avg("when_on") != avg("when_on"):
             return f"the truth has none on these tracks; the signal is on {_pct(1 - avg('when_off'))}% of the time"

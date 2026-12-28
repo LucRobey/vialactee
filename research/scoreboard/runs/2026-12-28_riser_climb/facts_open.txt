@@ -1,0 +1,4 @@
+F1 70: 16 of 25 found, 5 false alarms in 46 minutes, heard 0.5 s after the start
+01 0/3 false 2 answers 4 | 03 2/3 false 0 answers 9 | 05 0/2 false 0 answers 0 | 07 2/3 false 2 answers 12 | 09 1/1 false 0 answers 2 | 11 0/0 false 0 answers 1 | 13 4/5 false 0 answers 8 | 15 1/1 false 0 answers 2 | 17 3/3 false 0 answers 7 | 19 3/4 false 1 answers 4
+with live sound (3.5 s later): F1 68: 15 of 25, 4 false
+by chance (moved by 20 to 115 s): F1 13

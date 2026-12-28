@@ -62,6 +62,27 @@ def event_score(est: Sequence[float], ref: Sequence[float], tol: float, gradeabl
             "offset_ms": float(np.median(offsets) * 1000) if len(offsets) else float("nan")}
 
 
+def climb_score(est: np.ndarray, regions: Sequence[dict], fps: float) -> Dict[str, float]:
+    """A stretch that is only certain once it has lasted (a riser), counted as a whole: a sure one is found when the signal is on at some
+    moment from 0.5 s after its start to 1 s after its end; an answer (cuts under 2 s joined) that comes within 1 s of no stretch, sure or
+    weak, is a false alarm. NaN without a sure one. `heard_after_s`: from its start to the answer, for those found."""
+    on, n = np.flatnonzero(est), len(est)
+    found, delays, near = 0, [], np.zeros(n, dtype=bool)
+    sure = [r for r in regions if r["level"] in MAY_GRADE]
+    for r in regions:
+        near[max(0, int((r["start"] - 1.0) * fps)): int((r["end"] + 1.0) * fps)] = True
+    for r in sure:
+        inside = on[(on >= (r["start"] + 0.5) * fps) & (on <= (r["end"] + 1.0) * fps)]
+        found += len(inside) > 0
+        delays += [inside[0] / fps - r["start"]] if len(inside) else []
+    answers = np.split(on, np.flatnonzero(np.diff(on) > 2.0 * fps) + 1) if len(on) else []
+    false = sum(not near[a].any() for a in answers)
+    share, right = (found / len(sure) if sure else float("nan")), (found / (found + false) if found + false else float("nan"))
+    f1 = float("nan") if not sure else 2 * share * right / (share + right) if found else 0.0
+    return {"f1": f1, "found": share, "right": right, "n_truth": len(sure), "n_found": found, "n_false": false, "n_est": len(answers),
+            "heard_after_s": float(np.median(delays)) if delays else float("nan")}
+
+
 def regions_to_mask(regions: Sequence[Sequence[float]], n: int, fps: float) -> np.ndarray:
     mask = np.zeros(n, dtype=bool)
     for a, b in regions:

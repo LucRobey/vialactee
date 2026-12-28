@@ -152,6 +152,9 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
         out.update(checked=strong["f1"] if strong["n_truth"] else NAN, all=every["f1"] if every["n_truth"] else NAN,
                    detail={"found": every["found"], "right": every["right"], "offset_ms": every["offset_ms"],
                            "n_truth": every["n_truth"], "n_est": every["n_est"]})
+    elif ref == "regions.riser":
+        score = grade.climb_score(np.nan_to_num(est) > 0, truth["regions"].get("riser", []), fps)
+        out.update(checked=score["f1"], all=score["f1"], detail=score)
     elif ref.startswith("regions."):
         name = ref.split(".", 1)[1]
         regions = [r for r in truth["regions"].get(name, []) if r.get("level") != "W"]      # weak truth never grades
