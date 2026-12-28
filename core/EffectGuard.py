@@ -16,7 +16,7 @@ without it (core/ShowKeeper.py).
 """
 import logging
 import time
-from typing import Any, Dict, Iterable, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 
@@ -51,6 +51,7 @@ class BrokenEffects:
         self._pinned: Dict[str, Tuple[str, ...]] = {}   # {segment id: broken effects its layer still names}
         self._offer_all: bool = False
         self.running: Any = _NobodyAsks()               # told the effect that is working, "" when it is done
+        self._decks: List["BrokenEffects"] = [self]
 
     def __contains__(self, name: Any) -> bool:
         return name in self.reasons
@@ -59,8 +60,21 @@ class BrokenEffects:
         if name in self.reasons:
             return
         self.reasons[name] = reason
-        self.changed = True
+        for deck in self._decks:
+            deck.changed = True
         logger.error("Effect '%s' broke on %s and is left out until restart. %s", name, segment_name, reason)
+
+    def for_another_deck(self) -> "BrokenEffects":
+        """The same effects are left out there, but its transition sector is told on its own."""
+        other = BrokenEffects()
+        other.reasons, other._decks = self.reasons, self._decks
+        self._decks.append(other)
+        return other
+
+    def tell_running(self, listener: Any) -> None:
+        """On every deck, tell this one which effect is working."""
+        for deck in self._decks:
+            deck.running = listener
 
     def healthy(self, names: Iterable[str]) -> Tuple[str, ...]:
         return tuple(n for n in names if n != SAFE_LIGHT and n not in self.reasons)

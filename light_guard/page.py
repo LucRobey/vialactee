@@ -185,7 +185,8 @@ def page_server(desk, pin, port, address="", patch_desk=None, full_app=None):
         def _send_engine(self, method, body=None):
             path = self.path.removeprefix("/app/engine")
             code, answer = full_app.ask_engine(method, path, body)
-            self._send(code, answer, "application/json")
+            binary = path == "/pictures" and code == 200
+            self._send(code, answer, "application/octet-stream" if binary else "application/json")
 
         def _enter(self, typed):
             card, wait = pin.enter(typed)

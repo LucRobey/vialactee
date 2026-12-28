@@ -214,6 +214,11 @@ It starts every Storage Place from the full app on a simulated NEBULA, compares 
 light the controller received, and stops the engine by force twice (about 1 minute, silent).
 `--only-keep` tests nothing: it leaves everything open, to try the app by hand.
 
+    python tools/desk_trial.py
+
+It prepares Deck B while Deck A plays, runs five cues, clicks a scene, resumes, and stops the engine by
+force twice, on the same simulated NEBULA (about 2 minutes, silent).
+
     python tools/rehearsal.py
 
 It rehearses the failure evening of the January plan on a simulated MADRIX NEBULA: broken and

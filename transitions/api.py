@@ -298,6 +298,10 @@ class TransitionService:
         """
         raise NotImplementedError
 
+    def restart_interval(self) -> None:
+        """The whole time between automatic transitions starts again, and earlier music events are forgotten."""
+        raise NotImplementedError
+
     def set_auto_interval(self, seconds: float) -> None:
         """Time between automatic transitions."""
         raise NotImplementedError

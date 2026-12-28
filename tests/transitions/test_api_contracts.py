@@ -122,7 +122,7 @@ class TestFrontDoor(unittest.TestCase):
             "set_installation", "set_installation_snapshot", "update", "acknowledge",
             "request_next", "request_drop", "set_locked", "settle", "set_auto_interval",
             "blend", "get_status", "configure", "allocate_initial",
-            "set_layers",
+            "set_layers", "restart_interval",
         }
         public = {n for n, _ in inspect.getmembers(TransitionService, inspect.isfunction) if not n.startswith("_")}
         self.assertEqual(expected, public)
