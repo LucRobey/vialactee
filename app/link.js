@@ -80,15 +80,16 @@ export async function wish(what) {
 }
 
 /** Something the engine does: an action of the page "app" of core/CommandRouter.py.
-    Returns its result, with `applied`. The reason of a refusal is shown at the bottom. */
-export async function act(action, payload = {}) {
+    Returns its result, with `applied`. The reason of a refusal is shown at the bottom.
+    `quiet`: a page reads something by itself, so the message at the bottom stays. */
+export async function act(action, payload = {}, quiet = false) {
   try {
     const answer = await call('engine/do', {action, payload}), value = await answer.json();
     if (value.state) takeEngine(value.state, ++engineOrder);
     const result = value.result ?? value;
-    say(result.applied ? '' : result.message || 'The engine refused.');
+    if (!quiet) say(result.applied ? '' : result.message || 'The engine refused.');
     return result;
-  } catch { say('Not done: no contact with Light Guard. Press again.'); return {applied: false} }
+  } catch { if (!quiet) say('Not done: no contact with Light Guard. Press again.'); return {applied: false} }
 }
 
 /** The moment of a press (event.timeStamp) in the clock of the computer that runs the show. */

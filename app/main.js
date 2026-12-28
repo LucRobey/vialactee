@@ -19,7 +19,8 @@ const PAGES = {
 let page = null, sliding = 0, sayTimer;
 
 /* ---- pages ---- */
-const chosen = () => location.hash.slice(1) in PAGES ? location.hash.slice(1) : 'scenes';
+const asked = () => location.hash.slice(1).split('/')[0];        // what follows a slash is for the page itself
+const chosen = () => asked() in PAGES ? asked() : 'scenes';
 function openPage() {
   page?.close?.();
   $('here').replaceChildren();
@@ -92,7 +93,7 @@ $('master').oninput = async () => {
 
 /* ---- the PIN ---- */
 function door(closed) {
-  if (closed !== $('door').hidden) return;        // already so
+  if ($('door').hidden !== closed && $('desk').hidden === closed) return;        // already so
   $('door').hidden = !closed;
   $('desk').hidden = $('foot').hidden = closed;
   if (closed) { page?.close?.(); page = null; $('pin').focus() } else openPage();

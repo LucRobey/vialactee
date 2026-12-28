@@ -15,6 +15,7 @@ import numpy as np
 import core.PanelCommands as PanelCommands
 import core.StoragePlaces as StoragePlaces
 import core.TransitionBridge as TransitionBridge
+from core.EffectGuard import OFF
 from core.Mode_master import Mode_master
 from core.StoragePlaces import AUTO, FREE, Layer, PlaceError, StoragePlace
 from transitions.api import LayerSpec, MusicSnapshot, PolicyError
@@ -139,7 +140,7 @@ class TestStarting(StoragePlaceCase):
     def test_pressing_a_place_at_any_moment_leaves_only_its_effects(self):
         music = show(seed=3)
         rng = random.Random(3)
-        pool = sorted(m for m in self.mm.segments_list[0].modes if not self.mm.segments_list[0].modes[m].IS_GLOBAL)
+        pool = sorted(m for m in self.mm.segments_list[0].modes if m != OFF and not self.mm.segments_list[0].modes[m].IS_GLOBAL)
         for _ in range(60):
             for _ in range(rng.randrange(1, 15 * FPS)):
                 frame(self.mm, next(music))
@@ -183,7 +184,7 @@ class TestStarting(StoragePlaceCase):
         left_out = {"Spectral Avalanche", "Concentric Radial Ripple", "Extending Waves", "Shining Stars"}
         names = ("Test Day", "Test Day Room")
         allowed = {name: set(self.mm._storage_places[name].layers[0].allowed) for name in names}
-        self.assertEqual(set.union(*allowed.values()), set(self.mm.segments_list[0].modes) - left_out)
+        self.assertEqual(set.union(*allowed.values()), set(self.mm.segments_list[0].modes) - left_out - {OFF})
         music = show(seed=6)
         for name in names:
             self.assertEqual(PanelCommands.start_storage_place(self.mm, name), "")

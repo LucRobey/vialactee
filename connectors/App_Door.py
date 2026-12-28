@@ -17,6 +17,7 @@ from typing import Any, Dict, List
 from aiohttp import web
 
 import core.AppCommands  # noqa: F401  registers the actions of the page "app"
+from core.SceneCommands import scene_state
 from connectors.Light_Guard_Link import LightGuardLink
 
 HOST, PORT = "127.0.0.1", 9012
@@ -34,6 +35,7 @@ def app_state(mode_master: Any, link: LightGuardLink) -> Dict[str, Any]:
         "bpm": round(float(mode_master.listener.bpm or 0.0), 1),
         "locked": bool(status.is_locked),
         "broken": dict(mode_master.broken_effects.reasons),
+        **scene_state(mode_master),
         "revision": mode_master.setup.revision,
     }
 

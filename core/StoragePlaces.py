@@ -81,7 +81,8 @@ def load_places(path: str = PLACES_PATH) -> Dict[str, StoragePlace]:
         return {FREE.name: FREE}
 
 
-def _members(group: str, segments: Sequence[Any], zones: Dict[str, Any]) -> Tuple[str, ...]:
+def strips_of(group: str, segments: Sequence[Any], zones: Dict[str, Any]) -> Tuple[str, ...]:
+    """The strips of a group: "all", a zone of the segments file, a tag or one strip."""
     ids = tuple(s.id for s in segments)
     if group == "all":
         return ids
@@ -102,7 +103,7 @@ def resolve(place: StoragePlace, segments: Sequence[Any], zones: Dict[str, Any])
     modes = {name: bool(getattr(mode, "IS_GLOBAL", False)) for s in segments for name, mode in s.modes.items()}
     specs, kinds, room_names = [], set(), []
     for layer in place.layers:
-        members = _members(layer.group, segments, zones)
+        members = strips_of(layer.group, segments, zones)
         if not members:
             raise PlaceError(f"No segment in the group '{layer.group}'")
         names = layer.allowed if layer.effect == AUTO else (layer.effect,)

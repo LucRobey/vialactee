@@ -11,7 +11,7 @@ Rules (enforced by tests/governance/test_mood_isolation.py):
 - Only standard library + numpy appear here.
 
 Doors:
-  IN : update(dt, scene) every frame, request_palette(name, duration, hold), next_palette(), set_auto_scene()
+  IN : update(dt, scene) every frame, request_palette(name, duration, hold), next_palette(), set_auto_scene(), define_palette()
   OUT: colors() (live read-only (4, 3) int32 view), modifiers() (live read-only (4,) float32 view), get_status() (MoodStatus)
 
 Guarantees:
@@ -19,7 +19,7 @@ Guarantees:
 - colors() and modifiers() always return the SAME read-only arrays, so callers may keep them.
 """
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import Dict, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -63,7 +63,18 @@ class MoodService:
         """Let the music scene choose the palette (debounced)."""
         raise NotImplementedError
 
+    def define_palette(self, name: str, colors: Sequence[Sequence[int]]) -> bool:
+        """
+        Add a palette of 4 colours made by a person, or change it, even on stage. It can be requested,
+        but the music never picks it. False when `name` is a curated palette or the colours are not 4 RGB values.
+        """
+        raise NotImplementedError
+
     # --- outputs -------------------------------------------------------------
+
+    def curated_palettes(self) -> Dict[str, Tuple[Tuple[int, ...], ...]]:
+        """The palettes that come with the app, {name: 4 RGB colours}."""
+        raise NotImplementedError
 
     def colors(self) -> np.ndarray:
         """Live blended colours: read-only (4, 3) int32 [primary, secondary, accent, background]."""

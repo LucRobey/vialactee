@@ -1,11 +1,12 @@
 /* Scene List: what plays, the real light, and the scenes to start. */
-import {act, showClock, wish} from '../link.js';
+import {act, now, showClock, wish} from '../link.js';
 import {preview} from '../preview.js';
 
 const HTML = `
 <section class="pn" aria-label="Scenes">
-  <div class="r"><b class="g nm" data-id="name"></b><button data-id="look" title="The engine draws other effects, from the next beat">New look</button></div>
+  <div class="r"><b class="g nm" data-id="name"></b><button data-id="edit" hidden>Edit</button><button data-id="look" title="The engine draws other effects, from the next beat">New look</button></div>
   <div class="st sim" data-id="list"></div>
+  <div class="r"><button data-id="new">+ Build a new scene</button></div>
 </section>
 <div class="mid">
   <section class="pn" aria-label="Output"><div class="logo">VIALACTÉE</div>
@@ -23,6 +24,8 @@ export function open(box) {
   const stop = preview(at.light);
 
   at.look.onclick = () => act('new_look');
+  at.edit.onclick = () => { location.hash = `builder/${now.engine.scene}` };
+  at.new.onclick = () => { location.hash = 'builder/new' };
   at.auto.onclick = () => wish({auto: true});
   /* the moment of the press counts, not the moment the message arrives */
   let taps = Promise.resolve(), count = 0, last = -Infinity;
@@ -52,6 +55,7 @@ export function open(box) {
     at.bpm.textContent = engine?.sound ? Math.round(engine.bpm) : '–';
     if (!engine) return;
     at.name.textContent = engine.place || 'Room effect';
+    at.edit.hidden = !engine.scene?.startsWith('s-');     // the scenes of the app cannot be changed
     if (names !== JSON.stringify(engine.places)) {
       names = JSON.stringify(engine.places);
       at.list.replaceChildren(...engine.places.map(name => {
