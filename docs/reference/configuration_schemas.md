@@ -132,6 +132,8 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **Pulled out:** the calm look plays, and the input is opened again by itself when it is back (`docs/architecture/audio_pipeline.md` §1.1).
 * **Test:** `python -m research.scoreboard.live_input` plays known songs into the input and compares with the same songs read from files.
 
+* **From the app:** the Music Analyser page chooses the input, its device and its delay. `sound_input.json` (folder `config`) keeps them and wins over the command line and this file, until the program is started with other options (`core/SoundInput.py`).
+
 #### 6. `"custom"` (Manual Hardware Control)
 * **Goal:** Explicit manual device routing.
 * **Behavior:** `resolve_audio_config` will not touch your config. It strictly uses whatever `input_device_id`, `output_device_id`, and `fakeDelay` you write in `app_config.json`.

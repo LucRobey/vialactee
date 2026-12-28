@@ -13,6 +13,7 @@ import music.api as Listener
 import core.TransitionBridge as TransitionBridge
 import core.PanelCommands as PanelCommands
 import core.StoragePlaces as StoragePlaces
+from core.MusicView import MusicView
 from core.SetupStore import SetupStore
 import core.EffectGuard as EffectGuard
 from core.CalmLook import CalmLook
@@ -47,6 +48,7 @@ class Mode_master:
         self.infos = infos
         self.hardware_profile = infos.get("hardware_profile", "full")
         self.listener = listener
+        self.music_view, self.sound_input = MusicView(listener), None  # Music Analyser page; sound_input: core/SoundInput.py
         self.onRaspberry = infos.get("onRaspberry", False)
         self.leds_list = leds
         self._is_rpi_hardware: bool = len(self.leds_list) > 0 and "Rpi_NeoPixels" in type(self.leds_list[0]).__name__
@@ -328,9 +330,8 @@ class Mode_master:
             if not getattr(self.listener, "is_externally_clocked", False):
                 self.listener.update()
             # The analyzer may have ticked several times since the last frame: collect its one-frame signals once.
-            begin_display_frame = getattr(self.listener, "begin_display_frame", None)
-            if begin_display_frame is not None:
-                begin_display_frame()
+            getattr(self.listener, "begin_display_frame", lambda: None)()
+            self.music_view.note()
 
         with self.profiler.measure("hardware_show"):
             if self.infos.get("onRaspberry", False) or self.infos.get("HARDWARE_MODE") == "rpi" or self._is_rpi_hardware:

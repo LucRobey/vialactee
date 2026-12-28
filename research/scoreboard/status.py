@@ -2,7 +2,7 @@
 
     research/analyzer_trials/.venv/Scripts/python.exe -m research.scoreboard.status
 
-Writes research/scoreboard/STATUS.md from three sources: the signal list (config/music_signals.json), the latest
+Writes research/scoreboard/STATUS.md, and app/signals.js for the app, from three sources: the signal list (config/music_signals.json), the latest
 scoreboard of the production model (scores.json), and the run.json of every run under runs/. `cycle close` and
 `cycle decide` rebuild it. Read it before picking work: it says what is empty, what is weak, and what was tried.
 """
@@ -34,6 +34,23 @@ def waiting_for_owner() -> List[dict]:
 
 def _p(x: Optional[float]) -> str:
     return "-" if x is None else f"{100 * x:.0f}"
+
+
+def write_app_signals(out_path: Optional[Path] = None) -> Path:
+    """The signals, their meaning and their score, for the Music Analyser page of the app."""
+    spec = json.loads((REPO / "config" / "music_signals.json").read_text(encoding="utf-8"))
+    board = json.loads((HERE / "scores.json").read_text(encoding="utf-8"))
+    lines = ["/* Built by research/scoreboard/status.py from config/music_signals.json and the scoreboard. Do not edit by hand.",
+             "   name, kind, meaning, score out of 100 (null: not measured), produced or not */",
+             f"export const MEASURED = {json.dumps({'date': board['built'], 'songs': len(board['tracks'])})};",
+             "export const SIGNALS = ["]
+    for s in spec["signals"]:
+        mean = compare.signal_means(board["models"][BASELINE], s["name"])[0]
+        lines.append("  " + json.dumps([s["name"], s["kind"], s["meaning"], None if mean is None else round(100 * mean),
+                                        s["status"] != "empty"], ensure_ascii=False) + ",")
+    dest = out_path or REPO / "app" / "signals.js"
+    dest.write_text("\n".join([*lines, "];", ""]), encoding="utf-8")
+    return dest
 
 
 def write(out_path: Optional[Path] = None) -> Path:
@@ -84,4 +101,4 @@ def write(out_path: Optional[Path] = None) -> Path:
 
 
 if __name__ == "__main__":
-    print(f"wrote {write()}")
+    print(f"wrote {write()} and {write_app_signals()}")

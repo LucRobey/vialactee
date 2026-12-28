@@ -91,6 +91,15 @@ export async function act(action, payload = {}) {
   } catch { say('Not done: no contact with Light Guard. Press again.'); return {applied: false} }
 }
 
+/** A question to the engine asked again and again: no message at the bottom. Null without an answer. */
+export async function ask(action, payload = {}) {
+  try {
+    const answer = await call('engine/do', {action, payload});
+    const {result} = await answer.json();
+    return result?.applied ? result : null;
+  } catch { return null }
+}
+
 /** The moment of a press (event.timeStamp) in the clock of the computer that runs the show. */
 export const showClock = moment =>
   moment / 1000 + clocks.reduce((a, b) => a[0] < b[0] ? a : b)[1];

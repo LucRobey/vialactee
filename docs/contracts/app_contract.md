@@ -46,6 +46,23 @@ A question that reaches the engine more than 2 s late is refused (408), never do
 - **Something to read twice a second:** a key in `app_state()`. Keep it small. For more, make an action that answers it when asked.
 - `core/Mode_master.py` is almost at the limit of AXIOM-07 (500 lines): new logic goes in new files.
 
+### The Music Analyser page
+
+[`core/MusicView.py`](../../core/MusicView.py), [`core/SoundInput.py`](../../core/SoundInput.py), [`core/MusicCommands.py`](../../core/MusicCommands.py), `app/pages/music.js`, `app/river.js`.
+Tests: [`tests/test_music_page.py`](../../tests/test_music_page.py), and `python tools/music_trial.py` in a real browser (about 3 minutes, needs `playwright`).
+
+| Action | Payload | Answer |
+|---|---|---|
+| `music_heard` | `run`, `number`: those of the last answer | `pictures` since then (time, levels, beat, bar, hits), `signals` (all of `listener.signals`, `null` when not known), `next_beat`, `heard`, `energy`, `input` |
+| `choose_sound_input` | `input`: `computer`, `aux`, `usb` or `started`; `name`: part of a device's name, or empty | `restart`: true when the engine starts again for it |
+| `set_sound_delay` | `seconds`, 0 to 0.5 | Kept for the live input in use |
+
+- The page asks 8 times a second. The engine keeps one line per picture, only while a page asks, so no beat is missed. The page shows a beat from `next_beat`, at its own moment, and not when the news arrives.
+- The sound input is kept in `sound_input.json` (folder `config`), on that computer only: it belongs to the computer, not to the chandelier. It replaces what the program was started with, until the program is started with something else.
+- From one live input to another, the input changes at once. To or from a sound with a delay (virtual cable, song file), the engine starts again.
+- `app/signals.js` (meaning and score of each signal) is written by `python -m research.scoreboard.status`. A test fails when it is out of date.
+- With a live input, `bar_position` is always 1 today. The page shows the place in the bar only when the music is known 5 s ahead.
+
 ## 4. The saved setup
 
 `mode_master.setup` is one `SetupStore`: `config/setups/<profile>.json`, one for each chandelier, on that computer only (not in git).

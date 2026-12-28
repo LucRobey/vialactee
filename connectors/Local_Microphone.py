@@ -15,6 +15,17 @@ try:
 except ImportError:
     sd = None
 
+def input_names(devices):
+    """Windows lists each input several times, sometimes with its name cut."""
+    names = {}
+    for device in devices:
+        if device["max_input_channels"] > 0:
+            key = device["name"].lower()[:28]
+            if len(device["name"]) > len(names.get(key, "")):
+                names[key] = device["name"]
+    return sorted(names.values())
+
+
 class Local_Microphone:
     MAX_TICKS_PER_CALL = 6    # analyzer ticks made in one go when the task comes late (0.1 s of audio)
     MAX_BACKLOG_TICKS = 12    # further behind than this, the missed audio is skipped instead of replayed
@@ -57,6 +68,8 @@ class Local_Microphone:
         self._device_names = {}      # of the presets that give a number: the same input may come back with another one
         self._last_sound = time.time()   # when sound was last received, or silence given instead
         self._gap = False            # the sound card gives nothing: silence is given instead
+        self._changed = False        # another live input was chosen while this one is open
+        self.device_names = []       # those that can be chosen for the live input, read when it is opened
 
         self.listener.audio_stream_state = "disabled" if (not self.useMicrophone or sd is None) else "starting"
         self.listener.audio_stream_error = None
@@ -220,7 +233,7 @@ class Local_Microphone:
         """Open the input, watch it, and start again one second after it dies, until cancelled."""
         problem = None
         while True:
-            stream = None
+            stream, self._changed = None, False
             try:
                 stream = await self._audio_thread.run(self._start_stream, timeout=self.CARD_TIMEOUT_S, late=self._close_quietly)
                 self.stream = stream
@@ -244,11 +257,13 @@ class Local_Microphone:
             await asyncio.sleep(self.RETRY_S)
 
     async def _watch(self, stream) -> None:
-        """Returns never: raises when the input is dead."""
+        """Returns when another input was chosen, raises when this one is dead."""
         opened = time.monotonic()
         before = self.listener.last_audio_callback_time
         while True:
             await asyncio.sleep(0.25)
+            if self._changed:
+                return
             if not stream.active:
                 raise RuntimeError("The sound input stopped (unplugged?)")
             last = self.listener.last_audio_callback_time
@@ -260,9 +275,23 @@ class Local_Microphone:
             elif time.time() - last > self.STALL_S:
                 raise RuntimeError("The sound input gives nothing any more (unplugged?)")
 
+    async def choose(self, kind: str, name: str, latency: float) -> None:
+        """Listen to another live input. The one in use is closed first, about a second before."""
+        self.live_input, self.live_input_name, self.input_latency = kind, name or None, latency
+        self.input_device_id = self.output_device_id = None     # those of the input that the program started with
+        self._device_names, self.device_names = {}, []
+        self.listener.audio_stream_state, self.listener.audio_stream_error = "starting", None
+        self._changed = True
+
+    async def on_audio_thread(self, work, *arguments):
+        """What asks the sound card something waits its turn: opening an input reads the list of devices again."""
+        return await self._audio_thread.run(work, *arguments, timeout=self.CARD_TIMEOUT_S)
+
     def _start_stream(self):
         if self.live_input != "computer":
             self._refresh_devices()
+        if self.live_input is not None:
+            self.device_names = Computer_sound.output_names() if self.live_input == "computer" else input_names(sd.query_devices())
         stream = self._open_stream()
         try:
             stream.start()

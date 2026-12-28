@@ -17,6 +17,7 @@ from typing import Any, Dict, List
 from aiohttp import web
 
 import core.AppCommands  # noqa: F401  registers the actions of the page "app"
+import core.MusicCommands  # noqa: F401
 from connectors.Light_Guard_Link import LightGuardLink
 
 HOST, PORT = "127.0.0.1", 9012
