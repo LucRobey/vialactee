@@ -30,7 +30,10 @@
 
 ## 3. Verification & Testing
 
-RESULTS
+* **The agreed test** (`python tools/chandelier_trial.py`, simulated NEBULA, in the cloud): 16 of 16. All 29 effects run on the strip of 60 LEDs, on 6 invented strips and on the living room without an error, and each strip lights at its place.
+* **The living room looks the same:** 29 effects, 900 pictures each, compared with `full-app` before this work, on the full and the small drawing: no difference.
+* **The older trials:** `tools/app_trial.py` 19 of 19, `tools/patch_trial.py` all passed.
+* **Not tested yet:** luc's Windows PC, a real NEBULA. The warning of the page above the limits of the controller was not seen in a browser; only the limits that it uses are tested.
 
 ---
 

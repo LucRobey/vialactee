@@ -3,7 +3,7 @@
 import {act, now, post, read, say} from '../link.js';
 import {bounds, map, swapped, thumbnail, turned} from './chandelier_map.js';
 
-const CHECK_AFTER = 400, MOST_UNDO = 100;
+const CHECK_AFTER = 400, MOST_UNDO = 100, OLD_ENGINE = 2000, SAVED_SHOWN = 4000;
 const copy = value => JSON.parse(JSON.stringify(value));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -24,7 +24,7 @@ const button = (text, onclick, props = {}) => el('button', {type: 'button', text
 
 export function open(box) {
   box.className = 'chandelier';
-  let limits = null, asking = false, waiting = false, list = false, checking = 0, open = true, failed = 0;
+  let limits = null, asking = false, waiting = false, list = false, checking = 0, open = true, failed = 0, since = 0, savedAt = -Infinity;
   const at = {};
   const dirty = () => !!draft && !same(draft, saved.chandelier);
   const strip = () => draft.strips.find(s => s.id === picked);
@@ -63,9 +63,11 @@ export function open(box) {
     if (!open) return;
     if (!answer.applied) { failed = performance.now(); return }
     const {applied, ...value} = answer, other = saved && saved.id !== value.id, was = draft && !other && dirty();
+    const nothingNew = saved && !other && !waiting && same(value.chandelier, saved.chandelier) && same(value.list, saved.list);
     value.revision = now.engine?.revision;
     saved = value;
     waiting = false;
+    if (nothingNew && at.save) return showState();      // a field may be in use
     if (!was) {
       draft = copy(value.chandelier);
       checked = {why_not: '', suggested: value.suggested};
@@ -78,7 +80,7 @@ export function open(box) {
   }
   async function send(action, payload) {
     const answer = await act(action, payload);
-    if (answer.applied && answer.restart) { waiting = true; say('The engine starts again with this chandelier.') }
+    if (answer.applied && answer.restart) { waiting = true; since = performance.now() }
     return answer.applied;
   }
   async function save() {
@@ -87,7 +89,7 @@ export function open(box) {
     saved = {...saved, chandelier: {...sent, version: sent.version + 1}, revision: undefined};
     if (same({...draft, version: 0}, {...sent, version: 0})) undo = [];
     draft.version = saved.chandelier.version;
-    if (!waiting) say('Saved.');
+    savedAt = performance.now();
     showState();
   }
   function cancel() { draft = copy(saved.chandelier); undo = []; checked = {why_not: '', suggested: saved.suggested}; changed() }
@@ -246,7 +248,8 @@ export function open(box) {
     at.save.disabled = !engine || !changes || !!checked.why_not;
     at.undo.disabled = !undo.length;
     at.cancel.disabled = !changes;
-    at.state.textContent = waiting ? 'The engine starts again...' : !changes ? '' : strips
+    at.state.className = changes ? 'warn' : 'dim';
+    at.state.textContent = waiting ? 'The engine starts again...' : !changes ? performance.now() - savedAt < SAVED_SHOWN ? 'Saved.' : '' : strips
       ? 'Not saved. Saving gives plain light for a few seconds.' : 'Not saved.';
     const text = checked.why_not || tooMuch();
     at.problem.hidden = !text;
@@ -294,9 +297,9 @@ export function open(box) {
       if (name.value.trim()) edit(() => { draft.name = name.value.trim() }); else name.value = draft.name;
     }});
     name.setAttribute('aria-label', 'Name of the chandelier');
-    at.state = el('span', {className: 'warn'});
+    at.state = el('span');
     at.state.setAttribute('role', 'status');
-    at.undo = button('Undo', () => { draft = undo.pop(); lastEdit = {}; changed() });
+    at.undo = button('Undo', () => { draft = {...undo.pop(), version: draft.version}; lastEdit = {}; changed() });
     at.cancel = button('Cancel changes', cancel);
     at.save = button('Save', save, {className: 'pri'});
     at.problem = el('p', {className: 'err'});
@@ -360,13 +363,16 @@ export function open(box) {
   /* ---- twice a second ---- */
   let hadEngine = !!now.engine;
   function update({engine}) {
-    if (engine && (!saved || saved.id !== engine.chandelier || saved.revision !== engine.revision)
+    if (waiting && !engine) since = -Infinity;
+    const old = waiting && performance.now() - since < OLD_ENGINE;      // the one that is about to stop
+    if (engine && !old && (!saved || saved.id !== engine.chandelier || saved.revision !== engine.revision)
         && !asking && performance.now() - failed > 2000) load();
     if (!!engine !== hadEngine && draft) {
       hadEngine = !!engine;
       if (engine) read('limits').then(value => { limits = value; showState() }).catch(() => {});
-      list ? build() : showState();
+      if (list) build();
     }
+    if (draft) showState();
   }
   read('limits').then(value => { limits = value; if (draft) showState() }).catch(() => {});
   if (saved?.id !== now.engine?.chandelier && now.engine) { saved = draft = null }
