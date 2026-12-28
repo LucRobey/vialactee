@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+from light_guard import full_app as app_files
+
 FOLDER = Path(__file__).parent
 FILES = {       # open to everyone on the Wi-Fi: nothing private in them
     "/": ("page.html", "text/html; charset=utf-8"),
@@ -31,7 +33,7 @@ HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "Content-Security-Policy": "default-src 'none'; style-src 'self' 'unsafe-inline'; "
                                "script-src 'self' 'unsafe-inline'; connect-src 'self'; "
-                               "img-src data:; frame-ancestors 'none'",
+                               "img-src data:; font-src 'self'; frame-ancestors 'none'",
 }
 
 
@@ -105,7 +107,7 @@ def band(sent, limit):
     return [f"#{r:02x}{g:02x}{b:02x}" for r, g, b in bright.tolist()]
 
 
-def page_server(desk, pin, port, address="", patch_desk=None):
+def page_server(desk, pin, port, address="", patch_desk=None, full_app=None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
         timeout = 10            # a silent phone gives its place back
@@ -114,7 +116,9 @@ def page_server(desk, pin, port, address="", patch_desk=None):
             private = {"/state": desk.state}
             if patch_desk:
                 private |= {"/patch/state": patch_desk.state, "/patch/lists": patch_desk.lists}
-            if self.path in FILES:
+            if full_app and self.path.startswith("/app"):
+                self._get_app(self.path)
+            elif self.path in FILES:
                 name, kind = FILES[self.path]
                 self._send(200, (FOLDER / name).read_bytes(), kind)
             elif self.path not in private:
@@ -125,6 +129,9 @@ def page_server(desk, pin, port, address="", patch_desk=None):
                 self._json(401, {})
 
         def do_POST(self):
+            if full_app and self.path.startswith("/app/engine/"):
+                self._post_engine()
+                return
             wish = self._read_json()
             if wish is None:
                 self.close_connection = True
@@ -140,6 +147,41 @@ def page_server(desk, pin, port, address="", patch_desk=None):
                 self._json(200, {"why_not": why_not, "state": desk.state()})
             else:
                 self._json(401, {})
+
+        def _get_app(self, path):
+            """The files are open to everyone, like the simple page. The rest needs the PIN."""
+            if path == "/app":
+                self._send(302, b"", "text/plain", {"Location": "/app/"})
+            elif path in ("/app/strips", "/app/picture") or path.startswith("/app/engine/"):
+                if not self._has_pass():
+                    self._json(401, {})
+                elif path == "/app/strips":
+                    self._json(200, full_app.strips())
+                elif path == "/app/picture":
+                    self._send(200, full_app.picture(), "application/octet-stream")
+                else:
+                    self._send_engine("GET")
+            elif found := app_files.page_file(path.removeprefix("/app/")):
+                self._send(200, *found)
+            else:
+                self._json(404, {})
+
+        def _post_engine(self):
+            if not self._has_pass():
+                self.close_connection = True        # its content was not read
+                self._json(401, {})
+                return
+            body = self._read_body(app_files.BIGGEST_REQUEST)
+            if body is None:
+                self.close_connection = True
+                self._json(400, {})
+            else:
+                self._send_engine("POST", body)
+
+        def _send_engine(self, method, body=None):
+            path = self.path.removeprefix("/app/engine")
+            code, answer = full_app.ask_engine(method, path, body)
+            self._send(code, answer, "application/json")
 
         def _enter(self, typed):
             card, wait = pin.enter(typed)
@@ -157,16 +199,20 @@ def page_server(desk, pin, port, address="", patch_desk=None):
             return card is not None and pin.is_pass(card.value)
 
         def _read_json(self):
+            try:
+                return json.loads(self._read_body(BIGGEST_REQUEST) or b"")
+            except (ValueError, RecursionError):
+                return None
+
+        def _read_body(self, biggest):
             # Another web site cannot send this type to us without asking first.
             if self.headers.get_content_type() != "application/json":
                 return None
             try:
                 size = int(self.headers.get("Content-Length", ""))
-                if not 0 < size <= BIGGEST_REQUEST:
-                    return None
-                return json.loads(self.rfile.read(size))
-            except (ValueError, RecursionError):
+            except ValueError:
                 return None
+            return self.rfile.read(size) if 0 < size <= biggest else None
 
         def _json(self, code, value, headers=()):
             self._send(code, json.dumps(value).encode(), "application/json", headers)
@@ -223,11 +269,13 @@ def own_address():
             return "127.0.0.1"
 
 
-def open_page(desk, pin, port, patch_desk=None):
+def open_page(desk, pin, port, patch_desk=None, full_app=None):
     """Start the page. Returns what to tell in the window: the light goes on anyway."""
     try:
-        server = page_server(desk, pin, port, patch_desk=patch_desk)
+        server = page_server(desk, pin, port, patch_desk=patch_desk, full_app=full_app)
     except OSError as error:
         return f"NO PAGE for the phone: port {port} cannot be used ({error})."
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    return f"Page for the phone: http://{own_address()}:{port}   PIN: {pin.pin}"
+    return (f"The app, on this computer: http://127.0.0.1:{port}/app/\n"
+            f"The app, on another one: http://{own_address()}:{port}/app/\n"
+            f"Page for the phone: http://{own_address()}:{port}   PIN: {pin.pin}")

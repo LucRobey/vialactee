@@ -1,0 +1,117 @@
+/* The frame of the app: the PIN, the five pages, and the bottom line that never moves.
+   A page is a file in `pages` that exports open(box): it fills the box and may return
+   {update(now), close()}. update is called at each new answer, and must not redraw a field in use. */
+import {enter, listen, lookNow, now, start, watch, wish} from './link.js';
+import * as chandelier from './pages/chandelier.js';
+import * as scenes from './pages/scenes.js';
+import * as builder from './pages/builder.js';
+import * as music from './pages/music.js';
+import * as guide from './pages/guide.js';
+
+const $ = id => document.getElementById(id);
+const PAGES = {
+  chandelier: ['Chandelier', '', chandelier],
+  scenes: ['Scene List', 'run the night', scenes],
+  builder: ['Scene Builder', 'make the scenes', builder],
+  music: ['Music Analyser', 'what it hears', music],
+  guide: ['Guide', 'words and ideas', guide],
+};
+let page = null, sliding = 0, sayTimer;
+
+/* ---- pages ---- */
+const chosen = () => location.hash.slice(1) in PAGES ? location.hash.slice(1) : 'scenes';
+function openPage() {
+  page?.close?.();
+  $('here').replaceChildren();
+  $('here').className = '';
+  page = PAGES[chosen()][2].open($('here')) || {};
+  for (const button of $('bar').children) {
+    const on = button.dataset.page === chosen();
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-current', on ? 'page' : 'false');
+  }
+  page.update?.(now);
+}
+$('bar').append(...Object.entries(PAGES).map(([key, [title, about]]) => {
+  const button = document.createElement('button');
+  button.className = 'sec';
+  button.dataset.page = key;
+  button.innerHTML = `<b>${title}</b> <span>${about}</span>`;
+  button.onclick = () => { location.hash = key };
+  return button;
+}));
+addEventListener('hashchange', () => { if (!$('desk').hidden) openPage() });
+
+/* ---- the bottom line ---- */
+export function onStage({guard, engine}) {
+  if (guard.blackout) return ['', 'Blackout: the lights are off'];
+  if (guard.master === 0) return ['', 'Master is at 0: the lights are off'];
+  if (guard.checking) return ['', 'Lamp check, from the Patch page'];
+  if (guard.plain) return ['', 'Plain light'];
+  if (!guard.playing) return ['', 'Plain light: the show is not playing'];
+  if (engine?.calm) return ['On stage: ', `${engine.place || 'Room effect'}, waiting for music`];
+  return ['On stage: ', engine ? engine.place || 'Room effect' : 'the show'];
+}
+function trouble({guard, engine, lost}) {
+  if (lost) return 'No contact with Light Guard. Look at the Wi-Fi, then at the Light Guard window.';
+  if (!engine) return 'The engine does not answer. If it stopped, Light Guard starts it again. Master and Blackout still work.';
+  if (guard.lamps === false) return 'The controller does not answer. Look at its network cable and its power.';
+  return '';
+}
+function update() {
+  const {guard, lost} = now;
+  if (!guard) return;
+  const [before, name] = onStage(now), dark = guard.blackout || guard.master === 0, text = trouble(now);
+  document.body.classList.toggle('lost', lost);
+  document.body.classList.toggle('dark', dark);
+  $('stage').replaceChildren(before, Object.assign(document.createElement('b'), {textContent: name}));
+  if ($('trouble').textContent !== text) $('trouble').textContent = text;     // read aloud once
+  $('trouble').hidden = !text;
+  $('plainoff').hidden = !guard.plain;
+  $('blackout').setAttribute('aria-pressed', guard.blackout);
+  $('blackout').classList.toggle('red', guard.blackout);
+  $('master').max = guard.limit;
+  if (performance.now() > sliding) $('master').value = guard.master;
+  $('percent').textContent = $('master').value + '%';
+  page?.update?.(now);
+}
+$('blackout').onclick = () => wish({blackout: !now.guard.blackout});
+$('plainoff').onclick = () => wish({plain: false});
+
+/* Master: one message at a time, and always the last value */
+let sending = false, wanted = null;
+$('master').oninput = async () => {
+  sliding = performance.now() + 1500;
+  wanted = +$('master').value;
+  $('percent').textContent = wanted + '%';
+  if (sending) return;
+  sending = true;
+  while (wanted !== null) { const value = wanted; wanted = null; await wish({master: value}) }
+  sending = false;
+};
+
+/* ---- the PIN ---- */
+function door(closed) {
+  if (closed !== $('door').hidden) return;        // already so
+  $('door').hidden = !closed;
+  $('desk').hidden = $('foot').hidden = closed;
+  if (closed) { page?.close?.(); page = null; $('pin').focus() } else openPage();
+}
+$('door').querySelector('form').onsubmit = async event => {
+  event.preventDefault();
+  $('refused').textContent = '';
+  try {
+    const {open, wait} = await enter($('pin').value);
+    $('pin').value = '';
+    if (open) await lookNow();
+    else $('refused').textContent = wait ? `Too many wrong PINs. Try again in ${wait} s.` : 'Wrong PIN.';
+  } catch { $('refused').textContent = 'No contact with Light Guard.' }
+};
+
+listen(door, text => {
+  $('msg').textContent = text;
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => { $('msg').textContent = '' }, 6000);
+});
+watch(update);
+start();

@@ -34,8 +34,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SONG = ROOT / "assets" / "musics" / "mp3_files" / "Palladium.mp3"
-COPIED = ("Main.py", "config", "connectors", "core", "hardware", "light_guard", "midi_out", "modes",
-          "mood", "music", "tools", "transitions", "utils")
+COPIED = ("Main.py", "app", "config", "connectors", "core", "hardware", "light_guard", "midi_out",
+          "modes", "mood", "music", "tools", "transitions", "utils")
 BACK_LIMIT_S = 10.0
 PAUSE_S = 152           # two in 5 minutes at most: a third one would be "close together"
 SAME_FOR_S = 3          # after the show is back and the lamps were watched; it stays 10 s

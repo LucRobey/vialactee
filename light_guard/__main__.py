@@ -20,6 +20,7 @@ from light_guard import lamp_patch, show_memory
 from light_guard.app_keeper import AppKeeper
 from light_guard.app_link import AppLink
 from light_guard.connection import Changer, Connection
+from light_guard.full_app import FullApp, strip_places
 from light_guard.keyboard import keyboard
 from light_guard.keys_memory import KeysMemory
 from light_guard.light import HOLD_S, Light
@@ -47,6 +48,7 @@ class LightGuard(threading.Thread):
         super().__init__(daemon=True)
         self.failure = None
         self.sent = b""          # the last light, for the page
+        self._sent_with = None   # the same, with the wiring it was made for
         self._inbox = inbox
         self._reader = reader
         self._connection = connection
@@ -108,7 +110,16 @@ class LightGuard(threading.Thread):
 
     def _send(self, now):
         self.sent = self._light.at(now)
-        self.sender.send(self._connection.wiring.to_controller(self.sent))
+        wiring = self._connection.wiring
+        self._sent_with = (wiring, self.sent)
+        self.sender.send(wiring.to_controller(self.sent))
+
+    def whole_picture(self):
+        """The last light for every lamp of the chandelier, connected or not."""
+        if self._sent_with is None:
+            return b""
+        wiring, light = self._sent_with     # read once: the other thread may change it
+        return wiring.whole(light)
 
     def _receive_until(self, moment):
         while True:
@@ -251,7 +262,8 @@ def main():
         stop_for_a_person(f"Light Guard is already running on this computer ({error}).")
     try:
         settings = read_settings(chosen.settings)
-        strips = strip_sizes(chosen.profile or chosen_profile())
+        profile = chosen.profile or chosen_profile()
+        strips = strip_sizes(profile)
         patch, in_use = use_saved_patch(chosen, settings, strips)
         connection = Connection(in_use, strips)
     except (WrongSettings, ValueError) as error:
@@ -273,17 +285,17 @@ def main():
     guard.start()
     keeper = None
     if chosen.app is not None:
-        profile = ["--profile", chosen.profile] if chosen.profile else []
+        same_profile = ["--profile", chosen.profile] if chosen.profile else []
         keeper = AppKeeper([sys.executable, "Main.py", "--light-guard", "--show-memory",
-                            str(memory), *profile, *chosen.app],
+                            str(memory), *same_profile, *chosen.app],
                            PROJECT, memory, light.last_picture, reader.app_is_gone)
         keeper.start()
     app = AppLink()
     app.start()
     patch_desk = PatchDesk(guard, light, settings, strips,
                            chosen.settings.with_name(lamp_patch.FILE_NAME), patch)
-    print(open_page(Desk(guard, light, app), Pin(), settings.page_port, patch_desk),
-          flush=True)
+    print(open_page(Desk(guard, light, app), Pin(), settings.page_port, patch_desk,
+                    FullApp(guard, strip_places(profile))), flush=True)
     stop_asked = threading.Event()
     signal.signal(signal.SIGTERM, signal.default_int_handler)
     try:

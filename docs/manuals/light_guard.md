@@ -53,6 +53,14 @@ then enter the new one. The page is not encrypted: do not put it on the Wi-Fi of
 The PIN protects this page only: do not turn on `startServer` in `config/app_config.json` in
 public, because the old web app has no PIN.
 
+## The full app
+
+The Light Guard window also shows the address of the full app: the same one, followed by `/app/`. It has
+the same PIN and works on a computer or a phone. It shows the real light in Preview Output, and has the
+Storage Places, `New look` (other effects from the next beat), Tap, Master and Blackout. If the engine
+stops, the page says so and comes back by itself. The pages for making scenes, drawing the chandelier and
+seeing the music are not built yet. The simple page above stays, for the phone.
+
 ## The Patch page: choose the controller and the LEDs
 
 Open **Patch** at the bottom of the phone page. Do it once, when the lamps are installed.
@@ -198,6 +206,12 @@ anything (`--songs 2 --seconds 20` for a short one).
 It plays a person who uses the Patch page on simulated strips: all 30 colour orders, several
 lengths, wrong values, and the limits during the check (about 1 minute).
 
+    python tools/app_trial.py
+
+It starts every Storage Place from the full app on a simulated NEBULA, compares Preview Output with the
+light the controller received, and stops the engine by force twice (about 1 minute, silent).
+`--only-keep` tests nothing: it leaves everything open, to try the app by hand.
+
     python tools/rehearsal.py
 
 It rehearses the failure evening of the January plan on a simulated MADRIX NEBULA: broken and
@@ -218,6 +232,7 @@ minutes, and keeps Windows awake.
 - The app: `app_link.py` asks `connectors/Light_Guard_Link.py` by UDP on `127.0.0.1:9011`, twice per
   second and at each press. The actions go through `core/CommandRouter.py`. A stuck app does not
   answer, and a question older than 1 s is thrown away, never done late.
+- The full app: [`docs/contracts/app_contract.md`](../contracts/app_contract.md).
 - The Patch page: `patch.html`, `patch_desk.py` (what it can do), `lamp_patch.py` (what is a good
   patch), `patch_lists.py` (controllers and LEDs: add one there), `search.py`.
 - A new patch is used between two pictures, by the thread that sends (`connection.py`). If the
