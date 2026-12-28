@@ -9,10 +9,11 @@ rated by the owner yet. Through Cast_mode_base: a slow timer while there is no b
 While `kick` is empty the mode behaves as it did without them.
 """
 
-from typing import Any, Dict, List
+from typing import Any, Dict, FrozenSet, List, Tuple
 
 from modes.Cast_mode_base import Cast_mode_base
-from utils.cast import OFF, TABLEAUX_POSES, mix_index, topology_slot
+from utils.cast import OFF, mix_index
+from utils.room import Cast, Part
 
 
 class Tableaux_mode(Cast_mode_base):
@@ -30,7 +31,8 @@ class Tableaux_mode(Cast_mode_base):
     def __init__(self, name: str, segment_name: str, listener: Any, leds: Any,
                  indexes: List[int], rgb_list: Any, infos: Dict[str, Any]) -> None:
         self.bars_per_pose: float = float(infos.get("bars_per_pose", 1.0))
-        self._pose = TABLEAUX_POSES[1][0]
+        self._poses: Tuple[Tuple[FrozenSet[str], ...], ...] = ()
+        self._pose: FrozenSet[str] = frozenset()
         self._pose_key = (-1, -1)
         self._pose_index: int = -1
         self._force_full: bool = False
@@ -49,6 +51,10 @@ class Tableaux_mode(Cast_mode_base):
                 "attr": "bars_per_pose",
             },
         ]
+
+    def on_cast(self, cast: Cast) -> None:
+        self._poses = cast.poses
+        self._pose = cast.poses[1][0]
 
     def on_reset(self) -> None:
         self._pose_key = (-1, -1)
@@ -75,15 +81,15 @@ class Tableaux_mode(Cast_mode_base):
             density = 1
         else:
             density = 2
-        poses = TABLEAUX_POSES[density]
+        poses = self._poses[density]
         idx = mix_index(pose_index, density, len(poses))
         if (density, idx) == self._pose_key:
             idx = (idx + 1) % len(poses)    # never hold the same pose twice in a row
         self._pose_key = (density, idx)
         self._pose = poses[idx]
 
-    def segment_slot(self, seg_id: str) -> int:
-        return topology_slot(seg_id) if seg_id in self._pose else OFF
+    def part_slot(self, part: Part) -> int:
+        return part.family if part.key in self._pose else OFF
 
 
 Tableaux = Tableaux_mode

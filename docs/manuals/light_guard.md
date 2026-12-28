@@ -58,8 +58,8 @@ public, because the old web app has no PIN.
 The Light Guard window also shows the address of the full app: the same one, followed by `/app/`. It has
 the same PIN and works on a computer or a phone. It shows the real light in Preview Output, and has the
 Storage Places, `New look` (other effects from the next beat), Tap, Master and Blackout. If the engine
-stops, the page says so and comes back by itself. The pages for making scenes, drawing the chandelier and
-seeing the music are not built yet. The simple page above stays, for the phone.
+stops, the page says so and comes back by itself. The Chandelier page has [its own manual](chandelier.md). The pages for making
+scenes and seeing the music are not built yet. The simple page above stays, for the phone.
 
 ## The Patch page: choose the controller and the LEDs
 
@@ -81,8 +81,9 @@ The choice is kept in the file `patch.json` of the `config` folder, on this comp
 settings of `config/light_guard.json`. Delete it to go back to them. The brightness limit
 is not on this page: it is only in the file.
 
-An output takes at most the lamps that the show has on it: 785 on output 1 and 519 on output 2
-for the example chandelier. A shorter strip plays the first lamps.
+An output takes at most the lamps that the chandelier has on it. When the chandelier changes on
+[its page](chandelier.md), the patch follows: each output gets all its lamps, up to what the
+controller takes. A shorter number plays the first lamps.
 
 To try it without lamps, two windows:
 
@@ -152,8 +153,9 @@ In `config/light_guard.json`, read when Light Guard starts:
 | `page_port` | the last part of the page's address |
 | `plain_light` | red, green and blue of the plain light, before brightness |
 
-The number of lamps comes from the description of the chandelier
-(`hardware_profile`, or `--profile small`).
+The number of lamps comes from [the drawing of the chandelier](chandelier.md): the one opened last
+in the app, or the one of `--profile`. Light Guard follows a new drawing without stopping. If the lists
+of `first_universe` and `connected_lamps` do not fit it, they are not used.
 
 Light Guard is the only one that dims: with `--light-guard` the app starts at 100% and
 its own `luminosity` setting is not used. Moving the brightness on the app's web page

@@ -46,7 +46,7 @@ addEventListener('hashchange', () => { if (!$('desk').hidden) openPage() });
 export function onStage({guard, engine}) {
   if (guard.blackout) return ['', 'Blackout: the lights are off'];
   if (guard.master === 0) return ['', 'Master is at 0: the lights are off'];
-  if (guard.checking) return ['', 'Lamp check, from the Patch page'];
+  if (guard.checking) return ['', 'Lamp check'];
   if (guard.plain) return ['', 'Plain light'];
   if (!guard.playing) return ['', 'Plain light: the show is not playing'];
   if (engine?.calm) return ['On stage: ', `${engine.place || 'Room effect'}, waiting for music`];

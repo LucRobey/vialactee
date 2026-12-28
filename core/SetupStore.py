@@ -18,12 +18,12 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from config import chandeliers
 from light_guard import show_memory
 
 logger = logging.getLogger("SetupStore")
 
 FORMAT = 1
-FOLDER = Path(__file__).resolve().parents[1] / "config" / "setups"
 
 
 class SetupError(ValueError):
@@ -31,8 +31,8 @@ class SetupError(ValueError):
 
 
 class SetupStore:
-    def __init__(self, profile: str = "full", folder: Path = FOLDER) -> None:
-        self._file = Path(folder) / f"{profile}.json"
+    def __init__(self, profile: str = "full", folder: Optional[Path] = None) -> None:
+        self._file = Path(folder or chandeliers.SETUPS) / f"{profile}.json"
         self._before = self._file.with_suffix(".before")
         self._values = self._load()
 

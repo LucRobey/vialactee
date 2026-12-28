@@ -12,16 +12,15 @@ While `kick` is empty the mode behaves as it did without them.
 from typing import Any, Dict, List
 
 from modes.Cast_mode_base import Cast_mode_base
-from utils.cast import MIRROR_PAIRS, OFF, topology_slot
-
-_PAIR_OF = {seg: (p, side) for p, pair in enumerate(MIRROR_PAIRS) for side, seg in enumerate(pair)}
+from utils.cast import OFF
+from utils.room import Part
 
 
 class Flip_flop_mode(Cast_mode_base):
     """
-    Flip-Flop: the mirror pairs (v1/v4, v2/v3, h10/h31, h11/h32, h00/h30) act as binary switches.
+    Flip-Flop: the mirror pairs (left and right partners of the same group) act as binary switches.
     Neighbouring pairs sit in opposite phase, so the chandelier shows a left/right checkerboard that
-    toggles on every step; the crown h20 lights on the first beat of each bar.
+    toggles on every step; a part with no partner lights on the first beat of each bar.
     Lead: beat (the flip)
     Secondary: transient (drop_hit re-strikes every lit fixture)
     """
@@ -54,13 +53,11 @@ class Flip_flop_mode(Cast_mode_base):
         if self.drop_hit:
             self.request_restrike()
 
-    def segment_slot(self, seg_id: str) -> int:
-        entry = _PAIR_OF.get(seg_id)
-        if entry is None:   # the crown
-            return topology_slot(seg_id) if self._step % 4 == 0 else OFF
-        pair_index, side = entry
-        lit_side = (self._step + (pair_index if self.checker else 0)) % 2
-        return topology_slot(seg_id) if side == lit_side else OFF
+    def part_slot(self, part: Part) -> int:
+        if part.pair < 0:   # the crown
+            return part.family if self._step % 4 == 0 else OFF
+        lit_side = (self._step + (part.pair if self.checker else 0)) % 2
+        return part.family if part.side == lit_side else OFF
 
 
 FlipFlop = Flip_flop_mode

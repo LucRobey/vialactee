@@ -337,7 +337,7 @@ def test_wrong_settings_are_refused(tmp_path, change):
 
 
 def test_light_guard_never_imports_the_app():
-    allowed = {"light_guard", "config.Configuration_manager", "numpy"}
+    allowed = {"light_guard", "config", "config.chandeliers", "numpy"}
     for file in (ROOT / "light_guard").glob("*.py"):
         for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
             names = ([a.name for a in node.names] if isinstance(node, ast.Import)

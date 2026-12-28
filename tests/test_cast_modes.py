@@ -19,7 +19,7 @@ import pytest
 from modes.Mode import Mode as BaseMode
 from modes.Cast_mode_base import Cast_mode_base
 from modes.Tableaux_mode import Tableaux_mode
-from modes.Bar_clock_mode import Bar_clock_mode, RUNG_ORDER
+from modes.Bar_clock_mode import Bar_clock_mode
 from modes.Construction_mode import Construction_mode
 from modes.Flip_flop_mode import Flip_flop_mode
 from modes.Negative_space_mode import Negative_space_mode
@@ -28,10 +28,12 @@ from tests.test_mode_helpers import TestDeadSettingsRatchet
 from tools.choreography_matrix import (
     DEFAULT_NB_BANDS, MATRIX_CONFIG, SyntheticListener, measure_mode_choreography, step_synthetic_music,
 )
-from utils.cast import (
-    ALL_SEGMENTS, BUILD_ORDER, CANOPY, LOOKS, MIRROR_PAIRS, PILLARS, RUNGS, TABLEAUX_POSES,
-    CastClock, build_fixtures,
-)
+from utils.cast import LOOKS, CastClock, build_fixtures
+from utils.room import cast_of
+
+CAST = cast_of("v1")        # the living room, from its drawing
+PILLARS, RUNGS, CANOPY, ALL_SEGMENTS = CAST.pillars, CAST.rungs, CAST.canopy, CAST.all
+MIRROR_PAIRS, BUILD_ORDER = CAST.pairs, tuple(part.key for part in CAST.build)
 
 CAST_MODE_SPECS = [
     ("Tableaux", Tableaux_mode, "beat"),
@@ -81,20 +83,20 @@ class TestCastHelpers(unittest.TestCase):
         self.assertEqual(len(ALL_SEGMENTS), 11)
         paired = {s for pair in MIRROR_PAIRS for s in pair}
         self.assertEqual(paired | {"h20"}, set(ALL_SEGMENTS))
-        for density in TABLEAUX_POSES:
+        for density in CAST.poses:
             for pose in density:
                 self.assertTrue(pose and pose <= set(ALL_SEGMENTS))
 
     def test_fixture_resolution_canonical_small_and_composite(self):
         coord = np.zeros(60)
-        one = build_fixtures("v2", "pillar", 60, 20, 40, coord, 0.3)
+        one = build_fixtures(CAST.by_strip["v2"], 60, coord, 0.3)
         self.assertEqual([(f.start, f.stop, f.seg) for f in one], [(0, 60, "v2")])
         self.assertAlmostEqual(coord[0], 0.0)      # pillars fill from the floor (LED 0)
         self.assertAlmostEqual(coord[59], 1.0)
-        small = build_fixtures("s2", "pillar", 60, 20, 40, coord, 0.3)
-        self.assertEqual([f.seg for f in small], list(PILLARS))
-        composite = build_fixtures("studio_preview", "composite", 60, 20, 40, coord, 0.3)
-        self.assertEqual([f.seg for f in composite], list(PILLARS + RUNGS + CANOPY))
+        small = build_fixtures(cast_of("s2").by_strip["s2"], 60, coord, 0.3)
+        self.assertEqual([f.seg for f in small], ["s2/a", "s2/b", "s2/c", "s2/d"])
+        composite = build_fixtures(cast_of("studio_preview").by_strip[""], 60, coord, 0.3)
+        self.assertEqual([f.slot for f in composite], [0] * 4 + [1] * 4 + [2] * 3)
         self.assertEqual(composite[0].start, 0)
         self.assertEqual(composite[-1].stop, 60)
 

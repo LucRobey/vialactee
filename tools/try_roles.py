@@ -2,13 +2,11 @@
 
 1. Compute tags (tier, half, pos) from fixture positions and compare them with the tags typed by hand.
 2. Give the real casting code invented chandeliers and count the draws it accepts.
-3. Count the room effects that recognise the 11 fixtures of the current chandelier by name.
 Run from the repository root:  python tools/try_roles.py
 """
 import json
 import pathlib
 import random
-import re
 import statistics
 import sys
 import warnings
@@ -102,12 +100,6 @@ def main():
             print(f"{name:18} {len(fx):2} fixtures, layers of {sizes}, {good} of 300 draws obey, {looks} different looks. {' '.join(found)}")
         except Exception as e:  # noqa: BLE001 - the refusal is the result
             print(f"{name:18} refused: {type(e).__name__}: {e}")
-    print()
-    byname = sorted(p.stem for p in (ROOT / "modes").glob("*_mode.py")
-                    if re.search(r"utils\.cast|Cast_mode_base|Ensemble_mode_base", p.read_text(encoding="utf-8")))
-    allroom = sorted(p.stem for p in (ROOT / "modes").glob("*_mode.py") if re.search(r"IS_GLOBAL\s*(:\s*bool\s*)?=\s*True|Cast_mode_base|Ensemble_mode_base", p.read_text(encoding="utf-8")))
-    print(len(allroom), "room effects:", ", ".join(allroom))
-    print(len(byname), "of them know the fixtures by name:", ", ".join(byname))
 
 
 if __name__ == "__main__":

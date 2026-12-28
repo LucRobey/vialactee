@@ -12,6 +12,7 @@ from light_guard.patch_lists import CONTROLLERS, LEDS
 from light_guard.wiring import is_colour_order
 
 FILE_NAME = "patch.json"        # beside light_guard.json
+ANY_NUMBER = 1_000_000
 
 
 class WrongPatch(Exception):
@@ -34,6 +35,7 @@ class Patch:
 
 def usual_patch(settings, strips):
     """The patch that says the same as config/light_guard.json."""
+    settings = fit_settings(settings, strips)
     lamps = strips if settings.connected_lamps == "all" else settings.connected_lamps
     lamps = tuple(lamps) + (0,) * (len(strips) - len(lamps))
     first = settings.first_universe
@@ -141,6 +143,13 @@ def first_universes(patch):
     return [patch.numbering + usual * output for output in range(len(patch.lamps))]
 
 
+def limits(patch):
+    """What this controller takes, with these LEDs."""
+    controller = CONTROLLERS[patch.controller]
+    return {"controller": controller.name, "outputs": controller.outputs,
+            "lamps": controller.most_per_output * _per_universe(patch.colour_order)}
+
+
 def table(patch):
     """What to write on the controller's own page: a line for each output in use."""
     return [{"output": output, "lamps": lamps, "first": first,
@@ -166,7 +175,48 @@ def saved_patch(file, strips):
         raise WrongPatch(f"It cannot be read ({error}).") from None
     if not isinstance(values, dict):
         raise WrongPatch("Not understood.")
+    lamps = values.get("lamps")
+    if isinstance(lamps, list) and len(lamps) != len(strips):   # it was kept for another chandelier
+        return fit(read_patch(values, [ANY_NUMBER] * len(lamps)), strips)
     return read_patch(values, strips)
+
+
+# ---- another chandelier ----------------------------------------------------------
+
+def fit_settings(settings, strips):
+    """The settings of config/light_guard.json, when their lists are for other outputs."""
+    first, connected = settings.first_universe, settings.connected_lamps
+    if isinstance(first, list) and len(first) < len(strips):
+        first = first[0] if first else 1
+    if connected != "all" and (len(connected) > len(strips)
+                               or any(lamps > most for lamps, most in zip(connected, strips))):
+        connected = "all"
+    return replace(settings, first_universe=first, connected_lamps=connected)
+
+
+def fit(patch, strips, before=None):
+    """The same controller with the lamps of another chandelier. Raises WrongPatch.
+
+    An output whose strips did not change keeps its number of LEDs. The others get all of
+    theirs, up to what the controller takes.
+    """
+    controller, before = CONTROLLERS[patch.controller], before or ()
+    left, lamps = controller.most, []
+    per_universe = _per_universe(patch.colour_order)
+    for output, most in enumerate(strips):
+        same = output < len(patch.lamps) and output < len(before) and before[output] == most
+        universes = min(left, controller.most_per_output) if output < controller.outputs else 0
+        lamps.append(min(patch.lamps[output] if same else most, universes * per_universe))
+        left -= _universes(lamps[-1], patch.colour_order)
+    if not any(lamps):
+        raise WrongPatch(f"{controller.name} has no LED: the strips are on outputs that it does not have.")
+    fitted = replace(patch, lamps=tuple(lamps))
+    try:
+        _check(fitted, strips)
+    except WrongPatch:          # its list of universes is too short, or two outputs share one
+        fitted = replace(fitted, universes=None)
+        _check(fitted, strips)
+    return fitted
 
 
 # ---- the check, with the eyes of a person ----------------------------------------

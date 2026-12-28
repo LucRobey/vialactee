@@ -63,10 +63,10 @@ class Concentric_radial_ripple_mode(Mode):
         self._recompute_radius()
 
     def _recompute_radius(self) -> None:
-        """Recompute Euclidean distance from architectural centroid (0.620, 0.450) in place."""
-        np.subtract(self.spatial.x_norm, 0.620, out=self._radius)
+        """Recompute Euclidean distance from the middle of the chandelier in place."""
+        np.subtract(self.spatial.x_norm, self.spatial.middle_x, out=self._radius)
         np.multiply(self._radius, self._radius, out=self._radius)
-        np.subtract(self.spatial.y_norm, 0.450, out=self._ring_scratch)
+        np.subtract(self.spatial.y_norm, self.spatial.middle_y, out=self._ring_scratch)
         np.multiply(self._ring_scratch, self._ring_scratch, out=self._ring_scratch)
         np.add(self._radius, self._ring_scratch, out=self._radius)
         np.sqrt(self._radius, out=self._radius)

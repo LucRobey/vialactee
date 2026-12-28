@@ -18,6 +18,7 @@ from aiohttp import web
 
 import core.AppCommands  # noqa: F401  registers the actions of the page "app"
 import core.MusicCommands  # noqa: F401
+import core.ChandelierCommands  # noqa: F401
 from connectors.Light_Guard_Link import LightGuardLink
 
 HOST, PORT = "127.0.0.1", 9012
@@ -36,6 +37,7 @@ def app_state(mode_master: Any, link: LightGuardLink) -> Dict[str, Any]:
         "locked": bool(status.is_locked),
         "broken": dict(mode_master.broken_effects.reasons),
         "revision": mode_master.setup.revision,
+        "chandelier": mode_master.hardware_profile,
     }
 
 

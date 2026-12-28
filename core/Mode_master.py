@@ -1,6 +1,5 @@
 import numpy as np
 import asyncio
-import json
 import logging
 import os
 import random
@@ -8,6 +7,7 @@ import time
 from typing import Dict, Any, List, Optional
 
 import connectors.System_status as System_status
+import core.ChandelierSegments as ChandelierSegments
 import core.Segment as Segment
 import music.api as Listener
 import core.TransitionBridge as TransitionBridge
@@ -21,9 +21,10 @@ from config.room_bounds import compute_room_bounds
 from transitions.api import create_transition_service
 from mood.api import create_mood_service
 from modes.Mode import Mode
-from config.Configuration_manager import resolve_segments_file_path
+from config.chandeliers import load_layout
 from config.coherence_loader import load_coherence_config
 import utils.Profiler as Profiler
+from utils.room import use_room
 from core.CommandRouter import router as command_router
 from core.AppConfigStore import AppConfigStore
 
@@ -68,6 +69,8 @@ class Mode_master:
         # Delegate app config persistence to AppConfigStore
         self._app_config_store = AppConfigStore(infos)
 
+        self.chandelier = load_layout(infos)
+        use_room(self.chandelier)
         self._room_bounds = compute_room_bounds(infos)
 
         self.setup = SetupStore(self.hardware_profile)
@@ -418,36 +421,12 @@ class Mode_master:
         self._state_dirty = True
 
     def initiate_segments(self) -> None:
-        """
-        Initialize all segments based on the active segments configuration file.
-        """
-        def add_segments(info_list: List[Dict[str, Any]], leds: Any) -> None:
-            offset = 0
-            for segment_index in range(len(info_list)):
-                seg_infos = info_list[segment_index]
-                indexes = [i for i in range(offset, offset + seg_infos["size"])]
-                new_segment = Segment.Segment(
-                    seg_infos["name"],
-                    self.listener,
-                    leds,
-                    indexes,
-                    seg_infos["orientation"],
-                    self.infos,
-                    seg_id=seg_infos.get("id", ""),
-                    tags=tuple(seg_infos.get("tags", ())),
-                    broken=self.broken_effects,
-                )
-                new_segment.calm = self.calm.layer(new_segment.nb_of_leds, new_segment.coords_array)
-                offset += seg_infos["size"]
-                self.segments_list.append(new_segment)
-                self.segments_names_to_index[seg_infos["name"]] = seg_infos["order"]
-        file_path = resolve_segments_file_path(self.infos)
-        with open(file_path, "r", encoding='utf-8') as f:
-            data = json.load(f)
-        for i, leds in enumerate(self.leds_list):
-            key = f"segs_{i+1}"
-            if key in data:
-                add_segments(data[key], leds)
+        """Make the segments of the open chandelier, output by output."""
+        ChandelierSegments.make(self)
+
+    def chandelier_zones(self) -> List[Dict[str, Any]]:
+        """The zones drawn on the Chandelier page: {id, name, color, start, strips}. Empty if there are none."""
+        return self.chandelier.get("zones", [])
 
     def _panel_mode_catalog(self) -> Dict[str, List[str]]:
         """{segment id: sorted mode names it can run}, streamed to the desktop control panel."""

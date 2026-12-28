@@ -103,7 +103,7 @@ classDiagram
 
 ### 2.1 Initialization (`__init__`)
 1. **Hardware profile & bounds:** Reads `hardware_profile` from `infos` (default `"full"`), initializes `AppConfigStore(infos)`, and computes room coordinate bounds via `compute_room_bounds(infos)`.
-2. **`initiate_segments()`:** Uses `resolve_segments_file_path(self.infos)` to read `config/segments_full.json` (or `config/segments_small.json`) and creates one `Segment` per physical strip (`v1`–`v4`, `h00`, `h10`, `h11`, `h20`, `h30`, `h31`, `h32` for `full`; `s1`–`s3` for `small`). The segment layout and `config/modes.json` are parsed once per process and shared across segments.
+2. **`initiate_segments()`:** Reads the open chandelier with `config/chandeliers.py` and creates one `Segment` per physical strip, in [`core/ChandelierSegments.py`](../../core/ChandelierSegments.py) (`v1`–`v4`, `h00`, `h10`, `h11`, `h20`, `h30`, `h31`, `h32` for `full`; `s1`–`s3` for `small`). The segment layout and `config/modes.json` are parsed once per process and shared across segments.
 3. **Mode settings catalog:** `_build_mode_settings_catalog()` introspects the `Mode` instances held by the segments.
 4. **Sealed sector services:**
    - `self.transitions = create_transition_service(self.infos)` builds the transition front door (see [`docs/contracts/transition_contract.md`](../contracts/transition_contract.md)).
