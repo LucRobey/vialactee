@@ -151,8 +151,6 @@ export function open(box) {
     ({run, number} = heard);
     silentSince = 0;
     const pictures = heard.pictures.map(values => Object.fromEntries(values.map((v, i) => [COLUMNS[i], v])));
-    /* with a live input the engine cannot count the bar yet: it always answers 1. Shown as not known */
-    if (heard.input?.live) for (const picture of pictures) picture.bar = 0;
     const moment = showClock(performance.now());
     for (const picture of pictures) for (const [name] of Object.entries(cells)) if (picture[name]) last[name] = picture.t;
     const mark = ears.hear(heard, moment);

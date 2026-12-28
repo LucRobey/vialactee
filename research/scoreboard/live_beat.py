@@ -12,6 +12,7 @@ What is graded is the instant the lamps light, against the beats of the music as
 scoreboard grades `beat` (50 ms, no-beat stretches left out).
 
     known    the 20 songs of research/truth
+             for these, `bar` is the share of the beats with the right number in the bar
     new      10 songs nobody tuned on, drawn at random (seed 20261224) from the 49 others of assets/musics/mp3_files;
              their beats are those of one tracker (madmom), graded only where a second one (BeatNet) agrees within
              70 ms: runs/live_beat/new_songs.json
@@ -31,7 +32,7 @@ import json
 import types
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -43,13 +44,15 @@ AUDIO = REPO / TRACKS["audio_dir"]
 DISPLAY_FPS, LAMP_S, TASK_LATE_S = 30.0, 0.03, 0.008
 LED_LATENCY = 0.5 / DISPLAY_FPS + 1.0 / DISPLAY_FPS + LAMP_S
 TOL_S = 0.05
+BAR_READ_S = 0.08
 MIX = (("08", 40.0), ("14", 60.0), ("18", 60.0), ("12", 40.0), ("10", 40.0))
 MIX_SONG_S, MIX_FADE_S = 60.0, 8.0
 FOUND_BEATS = 8                                 # a song is found from the first of 8 beats in a row lit, none in between
 
 
-def replay(mono: np.ndarray) -> np.ndarray:
-    """Play a song into the microphone. Returns the times the lamps light for a beat."""
+def replay(mono: np.ndarray, bars: Optional[List[Tuple[float, int]]] = None) -> np.ndarray:
+    """Play a song into the microphone. Returns the times the lamps light for a beat. `bars` receives, for each picture,
+    when the lamps show it and its `bar_position`."""
     from connectors.Local_Microphone import Local_Microphone
     from music.api import Listener
     from tools.listener_config import build_listener_infos
@@ -76,6 +79,8 @@ def replay(mono: np.ndarray) -> np.ndarray:
                 listener.begin_display_frame()
                 if listener.is_beat:
                     lit.append(now + 1.0 / DISPLAY_FPS + LAMP_S)
+                if bars is not None:
+                    bars.append((now + 1.0 / DISPLAY_FPS + LAMP_S, listener.signals.bar_position or 0))
     return np.array(lit)
 
 
@@ -85,6 +90,16 @@ def known_beats(track_id: str) -> Tuple[np.ndarray, np.ndarray, List[Tuple[float
     beats = [b for b in truth["beats"] if b["main"] and not b["no_beat"]]
     return (np.array([b["t"] for b in beats]), np.array([b["level"] in grade.MAY_GRADE for b in beats]),
             [(r["start"], r["end"]) for r in truth["regions"].get("no_beat", [])])
+
+
+def bar_score(bars: List[Tuple[float, int]], track_id: str) -> float:
+    """Share of the beats whose number in the bar is right in the picture BAR_READ_S later (a beat may be lit up to 50 ms
+    late). A beat whose number is not known yet counts as wrong."""
+    beats = [b for b in json.loads((TRUTH / f"{track_id}.json").read_text(encoding="utf-8"))["beats"]
+             if b["main"] and b["bar_pos"] and b["bar_pos_level"] in grade.MAY_GRADE]
+    shown, number = np.array(bars).T
+    at = np.clip(np.searchsorted(shown, [b["t"] + BAR_READ_S for b in beats], side="right") - 1, 0, None)
+    return round(100 * float(np.mean(number[at] == [b["bar_pos"] for b in beats])), 1)
 
 
 def score(lit: np.ndarray, beats: np.ndarray, ok: np.ndarray, no_beat: Any, seconds: float) -> Dict[str, float]:
@@ -120,7 +135,9 @@ def _in_a_room(x: np.ndarray) -> np.ndarray:
 
 def run_known(track_id: str) -> Dict[str, Any]:
     mono = _load(AUDIO / _file(track_id))
-    return {"song": _file(track_id), **score(replay(mono), *known_beats(track_id), len(mono) / SR)}
+    bars: List[Tuple[float, int]] = []
+    row = score(replay(mono, bars), *known_beats(track_id), len(mono) / SR)
+    return {"song": _file(track_id), **row, "bar": bar_score(bars, track_id)}
 
 
 def run_room(track_id: str) -> Dict[str, Any]:
@@ -186,7 +203,9 @@ def main() -> None:
             rows = results[part] = [f.result() for f in futures]
             print(f"\n{part}: average {np.mean([r['score'] for r in rows]):.1f}, {sum(r['score'] < 65 for r in rows)} under 65")
             for r in rows:
-                print(f"  {r['score']:5.1f}  {r['offset_ms']:+5.0f} ms  {r['song']}" + (f"  {r['songs']}" if "songs" in r else ""))
+                print(f"  {r['score']:5.1f}  {r['offset_ms']:+5.0f} ms  {r['song']}" + (f"  bar {r['bar']:.0f}" if "bar" in r else "") + (f"  {r['songs']}" if "songs" in r else ""))
+            if "bar" in rows[0]:
+                print(f"  number of the beat in the bar: average {np.mean([r['bar'] for r in rows]):.1f}")
             dest.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
