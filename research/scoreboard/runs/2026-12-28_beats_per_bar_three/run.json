@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-28_beats_per_bar_three",
+ "started": "2026-12-28",
+ "signals": [
+  "beats_per_bar"
+ ],
+ "idea": "M46",
+ "candidate": "BeatsPerBarAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "proposed",
+ "grades": [
+  {
+   "date": "2026-12-28",
+   "candidate": "BeatsPerBarAudioAnalyzer",
+   "open": {
+    "beats_per_bar": 1.0
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-28",
+  "candidate": "BeatsPerBarAudioAnalyzer",
+  "signals": {
+   "beats_per_bar": {
+    "production": null,
+    "candidate": 1.0,
+    "open": 1.0
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-28",
+  "verdict": "propose",
+  "summary": "3 or 4 beats to the bar from how alike the beats are 3 and 4 apart: hears 6 of 7 songs in three, wrong 2% of the time on 26 unseen songs in four; weaker with live sound"
+ },
+ "decision": null,
+ "findings": true
+}

@@ -2,11 +2,18 @@
 
 Built 2026-12-28 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**2 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **beats_per_bar** (run `2026-12-28_beats_per_bar_three`, 2026-12-28): 3 or 4 beats to the bar from how alike the beats are 3 and 4 apart: hears 6 of 7 songs in three, wrong 2% of the time on 26 unseen songs in four; weaker with live sound
+  - On the tracks nobody tuned on: beats_per_bar 100 (a new signal).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-28_beats_per_bar_three/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-28_beats_per_bar_three/FINDINGS.md).
+- **riser** (run `2026-12-28_riser_climb`, 2026-12-28): a steady climb of the sound above the bass: 13 of 18 clear climbs of the check songs, 4 false alarms in 48 minutes (F1 74, by chance 24); sure only 3.5 s after the start
+  - On the tracks nobody tuned on: riser 66 (a new signal).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-28_riser_climb/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-28_riser_climb/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 

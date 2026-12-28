@@ -10,7 +10,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `bpm` | bridged | 84 | checked | 5 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 91 | checked | 2 | 88 (`2026-12-08_no_beat_pulse`) |
 | `bar_position` | produced | 80 | checked | 5 | 85 (`2026-12-22_bar_snare_without_low`) |
-| `beats_per_bar` | empty | - | - | 1 | - |
+| `beats_per_bar` | empty | - | - | 2 | 100 (`2026-12-28_beats_per_bar_three`) |
 | `beat_strength` | produced | 80 | one tool only | 3 | 81 (`2026-12-22_beat_strength_map`) |
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
 | `snare` | produced | 86 | checked | 1 | 85 (`2026-12-25_snare_net`) |
@@ -23,7 +23,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `section_change` | bridged | 26 | one tool only | - | - |
 | `breakdown` | produced | 89 | checked | 1 | 85 (`2026-12-22_breakdown_kick_gap`) |
 | `buildup` | bridged | - | - | - | - |
-| `riser` | empty | - | - | - | - |
+| `riser` | empty | - | - | 1 | 66 (`2026-12-28_riser_climb`) |
 | `silence` | bridged | 98 | checked | - | - |
 | `bass_present` | produced | 84 | checked | 2 | 87 (`2026-12-27_bass_present_simple`) |
 | `drums_present` | produced | 92 | checked | 2 | 89 (`2026-12-23_drums_present_kick_runs`) |
@@ -48,8 +48,10 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-28_vocal_level_net` | vocal_level | VocalLevelNetAudioAnalyzer | vocal_level 86 | vocal_level 70 | decided | approved by the owner 2026-12-28. owner: add it (2026-12-28) |
+| `2026-12-28_riser_climb` | riser | RiserClimbAudioAnalyzer | riser 67 | riser 66 | **waiting for the owner** | a steady climb of the sound above the bass: 13 of 18 clear climbs of the check songs, 4 false alarms in 48 minutes (F1 74, by chance 24); sure only 3.5 s after the start |
 | `2026-12-28_layers_count` | layers, other_present | LayersCountAudioAnalyzer | layers 67, other_present 86 | layers 61, other_present 82 | decided | approved by the owner 2026-12-28. both go in it (2026-12-28) |
 | `2026-12-28_chord_regraded` | chord | ChordNetAudioAnalyzer | chord 87 | chord 88 | decided | approved by the owner 2026-12-28. owner: yes, into the main analyser and pushed to january, with the grading fix (2026-12-28) |
+| `2026-12-28_beats_per_bar_three` | beats_per_bar | BeatsPerBarAudioAnalyzer | beats_per_bar 100 | beats_per_bar 100 | **waiting for the owner** | 3 or 4 beats to the bar from how alike the beats are 3 and 4 apart: hears 6 of 7 songs in three, wrong 2% of the time on 26 unseen songs in four; weaker with live sound |
 | `2026-12-27_hat_net` | hat | HatNetAudioAnalyzer | hat 79 | hat 79 | decided | approved by the owner 2026-12-27. luc, 2026-12-27: 'great! let's continue', answering whether hat should go into the main analyser, be committed and pushed to january with its lab files and the updated truth |
 | `2026-12-27_chord_net` | chord | ChordNetAudioAnalyzer | chord 80 | chord 100 | dropped | chord: the grading read only the first instant of each song (its 80 and 100 mean nothing). Same candidate, graded again after the fix in 2026-12-28_chord_regraded |
 | `2026-12-27_bass_present_simple` | bass_present | BassPresentAudioAnalyzer | bass_present 81 | bass_present 87 | decided | approved by the owner 2026-12-27. owner, 2026-12-27: yes, into the main analyser and pushed to january |
