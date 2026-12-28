@@ -248,6 +248,25 @@ class BarPositionSignal:
             i += 1
         return i
 
+    def _usual_gap(self) -> float:
+        """The usual beat interval, in ticks."""
+        m = min(self._ngaps, N_GAPS)
+        if m > 0:
+            srt = self._sorted[:m]
+            np.copyto(srt, self._gaps[:m])
+            srt.sort()
+            ibi = 0.5 * (srt[(m - 1) // 2] + srt[m // 2])
+        else:
+            ibi = 30.0
+        return min(60.0, max(12.0, ibi))
+
+    def _learn(self) -> None:
+        """The features in self._feat become part of what is usual."""
+        for i in range(4):
+            self._z[i].push(float(self._feat[i]))
+        if self._notes >= 0.0:
+            self._nz.push(self._notes)
+
     def _beat(self, now: float, ahead_s: float) -> None:
         """Count the beat that reaches the speakers ahead_s from now."""
         t_beat = now + ahead_s
@@ -257,15 +276,7 @@ class BarPositionSignal:
         if gap is not None:
             self._gaps[self._ngaps % N_GAPS] = gap
             self._ngaps += 1
-        m = min(self._ngaps, N_GAPS)
-        if m > 0:
-            srt = self._sorted[:m]
-            np.copyto(srt, self._gaps[:m])
-            srt.sort()
-            ibi = 0.5 * (srt[(m - 1) // 2] + srt[m // 2])
-        else:
-            ibi = 30.0
-        ibi = min(60.0, max(12.0, ibi))
+        ibi = self._usual_gap()
         h = int(ibi)
         S, S8 = self._S, self._S8
         if gap is not None:
@@ -277,10 +288,7 @@ class BarPositionSignal:
             self._fade(self._H8, self._tmp8, step)
         a = self._speaker_entry(now) + int(round(ahead_s * FPS))
         if self._features(a, h):
-            for i in range(4):
-                self._z[i].push(float(self._feat[i]))
-            if self._notes >= 0.0:
-                self._nz.push(self._notes)
+            self._learn()
             self._evidence()
             S += self._e
             np.maximum(S, S.max() - CAP_S, out=S)

@@ -62,7 +62,7 @@ Tests: [`tests/test_music_page.py`](../../tests/test_music_page.py), and `python
 - The sound input is kept in `sound_input.json` (folder `config`), on that computer only: it belongs to the computer, not to the chandelier. It replaces what the program was started with, until the program is started with something else.
 - From one live input to another, the input changes at once. To or from a sound with a delay (virtual cable, song file), the engine starts again.
 - `app/signals.js` (meaning and score of each signal) is written by `python -m research.scoreboard.status`. A test fails when it is out of date.
-- With a live input, `bar_position` is always 1 today. The page shows the place in the bar only when the music is known 5 s ahead.
+- `bar_position` is 0, not known, for the first beats of the music. The page then shows no place in the bar.
 
 ## 4. The saved setup
 
