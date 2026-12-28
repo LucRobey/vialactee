@@ -14,6 +14,8 @@ from transitions.api import (
     LayerSpec,
     MusicSnapshot,
     OrderAck,
+    PaletteRequest,
+    SceneSource,
     TransitionOrders,
     TransitionService,
     TransitionStatus,
@@ -48,6 +50,7 @@ class DefaultTransitionService(TransitionService):
         self._reason = ""
         self._drop_requested = False
         self._last_orders: Dict[str, str] = {}
+        self._usual_interval = self._director.configuration_duration
 
     # --- configuration & allocation ------------------------------------------
 
@@ -65,12 +68,31 @@ class DefaultTransitionService(TransitionService):
 
     def set_layers(self, layers: Tuple[LayerSpec, ...], start: bool = True) -> None:
         self._manager.set_layers(layers)
+        self._follow(None)
         self._drop_requested = False
         self._director.is_pending = start
         if start:
             self._reason = "storage_place"
             self._director.reset_cooldown()
             self._manager.schedule_transition(allow_partial=False)
+
+    def set_scene(self, source: Optional[SceneSource], start: bool = True) -> None:
+        if source is None:
+            self.set_layers((), start=start)
+            return
+        self.set_layers((), start=False)
+        self._follow(source)
+        if start:
+            self._director.is_pending = True
+            self._reason = "scene"
+            self._director.reset_cooldown()
+            self._manager.schedule_transition(allow_partial=False)
+
+    def _follow(self, source: Optional[SceneSource]) -> None:
+        """Who draws the looks from now on, and what the clock listens to."""
+        self._manager.scene = source
+        self._director.listen_to(drops=source is None or source.on_drop, sections=source is None or source.on_section)
+        self._director.set_interval(self._usual_interval if source is None else source.every)
 
     # --- inputs --------------------------------------------------------------
 
@@ -157,7 +179,9 @@ class DefaultTransitionService(TransitionService):
         self._director.settle_remaining = float(seconds)
 
     def set_auto_interval(self, seconds: float) -> None:
-        self._director.configuration_duration = float(seconds)
+        self._usual_interval = float(seconds)
+        if self._manager.scene is None:             # a scene has its own
+            self._director.configuration_duration = self._usual_interval
 
     # --- outputs -------------------------------------------------------------
 
@@ -216,4 +240,5 @@ class DefaultTransitionService(TransitionService):
             self._last_orders[o.segment] = o.target_mode
         reason = self._reason
         self._reason = ""
-        return TransitionOrders(orders=orders, reason=reason)
+        palette = PaletteRequest(self._manager.palette) if self._manager.palette else None
+        return TransitionOrders(orders=orders, reason=reason, palette=palette)

@@ -44,6 +44,22 @@ class Transition_Director:
         self.last_trigger_reason = ""
         self.pending_transition_config: Optional[Dict[str, Any]] = None
         self.pending_quantize_downbeat = True
+        self.hears_drops = True
+        self.hears_sections = True
+
+    def listen_to(self, drops: bool, sections: bool) -> None:
+        """Which moments of the music may change the look, besides the timer."""
+        self.hears_drops, self.hears_sections = bool(drops), bool(sections)
+        if not drops:
+            self._drop_buildup_armed = False
+        if not sections:
+            self._song_change_armed = self._structural_change_armed = False
+
+    def set_interval(self, seconds: float) -> None:
+        """Another time between two changes. When it differs, it counts from now."""
+        if float(seconds) != self.configuration_duration:
+            self.configuration_duration = float(seconds)
+            self.next_change_time = self._clock + self.configuration_duration
 
     @property
     def is_in_transition(self) -> bool:
@@ -121,7 +137,7 @@ class Transition_Director:
         self.upcoming_structural_change_countdown = max(0.0, self.upcoming_structural_change_countdown - dt)
 
         # Lookahead: Check live audio feed for incoming events before they render
-        if music is not None:
+        if music is not None and self.hears_sections:
             lookahead = max(0.0, float(getattr(music, "lookahead_seconds", 5.0)))
             if getattr(music, "live_is_song_change", False):
                 self.upcoming_song_change_countdown = lookahead
@@ -149,7 +165,7 @@ class Transition_Director:
             return False
 
         # 1. Real-time Drop Impact (speaker time) - urgent bypass
-        is_drop_impact = bool(music is not None and getattr(music, "is_drop_impact", False))
+        is_drop_impact = bool(music is not None and self.hears_drops and getattr(music, "is_drop_impact", False))
         if is_drop_impact:
             self._drop_buildup_armed = False
             if self.is_in_transition:
@@ -179,7 +195,7 @@ class Transition_Director:
                 return True
 
         # 2. Song change boundary (countdown reached 0.0 or real-time speaker event)
-        if music is not None and getattr(music, "is_song_change", False):
+        if music is not None and self.hears_sections and getattr(music, "is_song_change", False):
             self._song_change_armed = True
             self.upcoming_song_change_countdown = 0.0
 
@@ -195,7 +211,7 @@ class Transition_Director:
                 return True
 
         # 3. Structural change boundary (countdown reached 0.0 or real-time speaker event)
-        if music is not None and getattr(music, "is_verse_chorus_change", False):
+        if music is not None and self.hears_sections and getattr(music, "is_verse_chorus_change", False):
             self._structural_change_armed = True
             self.upcoming_structural_change_countdown = 0.0
 
@@ -215,7 +231,7 @@ class Transition_Director:
         scene_str = str(getattr(raw_scene, "value", raw_scene) or "").upper()
         drop_countdown = float(getattr(music, "drop_countdown", 0.0)) if music is not None else 0.0
         is_drop_pred = bool(
-            music is not None and (
+            music is not None and self.hears_drops and (
                 drop_countdown > 0.0
                 or getattr(music, "is_drop_imminent", False)
                 or scene_str == "BUILDUP"

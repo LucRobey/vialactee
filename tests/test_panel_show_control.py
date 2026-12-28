@@ -10,6 +10,7 @@ import numpy as np
 import pygame
 
 import hardware.Fake_ESP32 as Fake_ESP32
+from core.EffectGuard import OFF
 from core.Mode_master import Mode_master
 from hardware.Fake_leds import FakeLedsVisualizer
 from hardware.Udp_Sender import Udp_Sender, SEGMENT_METADATA_PORT
@@ -333,7 +334,7 @@ class TestModeMasterPanelCommands(unittest.TestCase):
     def test_catalog_lists_exactly_what_each_segment_can_run(self):
         catalog = self.mm._panel_mode_catalog()
         for segment in self.mm.segments_list:
-            self.assertEqual(catalog[segment.id], sorted(segment.modes))
+            self.assertEqual(catalog[segment.id], sorted(set(segment.modes) - {OFF}))
 
     def test_global_mode_and_scope_commands_on_mode_master(self):
         # 1. set_global_mode switches all 11 segments to the chosen Global Mode

@@ -254,9 +254,11 @@ class Segment(EffectGuard.GuardedDrawing):
         if orientation == "vertical":
             load_mode_list(mode_config.get("vertical_modes", []))
             
+        self.modes[EffectGuard.OFF] = EffectGuard.Off(*args)
+
         # Ensure the default mode is started upon initialization, or whatever could be loaded
         if self.activ_mode not in self.modes:
-            self.activ_mode = next(iter(self.modes), None) or self._use_safe_light()
+            self.activ_mode = next((n for n in self.modes if n != EffectGuard.OFF), None) or self._use_safe_light()
         self._ask(self.modes[self.activ_mode], "start")
         
     def update_leds(self) -> None:

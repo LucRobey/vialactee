@@ -49,6 +49,16 @@ class CrossfadeEngine:
         self._mod_timer: float = 2.5
         self.is_mod_transitioning: bool = False
 
+    def knows(self, name: str) -> bool:
+        return name in self._cached
+
+    def define(self, name: str, colors: np.ndarray) -> None:
+        """Add a palette, or change it. On stage, the new colours fade in."""
+        changed = name in self._cached and not np.array_equal(self._cached[name], colors)
+        self._cached[name] = colors
+        if changed and name == self.target:
+            self.start(name, self.default_duration)
+
     def start(self, target: str, duration: float) -> None:
         """Begin a crossfade from the current blended colours to `target` (must be a known palette)."""
         if self.is_transitioning and target == self.current:
