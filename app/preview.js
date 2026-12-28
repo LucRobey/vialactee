@@ -1,12 +1,30 @@
-/* Preview Output: the light really sent to the lamps, 15 times per second, drawn where the strips are.
-   It is shown as bright as the brightness limit allows, so that 30 % of the lamps is not a black screen. */
+/* Light drawn where the strips are.
+   Preview Output is the light really sent to the lamps, 15 times per second. It is shown as bright as the
+   brightness limit allows, so that 30 % of the lamps is not a black screen.
+   A deck is what the engine prepares there, before the crossfader and Master, at most 10 times per second. */
 import {now, read, readBytes} from './link.js';
 
-const EVERY = 1000 / 15, MARGIN = 14;
+const MARGIN = 14;
 let strips = null;
 
+const OUTPUT = {every: 1000 / 15, read: () => readBytes('picture'), more: () => 100 / Math.max(1, now.guard?.limit ?? 100)};
+
+/* both decks come in one answer, shared by the two previews */
+let both = null, asked = -Infinity;
+const readDecks = () => {
+  if (performance.now() - asked > 90) { asked = performance.now(); both = readBytes('engine/pictures') }
+  return both;
+};
+export const deckLight = name => ({
+  every: 110, more: () => 1,
+  read: async () => {
+    const light = await readDecks(), half = light.length / 2;
+    return name === 'A' ? light.subarray(0, half) : light.subarray(half);
+  },
+});
+
 /** Draws in this canvas until the returned function is called. */
-export function preview(canvas) {
+export function preview(canvas, source = OUTPUT) {
   const pen = canvas.getContext('2d');
   let going = true;
 
@@ -16,10 +34,10 @@ export function preview(canvas) {
     try {
       if (!document.hidden && canvas.clientWidth) {
         strips ??= await read('strips');
-        draw(await readBytes('picture'));
+        draw(await source.read());
       }
     } catch { pen.clearRect(0, 0, canvas.width, canvas.height) }     // never an old light
-    setTimeout(turn, Math.max(5, EVERY - (performance.now() - start)));
+    setTimeout(turn, Math.max(5, source.every - (performance.now() - start)));
   }
 
   function draw(light) {
@@ -35,7 +53,7 @@ export function preview(canvas) {
     const across = Math.max(1, Math.max(...xs) - left), down = Math.max(1, Math.max(...ys) - top);
     const k = Math.min((wide - 2 * MARGIN) / across, (high - 2 * MARGIN) / down);
     const ox = (wide - across * k) / 2, oy = (high - down * k) / 2, size = Math.max(2.5, k * 1.6);
-    const more = 100 / Math.max(1, now.guard?.limit ?? 100);
+    const more = source.more();
     let lamp = 0;
     for (const s of strips) for (let i = 0; i < s.lamps; i++, lamp++) {
       const [r, g, b] = [0, 1, 2].map(c => Math.min(255, light[lamp * 3 + c] * more) | 0);

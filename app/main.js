@@ -7,6 +7,7 @@ import * as scenes from './pages/scenes.js';
 import * as builder from './pages/builder.js';
 import * as music from './pages/music.js';
 import * as guide from './pages/guide.js';
+import {openCueBar} from './pages/cues.js';
 
 const $ = id => document.getElementById(id);
 const PAGES = {
@@ -16,6 +17,7 @@ const PAGES = {
   music: ['Music Analyser', 'what it hears', music],
   guide: ['Guide', 'words and ideas', guide],
 };
+const showCues = openCueBar($('cues'));
 let page = null, sliding = 0, sayTimer;
 
 /* ---- pages ---- */
@@ -73,6 +75,7 @@ function update() {
   $('master').max = guard.limit;
   if (performance.now() > sliding) $('master').value = guard.master;
   $('percent').textContent = $('master').value + '%';
+  showCues(now);
   page?.update?.(now);
 }
 $('blackout').onclick = () => wish({blackout: !now.guard.blackout});

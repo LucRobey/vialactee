@@ -158,6 +158,16 @@ def test_new_look_and_an_unknown_action(mode_master):
     assert not ask(mode_master, "POST", "/do", '{"action": "restart_raspberry_pi"}')[1]["result"]["applied"]
 
 
+def test_the_light_of_both_decks(mode_master):
+    async def go():
+        async with TestClient(TestServer(AppDoor(mode_master).application())) as client:
+            answer = await client.get("/pictures", headers={"X-Sent": str(time.time())})
+            return answer.status, await answer.read()
+    code, light = asyncio.run(go())
+    assert code == 200 and light == mode_master.decks.pictures()
+    assert len(light) == 2 * 3 * sum(strip_sizes("full"))
+
+
 def test_old_foreign_and_strange_questions_do_nothing(mode_master):
     wish = '{"action": "new_look"}'
     assert ask(mode_master, "POST", "/do", wish, sent=-5)[0] == 408

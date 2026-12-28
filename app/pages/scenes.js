@@ -1,26 +1,45 @@
-/* Scene List: what plays, the real light, and the scenes to start. */
-import {act, showClock, wish} from '../link.js';
+/* Scene List: Deck A, the light that is sent, Deck B, and the Cue Lists. On a phone the scenes come once,
+   and a tap brings one on stage. */
+import {act, now, showClock, wish} from '../link.js';
+import {parts} from '../make.js';
 import {preview} from '../preview.js';
+import {openCueEditor, openCuePanel} from './cues.js';
+import {openDeck, openFader} from './decks.js';
+import {sceneButtons} from './scene_buttons.js';
 
 const HTML = `
-<section class="pn" aria-label="Scenes">
-  <div class="r"><b class="g nm" data-id="name"></b><button data-id="look" title="The engine draws other effects, from the next beat">New look</button></div>
-  <div class="st sim" data-id="list"></div>
-</section>
+<section class="pn deck" data-id="A" aria-label="Deck A"></section>
 <div class="mid">
   <section class="pn" aria-label="Output"><div class="logo">VIALACTÉE</div>
     <div class="pv"><span class="tag">Preview Output</span><canvas data-id="light" role="img" aria-label="The light sent to the lamps"></canvas></div>
+    <div data-id="fader"></div>
     <div class="signs"><span data-id="sound"></span><span data-id="lamps"></span></div></section>
+  <section class="pn" aria-label="Cue List" data-id="cues"></section>
+  <section class="pn touch" aria-label="Scenes"><div class="r"><b class="g nm" data-id="name"></b><button data-id="look">New look</button></div>
+    <div class="st sim" data-id="list"></div></section>
   <section class="pn" aria-label="Tempo"><div class="r"><b>Tempo</b><span class="bpm num" data-id="bpm"></span><span>BPM</span><span class="g"></span><span class="dim" data-id="how"></span></div>
     <div class="r" data-id="taps"><button class="g" id="tap" data-id="tap">Tap</button><button data-id="auto">Automatic tempo</button></div></section>
 </div>
-<section class="pn" aria-label="Playing now"><h3>Playing now</h3><div class="fxl" data-id="playing"></div></section>`;
+<section class="pn deck" data-id="B" aria-label="Deck B"></section>`;
 
 export function open(box) {
-  box.className = 'scenes';
+  let view;
+  function show(next) {
+    view?.close();
+    box.className = next === decks ? 'scenes' : '';
+    view = next();
+    view.update(now);
+  }
+  const decks = () => openDecks(box, list => show(() => openCueEditor(box, list, () => show(decks))));
+  show(decks);
+  return {update: state => view.update(state), close: () => view.close()};
+}
+
+function openDecks(box, edit) {
   box.innerHTML = HTML;
-  const at = Object.fromEntries([...box.querySelectorAll('[data-id]')].map(e => [e.dataset.id, e]));
-  const stop = preview(at.light);
+  const at = parts(box), stop = preview(at.light);
+  const others = [openDeck(at.A, 'A'), openFader(at.fader), openCuePanel(at.cues, edit), openDeck(at.B, 'B')];
+  const show = sceneButtons(at.list, scene => wish({place: scene}));
 
   at.look.onclick = () => act('new_look');
   at.auto.onclick = () => wish({auto: true});
@@ -41,10 +60,11 @@ export function open(box) {
     e.textContent = value === true ? yes : value === false ? no : unknown;
     e.className = value === true ? '' : value === false ? 'bad' : 'unknown';
   };
-  let names = '', effects = '';
 
-  function update({guard, engine, lost}) {
+  function update(state) {
+    const {guard, engine, lost} = state;
     if (!guard) return;
+    others.forEach(part => part.update(state));
     box.classList.toggle('off', guard.blackout || guard.plain || !guard.playing);   // lime = on stage
     sign(at.sound, engine ? engine.sound : null, 'Sound heard', 'No sound', 'Sound unknown');
     sign(at.lamps, lost ? null : guard.lamps, 'Lamps answering', 'Lamps not answering', 'Lamps unknown');
@@ -52,31 +72,10 @@ export function open(box) {
     at.bpm.textContent = engine?.sound ? Math.round(engine.bpm) : '–';
     if (!engine) return;
     at.name.textContent = engine.place || 'Room effect';
-    if (names !== JSON.stringify(engine.places)) {
-      names = JSON.stringify(engine.places);
-      at.list.replaceChildren(...engine.places.map(name => {
-        const button = document.createElement('button');
-        button.textContent = name;
-        button.onclick = () => wish({place: name});
-        return button;
-      }));
-    }
-    [...at.list.children].forEach((button, i) =>
-      button.setAttribute('aria-pressed', engine.places[i] === engine.place));
+    show(engine.places, engine.place);
     at.taps.hidden = !engine.tap;
     at.auto.hidden = !engine.tap?.active;
     at.how.textContent = engine.tap?.active ? 'tapped by you' : '';
-    if (effects !== JSON.stringify(engine.playing)) {
-      effects = JSON.stringify(engine.playing);
-      at.playing.replaceChildren(...engine.playing.map(({effect, strips}) => {
-        const line = document.createElement('div'), name = document.createElement('b'), where = document.createElement('span');
-        name.textContent = effect;
-        where.textContent = engine.playing.length === 1 ? 'on every strip' : `on ${strips.length} ${strips.length === 1 ? 'strip' : 'strips'}`;
-        where.className = 'dim';
-        line.append(name, where);
-        return line;
-      }));
-    }
   }
-  return {update, close: stop};
+  return {update, close: () => { stop(); others.forEach(part => part.close()) }};
 }
