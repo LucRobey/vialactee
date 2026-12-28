@@ -2,11 +2,14 @@
 
 Built 2026-12-28 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **vocal_level** (run `2026-12-28_vocal_level_net`, 2026-12-28): how loud the singer is, read from the patterns of vocal_present by one more small memory: 70 on the eight check songs with singing (earlier version 61); songs with almost no singing are no longer graded
+  - On the tracks nobody tuned on: vocal_level 70 (a new signal).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-28_vocal_level_net/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-28_vocal_level_net/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 
