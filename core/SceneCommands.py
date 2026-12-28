@@ -14,6 +14,8 @@ import asyncio
 from typing import Any, Dict, List
 
 import core.PanelCommands as PanelCommands
+import core.StoragePlaces as StoragePlaces
+from config.coherence_loader import load_coherence_config
 from core.CommandRouter import router
 from core.EffectGuard import SAFE_LIGHT
 from core.SceneBook import APP, SECTIONS, Scene, SceneBook
@@ -51,10 +53,29 @@ def scene_state(mm: Any) -> Answer:
 
 # --- read ------------------------------------------------------------------------
 
+def _as_scene(place: Any, blank: Answer, found: List[Answer], segments: List[Any], named: Answer) -> Any:
+    """A place of the app as a new scene, to start from. None when a scene cannot say the same."""
+    zones, taken, chosen = [], set(), [layer for layer in place.layers if layer.effect == StoragePlaces.AUTO]
+    if len(chosen) > 1:
+        return None
+    for layer in place.layers:
+        strips = set(StoragePlaces.strips_of(layer.group, segments, named))
+        group = next((g["id"] for g in found if set(g["strips"]) == strips), None)
+        if strips and strips | taken == {s.id for s in segments}:
+            group = REST
+        taken |= strips
+        if group is None:
+            return None
+        zones.append({"group": group, "lock": None if layer in chosen else layer.effect})
+    allowed = chosen[0].allowed if chosen else ()
+    lists = {key: {e: "normal" for e in blank[key] if not allowed or e in allowed} for key in ("strip_effects", "room_effects")}
+    return check_scene({"name": f"{place.name} copy", "zones": zones if len(zones) > 1 else blank["zones"], **lists})
+
+
 @router.register("app", "scene_book")
 async def _scene_book(mm: Any, payload: Answer) -> Answer:
     book, segments, zones = _book(mm), mm.segments_list, zones_of(mm)
-    settings = mm._get_effective_mode_settings()
+    settings, named = mm._get_effective_mode_settings(), load_coherence_config(mm.infos)["zones"]
     found = groups(segments, zones)
     effects = [{"name": e.name, "room": e.room, "energy": e.energy, "tags": e.tags, "flashes": e.flashes,
                 "broken": e.name in mm.broken_effects,
@@ -65,8 +86,7 @@ async def _scene_book(mm: Any, payload: Answer) -> Answer:
                          "room_effects": {e["name"]: "normal" for e in effects if e["room"]}})
     return {"applied": True, "revision": mm.setup.revision,
             **{section: book.items_of(section) for section in SECTIONS},
-            "app_places": [{"id": APP + p.name, "name": p.name,
-                            "layers": [{"group": x.group, "effect": x.effect, "allowed": x.allowed} for x in p.layers]}
+            "app_places": [{"id": APP + p.name, "name": p.name, "copy": _as_scene(p, blank, found, segments, named)}
                            for p in book.values() if not isinstance(p, Scene)],
             "app_colors": [{"id": name, "name": name, "colors": ["#%02x%02x%02x" % c for c in colors]}
                            for name, colors in mm.mood.curated_palettes().items()],

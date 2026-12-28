@@ -1,8 +1,8 @@
 # The full app: how its pages, Light Guard and the engine fit together
 
 > **Location:** `docs/contracts/app_contract.md` (canonical for the folder `app/` and the saved setup)
-> **Source files:** [`app/`](../../app/), [`light_guard/full_app.py`](../../light_guard/full_app.py), [`connectors/App_Door.py`](../../connectors/App_Door.py), [`core/AppCommands.py`](../../core/AppCommands.py), [`core/SetupStore.py`](../../core/SetupStore.py)
-> **Tests:** [`tests/test_full_app.py`](../../tests/test_full_app.py), and `python tools/app_trial.py` on a simulated NEBULA (about 1 minute)
+> **Source files:** [`app/`](../../app/), [`light_guard/full_app.py`](../../light_guard/full_app.py), [`connectors/App_Door.py`](../../connectors/App_Door.py), [`core/AppCommands.py`](../../core/AppCommands.py), [`core/SetupStore.py`](../../core/SetupStore.py); scenes: [`core/SceneBook.py`](../../core/SceneBook.py), [`core/SceneShape.py`](../../core/SceneShape.py), [`core/SceneDraw.py`](../../core/SceneDraw.py), [`core/ScenePlay.py`](../../core/ScenePlay.py), [`core/SceneCommands.py`](../../core/SceneCommands.py)
+> **Tests:** [`tests/test_full_app.py`](../../tests/test_full_app.py), and `python tools/app_trial.py` on a simulated NEBULA (about 1 minute); scenes: [`tests/test_scenes.py`](../../tests/test_scenes.py) and `python tools/scene_trial.py` (about 2 minutes)
 
 ---
 
@@ -129,3 +129,4 @@ A **color list**: `{"id": "l-5be01f3a", "version": 1, "name": "Club", "colors": 
 
 - On stage today: `PanelCommands.start_storage_place(mode_master, name)` starts a scene or a place of the app, so the phone page and `ShowKeeper` need nothing new. The action `scene_play` with `{"id"}` does the same by id.
 - The colours of a look travel in `TransitionOrders.palette`. The mood is one for the whole program: only the deck on stage may send them on.
+- The page works on a draft and sends it whole: nothing reaches the lights before Save. A scene on stage follows its save at once. The addresses `#builder/<id>` and `#builder/new` open an editor.

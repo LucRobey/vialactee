@@ -371,6 +371,16 @@ def test_the_book_has_all_that_the_pages_show(mm):
     assert {g["name"] for g in book["groups"]} == {"Standing", "Top", "Middle", "Low", "Lying", "Left", "Right", "Outer", "Inner"}
 
 
+def test_a_place_of_the_app_can_be_copied(mm):
+    copies = {p["name"]: p["copy"] for p in ask(mm, "scene_book")["app_places"]}
+    assert set(copies["Four Effects"]["strip_effects"]) == {"Rainbow", "Shining Stars", "Middle Bar", "Extending Waves"}
+    assert not copies["Four Effects"]["room_effects"]
+    assert [(z["group"], z["lock"]) for z in copies["Metronome Pillars"]["zones"]] == [(UP, "Metronome"), ("rest", None)]
+    for name, copy in copies.items():
+        assert copy["name"] == f"{name} copy"
+        assert saved(mm, **copy)["id"]
+
+
 def test_try_a_scene_leaves_the_stage_alone(mm):
     before = [(s.activ_mode, s.target_mode_name) for s in mm.segments_list], mm.setup.revision
     answer = ask(mm, "scene_try", scene=groove())
