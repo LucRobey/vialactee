@@ -2,11 +2,14 @@
 
 Built 2026-12-28 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **layers, other_present** (run `2026-12-28_layers_count`, 2026-12-28): how many of drums, bass, voice and other instruments play: exact 60% of the time on the check songs, within one 96% (commonest number: 49); needs other_present, a rule on other_level: 82
+  - On the tracks nobody tuned on: layers 61 (a new signal), other_present 82 (a new signal).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-28_layers_count/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-28_layers_count/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 

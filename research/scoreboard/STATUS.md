@@ -28,12 +28,12 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `bass_present` | produced | 84 | checked | 2 | 87 (`2026-12-27_bass_present_simple`) |
 | `drums_present` | produced | 92 | checked | 2 | 89 (`2026-12-23_drums_present_kick_runs`) |
 | `vocal_present` | produced | 82 | checked | 4 | 81 (`2026-12-23_vocal_present_fine_notes`) |
-| `other_present` | empty | - | - | - | - |
+| `other_present` | empty | - | - | 1 | 82 (`2026-12-28_layers_count`) |
 | `bass_level` | produced | 71 | checked | 1 | 80 (`2026-12-22_bass_level_low_bands`) |
 | `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
 | `vocal_level` | produced | 78 | checked | 2 | 70 (`2026-12-28_vocal_level_net`) |
 | `other_level` | produced | 70 | checked | 2 | 71 (`2026-12-22_voice_timbre`) |
-| `layers` | empty | - | - | - | - |
+| `layers` | empty | - | - | 1 | 61 (`2026-12-28_layers_count`) |
 | `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
 | `band_sub` | produced | 97 | checked | 1 | 97 (`2026-12-22_band_sub_level`) |
 | `band_bass` | produced | 83 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
@@ -48,6 +48,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-28_vocal_level_net` | vocal_level | VocalLevelNetAudioAnalyzer | vocal_level 86 | vocal_level 70 | decided | approved by the owner 2026-12-28. owner: add it (2026-12-28) |
+| `2026-12-28_layers_count` | layers, other_present | LayersCountAudioAnalyzer | layers 67, other_present 86 | layers 61, other_present 82 | **waiting for the owner** | how many of drums, bass, voice and other instruments play: exact 60% of the time on the check songs, within one 96% (commonest number: 49); needs other_present, a rule on other_level: 82 |
 | `2026-12-28_chord_regraded` | chord | ChordNetAudioAnalyzer | chord 87 | chord 88 | decided | approved by the owner 2026-12-28. owner: yes, into the main analyser and pushed to january, with the grading fix (2026-12-28) |
 | `2026-12-27_hat_net` | hat | HatNetAudioAnalyzer | hat 79 | hat 79 | decided | approved by the owner 2026-12-27. luc, 2026-12-27: 'great! let's continue', answering whether hat should go into the main analyser, be committed and pushed to january with its lab files and the updated truth |
 | `2026-12-27_chord_net` | chord | ChordNetAudioAnalyzer | chord 80 | chord 100 | dropped | chord: the grading read only the first instant of each song (its 80 and 100 mean nothing). Same candidate, graded again after the fix in 2026-12-28_chord_regraded |
