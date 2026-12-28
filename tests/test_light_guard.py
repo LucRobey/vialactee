@@ -205,8 +205,7 @@ def test_app_strips_share_one_picture():
     infos = {"hardware_profile": "full", "luminosity": 30}
     HardwareFactory.use_light_guard(infos)
     assert infos["luminosity"] == 100       # one dimmer only
-    with patch.dict(os.environ, {"SDL_VIDEODRIVER": "dummy"}):
-        first, second = HardwareFactory.create_hardware(infos)
+    first, second = HardwareFactory.create_hardware(infos)
     for strip in (first, second):
         strip.sock.close()
         strip.sock = MagicMock()
@@ -220,6 +219,19 @@ def test_app_strips_share_one_picture():
     [picture] = read(PictureReader(1304, 2), [call.args[0] for call in calls])
     assert picture[:3] == bytes([1, 2, 3])
     assert picture[784 * 3:786 * 3] == bytes([4, 5, 6, 7, 8, 9])
+
+
+def test_no_other_window_opens_with_the_app():
+    """The full app and the phone page replace the old control panel."""
+    import hardware.HardwareFactory as HardwareFactory
+    infos = {"hardware_profile": "full"}
+    HardwareFactory.use_light_guard(infos)
+    with patch.dict(os.environ, {"DISPLAY": ":0"}), patch.object(HardwareFactory.subprocess, "Popen") as program:
+        os.environ.pop("SDL_VIDEODRIVER", None)     # a computer with a screen
+        strips = HardwareFactory.create_hardware(infos)
+    for strip in strips:
+        strip.sock.close()
+    program.assert_not_called()
 
 
 # ---- from Light Guard to the controller --------------------------------------------
