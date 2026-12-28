@@ -166,6 +166,8 @@ class Devices(chandelier_trial.Trial):
         log = lambda: (self.folder / "vialactee.log").read_text(encoding="utf-8", errors="replace")
         slowest, wrong = 0.0, []
         kinds = [k for k in ("aux", "computer", "usb", "aux") if self.window.locator(f"[data-input={k}]").is_enabled()]
+        if self.window.locator(f"[data-input={kinds[0]}]").get_attribute("aria-pressed") == "true":
+            kinds.pop(0)            # chosen already: pressing it changes nothing
         for kind in kinds:
             before = log().count("Sound input started")
             self.window.click(f"[data-input={kind}]")
@@ -217,11 +219,12 @@ class Devices(chandelier_trial.Trial):
         lamps = self.answer_lengths()
         patch = saved()
         self.window.wait_for_timeout(1500)
+        shows = self.is_show()
         check(found is not None and waits and untouched and colors and lamps and patch["colour_order"] == order
-              and {i + 1: n for i, n in enumerate(patch["lamps"]) if n} == lengths and self.is_show(),
+              and {i + 1: n for i, n in enumerate(patch["lamps"]) if n} == lengths and shows,
               "the controller, the colors and the LEDs",
               f"found in {rehearsal.seconds(found)}, {patch['controller']} at {patch['controller_ip']}, {patch['colour_order']} (secret: {order}), "
-              f"{patch['lamps']} (secret: {list(lengths.values())}), the strips show {'the show' if self.is_show() else 'SOMETHING ELSE'}")
+              f"{patch['lamps']} (secret: {list(lengths.values())}), the strips show {'the show' if shows else 'SOMETHING ELSE'}")
 
         # 3: the network cable
         nebula.cable = False
@@ -285,7 +288,8 @@ class Devices(chandelier_trial.Trial):
         self.window.wait_for_timeout(2500)          # the page has forgotten the engine of before
         alive = self.sound().startswith("Sound heard")
         check(unknown is not None and works is not None, "without the engine", "the audio input says that it does not know, the LED output saves")
-        kept = self.window.locator("[data-input][aria-pressed=true]").get_attribute("data-input")
+        pressed = self.window.locator("[data-input][aria-pressed=true]")
+        kept = pressed.get_attribute("data-input") if pressed.count() else "none"
         check(alive and kept == kinds[-1] and back < 15, "the choice after a restart", f"{kept}, back in {back:.1f} s")
         self.window.wait_for_timeout(1500)
         self.picture(name)
