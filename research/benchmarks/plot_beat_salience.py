@@ -202,6 +202,7 @@ def plot_salience_dashboard(
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    num_plots = 4 if len(model_times) else 3   # the fourth compares with the model, when it ran
     fig, axes = plt.subplots(
         num_plots, 1,
         figsize=(15, 3.2 * num_plots),

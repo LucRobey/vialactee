@@ -134,6 +134,7 @@ def crash(ticks_first=0):
     s.bind(("127.0.0.1", 0))
     s.settimeout(20.0)
     app, on, ticks = me("--part", "short", "--port", f"udp:{s.getsockname()[1]}"), 0, []
+    status = 0
     while on < 2 or len(ticks) < ticks_first or status != 0x90:
         data = s.recv(16)
         status = data[0]

@@ -5,3 +5,4 @@ pygame
 soundfile
 scipy
 mir_eval
+ruff
