@@ -7,7 +7,7 @@
  "idea": "M45",
  "candidate": "RiserClimbAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-28",
@@ -36,6 +36,10 @@
   "verdict": "propose",
   "summary": "a steady climb of the sound above the bass: 13 of 18 clear climbs of the check songs, 4 false alarms in 48 minutes (F1 74, by chance 24); sure only 3.5 s after the start"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-28",
+  "decision": "approved",
+  "note": "luc, 2026-12-28: yes"
+ },
  "findings": true
 }

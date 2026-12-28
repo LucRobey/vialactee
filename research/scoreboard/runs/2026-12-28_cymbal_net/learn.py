@@ -1,7 +1,7 @@
 """As runs/2026-12-25_snare_net/learn.py, aimed at toms and cymbals: their outputs weigh more, and the songs that have them are drawn more often. tclearn.py name "dict" """
 import sys,time; from pathlib import Path; import numpy as np,torch; from torch import nn
 from learn import feat,target,Net,run,peaks; import learn
-S=Path('C:/Users/lucro/Desktop/vialactee/research/scoreboard/output/snare/songs'); OUT=Path(sys.argv[3]); ids=[f'{i:02d}' for i in range(1,21,2)]
+S=Path('research/scoreboard/output/snare/songs'); OUT=Path(sys.argv[3]); ids=[f'{i:02d}' for i in range(1,21,2)]
 def train(h=80,late=6,kind='band',steps=5000,eq=.3,pos=4.,T=300,seed=0,drop=.2,threads=3,wt=(.5,.5,3,1,2),draw=True,event=.7):
     torch.set_num_threads(threads); torch.manual_seed(seed); r=np.random.default_rng(seed); A=[];E=[]
     for p in sorted(S.glob('[xj]*.npz')):

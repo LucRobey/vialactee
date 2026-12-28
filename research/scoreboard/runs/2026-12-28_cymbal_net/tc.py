@@ -1,5 +1,5 @@
 import torch; from lars import *; from judge import fire; from research.scoreboard import grade
-D='C:/Users/lucro/Desktop/vialactee/research/scoreboard/output/snare/'; OPEN=IDS[::2]; COL={'tom':2,'cymbal':4}
+D='research/scoreboard/output/snare/'; OPEN=IDS[::2]; COL={'tom':2,'cymbal':4}
 def truth(t,piece):
     stem={'cymbal':'cymbals','tom':'toms'}[piece]; q,s=adtof(t); top=max(np.percentile(level(t,stem),99.5),max(np.percentile(level(t,p),99.5) for p in('toms','hihat','cymbals'))-15); h=hits(level(t,stem),top,20,6)[:,0]; a=list(q[piece]); k=list(near(q[piece],s[piece])&near(q[piece],h)); e=s[piece][~near(s[piece],np.array(a))] if len(a) else s[piece]; a+=list(e); k+=[False]*len(e); i=np.argsort(a) if a else []; return (np.array(a)[i],np.array(k)[i]) if a else (np.array([]),np.array([],bool))
 def pooled(E,piece,ids):

@@ -46,9 +46,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -178,10 +178,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.0,
+      "all": 0.0,
+      "detail": {
+       "f1": 0.0,
+       "found": 0.0,
+       "right": 0.0,
+       "n_truth": 3,
+       "n_found": 0,
+       "n_false": 2,
+       "n_est": 4,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -486,7 +495,7 @@
       }
      }
     },
-    "frame_ms": 0.785
+    "frame_ms": 1.1218
    },
    "02": {
     "signals": {
@@ -531,9 +540,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -663,10 +672,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 3,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -971,7 +989,7 @@
       }
      }
     },
-    "frame_ms": 0.7824
+    "frame_ms": 1.1062
    },
    "03": {
     "signals": {
@@ -1016,9 +1034,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -1148,10 +1166,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8,
+      "all": 0.8,
+      "detail": {
+       "f1": 0.8,
+       "found": 0.6667,
+       "right": 1.0,
+       "n_truth": 3,
+       "n_found": 2,
+       "n_false": 0,
+       "n_est": 9,
+       "heard_after_s": 0.5417
+      }
      },
      "silence": {
       "produced": true,
@@ -1456,7 +1483,7 @@
       }
      }
     },
-    "frame_ms": 0.8032
+    "frame_ms": 1.1484
    },
    "04": {
     "signals": {
@@ -1501,9 +1528,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -1633,10 +1660,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.75,
+      "all": 0.75,
+      "detail": {
+       "f1": 0.75,
+       "found": 0.6,
+       "right": 1.0,
+       "n_truth": 5,
+       "n_found": 3,
+       "n_false": 0,
+       "n_est": 18,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -1941,7 +1977,7 @@
       }
      }
     },
-    "frame_ms": 0.8013
+    "frame_ms": 1.126
    },
    "05": {
     "signals": {
@@ -1986,9 +2022,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -2118,10 +2154,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.0,
+      "all": 0.0,
+      "detail": {
+       "f1": 0.0,
+       "found": 0.0,
+       "right": null,
+       "n_truth": 2,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 0,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -2426,7 +2471,7 @@
       }
      }
     },
-    "frame_ms": 0.7941
+    "frame_ms": 1.1217
    },
    "06": {
     "signals": {
@@ -2471,9 +2516,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -2603,10 +2648,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.5,
+      "all": 0.5,
+      "detail": {
+       "f1": 0.5,
+       "found": 0.6667,
+       "right": 0.4,
+       "n_truth": 3,
+       "n_found": 2,
+       "n_false": 3,
+       "n_est": 14,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -2911,7 +2965,7 @@
       }
      }
     },
-    "frame_ms": 0.8691
+    "frame_ms": 1.065
    },
    "07": {
     "signals": {
@@ -2956,9 +3010,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -3088,10 +3142,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.5714,
+      "all": 0.5714,
+      "detail": {
+       "f1": 0.5714,
+       "found": 0.6667,
+       "right": 0.5,
+       "n_truth": 3,
+       "n_found": 2,
+       "n_false": 2,
+       "n_est": 12,
+       "heard_after_s": 1.8833
+      }
      },
      "silence": {
       "produced": true,
@@ -3394,7 +3457,7 @@
       }
      }
     },
-    "frame_ms": 0.8781
+    "frame_ms": 1.0997
    },
    "08": {
     "signals": {
@@ -3439,9 +3502,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -3571,10 +3634,19 @@
       }
      },
      "riser": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "f1": null,
+       "found": null,
+       "right": null,
+       "n_truth": 0,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 0,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -3879,7 +3951,7 @@
       }
      }
     },
-    "frame_ms": 0.915
+    "frame_ms": 1.0809
    },
    "09": {
     "signals": {
@@ -3924,9 +3996,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -4056,10 +4128,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 2,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -4364,7 +4445,7 @@
       }
      }
     },
-    "frame_ms": 0.9341
+    "frame_ms": 1.1129
    },
    "10": {
     "signals": {
@@ -4409,9 +4490,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -4541,10 +4622,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 5,
+       "n_found": 5,
+       "n_false": 0,
+       "n_est": 8,
+       "heard_after_s": 0.5833
+      }
      },
      "silence": {
       "produced": true,
@@ -4849,7 +4939,7 @@
       }
      }
     },
-    "frame_ms": 0.9355
+    "frame_ms": 1.1035
    },
    "11": {
     "signals": {
@@ -4894,9 +4984,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -5026,10 +5116,19 @@
       }
      },
      "riser": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "f1": null,
+       "found": null,
+       "right": null,
+       "n_truth": 0,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 1,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -5334,7 +5433,7 @@
       }
      }
     },
-    "frame_ms": 0.9831
+    "frame_ms": 1.1099
    },
    "12": {
     "signals": {
@@ -5379,9 +5478,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -5511,10 +5610,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.0,
+      "all": 0.0,
+      "detail": {
+       "f1": 0.0,
+       "found": 0.0,
+       "right": 0.0,
+       "n_truth": 1,
+       "n_found": 0,
+       "n_false": 1,
+       "n_est": 3,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -5819,7 +5927,7 @@
       }
      }
     },
-    "frame_ms": 0.9674
+    "frame_ms": 1.079
    },
    "13": {
     "signals": {
@@ -5864,9 +5972,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -5996,10 +6104,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8889,
+      "all": 0.8889,
+      "detail": {
+       "f1": 0.8889,
+       "found": 0.8,
+       "right": 1.0,
+       "n_truth": 5,
+       "n_found": 4,
+       "n_false": 0,
+       "n_est": 8,
+       "heard_after_s": 0.6667
+      }
      },
      "silence": {
       "produced": true,
@@ -6304,7 +6421,7 @@
       }
      }
     },
-    "frame_ms": 1.023
+    "frame_ms": 1.0772
    },
    "14": {
     "signals": {
@@ -6349,9 +6466,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -6481,10 +6598,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.0,
+      "all": 0.0,
+      "detail": {
+       "f1": 0.0,
+       "found": 0.0,
+       "right": null,
+       "n_truth": 1,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 5,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -6789,7 +6915,7 @@
       }
      }
     },
-    "frame_ms": 0.9877
+    "frame_ms": 1.086
    },
    "15": {
     "signals": {
@@ -6834,9 +6960,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -6966,10 +7092,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 2,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -7274,7 +7409,7 @@
       }
      }
     },
-    "frame_ms": 1.018
+    "frame_ms": 1.126
    },
    "16": {
     "signals": {
@@ -7319,9 +7454,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -7451,10 +7586,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 4,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -7759,7 +7903,7 @@
       }
      }
     },
-    "frame_ms": 0.9984
+    "frame_ms": 1.0991
    },
    "17": {
     "signals": {
@@ -7804,9 +7948,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -7936,10 +8080,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 3,
+       "n_found": 3,
+       "n_false": 0,
+       "n_est": 7,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -8242,7 +8395,7 @@
       }
      }
     },
-    "frame_ms": 0.9787
+    "frame_ms": 1.0643
    },
    "18": {
     "signals": {
@@ -8287,9 +8440,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -8419,10 +8572,19 @@
       }
      },
      "riser": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "f1": null,
+       "found": null,
+       "right": null,
+       "n_truth": 0,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 2,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -8725,7 +8887,7 @@
       }
      }
     },
-    "frame_ms": 1.0483
+    "frame_ms": 1.0473
    },
    "19": {
     "signals": {
@@ -8770,9 +8932,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -8902,10 +9064,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.75,
+      "all": 0.75,
+      "detail": {
+       "f1": 0.75,
+       "found": 0.75,
+       "right": 0.75,
+       "n_truth": 4,
+       "n_found": 3,
+       "n_false": 1,
+       "n_est": 4,
+       "heard_after_s": 0.5333
+      }
      },
      "silence": {
       "produced": true,
@@ -9210,7 +9381,7 @@
       }
      }
     },
-    "frame_ms": 1.1372
+    "frame_ms": 1.0584
    },
    "20": {
     "signals": {
@@ -9255,9 +9426,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -9387,10 +9558,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 3,
+       "heard_after_s": 0.8333
+      }
      },
      "silence": {
       "produced": true,
@@ -9695,7 +9875,7 @@
       }
      }
     },
-    "frame_ms": 1.0169
+    "frame_ms": 1.0671
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -9742,9 +9922,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -9874,10 +10054,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.0,
+      "all": 0.0,
+      "detail": {
+       "f1": 0.0,
+       "found": 0.0,
+       "right": 0.0,
+       "n_truth": 3,
+       "n_found": 0,
+       "n_false": 2,
+       "n_est": 4,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -10182,7 +10371,7 @@
       }
      }
     },
-    "frame_ms": 1.2175
+    "frame_ms": 1.0009
    },
    "02": {
     "signals": {
@@ -10227,9 +10416,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -10359,10 +10548,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 3,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -10667,7 +10865,7 @@
       }
      }
     },
-    "frame_ms": 1.1671
+    "frame_ms": 1.0206
    },
    "03": {
     "signals": {
@@ -10712,9 +10910,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -10844,10 +11042,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8,
+      "all": 0.8,
+      "detail": {
+       "f1": 0.8,
+       "found": 0.6667,
+       "right": 1.0,
+       "n_truth": 3,
+       "n_found": 2,
+       "n_false": 0,
+       "n_est": 9,
+       "heard_after_s": 0.5417
+      }
      },
      "silence": {
       "produced": true,
@@ -11152,7 +11359,7 @@
       }
      }
     },
-    "frame_ms": 1.258
+    "frame_ms": 1.0396
    },
    "04": {
     "signals": {
@@ -11197,9 +11404,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -11329,10 +11536,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.75,
+      "all": 0.75,
+      "detail": {
+       "f1": 0.75,
+       "found": 0.6,
+       "right": 1.0,
+       "n_truth": 5,
+       "n_found": 3,
+       "n_false": 0,
+       "n_est": 18,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -11637,7 +11853,7 @@
       }
      }
     },
-    "frame_ms": 1.1692
+    "frame_ms": 1.0177
    },
    "05": {
     "signals": {
@@ -11682,9 +11898,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -11814,10 +12030,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.0,
+      "all": 0.0,
+      "detail": {
+       "f1": 0.0,
+       "found": 0.0,
+       "right": null,
+       "n_truth": 2,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 0,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -12122,7 +12347,7 @@
       }
      }
     },
-    "frame_ms": 1.0426
+    "frame_ms": 1.0939
    },
    "06": {
     "signals": {
@@ -12167,9 +12392,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -12299,10 +12524,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.5,
+      "all": 0.5,
+      "detail": {
+       "f1": 0.5,
+       "found": 0.6667,
+       "right": 0.4,
+       "n_truth": 3,
+       "n_found": 2,
+       "n_false": 3,
+       "n_est": 14,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -12607,7 +12841,7 @@
       }
      }
     },
-    "frame_ms": 1.1466
+    "frame_ms": 1.1065
    },
    "07": {
     "signals": {
@@ -12652,9 +12886,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -12784,10 +13018,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.5714,
+      "all": 0.5714,
+      "detail": {
+       "f1": 0.5714,
+       "found": 0.6667,
+       "right": 0.5,
+       "n_truth": 3,
+       "n_found": 2,
+       "n_false": 2,
+       "n_est": 12,
+       "heard_after_s": 1.8833
+      }
      },
      "silence": {
       "produced": true,
@@ -13090,7 +13333,7 @@
       }
      }
     },
-    "frame_ms": 1.0999
+    "frame_ms": 1.1384
    },
    "08": {
     "signals": {
@@ -13135,9 +13378,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 0.9883,
+      "all": 0.9883,
       "detail": {}
      },
      "beat_strength": {
@@ -13267,10 +13510,19 @@
       }
      },
      "riser": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "f1": null,
+       "found": null,
+       "right": null,
+       "n_truth": 0,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 0,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -13575,7 +13827,7 @@
       }
      }
     },
-    "frame_ms": 1.1832
+    "frame_ms": 1.1671
    },
    "09": {
     "signals": {
@@ -13620,9 +13872,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -13752,10 +14004,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 2,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -14060,7 +14321,7 @@
       }
      }
     },
-    "frame_ms": 1.1624
+    "frame_ms": 1.1568
    },
    "10": {
     "signals": {
@@ -14105,9 +14366,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -14237,10 +14498,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 5,
+       "n_found": 5,
+       "n_false": 0,
+       "n_est": 8,
+       "heard_after_s": 0.5833
+      }
      },
      "silence": {
       "produced": true,
@@ -14545,7 +14815,7 @@
       }
      }
     },
-    "frame_ms": 1.2848
+    "frame_ms": 1.0704
    },
    "11": {
     "signals": {
@@ -14590,9 +14860,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -14722,10 +14992,19 @@
       }
      },
      "riser": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "f1": null,
+       "found": null,
+       "right": null,
+       "n_truth": 0,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 1,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -15030,7 +15309,7 @@
       }
      }
     },
-    "frame_ms": 1.3485
+    "frame_ms": 1.0548
    },
    "12": {
     "signals": {
@@ -15075,9 +15354,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -15207,10 +15486,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.0,
+      "all": 0.0,
+      "detail": {
+       "f1": 0.0,
+       "found": 0.0,
+       "right": 0.0,
+       "n_truth": 1,
+       "n_found": 0,
+       "n_false": 1,
+       "n_est": 3,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -15515,7 +15803,7 @@
       }
      }
     },
-    "frame_ms": 1.3047
+    "frame_ms": 1.0249
    },
    "13": {
     "signals": {
@@ -15560,9 +15848,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -15692,10 +15980,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8889,
+      "all": 0.8889,
+      "detail": {
+       "f1": 0.8889,
+       "found": 0.8,
+       "right": 1.0,
+       "n_truth": 5,
+       "n_found": 4,
+       "n_false": 0,
+       "n_est": 8,
+       "heard_after_s": 0.6667
+      }
      },
      "silence": {
       "produced": true,
@@ -16000,7 +16297,7 @@
       }
      }
     },
-    "frame_ms": 1.3009
+    "frame_ms": 1.0265
    },
    "14": {
     "signals": {
@@ -16045,9 +16342,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -16177,10 +16474,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.0,
+      "all": 0.0,
+      "detail": {
+       "f1": 0.0,
+       "found": 0.0,
+       "right": null,
+       "n_truth": 1,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 5,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -16485,7 +16791,7 @@
       }
      }
     },
-    "frame_ms": 1.326
+    "frame_ms": 1.0135
    },
    "15": {
     "signals": {
@@ -16530,9 +16836,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -16662,10 +16968,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 2,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -16970,7 +17285,7 @@
       }
      }
     },
-    "frame_ms": 1.3396
+    "frame_ms": 1.0204
    },
    "16": {
     "signals": {
@@ -17015,9 +17330,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -17147,10 +17462,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 4,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -17455,7 +17779,7 @@
       }
      }
     },
-    "frame_ms": 1.337
+    "frame_ms": 1.0268
    },
    "17": {
     "signals": {
@@ -17500,9 +17824,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 0.8188,
+      "all": 0.8188,
       "detail": {}
      },
      "beat_strength": {
@@ -17632,10 +17956,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 3,
+       "n_found": 3,
+       "n_false": 0,
+       "n_est": 7,
+       "heard_after_s": 0.5
+      }
      },
      "silence": {
       "produced": true,
@@ -17938,7 +18271,7 @@
       }
      }
     },
-    "frame_ms": 1.3294
+    "frame_ms": 1.0129
    },
    "18": {
     "signals": {
@@ -17983,9 +18316,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -18115,10 +18448,19 @@
       }
      },
      "riser": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "f1": null,
+       "found": null,
+       "right": null,
+       "n_truth": 0,
+       "n_found": 0,
+       "n_false": 0,
+       "n_est": 2,
+       "heard_after_s": null
+      }
      },
      "silence": {
       "produced": true,
@@ -18421,7 +18763,7 @@
       }
      }
     },
-    "frame_ms": 1.2388
+    "frame_ms": 0.9617
    },
    "19": {
     "signals": {
@@ -18466,9 +18808,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
+      "produced": true,
       "checked": null,
-      "all": null,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -18598,10 +18940,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.75,
+      "all": 0.75,
+      "detail": {
+       "f1": 0.75,
+       "found": 0.75,
+       "right": 0.75,
+       "n_truth": 4,
+       "n_found": 3,
+       "n_false": 1,
+       "n_est": 4,
+       "heard_after_s": 0.5333
+      }
      },
      "silence": {
       "produced": true,
@@ -18906,7 +19257,7 @@
       }
      }
     },
-    "frame_ms": 1.2638
+    "frame_ms": 0.919
    },
    "20": {
     "signals": {
@@ -18951,9 +19302,9 @@
       "detail": {}
      },
      "beats_per_bar": {
-      "produced": false,
-      "checked": null,
-      "all": null,
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
       "detail": {}
      },
      "beat_strength": {
@@ -19083,10 +19434,19 @@
       }
      },
      "riser": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 1.0,
+      "all": 1.0,
+      "detail": {
+       "f1": 1.0,
+       "found": 1.0,
+       "right": 1.0,
+       "n_truth": 1,
+       "n_found": 1,
+       "n_false": 0,
+       "n_est": 3,
+       "heard_after_s": 0.8333
+      }
      },
      "silence": {
       "produced": true,
@@ -19391,7 +19751,7 @@
       }
      }
     },
-    "frame_ms": 1.266
+    "frame_ms": 0.9652
    }
   }
  },

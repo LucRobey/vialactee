@@ -33,7 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **2026-12-28** | [`2026-12-28_music_lab_cycle_last_four.md`](2026-12-28_music_lab_cycle_last_four.md) | Claude | Music lab, the last four signals (M45 to M48): `riser` and `beats_per_bar` proposed, `cymbal` and `tom` archived; truth of toms and cymbals checked by a second tool | COMPLETED |
+| **2026-12-28** | [`2026-12-28_music_lab_cycle_last_four.md`](2026-12-28_music_lab_cycle_last_four.md) | Claude | Music lab, the last four signals (M45 to M48): `riser` and `beats_per_bar` in the main analyzer, `cymbal` and `tom` archived; truth of toms and cymbals checked by a second tool | COMPLETED |
 | **2026-12-28** | [`2026-12-28_music_lab_cycle_layers.md`](2026-12-28_music_lab_cycle_layers.md) | Claude | Music lab, `layers` and `other_present` (M44): how many players; within one 96% of the time on the check songs; `cymbal` set aside, its truth is too weak | COMPLETED |
 | **2026-12-28** | [`2026-12-28_git_locks.md`](2026-12-28_git_locks.md) | Claude | Git locks: what the commit protocol forbids is now refused before a commit and before a push; two test runs at the same time no longer fail on Windows | COMPLETED |
 | **2026-12-28** | [`2026-12-28_music_lab_cycle_vocal_level.md`](2026-12-28_music_lab_cycle_vocal_level.md) | Claude | Music lab, `vocal_level` (M38): how loud the singer is; 70 on the check songs with singing; songs with almost none are no longer graded | COMPLETED |

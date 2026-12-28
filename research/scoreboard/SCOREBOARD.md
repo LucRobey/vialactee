@@ -15,7 +15,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 32 signals it produces today
+### The 34 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -23,6 +23,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | bpm | 84 | 20 | 84 | 20 | double tempo 1% of the time, half tempo 7% |
 | no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.2 s early |
 | bar_position | 80 | 20 | 78 | 20 | the truth has none on these tracks; the signal is on -% of the time |
+| beats_per_bar | 100 | 17 | 100 | 20 |  |
 | beat_strength | - | 0 | 80 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 84 | 20 | finds 82% of them; 88% of what it reports is real; typically 4 ms late |
 | snare | 88 | 19 | 85 | 20 | finds 88% of them; 83% of what it reports is real; typically 0 ms late |
@@ -33,6 +34,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | section_change | - | 0 | 26 | 20 | finds 21% of them; 37% of what it reports is real; typically 479 ms late |
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 9% of the time |
+| riser | 66 | 17 | 66 | 17 | finds 66% of them; 78% of what can be judged is real |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
 | bass_present | 84 | 20 | 78 | 20 | right 94% of the time while it is on, 74% while it is off; edges 0.0 s late |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
@@ -52,9 +54,9 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 | chord | 90 | 19 | 79 | 20 | checked only while two tools hear the same chord; the other column is against one tool |
 
-### The 4 empty slots
+### The 2 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`.
+Nothing produces these yet, so there is nothing to grade: `tom`, `cymbal`.
 
 ### Existing signals tried as candidates for an empty slot
 
@@ -78,7 +80,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 32 signals it produces today
+### The 34 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -86,6 +88,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | bpm | 66 | 20 | 66 | 20 | double tempo 25% of the time, half tempo 0% |
 | no_beat | 91 | 14 | 91 | 14 | right 93% of the time while it is on, 88% while it is off; edges 0.2 s early |
 | bar_position | 61 | 20 | 57 | 20 | the truth has none on these tracks; the signal is on -% of the time |
+| beats_per_bar | 99 | 17 | 99 | 20 |  |
 | beat_strength | - | 0 | 80 | 20 | the truth has none on these tracks; the signal is on -% of the time |
 | kick | 84 | 20 | 84 | 20 | finds 82% of them; 88% of what it reports is real; typically 4 ms late |
 | snare | 88 | 19 | 85 | 20 | finds 88% of them; 83% of what it reports is real; typically 0 ms late |
@@ -96,6 +99,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | section_change | - | 0 | 26 | 20 | finds 21% of them; 37% of what it reports is real; typically 479 ms late |
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 9% of the time |
+| riser | 66 | 17 | 66 | 17 | finds 66% of them; 78% of what can be judged is real |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
 | bass_present | 84 | 20 | 78 | 20 | right 94% of the time while it is on, 74% while it is off; edges 0.0 s late |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
@@ -115,9 +119,9 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 | chord | 90 | 19 | 79 | 20 | checked only while two tools hear the same chord; the other column is against one tool |
 
-### The 4 empty slots
+### The 2 empty slots
 
-Nothing produces these yet, so there is nothing to grade: `beats_per_bar`, `tom`, `cymbal`, `riser`.
+Nothing produces these yet, so there is nothing to grade: `tom`, `cymbal`.
 
 ### Existing signals tried as candidates for an empty slot
 

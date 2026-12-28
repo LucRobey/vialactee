@@ -31,6 +31,8 @@ from music.BreakdownSignal import BreakdownSignal
 from music.BassLevelSignal import BassLevelSignal
 from music.OtherLevelSignal import OtherLevelSignal
 from music.LayersSignal import LayersSignal
+from music.RiserSignal import RiserSignal
+from music.BeatsPerBarSignal import BeatsPerBarSignal
 from music.VocalLevelSignal import VocalLevelSignal
 from music.VocalPresentSignal import VocalPresentSignal
 from music.DrumsPresentSignal import DrumsPresentSignal
@@ -51,7 +53,7 @@ OWNERS = {"Listener": Listener, "MusicalContextEngine": MusicalContextEngine, "B
           "BeatStrengthSignal": BeatStrengthSignal, "BarPositionSignal": BarPositionSignal,
           "SubLevelSignal": SubLevelSignal, "DrumsLevelSignal": DrumsLevelSignal,
           "BreakdownSignal": BreakdownSignal, "BassLevelSignal": BassLevelSignal, "OtherLevelSignal": OtherLevelSignal,
-          "VocalPresentSignal": VocalPresentSignal, "DrumsPresentSignal": DrumsPresentSignal, "SnareSignal": SnareSignal, "HatSignal": HatSignal, "BassPresentSignal": BassPresentSignal, "ChordSignal": ChordSignal, "VocalLevelSignal": VocalLevelSignal, "LayersSignal": LayersSignal}
+          "VocalPresentSignal": VocalPresentSignal, "DrumsPresentSignal": DrumsPresentSignal, "SnareSignal": SnareSignal, "HatSignal": HatSignal, "BassPresentSignal": BassPresentSignal, "ChordSignal": ChordSignal, "VocalLevelSignal": VocalLevelSignal, "LayersSignal": LayersSignal, "RiserSignal": RiserSignal, "BeatsPerBarSignal": BeatsPerBarSignal}
 PRODUCING_MODEL = "MultiBandOnsetAudioAnalyzer"                                   # the main analyzer
 PRODUCING_MODELS = ("MultiBandOnsetAudioAnalyzer", "DyadicMetricalAudioAnalyzer")  # and the model built on it
 

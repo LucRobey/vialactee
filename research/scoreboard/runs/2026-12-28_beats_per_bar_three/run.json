@@ -7,7 +7,7 @@
  "idea": "M46",
  "candidate": "BeatsPerBarAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-28",
@@ -36,6 +36,10 @@
   "verdict": "propose",
   "summary": "3 or 4 beats to the bar from how alike the beats are 3 and 4 apart: hears 6 of 7 songs in three, wrong 2% of the time on 26 unseen songs in four; weaker with live sound"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-28",
+  "decision": "approved",
+  "note": "luc, 2026-12-28: yes"
+ },
  "findings": true
 }

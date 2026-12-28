@@ -1,53 +1,21 @@
-"""Candidate `riser` (run 2026-12-28_riser_climb): a steady climb, not a jump, a still sound or a fall. And its truth and grading: four measurements must
-agree, whole climbs are counted, an answer where they disagree is neither right nor wrong."""
-import types
+"""The truth and the grading of `riser` (four measurements must agree; whole climbs are counted; an answer where they disagree is neither right nor
+wrong), and the lab class of the run 2026-12-28_riser_climb, promoted on 2026-12-28: it must stay an empty subclass of the main analyzer.
+The signal is tested in tests/test_riser_signal.py."""
 import unittest
 
 import numpy as np
 
-from music.BandKickSignals import band_centres_hz
-from research.experiments.models.RiserClimbAudioAnalyzer import Riser
 from research.scoreboard import grade
 from research.truth import risers
 
-CENTRES = band_centres_hz(32)
 
+class TestPromotedCandidate(unittest.TestCase):
+    def test_it_adds_nothing_to_the_main_analyzer(self):
+        from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
+        from research.experiments.models.RiserClimbAudioAnalyzer import RiserClimbAudioAnalyzer
 
-def play(octaves, lookahead=0.0, signal=None):
-    """`octaves`: where a narrow sound stands above 500 Hz, tick by tick."""
-    ingestion = types.SimpleNamespace(multiband_fft_values=np.zeros(32))
-    signal = signal or Riser(ingestion, lookahead)
-    out = []
-    for i, up in enumerate(octaves):
-        signal.ingestion.multiband_fft_values[:] = np.exp(-0.5 * ((np.log2(CENTRES / 500.0) - up) / 0.4) ** 2)
-        record = types.SimpleNamespace(loudness=0.5 if i / 60.0 >= lookahead else None, riser=None)
-        signal.update(i / 60.0, 1.0 / 60.0, record)
-        out.append(record.riser)
-    return out
-
-
-class TestRiser(unittest.TestCase):
-    def test_a_climb_and_nothing_else(self):
-        still, climb = np.zeros(300), np.linspace(0.0, 2.0, 360)
-        self.assertTrue(play(np.r_[still, climb])[-1])
-        self.assertFalse(any(play(np.r_[still, still, still])))
-        self.assertFalse(any(play(np.r_[still + 2.0, 2.0 - climb])))
-        self.assertFalse(play(np.r_[still, still + 2.0])[-1])
-
-    def test_none_until_the_speakers_play_and_silence_is_safe(self):
-        said = play(np.zeros(400), lookahead=5.0)
-        self.assertEqual((said[100], said[-1]), (None, False))
-        signal = Riser(types.SimpleNamespace(multiband_fft_values=np.zeros(32)), 0.0)
-        for i in range(600):
-            signal.update(i / 60.0, 1.0 / 60.0, types.SimpleNamespace(loudness=0.0, riser=None))
-        self.assertFalse(signal.on)
-
-    def test_reset_forgets(self):
-        x = np.r_[np.zeros(300), np.linspace(0.0, 2.0, 360)]
-        signal = Riser(types.SimpleNamespace(multiband_fft_values=np.zeros(32)), 0.0)
-        first = play(x, signal=signal)
-        signal.reset()
-        self.assertEqual(play(x, signal=signal), first)
+        self.assertTrue(issubclass(RiserClimbAudioAnalyzer, MultiBandOnsetAudioAnalyzer))
+        self.assertEqual([n for n in vars(RiserClimbAudioAnalyzer) if not n.startswith("_")], [])
 
 
 class TestRiserTruth(unittest.TestCase):

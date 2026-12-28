@@ -8,7 +8,7 @@ tick after the beat flywheel; nothing the analyzer already computes is changed. 
 
     bar_position    1 to 4: position in the bar of the latest beat, 1 being the first beat of the bar. 0 once the
                     music plays but before the first beat; None until the first audio has reached the speakers.
-                    Assumes four beats to the bar (`beats_per_bar` stays empty). Production's own beats (`is_beat`)
+                    Assumes four beats to the bar (also when music/BeatsPerBarSignal.py says 3). Production's own beats (`is_beat`)
                     are counted; where they run at double speed, each position is held over two of them.
 
 How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
@@ -154,6 +154,7 @@ class BarPositionSignal:
         self._notes = -1.0          # change of notes of the beat measured last, -1 when not known
         for z in self._z:
             z.clear()
+        self.counted, self.beat_entry, self.interval = 0, -1, 30      # read by music/BeatsPerBarSignal.py
         self._new_count()
 
     def _new_count(self) -> None:
@@ -221,6 +222,11 @@ class BarPositionSignal:
             self._notes = math.sqrt(float(np.dot(x1, x1)))
         return True
 
+    def accents(self, entry: int) -> Optional[tuple]:
+        """The five accents of the beat at `entry`: low, mid, high onset, change of the spectrum, change of the notes (negative when
+        unknown). None when the sound around it is not all in memory."""
+        return (self._feat[0], self._feat[1], self._feat[2], self._feat[3], self._notes) if self._features(entry, self.interval) else None
+
     def _evidence(self) -> None:
         """Evidence for positions 1..4 of the features in self._feat, into self._e."""
         z, f, e = self._z, self._feat, self._e
@@ -276,6 +282,7 @@ class BarPositionSignal:
             self._fade(self._H, self._tmp, step)
             self._fade(self._H8, self._tmp8, step)
         a = self._speaker_entry(now) + int(round(ahead_s * FPS))
+        self.counted, self.beat_entry, self.interval = self.counted + 1, a, h
         if self._features(a, h):
             for i in range(4):
                 self._z[i].push(float(self._feat[i]))
