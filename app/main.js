@@ -1,9 +1,10 @@
-/* The frame of the app: the PIN, the five pages, and the bottom line that never moves.
+/* The frame of the app: the PIN, the pages, and the bottom line that never moves.
    A page is a file in `pages` that exports open(box): it fills the box and may return
    {update(now), close()}. update is called at each new answer, and must not redraw a field in use. */
 import {enter, listen, lookNow, now, start, watch, wish} from './link.js';
 import * as chandelier from './pages/chandelier.js';
 import * as scenes from './pages/scenes.js';
+import * as live from './pages/live.js';
 import * as builder from './pages/builder.js';
 import * as music from './pages/music.js';
 import * as guide from './pages/guide.js';
@@ -13,6 +14,7 @@ const $ = id => document.getElementById(id);
 const PAGES = {
   chandelier: ['Chandelier', '', chandelier],
   scenes: ['Scene List', 'run the night', scenes],
+  live: ['Live', 'play by hand', live],
   builder: ['Scene Builder', 'make the scenes', builder],
   music: ['Music Analyser', 'what it hears', music],
   guide: ['Guide', 'words and ideas', guide],
@@ -47,14 +49,15 @@ $('bar').append(...Object.entries(PAGES).map(([key, [title, about]]) => {
 addEventListener('hashchange', () => { if (!$('desk').hidden) openPage() });
 
 /* ---- the bottom line ---- */
+const playing = engine => engine.place || (engine.live.on ? 'By hand' : 'Room effect');
 export function onStage({guard, engine}) {
   if (guard.blackout) return ['', 'Blackout: the lights are off'];
   if (guard.master === 0) return ['', 'Master is at 0: the lights are off'];
   if (guard.checking) return ['', 'Lamp check'];
   if (guard.plain) return ['', 'Plain light'];
   if (!guard.playing) return ['', 'Plain light: the show is not playing'];
-  if (engine?.calm) return ['On stage: ', `${engine.place || 'Room effect'}, waiting for music`];
-  return ['On stage: ', engine ? engine.place || 'Room effect' : 'the show'];
+  if (engine?.calm) return ['On stage: ', `${playing(engine)}, waiting for music`];
+  return ['On stage: ', engine ? playing(engine) : 'the show'];
 }
 function trouble({guard, engine, lost}) {
   if (lost) return 'No contact with Light Guard. Look at the Wi-Fi, then at the Light Guard window.';

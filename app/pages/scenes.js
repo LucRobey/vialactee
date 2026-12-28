@@ -71,10 +71,10 @@ function openDecks(box, edit) {
     box.classList.toggle('off', guard.blackout || guard.plain || !guard.playing);   // lime = on stage
     sign(at.sound, engine ? engine.sound : null, 'Sound heard', 'No sound', 'Sound unknown');
     sign(at.lamps, lost ? null : guard.lamps, 'Lamps answering', 'Lamps not answering', 'Lamps unknown');
-    at.look.disabled = !engine;
+    at.look.disabled = !engine || engine.live.on;
     at.bpm.textContent = engine?.sound ? Math.round(engine.bpm) : '–';
     if (!engine) return;
-    at.name.textContent = engine.place || 'Room effect';
+    at.name.textContent = engine.place || (engine.live.on ? 'By hand' : 'Room effect');
     show(engine.places, engine.place);
     at.edit.hidden = !engine.scene?.startsWith('s-');     // the scenes of the app cannot be changed
     at.taps.hidden = !engine.tap;

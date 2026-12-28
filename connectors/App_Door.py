@@ -21,6 +21,8 @@ import core.AppCommands  # noqa: F401  registers the actions of the page "app"
 import core.MusicCommands  # noqa: F401
 import core.ChandelierCommands  # noqa: F401
 import core.DeskCommands as DeskCommands
+import core.LiveCommands  # noqa: F401
+import core.ByHand as ByHand
 from core.SceneCommands import scene_state
 from connectors.Light_Guard_Link import LightGuardLink
 
@@ -42,6 +44,7 @@ def app_state(mode_master: Any, link: LightGuardLink) -> Dict[str, Any]:
         **scene_state(mode_master),
         "revision": mode_master.setup.revision,
         "chandelier": mode_master.hardware_profile,
+        "live": ByHand.state(mode_master),
         "desk": DeskCommands.desk_state(mode_master),
     }
 

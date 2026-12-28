@@ -90,7 +90,7 @@ function title(s) {
   if (s.plain) return 'Plain light';
   if (!s.playing) return 'Plain light';
   if (!s.app) return 'The show is playing';
-  return s.app.place || 'Room effect';
+  return s.app.place || (s.app.by_hand ? 'By hand' : 'Room effect');
 }
 
 function show() {

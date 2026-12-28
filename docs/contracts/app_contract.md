@@ -233,3 +233,19 @@ Section `cue_lists`:
 Section `desk`: `{"fade": "smooth", "time": 2.0}`.
 
 The evening does not need a page: the list runs in the engine. Its place and its time left are in the show memory (`core/ShowKeeper.py`), so the same cue comes back after a crash. Light Guard tells the engine twice a second whether the show is hidden (`held`, in the question on port 9011).
+
+## 8. The light played by hand (Live page)
+
+**Owner:** [`core/ByHand.py`](../../core/ByHand.py), actions in [`core/LiveCommands.py`](../../core/LiveCommands.py), page `app/pages/live.js`. **Tests:** `tests/test_live.py`, `python tools/live_trial.py` (in a real browser, needs `playwright`; about 15 minutes, `--quick` about 5).
+
+From the first touch, the deck on stage is in the hands of a person: `deck.by_hand` is not `None`, `deck._storage_place` is `""`, no look changes by itself, and a Cue List that runs is paused. The other deck is not touched. It ends when a scene starts on that deck, whoever asked for it.
+
+| Action | Payload | Does |
+|---|---|---|
+| `live_effect` | `{effect, strips}` | This effect on these strips (ids), at once. A room effect takes every strip |
+| `live_colors` | `{colors}` | The name of a list of the app, the id of one made by a person, or `""`: the music chooses |
+| `live_hold` | | Keeps the look of now |
+| `live_back` | | The Cue List that it paused goes on from its cue; without one, the scene of before comes back |
+
+`engine.live`, twice a second: `{on, color}`. `engine.desk.decks.<A or B>.by_hand` says it for each deck. What a person chose is in the show memory, so it comes back after a crash.
+An effect with the tag `color:own-hue` (`config/modes.json`) does not follow the colours: the page says so.

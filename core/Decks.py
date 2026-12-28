@@ -84,6 +84,7 @@ class Deck:
         self._room_bounds = mode_master._room_bounds
         self._storage_place: str = StoragePlaces.FREE.name      # "" while a room effect picked by hand is playing
         self._use_global_modes = False
+        self.by_hand: Optional[Dict[str, Any]] = None           # a person holds the light of this deck: core/ByHand.py
         self.segments_list: List[Segment.Segment] = []
         self.strips: List[DeckStrip] = []
         self._make_segments(outputs)
@@ -180,6 +181,8 @@ class Deck:
 
     def change_looks(self, dt: float, music: Any, by_itself: bool) -> None:
         """Advance the change of look. Without `by_itself`, only a change already asked for goes on."""
+        if self.by_hand is not None:
+            return
         if self.broken_effects.changed:
             TransitionBridge.leave_out_broken_effects(self)
         if not by_itself:
@@ -365,6 +368,10 @@ class Decks:
         self.fade_to(self.hidden, kind, seconds)
         return ""
 
+    def forget_wanted(self) -> None:
+        """The scene asked for during this fade does not come after it."""
+        self._wanted = None
+
     def load(self, deck: Deck, scene: str) -> str:
         """Put a scene on a deck. On the one on stage, the lights change to it from the next beat."""
         if self.fade is not None or self._wanted is not None:
@@ -376,6 +383,8 @@ class Decks:
         return deck.load(scene)
 
     def new_look(self, deck: Deck) -> str:
+        if deck.by_hand is not None:
+            return "This light is played by hand. Go back to the show, or choose a scene."
         if deck is not self.live:
             if self.fade is not None:
                 return "A fade is going on. Wait for its end."
