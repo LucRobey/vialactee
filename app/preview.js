@@ -2,8 +2,8 @@
    It is shown as bright as the brightness limit allows, so that 30 % of the lamps is not a black screen. */
 import {now, read, readBytes} from './link.js';
 
-const EVERY = 1000 / 15, MARGIN = 14;
-let strips = null;
+const EVERY = 1000 / 15, MARGIN = 14, LOOK_AGAIN = 3000;     // the strips change on the Chandelier page
+let strips = null, looked = 0;
 
 /** Draws in this canvas until the returned function is called. */
 export function preview(canvas) {
@@ -15,8 +15,10 @@ export function preview(canvas) {
     const start = performance.now();
     try {
       if (!document.hidden && canvas.clientWidth) {
-        strips ??= await read('strips');
-        draw(await readBytes('picture'));
+        if (!strips || start - looked > LOOK_AGAIN) { strips = await read('strips'); looked = start }
+        const light = await readBytes('picture');
+        if (light.length === 3 * strips.reduce((sum, s) => sum + s.lamps, 0)) draw(light);
+        else strips = null;
       }
     } catch { pen.clearRect(0, 0, canvas.width, canvas.height) }     // never an old light
     setTimeout(turn, Math.max(5, EVERY - (performance.now() - start)));
