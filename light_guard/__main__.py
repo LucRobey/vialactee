@@ -290,7 +290,7 @@ def main():
                             str(memory), *same_profile, *chosen.app],
                            PROJECT, memory, light.last_picture, reader.app_is_gone)
         keeper.start()
-    app = AppLink()
+    app = AppLink(held=lambda: light.blackout or light.plain_pressed)
     app.start()
     patch_desk = PatchDesk(guard, light, settings, strips,
                            chosen.settings.with_name(lamp_patch.FILE_NAME), patch)

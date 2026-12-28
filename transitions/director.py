@@ -63,6 +63,13 @@ class Transition_Director:
         """Arm or reset security cooldown (defaults to min_time_between_transitions)."""
         self.cooldown_remaining = self.min_time_between_transitions if seconds is None else max(0.0, float(seconds))
 
+    def restart_interval(self) -> None:
+        """Count the time to the next automatic change from now, without what the music did before."""
+        self.next_change_time = None
+        self._song_change_armed = False
+        self._structural_change_armed = False
+        self._drop_buildup_armed = False
+
     def set_min_time_between_transitions(self, seconds: float) -> None:
         """Configure the minimum security cooldown between transitions."""
         self.min_time_between_transitions = max(0.0, float(seconds))

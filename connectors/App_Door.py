@@ -5,6 +5,7 @@ Light Guard serves the app and checks the PIN, then passes on what the app asks
 (light_guard/full_app.py), so this door has no PIN and listens on 127.0.0.1 only.
 
 - GET  /state  what plays now, twice a second.
+- GET  /pictures  the light of each deck, for its preview.
 - POST /do     {"action": ..., "payload": {...}}, done by core/CommandRouter.py on the page "app".
 
 A question older than TOO_LATE_S is thrown away: after a stuck moment, an old press would surprise.
@@ -17,6 +18,7 @@ from typing import Any, Dict, List
 from aiohttp import web
 
 import core.AppCommands  # noqa: F401  registers the actions of the page "app"
+import core.DeskCommands as DeskCommands
 from connectors.Light_Guard_Link import LightGuardLink
 
 HOST, PORT = "127.0.0.1", 9012
@@ -35,6 +37,7 @@ def app_state(mode_master: Any, link: LightGuardLink) -> Dict[str, Any]:
         "locked": bool(status.is_locked),
         "broken": dict(mode_master.broken_effects.reasons),
         "revision": mode_master.setup.revision,
+        "desk": DeskCommands.desk_state(mode_master),
     }
 
 
@@ -56,6 +59,7 @@ class AppDoor:
     def application(self) -> web.Application:
         application = web.Application(client_max_size=BIGGEST_REQUEST, middlewares=[self._only_light_guard])
         application.router.add_get("/state", self._state)
+        application.router.add_get("/pictures", self._pictures)
         application.router.add_post("/do", self._do)
         return application
 
@@ -82,6 +86,9 @@ class AppDoor:
 
     async def _state(self, request: web.Request) -> web.Response:
         return web.json_response(app_state(self._mode_master, self._link))
+
+    async def _pictures(self, request: web.Request) -> web.Response:
+        return web.Response(body=self._mode_master.decks.pictures(), content_type="application/octet-stream")
 
     async def _do(self, request: web.Request) -> web.Response:
         try:
