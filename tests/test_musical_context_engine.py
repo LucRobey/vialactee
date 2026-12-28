@@ -13,6 +13,7 @@ import unittest
 import time
 import tracemalloc
 import numpy as np
+import pytest
 
 from music.MusicalContextEngine import MusicalContextEngine, MusicalScene
 from modes.Power_bar_mode import Power_bar_mode
@@ -717,6 +718,7 @@ class TestMusicalContextEngine(unittest.TestCase):
     # 7. GOVERNANCE: AXIOM-01 & AXIOM-02
     # =========================================================================
 
+    @pytest.mark.speed
     def test_axiom_01_frame_budget(self) -> None:
         """Verify MusicalContextEngine.update() executes in <= 0.15 ms per frame (AXIOM-01)."""
         for _ in range(50):
