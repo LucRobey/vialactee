@@ -40,6 +40,12 @@ class PictureReader:
         self._parts = {}
         self._last_complete = None
 
+    def change_lamps(self, lamps):
+        """Another chandelier: the app that plays now, made for the old one, is not heard any more."""
+        self.lamps = lamps
+        self.wrong_size = None
+        self._number, self._parts, self._last_complete = -1, {}, None
+
     def app_is_gone(self):
         """Its place is free at once, for the next one."""
         self._last_complete = None

@@ -39,13 +39,31 @@ def strip_places(profile):
 class FullApp:
     """What the page server needs. `guard` has whole_picture()."""
 
-    def __init__(self, guard, strips, engine=ENGINE_ADDRESS):
+    def __init__(self, guard, strips, patch_desk=None, engine=ENGINE_ADDRESS):
         self._guard = guard
         self._strips = strips
+        self._patch_desk = patch_desk
         self._engine = engine
 
     def strips(self):
         return self._strips
+
+    def change_strips(self, strips):
+        self._strips = strips
+
+    def limits(self):
+        """What the controller of the Patch page takes."""
+        return self._patch_desk.limits()
+
+    def show(self, wish):
+        """Light one strip alone, from {"strip": its id}. Returns why not, or ""."""
+        first = {}          # the next LED on each output
+        for strip in self._strips:
+            start = first.get(strip["output"], 0)
+            if isinstance(wish, dict) and strip["id"] == wish.get("strip"):
+                return self._patch_desk.show_strip(strip["output"], start, strip["lamps"])
+            first[strip["output"]] = start + strip["lamps"]
+        return "This strip is not saved yet."
 
     def picture(self):
         """R, G, B for each lamp of the strips, as sent. A lamp that is not connected is black."""
