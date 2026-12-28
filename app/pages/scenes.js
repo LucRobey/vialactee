@@ -13,7 +13,7 @@ const HTML = `
   <section class="pn" aria-label="Output"><div class="logo">VIALACTÉE</div>
     <div class="pv"><span class="tag">Preview Output</span><canvas data-id="light" role="img" aria-label="The light sent to the lamps"></canvas></div>
     <div data-id="fader"></div>
-    <div class="signs"><span data-id="sound"></span><span data-id="lamps"></span></div></section>
+    <div class="signs"><a href="#devices" data-id="sound"></a><a href="#devices" data-id="lamps"></a></div></section>
   <section class="pn" aria-label="Cue List" data-id="cues"></section>
   <section class="pn touch" aria-label="Scenes"><div class="r"><b class="g nm" data-id="name"></b><button data-id="edit" hidden>Edit</button><button data-id="look">New look</button></div>
     <div class="st sim" data-id="list"></div>
@@ -70,7 +70,8 @@ function openDecks(box, edit) {
     others.forEach(part => part.update(state));
     box.classList.toggle('off', guard.blackout || guard.plain || !guard.playing);   // lime = on stage
     sign(at.sound, engine ? engine.sound : null, 'Sound heard', 'No sound', 'Sound unknown');
-    sign(at.lamps, lost ? null : guard.lamps, 'Lamps answering', 'Lamps not answering', 'Lamps unknown');
+    if (guard.simulated && !lost) sign(at.lamps, null, '', '', 'Simulated lamps');
+    else sign(at.lamps, lost ? null : guard.lamps, 'Lamps answering', 'Lamps not answering', 'Lamps unknown');
     at.look.disabled = !engine || engine.live.on;
     at.bpm.textContent = engine?.sound ? Math.round(engine.bpm) : '–';
     if (!engine) return;

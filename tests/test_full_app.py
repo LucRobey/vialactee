@@ -93,8 +93,7 @@ def test_every_file_that_the_pages_name_exists():
         text = file.read_text(encoding="utf-8")
         named = re.findall(r"""(?:src|href)="([\w./-]+)"|url\(([\w./-]+)\)|from '(\.[\w./-]+)'""", text)
         for name in filter(None, (part for found in named for part in found)):
-            if name != "/patch":
-                assert (file.parent / name).is_file(), f"{file.name} names {name}"
+            assert (file.parent / name).is_file(), f"{file.name} names {name}"
         text = text.replace("'http://www.w3.org/2000/svg'", "")      # the name of the SVG format: nothing is fetched
         assert "http://" not in text and "https://" not in text, f"{file.name}: a venue may have no internet"
 

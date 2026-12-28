@@ -1,11 +1,11 @@
-"""Two simulated LED strips on a simulated MADRIX NEBULA, to try the Patch page without lamps.
+"""Two simulated LED strips on a simulated MADRIX NEBULA, to try the Device Manager page without lamps.
 
     python tools/simulated_strips.py            (WS2812B strips)
     python tools/simulated_strips.py --white    (SK6812 RGBW strips)
 
 The page http://127.0.0.1:8018 shows what the strips show. Their exact length and colour
-order are a secret, new each time: the check of the Patch page must find them. Then start
-Light Guard, and open its Patch page.
+order are a secret, new each time: the check of the Device Manager page must find them. Then start
+Light Guard, and open its Device Manager page.
 
 The messages go to the fake controller, unchanged. This program only does what a NEBULA with
 its first settings and two strips do with the bytes: universes 1 to 4 on output 1, and 5 to 8

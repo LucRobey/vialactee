@@ -55,7 +55,7 @@ Tests: [`tests/test_music_page.py`](../../tests/test_music_page.py), and `python
 | Action | Payload | Answer |
 |---|---|---|
 | `music_heard` | `run`, `number`: those of the last answer | `pictures` since then (time, levels, beat, bar, hits), `signals` (all of `listener.signals`, `null` when not known), `next_beat`, `heard`, `energy`, `input` |
-| `choose_sound_input` | `input`: `computer`, `aux`, `usb` or `started`; `name`: part of a device's name, or empty | `restart`: true when the engine starts again for it |
+| `choose_sound_input` (Device Manager page) | `input`: `computer`, `aux`, `usb` or `started`; `name`: part of a device's name, or empty | `restart`: true when the engine starts again for it |
 | `set_sound_delay` | `seconds`, 0 to 0.5 | Kept for the live input in use |
 
 - The page asks 8 times a second. The engine keeps one line per picture, only while a page asks, so no beat is missed. The page shows a beat from `next_beat`, at its own moment, and not when the news arrives.
@@ -63,6 +63,23 @@ Tests: [`tests/test_music_page.py`](../../tests/test_music_page.py), and `python
 - From one live input to another, the input changes at once. To or from a sound with a delay (virtual cable, song file), the engine starts again.
 - `app/signals.js` (meaning and score of each signal) is written by `python -m research.scoreboard.status`. A test fails when it is out of date.
 - `bar_position` is 0, not known, for the first beats of the music. The page then shows no place in the bar.
+
+### The Device Manager page
+
+`app/pages/devices.js` with `devices_input.js` (the sound), `devices_output.js` and `devices_check.js` (the lamps), and `app/sound.js`, shared with the Music Analyser.
+Tests: `tests/test_patch_page.py`, `python tools/patch_trial.py`, and `python tools/devices_trial.py` in a real browser (needs `playwright`).
+
+The only page where the sound input, the controller and the LEDs are chosen. The left half talks to the engine (`music_heard`, `choose_sound_input`). The right half talks only to Light Guard, so it works while the engine is stopped:
+
+| Address of Light Guard | Answer |
+|---|---|
+| `GET /patch/lists` | The controllers, the LEDs, and how many LEDs each output takes |
+| `GET /patch/state` | `kept`: the saved choice; `patch`: the one on the lamps; `trying`: a check goes on; `most`: LEDs of the chandelier on each output |
+| `POST /patch/do` | `{"action", "patch"}`: `look` (is it good, its universes), `try`, `colours`, `keep`, `cancel`, `here`; or `{"search": true}` |
+
+- Nothing is written before `keep`. During a check, only the screen that does it says `here`: without it for 3 minutes, the old light comes back.
+- The state of the phone page has `simulated`: true when no controller is used, so a missing answer is not a fault.
+- `/patch` was a page of its own. It now leads here.
 
 ## 4. The saved setup
 
@@ -183,7 +200,7 @@ One reader: [`config/chandeliers.py`](../../config/chandeliers.py) (AXIOM-03). `
 
 | Address of Light Guard | Answer |
 |---|---|
-| `GET limits` | What the controller of the Patch page takes: `{"controller", "outputs", "lamps"}`, the last one for each output |
+| `GET limits` | What the controller of the Device Manager page takes: `{"controller", "outputs", "lamps"}`, the last one for each output |
 | `POST show` | `{"strip": "left"}` lights this strip alone for a few seconds, its first LED green and its last one red. Answers `{"why_not"}` |
 
 ## 7. The decks and the Cue Lists

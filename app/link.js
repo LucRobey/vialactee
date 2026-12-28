@@ -17,8 +17,8 @@ let onDoor = () => {}, onSay = () => {};
 export const listen = (door, say) => { onDoor = door; onSay = say };
 export const say = text => onSay(text);
 
-async function call(path, body) {
-  const options = {signal: AbortSignal.timeout(WAIT)};
+async function call(path, body, wait = WAIT) {
+  const options = {signal: AbortSignal.timeout(wait)};
   if (body !== undefined) Object.assign(options, {
     method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
   const answer = await fetch(path, options);
@@ -105,7 +105,7 @@ export async function ask(action, payload = {}) {
 export const showClock = moment =>
   moment / 1000 + clocks.reduce((a, b) => a[0] < b[0] ? a : b)[1];
 
-export async function post(path, body) { return (await call(path, body)).json() }
+export async function post(path, body, wait) { return (await call(path, body, wait)).json() }
 export async function read(path) { return (await call(path)).json() }
 export async function readBytes(path) { return new Uint8Array(await (await call(path)).arrayBuffer()) }
 export async function enter(pin) {

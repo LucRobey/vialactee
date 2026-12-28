@@ -1,11 +1,12 @@
-"""Try the whole app by hand, without lamps: double-click `try_the_app.bat`, or run
+"""Try the whole app by hand: double-click `try_the_app.bat`, or run
 
     python tools/try_app.py                 (the sound that this computer plays)
     python tools/try_app.py --live usb      (another input: computer, aux or usb)
 
-It starts a simulated MADRIX NEBULA and Light Guard with the engine, then opens the app in the browser.
-No lamp is needed, and none is reached: the light goes to 127.0.0.2, on this computer. The scenes, cues and
-chandeliers made here are kept in this folder for the next time. Ctrl+C stops everything.
+It starts Light Guard with the engine, then opens the app in the browser. The light goes to the controller chosen
+on the Device Manager page. Until one is chosen there, no lamp is reached: a simulated MADRIX NEBULA answers on
+127.0.0.2, on this computer. The scenes, cues and chandeliers made here are kept in this folder for the next time.
+Ctrl+C stops everything.
 """
 import argparse
 import json
@@ -19,6 +20,16 @@ import webbrowser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SIMULATED_IP = "127.0.0.2"
+
+
+def controller_in_use(config):
+    """The address that Light Guard will use. A broken choice is told by Light Guard, which ignores it."""
+    settings = json.loads((config / "light_guard.json").read_text(encoding="utf-8"))
+    try:
+        return json.loads((config / "patch.json").read_text(encoding="utf-8"))["controller_ip"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return settings["controller_ip"]
 
 
 def open_when_ready(address, light_guard):
@@ -38,10 +49,9 @@ def main():
     parser.add_argument("--live", choices=("computer", "aux", "usb"), default="computer")
     chosen = parser.parse_args()
     settings = json.loads((ROOT / "config" / "light_guard.json").read_text(encoding="utf-8"))
-    patch = ROOT / "config" / "patch.json"
-    used = json.loads(patch.read_text(encoding="utf-8")) if patch.exists() else settings
-    if used["controller_ip"] != "127.0.0.2":
-        sys.exit("The Patch page names a real controller here. Use start_show.bat, or choose 127.0.0.2 there.")
+    address = controller_in_use(ROOT / "config")
+    print("The light goes to simulated lamps. Choose a controller on the Device Manager page." if address == SIMULATED_IP
+          else f"THE LIGHT GOES TO THE REAL CONTROLLER {address}, chosen on the Device Manager page.", flush=True)
     with socket.socket() as line:
         if line.connect_ex(("127.0.0.1", settings["page_port"])) == 0:
             sys.exit("Light Guard is already running on this computer. Close it first, then start this again.")

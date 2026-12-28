@@ -16,7 +16,7 @@
 .scenes.off .st.sim button[aria-pressed=true]{background:var(--pick);color:var(--ink);border-color:var(--ink)}
 .scenes .pv{--ph:min(46vh,420px)}
 .signs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:13px}
-.signs span::before{content:"✓ ";color:var(--ok)}
+.signs :is(span,a)::before{content:"✓ ";color:var(--ok)}
 .signs .bad{color:var(--warn)}.signs .bad::before{content:"! ";color:var(--warn);font-weight:700}
 .signs .unknown{color:var(--dim)}.signs .unknown::before{content:"? ";color:var(--dim)}
 .fxl{display:grid;gap:10px;margin:0}.fxl b{display:block;font-size:15px}
@@ -40,3 +40,4 @@
 }
 
 @media(min-width:901px){#bar{margin-inline:12px}}
+@media(max-width:1440px){.sec span{display:none}}      /* the names of all the pages on one line */

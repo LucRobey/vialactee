@@ -178,14 +178,17 @@ def trial(play, folder, orders, songs, page, checks, pictures):
     if pictures:
         page.screenshot(path=str(pictures / "music_no_sound.png"))
     (orders / "paused").unlink()
-    back = within(12, lambda: text("arrives") == "Sound arrives." and text("mood") != "Silence")
+    back = within(12, lambda: text("arrives") == "Sound heard." and text("mood") != "Silence")
     check(back is not None and back <= 5, "The music is back on the page", rehearsal.seconds(back))
 
     stopped = play.show.said("The app st", 0)
     opened = lambda: (folder / "vialactee.log").read_text(encoding="utf-8", errors="replace").count("Sound input started")
     before = opened()
-    page.select_option("[data-id=input]", "aux")
-    changed = within(8, lambda: page.evaluate("document.querySelector('[data-id=input]').value") == "aux" and opened() > before and text("arrives") == "Sound arrives.")
+    page.click("[data-id=change]")
+    page.click("[data-input=aux]:enabled")
+    changed = within(8, lambda: page.locator("[data-input=aux]").get_attribute("aria-pressed") == "true" and opened() > before
+                     and "Sound heard" in page.locator("[aria-label='Audio input'] [data-id=says]").inner_text())
+    page.evaluate("location.hash = 'music'")
     page.wait_for_timeout(3000)
     kept = json.loads((folder / "config" / "sound_input.json").read_text(encoding="utf-8"))["input"]
     check(changed is not None and kept == "aux" and play.show.said("The app st", 0) == stopped, "Another sound input, without stopping the show",
@@ -200,10 +203,10 @@ def trial(play, folder, orders, songs, page, checks, pictures):
     rehearsal.kill(stopped)
     within(20, lambda: set(rehearsal.app_programs()) - set(stopped))
     before = page.evaluate("window.beats.length")
-    within(20, lambda: page.evaluate("window.beats.length") > before + 2 and text("arrives") == "Sound arrives.")
+    within(20, lambda: page.evaluate("window.beats.length") > before + 2 and text("arrives") == "Sound heard.")
     back = time.perf_counter() - since
-    now = page.evaluate("document.querySelector('[data-id=input]').value")
-    check(back <= 12 and now == "aux", "The page is back after a crash, on the same input", f"{back:.1f} s, {now}")
+    now = text("input")
+    check(back <= 12 and now == "Aux input", "The page is back after a crash, on the same input", f"{back:.1f} s, {now}")
     if pictures:
         page.click("[data-id=more]")
         page.set_viewport_size({"width": 390, "height": 844})

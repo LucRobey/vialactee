@@ -1,4 +1,4 @@
-"""The Patch page: which patches are good, where they are kept, and changing them live.
+"""The LED output of the Device Manager: which patches are good, where they are kept, and changing them live.
 
 The same with real programs, and all 30 colour orders, is in tools/patch_trial.py.
 """
@@ -213,6 +213,34 @@ def test_cancel_and_a_lost_phone_bring_the_old_patch_back(desk):
         assert desk.guard.asked[-1].connected_lamps == [300, 200]
 
 
+def test_only_the_screen_that_checks_keeps_the_check_alive(desk):
+    desk.do({"action": "try", "patch": nebula(), "show": "R"})
+    later = time.perf_counter() + PHONE_LOST_S + 1
+    with replaced("light_guard.patch_desk.time.perf_counter", return_value=later):
+        desk.do({"action": "here"})
+        desk.desk.forget_lost_phone()
+        assert desk.light.check is not None
+    with replaced("light_guard.patch_desk.time.perf_counter", return_value=later + PHONE_LOST_S + 1):
+        desk.desk.state()                               # another screen that only looks
+        desk.do({"action": "look", "patch": nebula()})
+        desk.desk.forget_lost_phone()
+    assert desk.light.check is None
+
+
+def test_the_saved_patch_is_told_during_a_check(desk):
+    desk.do({"action": "keep", "patch": nebula()})
+    state = desk.do({"action": "try", "patch": nebula(lamps=[9, 0]), "show": 0})["state"]
+    assert (state["patch"]["lamps"], state["kept"]["lamps"]) == ((9, 0), (300, 200))
+
+
+def test_simulated_lamps_never_reach_the_network(desk):
+    simulated = nebula(controller="simulated", controller_ip="127.0.0.2")
+    assert "simulated" in desk.do({"action": "keep", "patch": {**simulated, "controller_ip": "10.0.0.20"}})["why_not"]
+    assert desk.do({"action": "keep", "patch": simulated})["why_not"] == "" and desk.desk.simulated
+    desk.do({"action": "keep", "patch": nebula()})
+    assert not desk.desk.simulated
+
+
 def test_a_patch_that_cannot_be_saved_is_not_used(desk):
     with replaced("light_guard.patch_desk.show_memory.write", return_value=False):
         answer = desk.do({"action": "keep", "patch": nebula()})
@@ -245,7 +273,7 @@ def test_the_page_needs_the_pin(desk, tmp_path):
             answer.read()
             phone.close()
             return answer.status
-        assert [call("GET", path) for path in ("/patch", "/shared.css", "/shared.js")] == [200] * 3
+        assert [call("GET", path) for path in ("/patch", "/shared.css", "/shared.js")] == [302, 200, 200]
         assert [call("GET", path) for path in ("/patch/state", "/patch/lists")] == [401] * 2
         assert call("POST", "/patch/do", json.dumps({"action": "keep", "patch": nebula()})) == 401
         assert call("GET", "/../config/page_pin.json") == 404

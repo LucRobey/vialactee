@@ -52,7 +52,7 @@ class FullApp:
         self._strips = strips
 
     def limits(self):
-        """What the controller of the Patch page takes."""
+        """What the controller of the Device Manager page takes."""
         return self._patch_desk.limits()
 
     def show(self, wish):

@@ -61,20 +61,22 @@ Storage Places, `New look` (other effects from the next beat), Tap, Master and B
 stops, the page says so and comes back by itself. The Chandelier page has [its own manual](chandelier.md). The pages for making
 scenes and seeing the music are not built yet. The simple page above stays, for the phone.
 
-## The Patch page: choose the controller and the LEDs
+## The Device Manager page: choose the controller and the LEDs
 
-Open **Patch** at the bottom of the phone page. Do it once, when the lamps are installed.
+Open **Device Manager** in the full app, or at the bottom of the phone page. Its left side chooses the sound
+input. The right side is about the lamps. Do it once, when they are installed. The old address `/patch` opens it too.
 
 1. **Controller:** press Search, or choose it in the list. Search only finds controllers whose
-   address is in the same network as the computer. Otherwise, type the address in Advanced.
-2. **LEDs:** their type, and how many are on each output. All outputs have the same type.
-3. **On the controller's own page:** the page shows what to choose there. Art-Net cannot do it.
+   address is in the same network as the computer. Otherwise, type the address in Deep settings.
+   **Simulated lamps** sends the light to this computer only.
+2. **LEDs:** their type, the same on all outputs. Their number is in Deep settings.
+3. **On the controller's own page:** Deep settings shows what to choose there. Art-Net cannot do it.
 4. **Check the lamps:** the lamps show one colour, and you say which one you see. The page finds the
    colour order from your answers, whatever the controller corrects itself. Then the first LED
    is green and the last one red, to check the number of LEDs.
 
 During the check the show stops. Blackout, the brightness limit and the flash limit still work.
-Nothing is saved before the end: "Stop the check", a restart, or a phone that is gone for 3
+Nothing is saved before the end: "Stop the check", another page, a restart, or a phone that is gone for 3
 minutes bring the old patch back.
 
 The choice is kept in the file `patch.json` of the `config` folder, on this computer only, and wins over the same
@@ -168,7 +170,7 @@ still dims the picture before Light Guard, but it cannot pass the limit.
 2. On the page of the controller: Art-Net, the type of the strip, the number of lamps on
    each output, and **no** colour or brightness correction. Give output 1 the first
    universe. Each output needs one universe per 170 lamps (128 lamps with white).
-3. Use the Patch page, or fill in the settings above. Keep `brightness_limit` at 30 or less.
+3. Use the Device Manager page, or fill in the settings above. Keep `brightness_limit` at 30 or less.
 4. To look again later, press `T`:
 
 | What you see | What to change |
@@ -205,8 +207,13 @@ anything (`--songs 2 --seconds 20` for a short one).
 
     python tools/patch_trial.py
 
-It plays a person who uses the Patch page on simulated strips: all 30 colour orders, several
+It plays a person who checks the lamps on simulated strips: all 30 colour orders, several
 lengths, wrong values, and the limits during the check (about 1 minute).
+
+    python tools/devices_trial.py
+
+It uses the Device Manager page in a real browser, with the real engine, on two chandeliers (about 5 minutes,
+silent, needs `playwright`).
 
     python tools/app_trial.py
 
@@ -245,7 +252,7 @@ minutes, and keeps Windows awake.
   second and at each press. The actions go through `core/CommandRouter.py`. A stuck app does not
   answer, and a question older than 1 s is thrown away, never done late.
 - The full app: [`docs/contracts/app_contract.md`](../contracts/app_contract.md).
-- The Patch page: `patch.html`, `patch_desk.py` (what it can do), `lamp_patch.py` (what is a good
+- The Device Manager page: `app/pages/devices*.js`, `patch_desk.py` (what it can do), `lamp_patch.py` (what is a good
   patch), `patch_lists.py` (controllers and LEDs: add one there), `search.py`.
 - A new patch is used between two pictures, by the thread that sends (`connection.py`). If the
   network refuses it, the old one goes on. Lamps that are left are sent to dark once, because a

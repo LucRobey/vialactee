@@ -253,7 +253,7 @@ export function open(box) {
       ? 'Not saved. Saving gives plain light for a few seconds.' : 'Not saved.';
     const text = checked.why_not || tooMuch();
     at.problem.hidden = !text;
-    at.problem.replaceChildren(text + ' ', !checked.why_not && text ? el('a', {href: '/patch', textContent: 'Choose the controller'}) : '');
+    at.problem.replaceChildren(text + ' ', !checked.why_not && text ? el('a', {href: '#devices', textContent: 'Choose the controller'}) : '');
     at.count.textContent = `${plural(draft.strips.length, 'strip')}, ${plural(draft.zones.length, 'zone')}. ` +
       outputs().map(([output, count]) => `Output ${output}: ${plural(count, 'LED')}`).join('. ') + '.';
     if (at.lamps) {

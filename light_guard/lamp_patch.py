@@ -1,6 +1,6 @@
 """The patch: which controller, which LEDs, and how many on each output.
 
-Chosen on the Patch page and kept in config/patch.json, on this computer only. It wins
+Chosen on the Device Manager page of the app and kept in config/patch.json, on this computer only. It wins
 over the same settings of config/light_guard.json.
 """
 import ipaddress
@@ -8,7 +8,7 @@ import json
 from dataclasses import asdict, dataclass, replace
 
 from light_guard import artnet
-from light_guard.patch_lists import CONTROLLERS, LEDS
+from light_guard.patch_lists import CONTROLLERS, LEDS, SIMULATED, SIMULATED_IP
 from light_guard.wiring import is_colour_order
 
 FILE_NAME = "patch.json"        # beside light_guard.json
@@ -45,7 +45,8 @@ def usual_patch(settings, strips):
         universes = None
     else:
         universes = tuple(start for start, _ in _follow(lamps, first, settings.colour_order))
-    return Patch("other", settings.controller_ip,
+    controller = SIMULATED if settings.controller_ip == SIMULATED_IP else "other"
+    return Patch(controller, settings.controller_ip,
                  "rgbw" if "W" in settings.colour_order else "rgb",
                  lamps, settings.colour_order, 0 if first == 0 else 1, universes)
 
@@ -71,7 +72,10 @@ def _check(patch, strips):
           "Choose a controller.")
     check(isinstance(patch.led, str) and patch.led in LEDS, "Choose the type of the LEDs.")
     check(_is_controller_address(patch.controller_ip),
-          "The address of the controller looks like 192.168.1.20.")
+          "Press Search, or type the address of the controller in Deep settings. "
+          "It looks like 192.168.1.20.")
+    check(patch.controller != SIMULATED or patch.controller_ip == SIMULATED_IP,
+          f"The address of the simulated lamps is {SIMULATED_IP}.")
     check(is_colour_order(patch.colour_order)
           and len(patch.colour_order) == len(LEDS[patch.led][1]),
           "The colour order does not fit these LEDs.")
@@ -89,7 +93,7 @@ def _check(patch, strips):
               f"put 0 LEDs on output {output}.")
         check(_universes(lamps, patch.colour_order) <= controller.most_per_output,
               f"{controller.name} takes at most "
-              f"{controller.most_per_output * _per_universe(patch.colour_order)} of these "
+              f"{controller.most_per_output * per_universe(patch.colour_order)} of these "
               f"LEDs on one output.")
     check(sum(_universes(lamps, patch.colour_order) for lamps in patch.lamps)
           <= controller.most, f"Too many LEDs for {controller.name}.")
@@ -115,12 +119,12 @@ def _count(number, word):
     return f"{number} {word}{'s' * (number != 1)}"
 
 
-def _per_universe(colour_order):
+def per_universe(colour_order):
     return artnet.CHANNELS_PER_UNIVERSE // len(colour_order)
 
 
 def _universes(lamps, colour_order):
-    return -(-lamps // _per_universe(colour_order))
+    return -(-lamps // per_universe(colour_order))
 
 
 def _follow(lamps, first, colour_order):
@@ -147,7 +151,7 @@ def limits(patch):
     """What this controller takes, with these LEDs."""
     controller = CONTROLLERS[patch.controller]
     return {"controller": controller.name, "outputs": controller.outputs,
-            "lamps": controller.most_per_output * _per_universe(patch.colour_order)}
+            "lamps": controller.most_per_output * per_universe(patch.colour_order)}
 
 
 def table(patch):
@@ -202,11 +206,11 @@ def fit(patch, strips, before=None):
     """
     controller, before = CONTROLLERS[patch.controller], before or ()
     left, lamps = controller.most, []
-    per_universe = _per_universe(patch.colour_order)
+    each = per_universe(patch.colour_order)
     for output, most in enumerate(strips):
         same = output < len(patch.lamps) and output < len(before) and before[output] == most
         universes = min(left, controller.most_per_output) if output < controller.outputs else 0
-        lamps.append(min(patch.lamps[output] if same else most, universes * per_universe))
+        lamps.append(min(patch.lamps[output] if same else most, universes * each))
         left -= _universes(lamps[-1], patch.colour_order)
     if not any(lamps):
         raise WrongPatch(f"{controller.name} has no LED: the strips are on outputs that it does not have.")

@@ -19,7 +19,6 @@ from light_guard import full_app as app_files
 FOLDER = Path(__file__).parent
 FILES = {       # open to everyone on the Wi-Fi: nothing private in them
     "/": ("page.html", "text/html; charset=utf-8"),
-    "/patch": ("patch.html", "text/html; charset=utf-8"),
     "/shared.css": ("shared.css", "text/css; charset=utf-8"),
     "/shared.js": ("shared.js", "text/javascript; charset=utf-8"),
 }
@@ -40,7 +39,8 @@ HEADERS = {
 class Desk:
     """What the page can see and do."""
 
-    def __init__(self, guard, light, app):
+    def __init__(self, guard, light, app, simulated=lambda: False):
+        self._simulated = simulated
         self._guard = guard
         self._light = light
         self._app = app
@@ -57,6 +57,7 @@ class Desk:
             "master": light.brightness,
             "limit": light.brightness_limit,
             "lamps": self._guard.lamps_answer(now),
+            "simulated": self._simulated(),
             "colours": band(self._guard.sent, light.brightness_limit),
             "app": self._app.state(),
         }
@@ -116,7 +117,9 @@ def page_server(desk, pin, port, address="", patch_desk=None, full_app=None):
             private = {"/state": desk.state}
             if patch_desk:
                 private |= {"/patch/state": patch_desk.state, "/patch/lists": patch_desk.lists}
-            if full_app and self.path.startswith("/app"):
+            if self.path == "/patch":       # its place before the Device Manager
+                self._send(302, b"", "text/plain", {"Location": "/app/#devices"})
+            elif full_app and self.path.startswith("/app"):
                 self._get_app(self.path)
             elif self.path in FILES:
                 name, kind = FILES[self.path]
