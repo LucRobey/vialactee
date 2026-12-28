@@ -16,13 +16,17 @@ except ImportError:
     sd = None
 
 def input_names(devices):
-    """Windows lists each input several times, sometimes with its name cut."""
+    """
+    Windows lists each input once per sound system. The first system is the one `find_live_input` opens, but it cuts the
+    names: the others only complete them. " - Input" is the end of Windows' own stand-in for "the usual input".
+    """
+    inputs = [device for device in devices if device["max_input_channels"] > 0 and not device["name"].endswith(" - Input")]
     names = {}
-    for device in devices:
-        if device["max_input_channels"] > 0:
-            key = device["name"].lower()[:28]
-            if len(device["name"]) > len(names.get(key, "")):
-                names[key] = device["name"]
+    for device in inputs:
+        key = device["name"].lower()[:28]
+        first = device.get("hostapi", 0) == inputs[0].get("hostapi", 0)
+        if first or key in names:
+            names[key] = max(names.get(key, ""), device["name"], key=len)
     return sorted(names.values())
 
 

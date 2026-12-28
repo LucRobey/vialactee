@@ -222,6 +222,15 @@ def test_each_input_is_listed_once_with_its_longest_name():
     assert microphone.input_names(devices) == ["Line In", "Microphone (USB Audio Device with a long name)"]
 
 
+def test_names_that_only_windows_uses_are_not_listed():
+    """What the owner's computer answered on 2026-12-28, shortened."""
+    devices = [{"name": n, "max_input_channels": 2, "hostapi": api} for n, api in (
+        ("Mappeur de sons Microsoft - Input", 0), ("CABLE Output (VB-Audio Virtual ", 0), ("Microphone (Senary Audio captur", 0),
+        ("Pilote de capture audio principal", 1), ("CABLE Output (VB-Audio Virtual Cable)", 1),
+        ("Input (Senary Audio headphone)", 3), ("Réseau de microphones 1 ()", 3))]
+    assert microphone.input_names(devices) == ["CABLE Output (VB-Audio Virtual Cable)", "Microphone (Senary Audio captur"]
+
+
 # ---- the actions of the page ----------------------------------------------------------------------
 
 def act(mm, action, **payload):

@@ -202,7 +202,7 @@ export function open(box) {
     if (devices !== JSON.stringify(names)) {
       devices = JSON.stringify(names);
       at.device.replaceChildren(...['', ...names].map(name => {
-        const option = make('option', name || (value.input === 'computer' ? 'The one Windows uses' : 'Found by itself'));
+        const option = make('option', name.replace(' [Loopback]', '') || (value.input === 'computer' ? 'The one Windows uses' : 'Found by itself'));
         option.value = name;
         return option;
       }));
