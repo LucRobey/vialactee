@@ -119,7 +119,7 @@
     {"name": "vocal_level", "group": "players", "kind": "value", "type": "float", "range": "0 to 1",
      "meaning": "Level of the voice.",
      "truth": "curves.stem_vocals_db", "graded": "follows the truth curve (correlation) and its delay",
-     "status": "empty", "source": null},
+     "status": "produced", "source": "VocalLevelSignal.update"},
     {"name": "other_level", "group": "players", "kind": "value", "type": "float", "range": "0 to 1",
      "meaning": "Level of the instruments that are neither drums nor bass (guitars, keyboards, synths), on a fixed scale; the voice is mostly left out, it can still count.",
      "truth": "curves.stem_other_db", "graded": "follows the truth curve (correlation) and its delay",

@@ -1,0 +1,11 @@
+01 graded 90 | without the rule 90 | late 0 ms | reads without a voice 5, with 73 | over 0.3 without a voice 3% | vocal_present x loudness 74
+03 graded 86 | without the rule 86 | late 0 ms | reads without a voice 4, with 65 | over 0.3 without a voice 2% | vocal_present x loudness 59
+05 graded 90 | without the rule 90 | late 0 ms | reads without a voice 3, with 72 | over 0.3 without a voice 1% | vocal_present x loudness 80
+07 graded 78 | without the rule 78 | late 0 ms | reads without a voice nan, with 71 | over 0.3 without a voice nan% | vocal_present x loudness 69
+09 graded 94 | without the rule 94 | late 0 ms | reads without a voice 2, with 73 | over 0.3 without a voice 1% | vocal_present x loudness 81
+11 graded 80 | without the rule 80 | late 0 ms | reads without a voice nan, with 72 | over 0.3 without a voice nan% | vocal_present x loudness 46
+13 graded 91 | without the rule 91 | late 0 ms | reads without a voice 2, with 68 | over 0.3 without a voice 1% | vocal_present x loudness 73
+15 graded nan | without the rule 57 | late nan ms | reads without a voice 1, with nan | over 0.3 without a voice 0% | vocal_present x loudness nan
+17 graded nan | without the rule 26 | late nan ms | reads without a voice 1, with nan | over 0.3 without a voice 0% | vocal_present x loudness nan
+19 graded nan | without the rule 82 | late nan ms | reads without a voice 0, with 44 | over 0.3 without a voice 0% | vocal_present x loudness nan
+mean graded 86.9 | without the rule 77.4 | late 0 ms | reads without a voice 2, with 67 | over 0.3 without a voice 1% | vocal_present x loudness 68.8

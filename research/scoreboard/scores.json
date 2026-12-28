@@ -260,10 +260,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8963,
+      "all": 0.8235,
+      "detail": {
+       "corr": 0.8235,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -474,7 +477,7 @@
       }
      }
     },
-    "frame_ms": 1.2723
+    "frame_ms": 1.387
    },
    "02": {
     "signals": {
@@ -733,10 +736,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.903,
+      "all": 0.7465,
+      "detail": {
+       "corr": 0.7465,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -947,7 +953,7 @@
       }
      }
     },
-    "frame_ms": 1.2616
+    "frame_ms": 1.3574
    },
    "03": {
     "signals": {
@@ -1206,10 +1212,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8574,
+      "all": 0.7676,
+      "detail": {
+       "corr": 0.7676,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -1420,7 +1429,7 @@
       }
      }
     },
-    "frame_ms": 1.2819
+    "frame_ms": 1.3838
    },
    "04": {
     "signals": {
@@ -1679,10 +1688,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.4458,
+      "all": 0.569,
+      "detail": {
+       "corr": 0.569,
+       "lag_ms": 50.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -1893,7 +1905,7 @@
       }
      }
     },
-    "frame_ms": 1.2708
+    "frame_ms": 1.3672
    },
    "05": {
     "signals": {
@@ -2152,10 +2164,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8957,
+      "all": 0.9109,
+      "detail": {
+       "corr": 0.9109,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -2366,7 +2381,7 @@
       }
      }
     },
-    "frame_ms": 1.29
+    "frame_ms": 1.3752
    },
    "06": {
     "signals": {
@@ -2625,10 +2640,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7169,
+      "all": 0.7946,
+      "detail": {
+       "corr": 0.7946,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -2839,7 +2857,7 @@
       }
      }
     },
-    "frame_ms": 1.2491
+    "frame_ms": 1.3875
    },
    "07": {
     "signals": {
@@ -3098,10 +3116,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7731,
+      "all": 0.7667,
+      "detail": {
+       "corr": 0.7667,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -3312,7 +3333,7 @@
       }
      }
     },
-    "frame_ms": 1.2536
+    "frame_ms": 1.365
    },
    "08": {
     "signals": {
@@ -3571,10 +3592,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6989,
+      "all": 0.7547,
+      "detail": {
+       "corr": 0.7547,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -3785,7 +3809,7 @@
       }
      }
     },
-    "frame_ms": 1.2802
+    "frame_ms": 1.354
    },
    "09": {
     "signals": {
@@ -4044,10 +4068,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9383,
+      "all": 0.9296,
+      "detail": {
+       "corr": 0.9296,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -4258,7 +4285,7 @@
       }
      }
     },
-    "frame_ms": 1.2616
+    "frame_ms": 1.3669
    },
    "10": {
     "signals": {
@@ -4517,10 +4544,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.828,
+      "all": 0.8505,
+      "detail": {
+       "corr": 0.8505,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -4731,7 +4761,7 @@
       }
      }
     },
-    "frame_ms": 1.2547
+    "frame_ms": 1.3636
    },
    "11": {
     "signals": {
@@ -4990,10 +5020,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7838,
+      "all": 0.8037,
+      "detail": {
+       "corr": 0.8037,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -5204,7 +5237,7 @@
       }
      }
     },
-    "frame_ms": 1.2387
+    "frame_ms": 1.2648
    },
    "12": {
     "signals": {
@@ -5463,10 +5496,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6384,
+      "all": 0.7483,
+      "detail": {
+       "corr": 0.7483,
+       "lag_ms": 50.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -5677,7 +5713,7 @@
       }
      }
     },
-    "frame_ms": 1.2229
+    "frame_ms": 1.2671
    },
    "13": {
     "signals": {
@@ -5936,10 +5972,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9018,
+      "all": 0.8763,
+      "detail": {
+       "corr": 0.8763,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -6150,7 +6189,7 @@
       }
      }
     },
-    "frame_ms": 1.236
+    "frame_ms": 1.232
    },
    "14": {
     "signals": {
@@ -6409,10 +6448,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7217,
+      "all": 0.7264,
+      "detail": {
+       "corr": 0.7264,
+       "lag_ms": 50.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -6623,7 +6665,7 @@
       }
      }
     },
-    "frame_ms": 1.1944
+    "frame_ms": 1.1908
    },
    "15": {
     "signals": {
@@ -6882,10 +6924,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -7096,7 +7141,7 @@
       }
      }
     },
-    "frame_ms": 1.2501
+    "frame_ms": 1.2115
    },
    "16": {
     "signals": {
@@ -7355,10 +7400,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -7569,7 +7617,7 @@
       }
      }
     },
-    "frame_ms": 1.0454
+    "frame_ms": 1.0661
    },
    "17": {
     "signals": {
@@ -7828,10 +7876,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -8042,7 +8093,7 @@
       }
      }
     },
-    "frame_ms": 1.003
+    "frame_ms": 0.9944
    },
    "18": {
     "signals": {
@@ -8301,10 +8352,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -8515,7 +8569,7 @@
       }
      }
     },
-    "frame_ms": 1.1421
+    "frame_ms": 0.9871
    },
    "19": {
     "signals": {
@@ -8774,10 +8828,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -8988,7 +9045,7 @@
       }
      }
     },
-    "frame_ms": 1.1864
+    "frame_ms": 0.9723
    },
    "20": {
     "signals": {
@@ -9247,10 +9304,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6466,
+      "all": 0.6386,
+      "detail": {
+       "corr": 0.6386,
+       "lag_ms": 50.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -9461,7 +9521,7 @@
       }
      }
     },
-    "frame_ms": 1.1237
+    "frame_ms": 0.9916
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -9722,10 +9782,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8963,
+      "all": 0.8235,
+      "detail": {
+       "corr": 0.8235,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -9936,7 +9999,7 @@
       }
      }
     },
-    "frame_ms": 1.264
+    "frame_ms": 0.9514
    },
    "02": {
     "signals": {
@@ -10195,10 +10258,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.903,
+      "all": 0.7465,
+      "detail": {
+       "corr": 0.7465,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -10409,7 +10475,7 @@
       }
      }
     },
-    "frame_ms": 1.2539
+    "frame_ms": 0.9641
    },
    "03": {
     "signals": {
@@ -10668,10 +10734,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8574,
+      "all": 0.7676,
+      "detail": {
+       "corr": 0.7676,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -10882,7 +10951,7 @@
       }
      }
     },
-    "frame_ms": 1.2661
+    "frame_ms": 0.9799
    },
    "04": {
     "signals": {
@@ -11141,10 +11210,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.4458,
+      "all": 0.569,
+      "detail": {
+       "corr": 0.569,
+       "lag_ms": 50.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -11355,7 +11427,7 @@
       }
      }
     },
-    "frame_ms": 1.2329
+    "frame_ms": 0.9541
    },
    "05": {
     "signals": {
@@ -11614,10 +11686,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.8957,
+      "all": 0.9109,
+      "detail": {
+       "corr": 0.9109,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -11828,7 +11903,7 @@
       }
      }
     },
-    "frame_ms": 1.233
+    "frame_ms": 1.0223
    },
    "06": {
     "signals": {
@@ -12087,10 +12162,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7169,
+      "all": 0.7946,
+      "detail": {
+       "corr": 0.7946,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -12301,7 +12379,7 @@
       }
      }
     },
-    "frame_ms": 1.2182
+    "frame_ms": 1.02
    },
    "07": {
     "signals": {
@@ -12560,10 +12638,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7731,
+      "all": 0.7667,
+      "detail": {
+       "corr": 0.7667,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -12774,7 +12855,7 @@
       }
      }
     },
-    "frame_ms": 1.2254
+    "frame_ms": 1.0526
    },
    "08": {
     "signals": {
@@ -13033,10 +13114,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6989,
+      "all": 0.7547,
+      "detail": {
+       "corr": 0.7547,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -13247,7 +13331,7 @@
       }
      }
     },
-    "frame_ms": 1.2584
+    "frame_ms": 1.0898
    },
    "09": {
     "signals": {
@@ -13506,10 +13590,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9383,
+      "all": 0.9296,
+      "detail": {
+       "corr": 0.9296,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -13720,7 +13807,7 @@
       }
      }
     },
-    "frame_ms": 1.2194
+    "frame_ms": 1.0686
    },
    "10": {
     "signals": {
@@ -13979,10 +14066,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.828,
+      "all": 0.8505,
+      "detail": {
+       "corr": 0.8505,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -14193,7 +14283,7 @@
       }
      }
     },
-    "frame_ms": 1.222
+    "frame_ms": 1.0261
    },
    "11": {
     "signals": {
@@ -14452,10 +14542,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7838,
+      "all": 0.8037,
+      "detail": {
+       "corr": 0.8037,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -14666,7 +14759,7 @@
       }
      }
     },
-    "frame_ms": 1.2425
+    "frame_ms": 1.0458
    },
    "12": {
     "signals": {
@@ -14925,10 +15018,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6384,
+      "all": 0.7483,
+      "detail": {
+       "corr": 0.7483,
+       "lag_ms": 50.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -15139,7 +15235,7 @@
       }
      }
     },
-    "frame_ms": 1.2189
+    "frame_ms": 0.9925
    },
    "13": {
     "signals": {
@@ -15398,10 +15494,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.9018,
+      "all": 0.8763,
+      "detail": {
+       "corr": 0.8763,
+       "lag_ms": 0.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -15612,7 +15711,7 @@
       }
      }
     },
-    "frame_ms": 1.2374
+    "frame_ms": 1.0229
    },
    "14": {
     "signals": {
@@ -15871,10 +15970,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.7217,
+      "all": 0.7264,
+      "detail": {
+       "corr": 0.7264,
+       "lag_ms": 50.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -16085,7 +16187,7 @@
       }
      }
     },
-    "frame_ms": 1.2553
+    "frame_ms": 1.0012
    },
    "15": {
     "signals": {
@@ -16344,10 +16446,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -16558,7 +16663,7 @@
       }
      }
     },
-    "frame_ms": 1.271
+    "frame_ms": 0.9618
    },
    "16": {
     "signals": {
@@ -16817,10 +16922,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -17031,7 +17139,7 @@
       }
      }
     },
-    "frame_ms": 1.3006
+    "frame_ms": 0.9403
    },
    "17": {
     "signals": {
@@ -17290,10 +17398,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -17504,7 +17615,7 @@
       }
      }
     },
-    "frame_ms": 1.3165
+    "frame_ms": 0.9619
    },
    "18": {
     "signals": {
@@ -17763,10 +17874,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -17977,7 +18091,7 @@
       }
      }
     },
-    "frame_ms": 1.1722
+    "frame_ms": 0.8624
    },
    "19": {
     "signals": {
@@ -18236,10 +18350,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
+      "produced": true,
       "checked": null,
       "all": null,
-      "detail": {}
+      "detail": {
+       "corr": null,
+       "lag_ms": null
+      }
      },
      "other_level": {
       "produced": true,
@@ -18450,7 +18567,7 @@
       }
      }
     },
-    "frame_ms": 1.0919
+    "frame_ms": 0.824
    },
    "20": {
     "signals": {
@@ -18709,10 +18826,13 @@
       }
      },
      "vocal_level": {
-      "produced": false,
-      "checked": null,
-      "all": null,
-      "detail": {}
+      "produced": true,
+      "checked": 0.6466,
+      "all": 0.6386,
+      "detail": {
+       "corr": 0.6386,
+       "lag_ms": 50.0
+      }
      },
      "other_level": {
       "produced": true,
@@ -18923,7 +19043,7 @@
       }
      }
     },
-    "frame_ms": 1.2169
+    "frame_ms": 0.8756
    }
   }
  },

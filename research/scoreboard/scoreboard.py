@@ -48,6 +48,7 @@ AGREED_MIN_SHARE = 0.25
 # unless the owner has checked the lane by ear: then the whole song counts.
 AGREED_PRESENCE = {"vocal_present": "vocals", "drums_present": "drums", "bass_present": "bass"}
 ALSO_AGREES = {"drums_present": "kick_present"}      # this lane must say the same too: the two tools miss quiet drums together
+VOICE_MIN_S = 20.0          # with less singing than this the voice curve is only what leaks from the other instruments: nothing to follow
 AGREED_MIN_S = 5.0          # and only with this much of both answers in the track, yes and no
 SILENT_DB = -50.0
 NAN = float("nan")
@@ -167,6 +168,9 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
                 ok = audible[: len(agree)] & (agree[: len(audible)] > 0.5)
                 if ok.sum() >= AGREED_MIN_SHARE * max(1, audible.sum()):
                     checked = grade.follow_score(est, fps, curve, 20.0, ok)["corr"]
+            sung = sum(r["end"] - r["start"] for r in truth["regions"].get("vocal_present", []) if r.get("level") != "W")
+            if name == "stem_vocals_db" and sung < VOICE_MIN_S:
+                checked, res = NAN, {"corr": NAN, "lag_ms": NAN}
             out.update(checked=checked, all=res["corr"], detail=res)
     elif ref == "chords.items" and chord is not None:
         n = len(chord)                               # `est` is not used for a name
