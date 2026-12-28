@@ -10,6 +10,7 @@ import core.TransitionBridge as TransitionBridge
 import core.PanelCommands as PanelCommands
 import core.StoragePlaces as StoragePlaces
 from core.MusicView import MusicView
+from core.SceneBook import SceneBook
 from core.SetupStore import SetupStore
 import core.EffectGuard as EffectGuard
 from core.CalmLook import CalmLook
@@ -70,7 +71,7 @@ class Mode_master:
         self._room_bounds = compute_room_bounds(infos)
 
         self.setup = SetupStore(self.hardware_profile)
-        self._storage_places = StoragePlaces.load_places()
+        self._storage_places = SceneBook(self.setup, StoragePlaces.load_places())
 
         self.calm = CalmLook(sum(self._room_bounds or (1.0, 1.0)))
         self._survive = {step: EffectGuard.StepGuard(step) for step in ("listener", "music", "cues", "connector")}
@@ -371,7 +372,7 @@ class Mode_master:
     def _panel_mode_catalog(self) -> Dict[str, List[str]]:
         """{segment id: sorted mode names it can run}, streamed to the desktop control panel."""
         return {
-            getattr(segment, "id", "") or segment.name: sorted(getattr(segment, "modes", {}).keys())
+            getattr(segment, "id", "") or segment.name: sorted(self.broken_effects.healthy(getattr(segment, "modes", {})))
             for segment in self.segments_list
         }
 

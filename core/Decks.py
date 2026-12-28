@@ -138,7 +138,7 @@ class Deck:
         first_look = self.transitions.allocate_initial(TransitionBridge.build_music_snapshot(self.listener))
         self.use_its_colours()
         for segment in self.segments_list:
-            effects = list(segment.modes)
+            effects = self.broken_effects.healthy(segment.modes)
             segment.change_mode(first_look.get(segment.name) or first_look.get(segment.id)
                                 or (random.choice(effects) if effects else "Rainbow"))
             segment.change_way(random.choice(["UP", "DOWN"]))

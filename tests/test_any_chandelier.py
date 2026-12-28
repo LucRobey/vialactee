@@ -13,6 +13,7 @@ from config import chandeliers
 from config.chandeliers import ChandelierError, layout_of, read_section, strips_of
 from core.ChandelierCommands import example, one_strip, suggested_zones
 from core.CommandRouter import router
+from core.EffectGuard import OFF
 from core.Mode_master import Mode_master
 from core.SetupStore import SetupStore
 from modes.Mode import Mode
@@ -162,7 +163,7 @@ def test_every_effect_plays(name, setups):
     np.random.seed(3)
     SetupStore("chandelier-1").save("chandelier", INVENTED[name])
     mm, leds = engine("chandelier-1")
-    effects = sorted({effect for segment in mm.segments_list for effect in segment.modes})
+    effects = sorted({effect for segment in mm.segments_list for effect in segment.modes} - {OFF})     # Off is dark on purpose
     assert len(effects) >= 29
     still = SimpleNamespace(state="STABLE")
     sound = np.array([1.0, 1.0, 1.0, 0.0], np.float32)

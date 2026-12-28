@@ -17,7 +17,7 @@ export function fadeChoice(select, value) {
 const DECK = name => `
 <div class="pv"><span class="tag">Deck ${name} <i data-id="badge"></i></span>
   <canvas data-id="light" role="img" aria-label="The light prepared on Deck ${name}"></canvas></div>
-<div class="r"><b class="g nm" data-id="scene"></b><button data-id="look">New look</button></div>
+<div class="r"><b class="g nm" data-id="scene"></b><button data-id="edit" hidden>Edit</button><button data-id="look">New look</button></div>
 <div class="st sim" data-id="list" aria-label="Scenes for Deck ${name}"></div>
 <h3>Playing on Deck ${name}</h3><div class="fxl" data-id="playing"></div>`;
 
@@ -26,7 +26,8 @@ export function openDeck(box, name) {
   const at = parts(box), stop = preview(at.light, deckLight(name));
   const show = sceneButtons(at.list, scene => act('deck_load', {deck: name, scene}));
   at.look.onclick = () => act('deck_new_look', {deck: name});
-  let playing = '';
+  let playing = '', id = '';
+  at.edit.onclick = () => { location.hash = `builder/${id}` };
 
   function update({engine}) {
     at.look.disabled = !engine;
@@ -38,6 +39,8 @@ export function openDeck(box, name) {
     at.badge.className = live ? 'live' : '';
     at.look.title = live ? 'The engine draws other effects, from the next beat' : 'The engine draws other effects here. No lamp changes';
     at.scene.textContent = deck.scene || 'Room effect';
+    id = engine.scenes.find(scene => scene.name === deck.scene)?.id ?? '';
+    at.edit.hidden = !id.startsWith('s-');       // the scenes of the app cannot be changed
     show(engine.places, deck.scene, desk.decks[name === 'A' ? 'B' : 'A'].scene);
     if (playing !== JSON.stringify(deck.playing)) {
       playing = JSON.stringify(deck.playing);

@@ -219,6 +219,11 @@ light the controller received, and stops the engine by force twice (about 1 minu
 It prepares Deck B while Deck A plays, runs five cues, clicks a scene, resumes, and stops the engine by
 force twice, on the same simulated NEBULA (about 2 minutes, silent).
 
+    python tools/scene_trial.py
+
+It builds a scene as the Scene Builder does, watches it for one minute on the simulated NEBULA, changes it,
+and stops the engine by force (about 2 minutes, silent). It has `--only-keep` too.
+
     python tools/rehearsal.py
 
 It rehearses the failure evening of the January plan on a simulated MADRIX NEBULA: broken and

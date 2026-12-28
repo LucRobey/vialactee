@@ -26,6 +26,8 @@ from transitions.api import LayerSpec
 logger = logging.getLogger("EffectGuard")
 
 SAFE_LIGHT = "Safe Light"
+OFF = "Off"             # a zone that a scene keeps dark
+HIDDEN = (SAFE_LIGHT, OFF)      # never offered, never drawn at random
 SAFE_LEVEL = 0.35       # share of the mood colour's full light
 SAFE_GLIDE = 0.10       # share of the way covered each frame: about one second at 30 FPS
 REPEAT_LOG_S = 10.0     # a failure that comes back every frame is written this often
@@ -77,13 +79,13 @@ class BrokenEffects:
             deck.running = listener
 
     def healthy(self, names: Iterable[str]) -> Tuple[str, ...]:
-        return tuple(n for n in names if n != SAFE_LIGHT and n not in self.reasons)
+        return tuple(n for n in names if n not in HIDDEN and n not in self.reasons)
 
     def offered(self, segment_id: str, names: Iterable[str]) -> Tuple[str, ...]:
         """What the transition sector may name on a segment. A pinned effect that broke stays: it shows as Safe Light."""
         pinned = self._pinned.get(segment_id, ())
         return tuple(n for n in names
-                     if n != SAFE_LIGHT and (self._offer_all or n not in self.reasons or n in pinned))
+                     if n not in HIDDEN and (self._offer_all or n not in self.reasons or n in pinned))
 
     def offer_all(self) -> None:
         """Last resort, when the draw cannot work without the broken effects: they show as Safe Light."""
@@ -132,6 +134,16 @@ class SafeLight(Mode):
         np.multiply(self._step, SAFE_GLIDE, out=self._step)
         np.add(self._level, self._step, out=self._level)
         np.copyto(self.rgb_list, self._level, casting="unsafe")
+
+
+class Off(Mode):
+    """No light."""
+
+    def __init__(self, *args: Any) -> None:
+        super().__init__(OFF, *args)
+
+    def run(self) -> None:
+        self.rgb_list.fill(0)
 
 
 class GuardedDrawing:

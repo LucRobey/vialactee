@@ -21,6 +21,7 @@ import core.Segment as Segment
 import core.StoragePlaces as StoragePlaces
 from config.coherence_loader import load_coherence_config
 from core.EffectGuard import BrokenEffects
+from core.SceneBook import Scene
 from transitions.api import (
     InstallationSnapshot,
     ModeProfile,
@@ -178,6 +179,8 @@ def leave_out_broken_effects(mode_master: Any) -> None:
     mode_master._state_dirty = True
     layers: Tuple[Any, ...] = ()
     place = mode_master._storage_places.get(mode_master._storage_place)
+    if isinstance(place, Scene):
+        return      # core/ScenePlay.py leaves them out by itself
     if place is not None:
         layers, _ = StoragePlaces.resolve(place, mode_master.segments_list, load_coherence_config(mode_master.infos)["zones"])
     broken.forget_pins()

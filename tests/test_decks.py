@@ -1,12 +1,13 @@
 """tests/test_decks.py - Deck A, Deck B and the crossfader (core/Decks.py), on the real Mode_master."""
 import asyncio
+from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
 import pytest
 
 import core.DeskCommands  # noqa: F401  registers the actions
-from core.Decks import ANY, ANY_TECHNIQUES, CUT, FADES, HURRY_S, SMOOTH, SOFT, SOFT_TECHNIQUES
+from core.Decks import ANY, ANY_TECHNIQUES, CUT, FADES, HURRY_S, SMOOTH, SOFT, SOFT_TECHNIQUES, MixTable
 from core.SetupStore import SetupStore
 from modes.Mode import Mode
 from tests.test_storage_places import make_mode_master
@@ -235,3 +236,18 @@ def test_the_fade_of_the_desk_is_kept_and_a_strange_one_is_not_used(mm):
     assert mm.decks.saved_fade() == {"fade": "smooth", "time": 2.0}
     assert not ask("deck_position", position=2)["applied"] and not ask("deck_fade", deck="C")["applied"]
     assert not ask("deck_load", deck="B")["applied"] and not ask("deck_play")["applied"]
+
+
+def test_a_wipe_goes_the_same_way_on_a_strip_wired_backwards():
+    """AXIOM-03: the crossfader sees every strip as the effects do."""
+    def mixed(numbers):
+        leds, segment = np.zeros((10, 3), np.uint8), SimpleNamespace(indexes=numbers, coords_array=np.zeros((10, 2)))
+        segment.leds = leds
+        def wipe(old, new, progress, technique, places):
+            old[:5] = new[:5]
+        deck = SimpleNamespace(strips=[leds], segments_list=[segment], pictures=[leds], transitions=SimpleNamespace(blend=wipe))
+        coming = SimpleNamespace(pictures=[np.full((10, 3), 200, np.uint8)])
+        return MixTable(deck).blend(deck, coming, 0.5, "wipe")[0][:, 0].tolist()
+
+    assert mixed(list(range(10))) == [200] * 5 + [0] * 5
+    assert mixed(list(range(9, -1, -1))) == [0] * 5 + [200] * 5

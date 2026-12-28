@@ -22,7 +22,7 @@ Guarantees:
 """
 
 from dataclasses import dataclass
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Callable, Dict, Optional, Tuple
 
 import numpy as np
 
@@ -107,6 +107,33 @@ class LayerSpec:
     segments: Tuple[str, ...]                      # segment ids
     effect: str = ""                               # a named effect never changes; "" = AUTO
     allowed: Tuple[str, ...] = ()                  # AUTO only: what the draw may pick; () = everything
+
+
+# =============================================================================
+# DOOR: SCENE (in)
+# =============================================================================
+
+@dataclass(frozen=True)
+class DrawnLook:
+    """What a scene drew: one mode for each segment."""
+    modes: Dict[str, str]                          # {segment name: mode}
+    palette: str = ""                              # asked for with the orders; "" = leave the colours alone
+    is_partial: bool = False                       # only one zone changes
+
+
+@dataclass(frozen=True)
+class SceneSource:
+    """
+    A scene that draws its own looks, in place of the coherence policy. The sector keeps deciding
+    when a look changes and how it fades, inside the limits given here.
+    `draw(music, whole)` answers None when no look can obey the scene: the look on stage then stays.
+    With `whole`, every zone is drawn again.
+    """
+    draw: Callable[[MusicSnapshot, bool], Optional[DrawnLook]]
+    every: float = 20.0                            # seconds between two automatic changes
+    on_drop: bool = False                          # a drop changes the look too
+    on_section: bool = False                       # a new section or a new song too
+    techniques: Tuple[str, ...] = ()               # () = every transition
 
 
 # =============================================================================
@@ -198,6 +225,12 @@ AVAILABLE_TRANSITIONS: Tuple[str, ...] = (
     "global_change",
 )
 
+# Transitions that flash, cut or shake.
+SHARP_TRANSITIONS: Tuple[str, ...] = (
+    "zipper_merge", "collider", "staccato_shutter", "transformer_cut", "flash_cut", "explosion", "supernova",
+    "shatter_ice", "tesla_arc", "fuse_detonate", "liquid_geyser", "gravity_drop", "weird_glitch", "global_change",
+)
+
 
 # =============================================================================
 # FRONT DOOR
@@ -242,6 +275,13 @@ class TransitionService:
         Limit every later draw to these layers; () removes the limits. The layers must cover each
         segment once. With `start`, the change to them is asked for at once, even while locked.
         Raises PolicyError and keeps the previous layers when they cannot play.
+        """
+        raise NotImplementedError
+
+    def set_scene(self, source: Optional[SceneSource], start: bool = True) -> None:
+        """
+        Let this scene draw every later look; None gives the draw back to the policy, as `set_layers`
+        does. With `start`, its first look is asked for at once, even while locked.
         """
         raise NotImplementedError
 
@@ -364,12 +404,15 @@ def create_transition_service(
 
 __all__ = [
     "AVAILABLE_TRANSITIONS",
+    "SHARP_TRANSITIONS",
     "PolicyError",
     "MusicSnapshot",
     "ModeProfile",
     "SegmentDescriptor",
     "InstallationSnapshot",
     "LayerSpec",
+    "DrawnLook",
+    "SceneSource",
     "SegmentOrder",
     "PaletteRequest",
     "TransitionOrders",

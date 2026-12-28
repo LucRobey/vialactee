@@ -8,7 +8,7 @@ render loop, and returns True when the command was applied.
 - set_segment_mode {segment, mode}: puts one segment (or, for a Global Mode, every segment) on a mode.
 - set_global_mode {mode}:        puts every segment on a Global Mode and switches to global scope.
 - set_mode_scope {scope, mode?}: "global" (unison Global Modes) or "local" (per-segment allocation).
-- start_storage_place {name}:    plays a Storage Place (core/StoragePlaces.py), from the next beat.
+- start_storage_place {name}:    plays a Storage Place (core/StoragePlaces.py) or a scene (core/ScenePlay.py), from the next beat.
 - set_mood {palette}:            manual palette pick, pausing auto-scene for DEFAULT_MANUAL_HOLD seconds.
 - set_mood_auto {auto_scene}:    turns mood auto-scene on or off.
 - tap_beat {at?}:                one press of the Tap key, `at` the time it was pressed (live sound only).
@@ -20,6 +20,7 @@ start_storage_place() is shared with the web UI in the same way (live_deck/start
 """
 from typing import Any, Callable, Dict
 
+import core.ScenePlay as ScenePlay
 import core.StoragePlaces as StoragePlaces
 import core.TransitionBridge as TransitionBridge
 from config.coherence_loader import load_coherence_config
@@ -36,6 +37,7 @@ def sync_mode_scope(mode_master: Any, use_global: bool) -> None:
     Switch the transition sector between Global Modes (unison) and Local Modes (per-segment).
     Leaves the Storage Place that was playing: its effects belong to the other scope.
     """
+    ScenePlay.ScenePlayer.of(mode_master).leave()
     mode_master.transitions.set_layers((), start=False)
     mode_master._storage_place = "" if use_global else StoragePlaces.FREE.name
     mode_master._use_global_modes = bool(use_global)
@@ -166,6 +168,8 @@ def start_storage_place(mode_master: Any, name: Any, start: bool = True) -> str:
     segments, transitions = mode_master.segments_list, mode_master.transitions
     was_room, was_place = bool(getattr(mode_master, "_use_global_modes", False)), mode_master._storage_place
     zones = load_coherence_config(mode_master.infos)["zones"]
+    if isinstance(place, ScenePlay.Scene):
+        return _start_scene(mode_master, place, start)
     try:
         layers, room = StoragePlaces.resolve(place, segments, zones)
         if mode_master.broken_effects.reasons:
@@ -179,11 +183,27 @@ def start_storage_place(mode_master: Any, name: Any, start: bool = True) -> str:
     except (StoragePlaces.PlaceError, PolicyError) as exc:
         if bool(getattr(mode_master, "_use_global_modes", False)) != was_room:
             sync_mode_scope(mode_master, was_room)
-            if was_place:
+            if isinstance(mode_master._storage_places.get(was_place), ScenePlay.Scene):
+                ScenePlay.play_scene(mode_master, mode_master._storage_places[was_place], start=False)
+            elif was_place:
                 transitions.set_layers(StoragePlaces.resolve(mode_master._storage_places[was_place], segments, zones)[0], start=False)
             mode_master._storage_place = was_place
         return str(exc)
+    ScenePlay.ScenePlayer.of(mode_master).leave()
     mode_master._storage_place = name
+    return ""
+
+
+def _start_scene(mode_master: Any, scene: ScenePlay.Scene, start: bool) -> str:
+    """Play a scene made by a person. Its draw is its own, so the room or local scope does not matter to it."""
+    was_room = bool(getattr(mode_master, "_use_global_modes", False))
+    problem = ScenePlay.play_scene(mode_master, scene, start and not was_room)
+    if problem:
+        return f"{scene.name} cannot play. {problem}"
+    if was_room:        # the scope changes first, and that ends every scene
+        sync_mode_scope(mode_master, False)
+        ScenePlay.play_scene(mode_master, scene, start)
+    mode_master._storage_place = scene.name
     return ""
 
 

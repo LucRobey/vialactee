@@ -15,8 +15,9 @@ const HTML = `
     <div data-id="fader"></div>
     <div class="signs"><span data-id="sound"></span><span data-id="lamps"></span></div></section>
   <section class="pn" aria-label="Cue List" data-id="cues"></section>
-  <section class="pn touch" aria-label="Scenes"><div class="r"><b class="g nm" data-id="name"></b><button data-id="look">New look</button></div>
-    <div class="st sim" data-id="list"></div></section>
+  <section class="pn touch" aria-label="Scenes"><div class="r"><b class="g nm" data-id="name"></b><button data-id="edit" hidden>Edit</button><button data-id="look">New look</button></div>
+    <div class="st sim" data-id="list"></div>
+    <div class="r"><button data-id="new">+ Build a new scene</button></div></section>
   <section class="pn" aria-label="Tempo"><div class="r"><b>Tempo</b><span class="bpm num" data-id="bpm"></span><span>BPM</span><span class="g"></span><span class="dim" data-id="how"></span></div>
     <div class="r" data-id="taps"><button class="g" id="tap" data-id="tap">Tap</button><button data-id="auto">Automatic tempo</button></div></section>
 </div>
@@ -42,6 +43,8 @@ function openDecks(box, edit) {
   const show = sceneButtons(at.list, scene => wish({place: scene}));
 
   at.look.onclick = () => act('new_look');
+  at.edit.onclick = () => { location.hash = `builder/${now.engine.scene}` };
+  at.new.onclick = () => { location.hash = 'builder/new' };
   at.auto.onclick = () => wish({auto: true});
   /* the moment of the press counts, not the moment the message arrives */
   let taps = Promise.resolve(), count = 0, last = -Infinity;
@@ -73,6 +76,7 @@ function openDecks(box, edit) {
     if (!engine) return;
     at.name.textContent = engine.place || 'Room effect';
     show(engine.places, engine.place);
+    at.edit.hidden = !engine.scene?.startsWith('s-');     // the scenes of the app cannot be changed
     at.taps.hidden = !engine.tap;
     at.auto.hidden = !engine.tap?.active;
     at.how.textContent = engine.tap?.active ? 'tapped by you' : '';

@@ -12,6 +12,7 @@ from typing import Any, Dict, List
 from config import chandeliers
 from config.chandeliers import ChandelierError
 from core.CommandRouter import router
+from core.SceneCommands import refresh_scenes
 from core.SetupStore import SetupError, SetupStore
 
 # Zones that the positions suggest: name, tag of the strips, colour.
@@ -136,6 +137,7 @@ async def _handle_save(mm: Any, payload: Dict[str, Any]) -> Dict[str, Any]:
     old, mm.chandelier = mm.chandelier, chandeliers.load_layout(mm.infos)
     if _strips(old) != _strips(mm.chandelier):
         return await _restart(mm)
+    refresh_scenes(mm, {})          # a zone may have other strips now
     return {"applied": True, "restart": False}
 
 
