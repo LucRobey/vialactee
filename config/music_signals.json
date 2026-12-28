@@ -85,7 +85,7 @@
      "status": "bridged", "source": "MusicalContextEngine.is_buildup"},
     {"name": "riser", "group": "moments", "kind": "state", "type": "bool", "range": "true / false",
      "meaning": "The sound keeps getting brighter for several seconds: a sweep, a filter opening.",
-     "truth": "regions.riser", "graded": "share of the time correct; delay at each edge",
+     "truth": "regions.riser", "graded": "whole climbs: found, missed, false alarms (F1)",
      "status": "empty", "source": null},
     {"name": "silence", "group": "moments", "kind": "state", "type": "bool", "range": "true / false",
      "meaning": "Nothing is playing.",

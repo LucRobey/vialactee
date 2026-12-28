@@ -15,8 +15,8 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
 | `snare` | produced | 86 | checked | 1 | 85 (`2026-12-25_snare_net`) |
 | `hat` | produced | 79 | checked | 1 | 79 (`2026-12-27_hat_net`) |
-| `tom` | empty | - | - | - | - |
-| `cymbal` | empty | - | - | - | - |
+| `tom` | empty | - | - | 1 | - |
+| `cymbal` | empty | - | - | 1 | 29 (`2026-12-28_cymbal_net`) |
 | `kick_present` | produced | 92 | checked | 4 | 90 (`2026-12-01_kick_present_hold_new_kicks`) |
 | `kick_level` | produced | 68 | checked | 1 | 68 (`2026-12-02_kick_level_envelope`) |
 | `drop` | bridged | 4 | one tool only | - | - |
@@ -48,8 +48,10 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-28_vocal_level_net` | vocal_level | VocalLevelNetAudioAnalyzer | vocal_level 86 | vocal_level 70 | decided | approved by the owner 2026-12-28. owner: add it (2026-12-28) |
+| `2026-12-28_tom_net` | tom | - | - | - | dropped | nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check |
 | `2026-12-28_riser_climb` | riser | RiserClimbAudioAnalyzer | riser 67 | riser 66 | **waiting for the owner** | a steady climb of the sound above the bass: 13 of 18 clear climbs of the check songs, 4 false alarms in 48 minutes (F1 74, by chance 24); sure only 3.5 s after the start |
 | `2026-12-28_layers_count` | layers, other_present | LayersCountAudioAnalyzer | layers 67, other_present 86 | layers 61, other_present 82 | decided | approved by the owner 2026-12-28. both go in it (2026-12-28) |
+| `2026-12-28_cymbal_net` | cymbal | CymbalNetAudioAnalyzer | cymbal 46 | cymbal 29 | dropped | a second network aimed at cymbals: pooled F1 70 on the open songs, 17 on the check songs, where it takes the hi-hats of electronic songs for cymbals |
 | `2026-12-28_chord_regraded` | chord | ChordNetAudioAnalyzer | chord 87 | chord 88 | decided | approved by the owner 2026-12-28. owner: yes, into the main analyser and pushed to january, with the grading fix (2026-12-28) |
 | `2026-12-28_beats_per_bar_three` | beats_per_bar | BeatsPerBarAudioAnalyzer | beats_per_bar 100 | beats_per_bar 100 | **waiting for the owner** | 3 or 4 beats to the bar from how alike the beats are 3 and 4 apart: hears 6 of 7 songs in three, wrong 2% of the time on 26 unseen songs in four; weaker with live sound |
 | `2026-12-27_hat_net` | hat | HatNetAudioAnalyzer | hat 79 | hat 79 | decided | approved by the owner 2026-12-27. luc, 2026-12-27: 'great! let's continue', answering whether hat should go into the main analyser, be committed and pushed to january with its lab files and the updated truth |

@@ -315,7 +315,7 @@ The source of truth (`research/truth/`, one file per track, built offline) says 
 | `signals.section_change` | event | `bool`, true / false | The song moves to a new part on this frame. | `sections.items`: found within one bar: hits, misses, false alarms (F1) | 🔗 BRIDGED from `Listener.is_verse_chorus_change` |
 | `signals.breakdown` | state | `bool`, true / false | The kick has left and the music goes on: the calm before the return. Also true after the last kick of a song, since the return cannot be known. | `regions.breakdown`: share of the time correct; delay at each edge | 🟢 PRODUCED by `BreakdownSignal.update` |
 | `signals.buildup` | state | `bool`, true / false | Tension is rising toward a drop. | `regions.buildup`: share of the time correct; delay at each edge | 🔗 BRIDGED from `MusicalContextEngine.is_buildup` |
-| `signals.riser` | state | `bool`, true / false | The sound keeps getting brighter for several seconds: a sweep, a filter opening. | `regions.riser`: share of the time correct; delay at each edge | ⚪ EMPTY |
+| `signals.riser` | state | `bool`, true / false | The sound keeps getting brighter for several seconds: a sweep, a filter opening. | `regions.riser`: whole climbs: found, missed, false alarms (F1) | ⚪ EMPTY |
 | `signals.silence` | state | `bool`, true / false | Nothing is playing. | `regions.silence`: share of the time correct; delay at each edge | 🔗 BRIDGED from `MusicalContextEngine.is_silent` |
 
 ### 6.5 Who is playing

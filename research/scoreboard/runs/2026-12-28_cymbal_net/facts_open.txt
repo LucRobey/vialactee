@@ -1,0 +1,5 @@
+F1 70 found 75% right 66% of 810 hits; 310 answers no tool hears, 6.7 a minute
+01: 202/278 false 101 | 03: 32/101 false 2 | 05: 216/254 false 26 | 07: 157/177 false 96 | 09: 0/0 false 7 | 11: 0/0 false 2 | 13: 0/0 false 3 | 15: 0/0 false 6 | 17: 0/0 false 36 | 19: 0/0 false 31
+by chance F1 15
+live, 83 ms later: F1 70 found 75% right 66%
+answers no tool hears as a cymbal: 43% fall on a hi-hat of ADTOF

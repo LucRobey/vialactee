@@ -54,9 +54,9 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 ## Recently closed
 
 - `2026-12-28_vocal_level_net` (vocal_level): approved by you on 2026-12-28
+- `2026-12-28_tom_net` (tom): dropped by the lab: nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check
 - `2026-12-28_layers_count` (layers, other_present): approved by you on 2026-12-28
+- `2026-12-28_cymbal_net` (cymbal): dropped by the lab: a second network aimed at cymbals: pooled F1 70 on the open songs, 17 on the check songs, where it takes the hi-hats of electronic songs for cymbals
 - `2026-12-28_chord_regraded` (chord): approved by you on 2026-12-28
-- `2026-12-27_hat_net` (hat): approved by you on 2026-12-27
-- `2026-12-27_chord_net` (chord): dropped by the lab: chord: the grading read only the first instant of each song (its 80 and 100 mean nothing). Same candidate, graded again after the fix in 2026-12-28_chord_regraded
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).
