@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROTECTED = ("january", "main")
 ENTRY = re.compile(r"work_history/\d{4}-\d\d-\d\d_.+\.md")
 DOCS = re.compile(r"((work_history|docs|\.agents)/.+|README)\.md")      # only tests/governance reads these
+LONGEST_S = 30 * 60                                                     # the tests can hang when the computer sleeps
 LINT_RULES = "E9,F821"                                                  # broken syntax, unknown name
 
 
@@ -85,9 +86,13 @@ def tests_problem(commit, base):
           file=sys.stderr, flush=True)
     # Inside a hook, Git sets variables that would confuse the tests that use Git themselves.
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    run = subprocess.run([python, "-m", "pytest", "-q", "-m", "not benchmark and not speed",
-                          *(["tests/governance"] if documents_only else [])], cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
-                         capture_output=True, text=True, encoding="utf-8", errors="replace")
+    try:
+        run = subprocess.run([python, "-m", "pytest", "-q", "-m", "not benchmark and not speed",
+                              *(["tests/governance"] if documents_only else [])], cwd=ROOT, env=env,
+                             stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+                             errors="replace", timeout=LONGEST_S)
+    except subprocess.TimeoutExpired:
+        return f"the tests did not end in {LONGEST_S // 60} minutes. Did the computer sleep? Push again"
     if run.returncode:
         return "the tests failed:\n" + (run.stdout + run.stderr)[-3000:]
     if not any(not line.startswith("??") for line in unsaved):

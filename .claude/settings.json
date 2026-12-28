@@ -4,7 +4,7 @@
       {
         "matcher": "^(Bash|PowerShell|mcp__.*([mM]erge_?[pP]ull|[aA]uto_?[mM]erge).*)$",
         "hooks": [
-          { "type": "command", "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py\"" }
+          { "type": "command", "command": "\"$(command -v python || command -v python3)\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py\"" }
         ]
       }
     ]
