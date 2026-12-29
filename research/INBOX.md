@@ -1,12 +1,15 @@
 # Waiting for you
 
-Built 2026-12-28 by `python -m research.inbox`. Do not edit by hand.
+Built 2026-12-29 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **bar_position** (run `2026-12-29_bar_position_live`, 2026-12-29): With live sound the bar count answered 1 all the time (25.0, chance): beats were never measured. Beats now wait until they can be: 78.2 on the check songs, nothing changes with the look-ahead (84.0).
+  - On the tracks nobody tuned on: bar_position 84 (today 84).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_bar_position_live/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_bar_position_live/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 

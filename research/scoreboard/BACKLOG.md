@@ -60,6 +60,7 @@ model's opinion, good to explore, not enough to propose.
 | M46 | `beats_per_bar` | 100 / 100 (in production since 2026-12-28), which says little: the 20 songs are all in four | two beat trackers on 163 other songs, 7 in three | done (2026-12-28_beats_per_bar_three): approved by the owner on 2026-12-28 and promoted into `music/BeatsPerBarSignal.py`: 3 when the accents repeat every three beats; hears 6 of the 7, wrong 2% of the time on 26 unseen songs in four | Weaker with live sound (35% of the time against 59). Unseen songs in three are missing. |
 | M47 | `cymbal` | empty; 17 pooled on the check songs in the lab | ADTOF and LarsNet agree (`third_opinion.py`, since 2026-12-28) | archived (2026-12-28_cymbal_net): takes the hi-hats of electronic songs for cymbals | Ask for the ringing, or crashes only; needs other check songs. |
 | M48 | `tom` | empty | ADTOF and LarsNet agree (`third_opinion.py`, since 2026-12-28) | archived (2026-12-28_tom_net): good on Come Together only | A detector of drum fills. |
+| M49 | `bar_position` with live sound | 25.0 live / 84.0 with the look-ahead, check songs | the checked beats of the truth, look-ahead 0 (`live.py` of the run) | proposed (2026-12-29_bar_position_live): beats wait until they can be measured, 78.2 live on the check songs | Piece of My Heart (beats played every other one), Genesis (half a bar off). |
 
 ## Blocked: do not take these
 

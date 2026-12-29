@@ -9,7 +9,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `beat` | bridged | 95 | checked | 5 | 95 (`2026-12-09_beat_misses`) |
 | `bpm` | bridged | 84 | checked | 5 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 91 | checked | 2 | 88 (`2026-12-08_no_beat_pulse`) |
-| `bar_position` | produced | 80 | checked | 5 | 85 (`2026-12-22_bar_snare_without_low`) |
+| `bar_position` | produced | 80 | checked | 6 | 85 (`2026-12-22_bar_snare_without_low`) |
 | `beats_per_bar` | produced | 100 | checked | 2 | 100 (`2026-12-28_beats_per_bar_three`) |
 | `beat_strength` | produced | 80 | one tool only | 3 | 81 (`2026-12-22_beat_strength_map`) |
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
@@ -47,6 +47,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-29_bar_position_live` | bar_position | BarLiveAudioAnalyzer | bar_position 77 | bar_position 84 | **waiting for the owner** | With live sound the bar count answered 1 all the time (25.0, chance): beats were never measured. Beats now wait until they can be: 78.2 on the check songs, nothing changes with the look-ahead (84.0). |
 | `2026-12-28_vocal_level_net` | vocal_level | VocalLevelNetAudioAnalyzer | vocal_level 86 | vocal_level 70 | decided | approved by the owner 2026-12-28. owner: add it (2026-12-28) |
 | `2026-12-28_tom_net` | tom | - | - | - | dropped | nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check |
 | `2026-12-28_riser_climb` | riser | RiserClimbAudioAnalyzer | riser 67 | riser 66 | decided | approved by the owner 2026-12-28. luc, 2026-12-28: yes |

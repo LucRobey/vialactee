@@ -7,7 +7,7 @@
  "idea": "M49",
  "candidate": "BarLiveAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "checked",
+ "state": "proposed",
  "grades": [
   {
    "date": "2026-12-29",
@@ -31,6 +31,11 @@
   "gate_passed": true,
   "target_ok": true
  },
- "verdict": null,
- "decision": null
+ "verdict": {
+  "date": "2026-12-29",
+  "verdict": "propose",
+  "summary": "With live sound the bar count answered 1 all the time (25.0, chance): beats were never measured. Beats now wait until they can be: 78.2 on the check songs, nothing changes with the look-ahead (84.0)."
+ },
+ "decision": null,
+ "findings": true
 }
