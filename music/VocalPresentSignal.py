@@ -149,7 +149,7 @@ class VocalPresentSignal:
         self._n_column = self._n_x.reshape(m, 1)
         self._f1 = _Patterns(notes["c1_w"], notes["c1_b"], m, 3)
         self._f2 = _Patterns(notes["c2_w"], notes["c2_b"], m // 3, 4)
-        self.found = np.zeros(self._f2.out.size)                             # read by music/VocalLevelSignal.py
+        self.found = np.zeros(self._f2.out.size)
         self._found_view = self.found.reshape(self._f2.out.shape[::-1])      # pattern by pattern, as it was learned
         self._cap: int = max(16, int(lookahead_seconds * 60 * 1.5) + 2)
         self._time: np.ndarray = np.zeros(self._cap)

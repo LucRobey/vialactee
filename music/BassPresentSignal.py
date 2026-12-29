@@ -9,10 +9,10 @@ analyzer) and by every model built on it, which call `update()` once per tick af
 
 How: with l the level music/BassLevelSignal.py hears at arrival time,
 
-    m = mean of l over the last WINDOW_S
-    bass_present = yes when m > ON, no when m < OFF, unchanged in between          two limits, so it flickers less
+    m = mean of l over the last WINDOW_S,   e = what music/FamilyEar.py thinks (-4 no bass, 4 a bass; since 2026-12-29)
+    bass_present = yes when m + EAR e > ON, no when it is < OFF, unchanged in between          two limits, so it flickers less
 
-- on the check songs, where two separation tools agree, it misses 4.7% of the bass and says bass 21% of the time when there is
+- on the check songs, where two separation tools agree, it misses 3.5% of the bass and says bass 21% of the time when there is
   none: a low guitar or keyboard passes for a bass (Stayin' Alive, Sweet Child O' Mine, Genesis);
 - it follows rests of the bass line, so it can switch every second: read it for long changes, not for flashes;
 - it is late by about LAG_S. While there is a look-ahead the answer is released that much earlier. Nothing else uses the future.
@@ -26,8 +26,9 @@ from typing import Any
 import numpy as np
 
 WINDOW_S: float = 0.5
-ON: float = 0.54
-OFF: float = 0.42
+ON: float = 0.56
+OFF: float = 0.41
+EAR: float = 0.03
 LAG_S: float = 0.3
 
 
@@ -49,7 +50,7 @@ class BassPresentSignal:
         self._sum: float = 0.0
         self.on: bool = False
 
-    def update(self, now: float, dt: float, level: float, signals: Any) -> None:
+    def update(self, now: float, dt: float, level: float, signals: Any, ear: float = 0.0) -> None:
         cap, w = self._cap, self._w
         while self._tail < w and (self._time[self._tail % cap] <= now - WINDOW_S or self._tail <= w - cap):
             self._sum -= float(self._level[self._tail % cap])
@@ -57,7 +58,7 @@ class BassPresentSignal:
         self._time[w % cap], self._level[w % cap] = now, level
         self._sum += level
         self._w = w + 1
-        self.on = self._sum / (self._w - self._tail) > (OFF if self.on else ON)
+        self.on = self._sum / (self._w - self._tail) + EAR * ear > (OFF if self.on else ON)
         self._on[w % cap] = self.on
 
         self._r, last = max(self._r, self._w - cap), -1

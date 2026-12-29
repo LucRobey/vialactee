@@ -1,42 +1,15 @@
-"""FamilyEarAudioAnalyzer (run 2026-12-29_family_ear): answers in range, a clean reset, and no other signal touched."""
-import types
+"""FamilyEarAudioAnalyzer was promoted into the main analyzer on 2026-12-29 (run 2026-12-29_family_ear): the lab class must stay an
+empty subclass of it. The signal itself is tested in tests/test_family_ear.py."""
 import unittest
 
-import numpy as np
 
-from research.experiments.models.FamilyEarAudioAnalyzer import FamilyEar
+class TestPromotedCandidate(unittest.TestCase):
+    def test_it_adds_nothing_to_the_main_analyzer(self):
+        from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
+        from research.experiments.models.FamilyEarAudioAnalyzer import FamilyEarAudioAnalyzer
 
-
-def _front(rng):
-    return types.SimpleNamespace(multiband_fft_values=rng.uniform(0, 500, 32), bass_powers=rng.uniform(0, 1e-2, 11), note_bands=rng.uniform(0, 500, 120))
-
-
-class TestFamilyEar(unittest.TestCase):
-    def _hear(self, ear, seed=1, ticks=300):
-        rng, out = np.random.default_rng(seed), []
-        for _ in range(ticks):
-            f = _front(rng)
-            ear.ingestion.__dict__.update(f.__dict__)
-            ear.listen(1 / 60)
-            out.append(ear.out.copy())
-        return np.array(out)
-
-    def test_twenty_answers_a_second(self):
-        out = self._hear(FamilyEar(_front(np.random.default_rng(0))))
-        self.assertEqual(int((np.abs(np.diff(out, axis=0)).max(1) > 0).sum()), 100)
-        self.assertTrue(np.isfinite(out).all())
-
-    def test_reset_forgets_everything(self):
-        ear = FamilyEar(_front(np.random.default_rng(0)))
-        first = self._hear(ear)
-        ear.reset()
-        np.testing.assert_array_equal(first, self._hear(ear))
-
-    def test_a_bad_frame_is_skipped(self):
-        ear = FamilyEar(_front(np.random.default_rng(0)))
-        ear.ingestion.note_bands = np.full(120, np.nan)
-        ear.listen(1 / 60)
-        self.assertEqual(ear._ticks, 0)
+        self.assertTrue(issubclass(FamilyEarAudioAnalyzer, MultiBandOnsetAudioAnalyzer))
+        self.assertEqual([n for n in vars(FamilyEarAudioAnalyzer) if not n.startswith("_")], [])
 
 
 if __name__ == "__main__":

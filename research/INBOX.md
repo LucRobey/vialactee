@@ -2,14 +2,11 @@
 
 Built 2026-12-29 by `python -m research.inbox`. Do not edit by hand.
 
-**1 proposal(s) to answer, 12 clip(s) to watch.**
+**0 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-- **vocal_level, bass_present, layers** (run `2026-12-29_family_ear`, 2026-12-29): One network for the four families, learned with 93 more songs. Check songs: vocal_level 70.0 to 75.9; bass_present 87.3 to 87.8 and layers 60.8 to 61.1, no real difference; false voices not rarer.
-  - On the tracks nobody tuned on: vocal_level 76 (today 70), bass_present 88 (today 87), layers 61 (today 61).
-  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_family_ear/PROPOSAL.md), then answer yes or no.
-  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_family_ear/FINDINGS.md).
+Nothing is waiting.
 
 ## Choreography lab: clips waiting for your choice
 
@@ -49,10 +46,10 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 ## Recently closed
 
+- `2026-12-29_family_ear` (vocal_level, bass_present, layers): approved by you on 2026-12-29
 - `2026-12-29_bar_position_live` (bar_position): approved by you on 2026-12-29
 - `2026-12-28_vocal_level_net` (vocal_level): approved by you on 2026-12-28
 - `2026-12-28_tom_net` (tom): dropped by the lab: nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check
 - `2026-12-28_riser_climb` (riser): approved by you on 2026-12-28
-- `2026-12-28_layers_count` (layers, other_present): approved by you on 2026-12-28
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

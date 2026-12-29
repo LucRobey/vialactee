@@ -26,7 +26,7 @@ from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
 from music.VocalLevelSignal import LAG_S, SLIDE_TICKS
 from music.VocalPresentSignal import LEVEL_KEEP, STEP_S, _load, _Memory, _Patterns
 
-NET = Path(__file__).resolve().parents[2] / "scoreboard" / "runs" / "2026-12-29_family_ear" / "net.npz"
+NET = Path(__file__).resolve().parents[4] / "music" / "FamilyEarNet.npz"
 GAIN, ON, OFF = 0.03, 0.56, 0.41
 LATE_STEPS: int = 2                       # the mean of the bass level is this much later than the ear
 

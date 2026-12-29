@@ -9,7 +9,7 @@
  "idea": "M50",
  "candidate": "FamilyEarAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-29",
@@ -50,6 +50,10 @@
   "verdict": "propose",
   "summary": "One network for the four families, learned with 93 more songs. Check songs: vocal_level 70.0 to 75.9; bass_present 87.3 to 87.8 and layers 60.8 to 61.1, no real difference; false voices not rarer."
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-29",
+  "decision": "approved",
+  "note": "The owner on 2026-12-29: yes."
+ },
  "findings": true
 }
