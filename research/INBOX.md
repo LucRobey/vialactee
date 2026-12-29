@@ -2,11 +2,14 @@
 
 Built 2026-12-29 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **vocal_level** (run `2026-12-29_strict_ear`, 2026-12-29): A second network, strict about false voices, averaged with the first: vocal_level shows a voice with nobody singing 4.2% of the time instead of 5.5% on the check songs, and follows as well (76.6, was 75.9). Flashback gets worse.
+  - On the tracks nobody tuned on: vocal_level 77 (today 76).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_strict_ear/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_strict_ear/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 

@@ -31,7 +31,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `other_present` | produced | 84 | checked | 1 | 82 (`2026-12-28_layers_count`) |
 | `bass_level` | produced | 71 | checked | 1 | 80 (`2026-12-22_bass_level_low_bands`) |
 | `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
-| `vocal_level` | produced | 81 | checked | 4 | 76 (`2026-12-29_family_ear`) |
+| `vocal_level` | produced | 81 | checked | 5 | 77 (`2026-12-29_strict_ear`) |
 | `other_level` | produced | 70 | checked | 2 | 71 (`2026-12-22_voice_timbre`) |
 | `layers` | produced | 64 | checked | 2 | 61 (`2026-12-29_family_ear`) |
 | `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
@@ -47,6 +47,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-29_strict_ear` | vocal_level | StrictEarAudioAnalyzer | vocal_level 85 | vocal_level 77 | **waiting for the owner** | A second network, strict about false voices, averaged with the first: vocal_level shows a voice with nobody singing 4.2% of the time instead of 5.5% on the check songs, and follows as well (76.6, was 75.9). Flashback gets worse. |
 | `2026-12-29_family_ear` | vocal_level, bass_present, layers | FamilyEarAudioAnalyzer | vocal_level 87, bass_present 84, layers 66 | vocal_level 76, bass_present 88, layers 61 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: yes. |
 | `2026-12-29_false_voices` | vocal_present, vocal_level | FalseVoicesAudioAnalyzer | vocal_present 84, vocal_level 86 | vocal_present 80, vocal_level 74 | dropped | The three voice networks check each other: false voices of vocal_level 5.5% to 3.3% on the check songs, but its score falls 1.7 points (75.9 to 74.2), past the limit of 1. Main analyser unchanged. |
 | `2026-12-29_bar_position_live` | bar_position | BarLiveAudioAnalyzer | bar_position 77 | bar_position 84 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: 'yes merge', to the question whether the fix goes into the main analyser with a pull request. |
