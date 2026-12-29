@@ -2,7 +2,7 @@
 from light_guard import show_memory
 
 SAVE_EVERY_S = 10.0     # written again even without a change: it is the sign of life
-SAME_SHOW_S = 300.0     # after a longer absence, it is a new evening
+SAME_SHOW_S = 300.0     # after a longer absence, it is a new evening: show_memory.new_evening
 
 
 class KeysMemory:
@@ -12,10 +12,9 @@ class KeysMemory:
         self._saved = None
         self._saved_at = float("-inf")
         self.came_back = show_memory.age(self._file) < SAME_SHOW_S
-        if self.came_back:
-            self._restore(show_memory.read(self._file))
-        else:
-            show_memory.forget(folder)
+        if not self.came_back:
+            show_memory.new_evening(folder)
+        self._restore(show_memory.read(self._file))
 
     def _restore(self, values):
         light = self._light

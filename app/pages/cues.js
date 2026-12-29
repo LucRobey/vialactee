@@ -52,7 +52,7 @@ export function openCueBar(box) {
     told.hidden = !cues?.paused;
     go.hidden = !cues?.waits;
     if (!cues) return;
-    told.textContent = `Cue List paused at cue ${cues.number}`;
+    told.textContent = cues.number ? `Cue List paused at cue ${cues.number}` : 'Cue List paused';
     run.textContent = runText(cues);
     run.classList.toggle('pri', cues.paused);
   };

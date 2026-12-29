@@ -7,6 +7,8 @@ light_guard/show_memory.py.
 - Saves twice a second, if it changed: the scene and the effects of each deck, HOLD or LIVE, and the cue.
 - Tells which effect is drawing at each moment, so that Light Guard knows which one was stuck.
 - At the start, leaves out the effects that were stuck and puts the saved show back. It then stays for 10 s.
+- After a night, or when another chandelier was opened, only the scene comes back: each chandelier keeps the id of
+  its last one in "scenes". The effects of one chandelier are never put on another one.
 """
 import asyncio
 import logging
@@ -30,6 +32,7 @@ class ShowKeeper:
         self._file = show_memory.show_file(folder)
         self._mode_master = mode_master
         self._left_out = [name for name in show_memory.left_out(folder) if name != SAFE_LIGHT]
+        self._scenes: Dict[str, str] = {}       # the last scene of each chandelier, by its id
         self.restored = False
         try:
             mode_master.broken_effects.tell_running(show_memory.RunningEffect(folder))
@@ -49,10 +52,12 @@ class ShowKeeper:
             mm.initiate_modes()  # draws again, without them
 
     def _restore(self, show: Dict[str, Any]) -> None:
-        effects = show.get("effects")
-        if not isinstance(effects, dict):
+        mm, effects, scenes = self._mode_master, show.get("effects"), show.get("scenes")
+        if isinstance(scenes, dict):
+            self._scenes = {chandelier: scene for chandelier, scene in scenes.items() if isinstance(scene, str)}
+        if not isinstance(effects, dict) or show.get("chandelier", mm.hardware_profile) != mm.hardware_profile:
+            self._start_the_scene(show.get("place"))
             return
-        mm = self._mode_master
         if show.get("deck") in ("A", "B"):
             mm.decks.start_on(show["deck"])
         all_back = self._put_effects_back(mm, effects)
@@ -82,6 +87,20 @@ class ShowKeeper:
         self.restored = True
         logger.info("(SK) The show is back: %s", place or show.get("room_effect"))
 
+    def _start_the_scene(self, same_name: Any) -> None:
+        """The last scene of this chandelier, with new effects. If it had none, the one of the same name."""
+        mm = self._mode_master
+        scene = mm._storage_places.find(self._scenes.get(mm.hardware_profile))
+        name = scene.name if scene is not None else same_name
+        if isinstance(name, str) and name and not PanelCommands.start_storage_place(mm, name):
+            mm.transitions.settle(SETTLE_S)
+            self.restored = True
+
+    def _last_scene(self) -> str:
+        mm = self._mode_master
+        held = mm.decks.live.by_hand
+        return held["scene"] if held else mm._storage_places.id_of(mm._storage_place)
+
     @staticmethod
     def _put_effects_back(deck: Any, effects: Dict[str, Any]) -> bool:
         """True when every strip has its effect again."""
@@ -102,7 +121,11 @@ class ShowKeeper:
         mm = self._mode_master
         effects = self._effects(mm)
         place = mm._storage_place
+        if scene := self._last_scene():
+            self._scenes[mm.hardware_profile] = scene
         return {
+            "chandelier": mm.hardware_profile,
+            "scenes": dict(self._scenes),
             "place": place,
             "by_hand": dict(mm.decks.live.by_hand) if mm.decks.live.by_hand else None,
             "room_effect": "" if place else next(iter(effects.values()), ""),

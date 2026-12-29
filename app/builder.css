@@ -12,6 +12,7 @@
 .builder .zone{display:grid;grid-template-columns:52px minmax(0,1fr) 58px minmax(0,1.5fr) 32px 32px;gap:8px;align-items:center;margin:6px 0}
 .builder .zone select{width:100%}.builder .zone .mini{padding:0}
 .where{width:52px;height:34px}.where line{stroke:var(--bl);stroke-linecap:round}.where .in{stroke:var(--ink)}
+.builder .zone .out{grid-column:2/-1;margin:0;font-size:13px}
 .cuts{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px}.cuts label{display:flex;gap:6px;align-items:center}.builder .cuts select{width:auto;min-height:28px;padding:2px 6px}
 .builder .fx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;min-height:32px}.fx.off .ck{color:var(--dim)}
 .fx select{min-height:28px;padding:2px 6px;font-size:13px;background:none}.fx select:hover{background:var(--b)}.offs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;padding:0 0 6px 22px}

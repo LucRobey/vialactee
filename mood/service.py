@@ -86,6 +86,8 @@ class DefaultMoodService(MoodService):
         return target
 
     def set_auto_scene(self, enabled: bool) -> None:
+        if enabled and not self._auto_scene:
+            self._governor.start_again()
         self._auto_scene = bool(enabled)
         if self._auto_scene:
             self._hold_timer = 0.0

@@ -71,6 +71,11 @@ export function open(box, {where, redraw, reload}) {
     if (id && (await act('scene_play', {id})).applied) say('It comes on stage with the next beat.');
   }
 
+  /* what the engine leaves out by itself: core/SceneDraw.py */
+  const keptOut = e => !e ? '' : s.no_flash && e.flashes ? 'kept out by No flash'
+    : s.colors.length && e.tags.includes('color:own-hue') ? 'kept out by the color list' : '';
+  const lockOf = z => keptOut(effect(z.lock)) ? null : z.lock;
+
   /* ---- its parts ---- */
   const zoneIds = () => s.zones.map(z => z.group);
   const DRAW = {
@@ -79,17 +84,18 @@ export function open(box, {where, redraw, reload}) {
         ...stripEffects().map(e => [e.name, e.name, 'Always this effect'])];
       const free = book.groups.filter(g => !zoneIds().includes(g.id));
       const move = (i, by) => { const [z] = s.zones.splice(i, 1); s.zones.splice(i + by, 0, z); changed('zones', 'strip') };
-      fill(at.zones, panel('Zones and locks', s.zones.every(z => z.lock) ? 'every zone is locked' : 'the algorithm chooses the rest'),
+      fill(at.zones, panel('Zones and locks', s.zones.every(lockOf) ? 'every zone is locked' : 'the algorithm chooses the rest'),
         s.zones.map((z, i) => {
           const last = z.group === REST, title = groupName(z.group);
           return el('div.zone', {}, drawing(strips[i]),
             last ? el('b', {}, title) : select([[z.group, title], ...free.map(g => [g.id, g.name])], z.group,
               group => { z.group = group; forgetZones(); changed('zones', 'strip') }, {key: 'zone' + i, 'aria-label': `Zone ${i + 1}`}),
             el('span.dim', {}, count(strips[i].length, 'strip')),
-            select(locks, z.lock ?? '', lock => { z.lock = lock || null; changed('zones', 'values') }, {key: 'lock' + i, 'aria-label': `Effect of ${title}`}),
+            select(locks, z.lock ?? '', lock => { z.lock = lock || null; changed('zones', 'strip', 'room', 'values') }, {key: 'lock' + i, 'aria-label': `Effect of ${title}`}),
             last ? el('span') : button('▲', () => move(i, -1), {disabled: i === 0, 'aria-label': `${title} chooses its strips earlier`, key: 'up' + z.group}, '.mini'),
             last ? el('span') : button('✕', () => { s.zones.splice(i, 1); forgetZones(); changed('zones', 'strip') }, {'aria-label': `Take ${title} away`, key: 'x' + i}, '.mini'),
-            deep.on && !z.lock && strips[i].length > 1 ? cut(z, title) : null);
+            keptOut(effect(z.lock)) ? el('p.wt.out', {}, `${z.lock} is ${keptOut(effect(z.lock))}: the algorithm chooses here.`) : null,
+            deep.on && !lockOf(z) && strips[i].length > 1 ? cut(z, title) : null);
         }),
         free.length ? row(select([['', '+ Add a zone'], ...free.map(g => [g.id, g.name])], '', group => {
           s.zones.splice(-1, 0, {group, lock: null, cut: [...book.usual.cut]}); changed('zones', 'strip');
@@ -103,9 +109,9 @@ export function open(box, {where, redraw, reload}) {
             s[key] = Object.fromEntries(book.effects.filter(e => e.room === room && keeps(e)).map(e => [e.name, 'normal']));
           s.refused = {};
           if (title === 'Calm') s.no_flash = true;
-          changed('start', 'strip', 'room', 'fades', 'values');
+          changed('start', 'zones', 'strip', 'room', 'fades', 'values');
         }))),
-        row(button(`${s.no_flash ? '✓ ' : ''}No flash`, () => { s.no_flash = !s.no_flash; changed('start', 'strip', 'room', 'fades') },
+        row(button(`${s.no_flash ? '✓ ' : ''}No flash`, () => { s.no_flash = !s.no_flash; changed('start', 'zones', 'strip', 'room', 'fades') },
           {'aria-pressed': s.no_flash, key: 'noflash'}, s.no_flash ? '.on' : '')),
         el('p.dim', {}, 'No flash works with every start: no flashing effect, no sharp transition.'));
     },
@@ -135,12 +141,13 @@ export function open(box, {where, redraw, reload}) {
     room: () => effectList(at.room, 'room_effects', 'Room effects', 'One picture on everything', true),
     colors() {
       const these = s.colors.length > 0;
-      const toggle = id => { s.colors = s.colors.includes(id) ? s.colors.filter(i => i !== id) : [...s.colors, id]; changed('colors') };
+      const toggle = id => { s.colors = s.colors.includes(id) ? s.colors.filter(i => i !== id) : [...s.colors, id]; changed('colors', 'zones', 'strip', 'room') };
       fill(at.colors, panel('Colors', ''),
-        row(button('The music decides', () => { s.colors = []; changed('colors') }, {'aria-pressed': !these}, these ? '' : '.on'),
+        row(button('The music decides', () => { s.colors = []; changed('colors', 'zones', 'strip', 'room') }, {'aria-pressed': !these}, these ? '' : '.on'),
           dim(these ? `${count(s.colors.length, 'list')} picked` : 'or pick lists')),
         el('div.pals', {}, colorLists().map(c => el('button' + (s.colors.includes(c.id) ? '.pick' : ''),
           {type: 'button', key: c.id, 'aria-pressed': s.colors.includes(c.id), onclick: () => toggle(c.id)}, c.name, swatch(c.colors)))),
+        these ? el('p.dim', {}, 'Effects with their own colors stay out.') : null,
         row(button('Make a color list', () => go('colors'))));
     },
     time() {
@@ -231,7 +238,7 @@ export function open(box, {where, redraw, reload}) {
 
   function effectList(target, key, title, about, room) {
     const every = book.effects.filter(e => e.room === room), chosen = s[key];
-    const locked = room && s.zones.some(z => z.lock);
+    const locked = room && s.zones.some(lockOf);
     const set = (name, chance) => {
       if (chance) chosen[name] = chance; else { delete chosen[name]; delete s.refused[name] }
       changed(room ? 'room' : 'strip', 'values');
@@ -241,12 +248,12 @@ export function open(box, {where, redraw, reload}) {
       row(button('All', () => { for (const e of every) chosen[e.name] ??= 'normal'; changed(room ? 'room' : 'strip', 'values') }, {'aria-label': `All ${title}`}, '.mini'),
         button('None', () => { for (const e of every) { delete chosen[e.name]; delete s.refused[e.name] } changed(room ? 'room' : 'strip', 'values'); }, {'aria-label': `No ${title}`}, '.mini')),
       every.map(e => {
-        const on = e.name in chosen, out = e.broken ? 'broken' : on && s.no_flash && e.flashes ? 'no flash' : '';
+        const on = e.name in chosen, out = e.broken ? 'broken: left out until the restart' : on ? keptOut(e) : '';
         return el('div.fx' + (on && !out ? '' : '.off'), {},
           el('label.ck', {}, el('input', {type: 'checkbox', checked: on, key: 'on' + e.name, onchange: ev => set(e.name, ev.target.checked ? 'normal' : '')}),
-            el('span', {}, e.name, ' ', e.flashes ? el('i.fl', {}, 'flashes') : null, out ? el('i.fl.wt', {}, out === 'broken' ? 'broken: left out until the restart' : 'kept out by No flash') : null)),
+            el('span', {}, e.name, ' ', e.flashes ? el('i.fl', {}, 'flashes') : null, out ? el('i.fl.wt', {}, out) : null)),
           on ? select(CHANCE, chosen[e.name], v => set(e.name, v), {key: 'chance' + e.name, 'aria-label': `Chance of ${e.name}`}) : null,
-          on && deep.on && !room && s.zones.length > 1 ? el('div.offs', {}, s.zones.filter(z => !z.lock).map(z => {
+          on && deep.on && !room && s.zones.length > 1 ? el('div.offs', {}, s.zones.filter(z => !lockOf(z)).map(z => {
             const no = s.refused[e.name]?.includes(z.group);
             return button(groupName(z.group), () => {
               const zones = s.refused[e.name] ?? [];
@@ -278,12 +285,12 @@ export function open(box, {where, redraw, reload}) {
     if (!answer.applied) return fill(at.tried, el('h3', {}, 'What it would do'), el('p.wt', {}, answer.message || 'The engine does not answer.'));
     if (answer.problem) return fill(at.tried, el('h3', {}, 'What it would do'), el('p.wt', {role: 'status'}, `It cannot play: ${answer.problem}`));
     const come = Object.entries(answer.effects).sort((a, b) => b[1] - a[1]).filter(([n]) => n !== OFF);
-    const never = [...Object.keys(s.strip_effects), ...s.zones.some(z => z.lock) ? [] : Object.keys(s.room_effects)].filter(n => !(n in answer.effects) && effect(n) && !(s.no_flash && effect(n).flashes));
+    const never = [...Object.keys(s.strip_effects), ...s.zones.some(lockOf) ? [] : Object.keys(s.room_effects)].filter(n => !(n in answer.effects) && effect(n) && !keptOut(effect(n)));
     fill(at.tried, el('h3', {}, 'What it would do'),
       el('p.dim', {}, `${answer.drawn} changes drawn with these settings: ${count(answer.different, 'different look')}.`),
       el('div.often', {}, come.slice(0, deep.on ? 40 : 6).map(([n, times]) => el('div.f', {}, el('span', {}, n),
         bar(times / answer.drawn), el('output', {}, `${Math.round(times / answer.drawn * 100)} %`)))),
-      never.length && never.length < 9 && !s.zones.every(z => z.lock) ? el('p.dim', {}, `Never came out: ${never.join(', ')}.`) : null,
+      never.length && never.length < 9 && !s.zones.every(lockOf) ? el('p.dim', {}, `Never came out: ${never.join(', ')}.`) : null,
       el('h3', {}, 'Some of these looks'),
       answer.looks.slice(0, 4).map(l => el('p.look', {}, l.name ? el('b', {}, `${l.name}: `) : null,
         lookLines(l.parts).map(([n, on]) => `${n} ${on}`).join('. '))));

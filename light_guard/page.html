@@ -52,6 +52,7 @@ footer button{min-height:64px}
       <h1 id="title" aria-live="polite"></h1>
       <div class="signs"><span id="sound"></span><span id="lamps"></span></div>
       <p class="help" id="help"></p>
+      <button id="again" hidden>Start the show again</button>
     </div>
     <div id="choice" hidden>
       <h2>Storage Places</h2>
@@ -103,10 +104,12 @@ function show() {
   sign('lamps', lost ? null : s.lamps, 'Lamps answering', 'Lamps not answering', 'Lamps unknown');
   $('help').textContent = lost ? 'Look at the Wi-Fi of this phone, then at the Light Guard window.'
     : s.lamps === false ? 'Look at the network cable and the power of the controller.'
+    : s.gave_up ? 'The app stopped too often. Blackout, Plain light and Master still work.'
     : !app ? 'The app does not answer. Blackout, Plain light and Master still work.' : '';
+  $('again').hidden = lost || !s.gave_up;
   $('band').style.background = lost || !s.colours.length ? '' : `linear-gradient(90deg,${s.colours})`;
   $('blackout').setAttribute('aria-pressed', s.blackout);
-  $('plain').setAttribute('aria-pressed', s.plain);
+  $('plain').setAttribute('aria-pressed', s.plain && !s.blackout);
   $('places').className = s.blackout || s.plain || !s.playing ? 'off' : '';   // lime = on stage
   $('master').max = s.limit;
   if (performance.now() > sliding) $('master').value = s.master;
@@ -174,7 +177,8 @@ async function wish(what) {
 }
 
 $('blackout').onclick = () => wish({blackout: !state.blackout});
-$('plain').onclick = () => wish({plain: !state.plain});
+$('plain').onclick = () => wish({plain: state.blackout || !state.plain});     // from Blackout: plain light
+$('again').onclick = () => wish({restart: true});
 $('auto').onclick = () => wish({auto: true});
 
 /* Master: one message at a time, and always the last value */

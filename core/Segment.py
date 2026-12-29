@@ -266,8 +266,11 @@ class Segment(EffectGuard.GuardedDrawing):
         np.clip(self.rgb_list, 0, 255, out=self._last_good)  # the LEDs keep one byte per colour: 300 would show as 44
         forward = self.way == "UP" or getattr(self.modes.get(self.activ_mode), "IS_GLOBAL", False)
         picture = self._last_good
-        if self.calm is not None and self.calm.showing:
-            picture = self.calm.mix(picture, reverse=not forward)       # no music: core/CalmLook.py
+        if self.calm is not None:
+            shown = self.target_mode_name if self.is_in_transition else self.activ_mode
+            self.calm.follow(off=shown == EffectGuard.OFF)
+            if self.calm.showing:
+                picture = self.calm.mix(picture, reverse=not forward)   # no music: core/CalmLook.py
         np.multiply(picture, self.listener.luminosite, out=self._scaled_buffer, casting='unsafe')
         if forward:
             self.leds[self.indexes] = self._scaled_buffer

@@ -63,6 +63,7 @@ export function onStage({guard, engine}) {
 }
 function trouble({guard, engine, lost}) {
   if (lost) return 'No contact with Light Guard. Look at the Wi-Fi, then at the Light Guard window.';
+  if (guard.gave_up) return 'The engine stopped too often, so Light Guard does not start it again by itself. Master and Blackout still work.';
   if (!engine) return 'The engine does not answer. If it stopped, Light Guard starts it again. Master and Blackout still work.';
   if (guard.lamps === false && !guard.simulated) return 'The controller does not answer. Look at its network cable and its power.';
   return '';
@@ -76,6 +77,7 @@ function update() {
   $('stage').replaceChildren(before, Object.assign(document.createElement('b'), {textContent: name}));
   if ($('trouble').textContent !== text) $('trouble').textContent = text;     // read aloud once
   $('trouble').hidden = !text;
+  $('again').hidden = lost || !guard.gave_up;
   $('plainoff').hidden = !guard.plain;
   $('blackout').setAttribute('aria-pressed', guard.blackout);
   $('blackout').classList.toggle('red', guard.blackout);
@@ -86,6 +88,7 @@ function update() {
   page?.update?.(now);
 }
 $('blackout').onclick = () => wish({blackout: !now.guard.blackout});
+$('again').onclick = () => wish({restart: true});
 $('plainoff').onclick = () => wish({plain: false});
 
 /* Master: one message at a time, and always the last value */

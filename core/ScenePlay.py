@@ -35,8 +35,15 @@ def effects_of(segments: Any) -> Dict[str, Effect]:
     return found
 
 
+def colors_of(owner: Any, scene: Dict[str, Any], book: SceneBook) -> List[str]:
+    """Its colour lists that still exist."""
+    own, curated = {i["id"] for i in book.items_of("color_lists")}, owner.mood.curated_palettes()
+    return [c for c in scene["colors"] if c in own or c in curated]
+
+
 def drawer(owner: Any, scene: Dict[str, Any], book: SceneBook, rng: Any = random) -> SceneDraw:
     """The scene, applied to the strips, the zones and the healthy effects of now."""
+    scene = {**scene, "colors": colors_of(owner, scene, book)}
     segments, zones = owner.segments_list, zones_of(owner)
     everything = effects_of(segments)
     healthy = {name: e for name, e in everything.items() if name not in owner.broken_effects}
@@ -69,7 +76,9 @@ def why_dark(draw: SceneDraw, scene: Dict[str, Any]) -> str:
         return "Every zone is off."
     if not any(scene["shares"].values()):
         return "Every kind of look is at 0. Raise one of them."
-    return "It has no effect to play on one of its zones. Allow more effects."
+    out = draw.kept_out.intersection((*scene["strip_effects"], *scene["room_effects"], *(z["lock"] for z in scene["zones"])))
+    why = f" Kept out, because they flash or have their own colors: {', '.join(sorted(out))}." if out else ""
+    return f"It has no effect to play on one of its zones. Allow more effects.{why}"
 
 
 def permitted_fades(scene: Dict[str, Any]) -> Tuple[str, ...]:
@@ -186,8 +195,7 @@ class ScenePlayer:
         """`now`: ask for one of its lists at once, because the look on stage stays."""
         mood = self._owner.mood
         lists = {i["id"]: i["colors"] for i in self._book.items_of("color_lists")}
-        curated = mood.curated_palettes()
-        colors = [c for c in self.scene["colors"] if c in lists or c in curated]
+        colors = colors_of(self._owner, self.scene, self._book)
         self.scene = {**self.scene, "colors": colors}
         for name in colors:
             if name in lists:

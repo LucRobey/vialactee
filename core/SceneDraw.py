@@ -4,7 +4,8 @@ core/SceneDraw.py - Draws a look from a scene: one effect on each strip.
 A look is a free mix of strip effects over the zones, one room effect on everything, or one saved look.
 The drawer makes a few looks at random, following the chances, then picks one of them: the rules, the
 looks already seen and the energy of the music make some of them more likely than others. A lock, a
-refusal and a rule "never" or "always" are never broken.
+refusal and a rule "never" or "always" are never broken. "No flash" keeps out the effects that flash, and a
+colour list those that paint their own colours: also from a lock and from a saved look.
 
 Pure: it reads a scene, and knows nothing of segments, of the page or of time.
 """
@@ -33,6 +34,11 @@ class Effect:
     @property
     def flashes(self) -> bool:
         return "form:flash" in self.tags
+
+    @property
+    def own_colors(self) -> bool:
+        """It paints its own rainbow, whatever the colour list."""
+        return "color:own-hue" in self.tags
 
 
 @dataclass(frozen=True)
@@ -70,13 +76,16 @@ class SceneDraw:
                  saved_looks: Sequence[Tuple[str, Tuple[Part, ...]]], rules: Sequence[Dict[str, Any]],
                  places: Dict[str, Tuple[float, float]], effects: Dict[str, Effect],
                  members: Dict[str, Collection[str]], rng: Any = random) -> None:
-        self._scene, self._zones, self._places = scene, zones, places
+        self._scene, self._places = scene, places
         self._effects, self._members, self._random = effects, members, rng
-        quiet = scene["no_flash"]
+        self.kept_out = frozenset(name for name, effect in effects.items() if
+                                  (scene["no_flash"] and effect.flashes) or (scene["colors"] and effect.own_colors))
+        self._zones = zones = [({**zone, "lock": None} if zone["lock"] in self.kept_out else zone, strips)
+                               for zone, strips in zones]       # such a lock leaves the zone to the draw
 
         def playable(name: str, room: bool = False) -> bool:
             effect = effects.get(name)
-            return effect is not None and effect.room is room and not (quiet and effect.flashes)
+            return effect is not None and effect.room is room and name not in self.kept_out
 
         self._strip = {n: CHANCE[c] for n, c in scene["strip_effects"].items() if playable(n)}
         self._room = {n: CHANCE[c] for n, c in scene["room_effects"].items() if playable(n, room=True)}
