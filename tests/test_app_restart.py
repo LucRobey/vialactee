@@ -269,17 +269,17 @@ def test_after_a_night_only_the_scene_comes_back(tmp_path):
     assert new_app(tmp_path)[0]._storage_place == "Metronome Pillars"
 
 
-def test_each_chandelier_keeps_its_own_show(tmp_path):
+def test_each_chandelier_keeps_its_own_show(tmp_path, monkeypatch):
     app, keeper = new_app(tmp_path)
     assert PanelCommands.start_storage_place(app, "Metronome Pillars") == ""
-    for segment in app.segments_list:
-        segment.force_mode("Rainbow")
+    put_back = []       # the scene draws its effects by chance: look at what is taken from the file
+    monkeypatch.setattr(ShowKeeper, "_put_effects_back", lambda self, deck, saved: put_back.append(saved) or True)
     show = {**keeper._show(), "chandelier": "other", "scenes": {"other": "place:Metronome Pillars"}}
     assert show_memory.write(show_memory.show_file(tmp_path), show)
     again, keeper = new_app(tmp_path)       # never opened before: the scene of the same name, with its own effects
-    assert again._storage_place == "Metronome Pillars" and set(effects(again).values()) != {"Rainbow"}
+    assert again._storage_place == "Metronome Pillars" and not put_back
     show["scenes"]["full"] = "place:Test Day"
     assert show_memory.write(show_memory.show_file(tmp_path), show)
     again, keeper = new_app(tmp_path)
-    assert again._storage_place == "Test Day"
+    assert again._storage_place == "Test Day" and not put_back
     assert keeper._show()["scenes"] == {"other": "place:Metronome Pillars", "full": "place:Test Day"}
