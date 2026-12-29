@@ -34,7 +34,7 @@
  "verdict": {
   "date": "2026-12-29",
   "verdict": "propose",
-  "summary": "a new rule finds more new parts of a song (31 to 39 on the check songs), but half of those songs get worse: a blind listening should decide"
+  "summary": "a new rule finds more new parts of a song (31 to 39 on the check songs), and in the blind listening 20 of its 21 marks are right (today 15 of 20), about 1.5 s late: proposed for the main analyzer"
  },
  "decision": null,
  "findings": true

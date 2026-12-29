@@ -1,12 +1,12 @@
 # Waiting for you
 
-Built 2026-12-29 by `python -m research.inbox`. Do not edit by hand.
+Built 2026-12-30 by `python -m research.inbox`. Do not edit by hand.
 
 **1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-- **section_change** (run `2026-12-29_new_part`, 2026-12-29): a new rule finds more new parts of a song (31 to 39 on the check songs), but half of those songs get worse: a blind listening should decide
+- **section_change** (run `2026-12-29_new_part`, 2026-12-29): a new rule finds more new parts of a song (31 to 39 on the check songs), and in the blind listening 20 of its 21 marks are right (today 15 of 20), about 1.5 s late: proposed for the main analyzer
   - On the tracks nobody tuned on: section_change 39 (today 31).
   - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_new_part/PROPOSAL.md), then answer yes or no.
   - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_new_part/FINDINGS.md).

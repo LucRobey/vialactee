@@ -1,23 +1,33 @@
-# Proposal to the owner: `section_change` (run `2026-12-29_new_part`, 2026-12-29)
+# Proposal to the owner: `section_change` (run `2026-12-29_new_part`, second version, 2026-12-30)
 
 ## What is proposed
-A new rule to hear when a song moves to a new part. It finds more of them than today's rule, with about the same share of wrong marks. Not to be put in the main analyzer yet: first a blind listening of both rules, because the reference is too weak to decide alone.
+Put the new rule in the main analyzer, in place of today's `section_change`. In a blind listening it was right more often and found more new parts. It is late, by about 1.5 s.
 
-## Results (0 to 100)
+## Results
+**The owner's ear**, 33 marks of both rules, mixed and unnamed (Where Is My Mind, Bohemian Rhapsody, Stayin' Alive). Two yes answers within 2 s of each other are one part, which gives 25 parts.
 
-| Signal | Production, tracks not looked at | Candidate, tracks tuned on | Candidate, tracks not looked at |
-|---|---|---|---|
-| `section_change` | 31.3 | 44.4 | 39.1 |
+| | Today | New rule |
+|---|---|---|
+| Marks the owner called a new part | 15 of 20 | 20 of 21 |
+| Of the 25 parts, found within 5 s | 15 | 20 |
+| Of the 25 parts, found within 2 s | 11 | 11 |
+| Middle lateness of the marks near a part | 0.0 s | 1.5 s |
 
-Without the 5 s look-ahead, on the tracks not looked at: 31.3 today, 35.2 with the candidate.
+**The scoreboard** (0 to 100, a mark counts within 2 s), with those answers in the reference:
 
-Gate: no other signal got worse, on the open tracks and on the check tracks.
+| | Today | New rule |
+|---|---|---|
+| Open songs | 27.1 | 44.4 |
+| Check songs | 36.2 | 42.8 |
+| Check songs, no look-ahead | 36.2 | 39.3 |
+
+Before those answers the check songs gave 31.3 and 39.1.
 
 ## What I ask you
-Will you listen to 33 short clips, both rules mixed, so that your ear decides between them?
+May the new rule replace today's `section_change` in the main analyzer, through a pull request into `january`?
 
 ## What this result does not tell you
-- On the ten check songs, five get better and five get worse.
-- On those songs the reference is one tool, which your ear found right 15 times out of 22 on three other songs, and which works a little like the candidate.
-- More than half of the marks are still wrong according to that reference.
-- No light reads `section_change` today, and nobody has seen it drive one.
+- At the 2 s of the scoreboard the two rules are equal on the songs just heard. The new rule wins by what it hears, not by when.
+- The parts nobody marked are only known from the owner's "no missing part".
+- The three songs were chosen, not drawn: one where the new rule scored better, one worse, one about equal.
+- No light reads `section_change` today.

@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-29 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-30 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -20,7 +20,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `kick_present` | produced | 92 | checked | 4 | 90 (`2026-12-01_kick_present_hold_new_kicks`) |
 | `kick_level` | produced | 68 | checked | 1 | 68 (`2026-12-02_kick_level_envelope`) |
 | `drop` | bridged | 4 | one tool only | - | - |
-| `section_change` | bridged | 29 | checked | 1 | 39 (`2026-12-29_new_part`) |
+| `section_change` | bridged | 32 | checked | 1 | 39 (`2026-12-29_new_part`) |
 | `breakdown` | produced | 89 | checked | 1 | 85 (`2026-12-22_breakdown_kick_gap`) |
 | `buildup` | bridged | - | - | - | - |
 | `riser` | produced | 66 | checked | 1 | 66 (`2026-12-28_riser_climb`) |
@@ -49,7 +49,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 |---|---|---|---|---|---|---|
 | `2026-12-29_strict_present` | vocal_present | StrictPresentAudioAnalyzer | vocal_present 84 | vocal_present 84 | decided | approved by the owner 2026-12-29. Owner: yes (2026-12-29). Vote in the main analyzer, pull request into january. |
 | `2026-12-29_strict_ear` | vocal_level | StrictEarAudioAnalyzer | vocal_level 85 | vocal_level 77 | decided | approved by the owner 2026-12-29. Owner: yes (2026-12-29). Second ear in the main analyzer, pull request into january. |
-| `2026-12-29_new_part` | section_change | NewPartAudioAnalyzer | section_change 44 | section_change 39 | **waiting for the owner** | a new rule finds more new parts of a song (31 to 39 on the check songs), but half of those songs get worse: a blind listening should decide |
+| `2026-12-29_new_part` | section_change | NewPartAudioAnalyzer | section_change 44 | section_change 39 | **waiting for the owner** | a new rule finds more new parts of a song (31 to 39 on the check songs), and in the blind listening 20 of its 21 marks are right (today 15 of 20), about 1.5 s late: proposed for the main analyzer |
 | `2026-12-29_family_ear` | vocal_level, bass_present, layers | FamilyEarAudioAnalyzer | vocal_level 87, bass_present 84, layers 66 | vocal_level 76, bass_present 88, layers 61 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: yes. |
 | `2026-12-29_false_voices` | vocal_present, vocal_level | FalseVoicesAudioAnalyzer | vocal_present 84, vocal_level 86 | vocal_present 80, vocal_level 74 | dropped | The three voice networks check each other: false voices of vocal_level 5.5% to 3.3% on the check songs, but its score falls 1.7 points (75.9 to 74.2), past the limit of 1. Main analyser unchanged. |
 | `2026-12-29_bar_position_live` | bar_position | BarLiveAudioAnalyzer | bar_position 77 | bar_position 84 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: 'yes merge', to the question whether the fix goes into the main analyser with a pull request. |

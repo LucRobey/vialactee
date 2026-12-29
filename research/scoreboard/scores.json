@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29",
+ "built": "2026-12-30",
  "lookahead_s": 5.0,
  "models": {
   "MultiBandOnsetAudioAnalyzer": {
@@ -495,7 +495,7 @@
       }
      }
     },
-    "frame_ms": 2.1676
+    "frame_ms": 1.9309
    },
    "02": {
     "signals": {
@@ -989,7 +989,7 @@
       }
      }
     },
-    "frame_ms": 2.1297
+    "frame_ms": 1.9666
    },
    "03": {
     "signals": {
@@ -1483,7 +1483,7 @@
       }
      }
     },
-    "frame_ms": 2.1581
+    "frame_ms": 1.8709
    },
    "04": {
     "signals": {
@@ -1623,13 +1623,13 @@
      },
      "section_change": {
       "produced": true,
-      "checked": null,
-      "all": 0.4,
+      "checked": 0.5714,
+      "all": 0.5714,
       "detail": {
-       "found": 0.375,
-       "right": 0.4286,
-       "offset_ms": 717.3333,
-       "n_truth": 8,
+       "found": 0.5714,
+       "right": 0.5714,
+       "offset_ms": 10.0,
+       "n_truth": 7,
        "n_est": 7
       }
      },
@@ -1904,13 +1904,13 @@
      },
      "section_change <- the 'song change' flag": {
       "produced": true,
-      "checked": null,
+      "checked": 0.0,
       "all": 0.0,
       "detail": {
        "found": 0.0,
        "right": 0.0,
        "offset_ms": null,
-       "n_truth": 8,
+       "n_truth": 7,
        "n_est": 1
       }
      },
@@ -1977,7 +1977,7 @@
       }
      }
     },
-    "frame_ms": 2.1568
+    "frame_ms": 1.8426
    },
    "05": {
     "signals": {
@@ -2471,7 +2471,7 @@
       }
      }
     },
-    "frame_ms": 2.1581
+    "frame_ms": 1.9067
    },
    "06": {
     "signals": {
@@ -2611,13 +2611,13 @@
      },
      "section_change": {
       "produced": true,
-      "checked": null,
-      "all": 0.4615,
+      "checked": 0.6,
+      "all": 0.6,
       "detail": {
-       "found": 0.375,
+       "found": 0.6,
        "right": 0.6,
-       "offset_ms": 617.0,
-       "n_truth": 16,
+       "offset_ms": 3.3333,
+       "n_truth": 10,
        "n_est": 11
       }
      },
@@ -2892,13 +2892,13 @@
      },
      "section_change <- the 'song change' flag": {
       "produced": true,
-      "checked": null,
+      "checked": 0.0,
       "all": 0.0,
       "detail": {
        "found": 0.0,
        "right": 0.0,
        "offset_ms": null,
-       "n_truth": 16,
+       "n_truth": 10,
        "n_est": 1
       }
      },
@@ -2965,7 +2965,7 @@
       }
      }
     },
-    "frame_ms": 2.1186
+    "frame_ms": 2.1149
    },
    "07": {
     "signals": {
@@ -3457,7 +3457,7 @@
       }
      }
     },
-    "frame_ms": 2.154
+    "frame_ms": 2.1106
    },
    "08": {
     "signals": {
@@ -3951,7 +3951,7 @@
       }
      }
     },
-    "frame_ms": 2.1697
+    "frame_ms": 2.152
    },
    "09": {
     "signals": {
@@ -4445,7 +4445,7 @@
       }
      }
     },
-    "frame_ms": 2.1567
+    "frame_ms": 2.1238
    },
    "10": {
     "signals": {
@@ -4939,7 +4939,7 @@
       }
      }
     },
-    "frame_ms": 2.125
+    "frame_ms": 2.0933
    },
    "11": {
     "signals": {
@@ -5433,7 +5433,7 @@
       }
      }
     },
-    "frame_ms": 2.1886
+    "frame_ms": 2.1158
    },
    "12": {
     "signals": {
@@ -5573,13 +5573,13 @@
      },
      "section_change": {
       "produced": true,
-      "checked": null,
-      "all": 0.0,
+      "checked": 0.1818,
+      "all": 0.1818,
       "detail": {
-       "found": 0.0,
-       "right": 0.0,
-       "offset_ms": null,
-       "n_truth": 5,
+       "found": 0.125,
+       "right": 0.3333,
+       "offset_ms": 1553.3333,
+       "n_truth": 8,
        "n_est": 3
       }
      },
@@ -5854,13 +5854,13 @@
      },
      "section_change <- the 'song change' flag": {
       "produced": true,
-      "checked": null,
+      "checked": 0.0,
       "all": 0.0,
       "detail": {
        "found": 0.0,
        "right": null,
        "offset_ms": -466.6667,
-       "n_truth": 5,
+       "n_truth": 8,
        "n_est": 1
       }
      },
@@ -5927,7 +5927,7 @@
       }
      }
     },
-    "frame_ms": 2.1504
+    "frame_ms": 2.0857
    },
    "13": {
     "signals": {
@@ -6421,7 +6421,7 @@
       }
      }
     },
-    "frame_ms": 2.1871
+    "frame_ms": 2.1191
    },
    "14": {
     "signals": {
@@ -6915,7 +6915,7 @@
       }
      }
     },
-    "frame_ms": 2.1668
+    "frame_ms": 2.0958
    },
    "15": {
     "signals": {
@@ -7409,7 +7409,7 @@
       }
      }
     },
-    "frame_ms": 2.187
+    "frame_ms": 2.1379
    },
    "16": {
     "signals": {
@@ -7903,7 +7903,7 @@
       }
      }
     },
-    "frame_ms": 2.0418
+    "frame_ms": 2.0377
    },
    "17": {
     "signals": {
@@ -8395,7 +8395,7 @@
       }
      }
     },
-    "frame_ms": 1.9501
+    "frame_ms": 2.0699
    },
    "18": {
     "signals": {
@@ -8887,7 +8887,7 @@
       }
      }
     },
-    "frame_ms": 1.6851
+    "frame_ms": 2.0388
    },
    "19": {
     "signals": {
@@ -9381,7 +9381,7 @@
       }
      }
     },
-    "frame_ms": 1.6083
+    "frame_ms": 2.0093
    },
    "20": {
     "signals": {
@@ -9875,7 +9875,7 @@
       }
      }
     },
-    "frame_ms": 1.6884
+    "frame_ms": 2.1319
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -10371,7 +10371,7 @@
       }
      }
     },
-    "frame_ms": 1.2985
+    "frame_ms": 1.86
    },
    "02": {
     "signals": {
@@ -10865,7 +10865,7 @@
       }
      }
     },
-    "frame_ms": 1.2949
+    "frame_ms": 1.8282
    },
    "03": {
     "signals": {
@@ -11359,7 +11359,7 @@
       }
      }
     },
-    "frame_ms": 1.3176
+    "frame_ms": 1.7653
    },
    "04": {
     "signals": {
@@ -11499,13 +11499,13 @@
      },
      "section_change": {
       "produced": true,
-      "checked": null,
-      "all": 0.4,
+      "checked": 0.5714,
+      "all": 0.5714,
       "detail": {
-       "found": 0.375,
-       "right": 0.4286,
-       "offset_ms": 717.3333,
-       "n_truth": 8,
+       "found": 0.5714,
+       "right": 0.5714,
+       "offset_ms": 10.0,
+       "n_truth": 7,
        "n_est": 7
       }
      },
@@ -11780,13 +11780,13 @@
      },
      "section_change <- the 'song change' flag": {
       "produced": true,
-      "checked": null,
+      "checked": 0.0,
       "all": 0.0,
       "detail": {
        "found": 0.0,
        "right": 0.0,
        "offset_ms": null,
-       "n_truth": 8,
+       "n_truth": 7,
        "n_est": 1
       }
      },
@@ -11853,7 +11853,7 @@
       }
      }
     },
-    "frame_ms": 1.2762
+    "frame_ms": 1.6926
    },
    "05": {
     "signals": {
@@ -12347,7 +12347,7 @@
       }
      }
     },
-    "frame_ms": 1.2786
+    "frame_ms": 1.675
    },
    "06": {
     "signals": {
@@ -12487,13 +12487,13 @@
      },
      "section_change": {
       "produced": true,
-      "checked": null,
-      "all": 0.4615,
+      "checked": 0.6,
+      "all": 0.6,
       "detail": {
-       "found": 0.375,
+       "found": 0.6,
        "right": 0.6,
-       "offset_ms": 617.0,
-       "n_truth": 16,
+       "offset_ms": 3.3333,
+       "n_truth": 10,
        "n_est": 11
       }
      },
@@ -12768,13 +12768,13 @@
      },
      "section_change <- the 'song change' flag": {
       "produced": true,
-      "checked": null,
+      "checked": 0.0,
       "all": 0.0,
       "detail": {
        "found": 0.0,
        "right": 0.0,
        "offset_ms": null,
-       "n_truth": 16,
+       "n_truth": 10,
        "n_est": 1
       }
      },
@@ -12841,7 +12841,7 @@
       }
      }
     },
-    "frame_ms": 1.4951
+    "frame_ms": 1.4275
    },
    "07": {
     "signals": {
@@ -13333,7 +13333,7 @@
       }
      }
     },
-    "frame_ms": 1.3868
+    "frame_ms": 1.5233
    },
    "08": {
     "signals": {
@@ -13827,7 +13827,7 @@
       }
      }
     },
-    "frame_ms": 1.4593
+    "frame_ms": 1.4781
    },
    "09": {
     "signals": {
@@ -14321,7 +14321,7 @@
       }
      }
     },
-    "frame_ms": 1.5178
+    "frame_ms": 1.4088
    },
    "10": {
     "signals": {
@@ -14815,7 +14815,7 @@
       }
      }
     },
-    "frame_ms": 1.7999
+    "frame_ms": 1.1519
    },
    "11": {
     "signals": {
@@ -15309,7 +15309,7 @@
       }
      }
     },
-    "frame_ms": 1.8974
+    "frame_ms": 1.0926
    },
    "12": {
     "signals": {
@@ -15449,13 +15449,13 @@
      },
      "section_change": {
       "produced": true,
-      "checked": null,
-      "all": 0.0,
+      "checked": 0.1818,
+      "all": 0.1818,
       "detail": {
-       "found": 0.0,
-       "right": 0.0,
-       "offset_ms": null,
-       "n_truth": 5,
+       "found": 0.125,
+       "right": 0.3333,
+       "offset_ms": 1553.3333,
+       "n_truth": 8,
        "n_est": 3
       }
      },
@@ -15730,13 +15730,13 @@
      },
      "section_change <- the 'song change' flag": {
       "produced": true,
-      "checked": null,
+      "checked": 0.0,
       "all": 0.0,
       "detail": {
        "found": 0.0,
        "right": null,
        "offset_ms": -466.6667,
-       "n_truth": 5,
+       "n_truth": 8,
        "n_est": 1
       }
      },
@@ -15803,7 +15803,7 @@
       }
      }
     },
-    "frame_ms": 1.7528
+    "frame_ms": 1.0862
    },
    "13": {
     "signals": {
@@ -16297,7 +16297,7 @@
       }
      }
     },
-    "frame_ms": 1.8281
+    "frame_ms": 1.0911
    },
    "14": {
     "signals": {
@@ -16791,7 +16791,7 @@
       }
      }
     },
-    "frame_ms": 1.6311
+    "frame_ms": 1.1206
    },
    "15": {
     "signals": {
@@ -17285,7 +17285,7 @@
       }
      }
     },
-    "frame_ms": 1.5164
+    "frame_ms": 1.1041
    },
    "16": {
     "signals": {
@@ -17779,7 +17779,7 @@
       }
      }
     },
-    "frame_ms": 1.3827
+    "frame_ms": 1.1025
    },
    "17": {
     "signals": {
@@ -18271,7 +18271,7 @@
       }
      }
     },
-    "frame_ms": 1.3668
+    "frame_ms": 1.1384
    },
    "18": {
     "signals": {
@@ -18763,7 +18763,7 @@
       }
      }
     },
-    "frame_ms": 1.3699
+    "frame_ms": 1.0416
    },
    "19": {
     "signals": {
@@ -19257,7 +19257,7 @@
       }
      }
     },
-    "frame_ms": 1.4427
+    "frame_ms": 0.9755
    },
    "20": {
     "signals": {
@@ -19751,7 +19751,7 @@
       }
      }
     },
-    "frame_ms": 1.4114
+    "frame_ms": 1.1185
    }
   }
  },

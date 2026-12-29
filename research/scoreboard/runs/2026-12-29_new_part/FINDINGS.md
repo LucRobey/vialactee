@@ -10,6 +10,8 @@ For the owner, who wants to follow the reasoning and the mathematics.
 5. **Without the 5 s look-ahead the gain on the check songs is only 3.9 points** (31.3 to 35.2; open songs 42.6). The rule itself never looks ahead, but the levels it reads are less exact without it (`live.py`).
 6. **The owner's answers favour it, on few moments.** Of its marks that fall within 2 s of a moment with a yes or a no, 10 of 12 are right; today's rule, 7 of 14. Eleven more of its marks on those songs were never heard.
 
+7. **Second listening, blind (2026-12-30): the new rule hears the right changes, late.** 20 of its 21 marks are new parts for the owner, 15 of 20 for today's rule. The owner moved most lines to the exact start: the new rule's marks come 1.5 s after it (middle value), today's 0.0 s. So within 2 s both find 11 of the 25 parts, within 3 s 16 against 13, within 5 s 20 against 15 (`second_ear.py` gives the scores of the 20 songs at each tolerance). The lateness is built in: the rule waits until enough of its last 1.6 s belong to the new part.
+
 ## The mathematics
 Eleven levels, each between 0 and 1, are already computed: drums, bass, voice, other instruments, loudness, sub, bass band, middle, treble, brightness, fullness. They are averaged over blocks of 0.1 s; `x(t)` is that list of eleven numbers.
 
@@ -61,6 +63,6 @@ Offline replays on the open songs (`explore.py`, `explore2.py`, `around.py`); "s
 Choosing the family of rules as well, song left out, gives 30: the search was wide for ten songs, so a fall on the check songs was expected. Around the final settings the score stays between 38 and 44 (limit 1.8 to 2.2, now 1.2 to 2 s, before 4 to 10 s, pause 6 to 14 s). Taking out any one level changes it by about 2 points at most. Graded once: 44.4. Cost: 0.011 ms for one block, one tick in six, on this PC.
 
 ## What is still open
-- Whether the marks the reference calls wrong are wrong. A blind listening page with both rules mixed is ready: 33 moments of Where Is My Mind, Bohemian Rhapsody and Stayin' Alive (about equal, worse, better).
+- Being less late. A shorter `now` answers sooner but takes more drum fills for new parts; not tested with the owner's exact times.
 - Songs that change all the time (Bohemian Rhapsody): the usual distance grows and hides the changes. This is a guess, not tested.
 - A new part that keeps the same instruments at the same level (new chords, new melody) cannot be heard by this rule. Next idea: add how different the notes are to `d`.
