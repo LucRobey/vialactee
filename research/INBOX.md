@@ -2,11 +2,14 @@
 
 Built 2026-12-29 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **vocal_present** (run `2026-12-29_strict_present`, 2026-12-29): The strict ear and the voice level vote on vocal_present: with live sound false voices 4.7 to 4.0% and missed singing 32.7 to 29.5% on the check songs, score 80.4 to 83.6 (1.5 points of it without Flashback).
+  - On the tracks nobody tuned on: vocal_present 84 (today 80).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_strict_present/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_strict_present/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 
