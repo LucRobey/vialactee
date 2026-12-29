@@ -26,7 +26,7 @@ How:
   level of the three lowest bands has fallen to at most KICK_DECAY_MAX of its level at the peak (a bass note keeps
   sounding, a kick drum does not). Promoted from the music lab with the owner's approval
   (research/scoreboard/runs/2026-12-01_kick_false_alarms/PROPOSAL.md). The kick keeps its time; only its
-  confirmation waits, inside the look-ahead.
+  confirmation waits, inside the look-ahead. With live sound there is none: see music/LiveKick.py.
 - Speaker time: all of this is measured when the audio arrives, look-ahead seconds before the speakers play
   it. Each value goes through a delay line and is written to its slot when the speakers reach it: the entry
   closest to look-ahead old (not "at least": the rounding of the clock made it one tick late until 2026-12-10). Because the
@@ -100,6 +100,7 @@ class BandKickSignals:
         self._ring_t: np.ndarray = np.zeros(self._cap, dtype=np.float64)
         self._ring_v: np.ndarray = np.zeros((self._cap, N_VALUES), dtype=np.float64)
         self._k_times: np.ndarray = np.zeros(KICK_QUEUE, dtype=np.float64)
+        self._k_strength: np.ndarray = np.zeros(KICK_QUEUE, dtype=np.float64)    # their strengths, for music/LiveKick.py
         self._nb_half: float = 0.5 * self.lookahead_seconds
         self._nb_time: np.ndarray = np.zeros(self._cap, dtype=np.float64)        # tick time of each raw no-beat answer
         self._nb_raw: np.ndarray = np.zeros(self._cap, dtype=np.float64)         # 1.0 = "no beat"
@@ -113,7 +114,7 @@ class BandKickSignals:
     def reset(self) -> None:
         self._ring_t.fill(0.0)
         self._ring_v.fill(0.0)
-        self._k_times.fill(0.0)
+        self._k_times.fill(0.0); self._k_strength.fill(0.0)
         self._ring_w = self._ring_r = self._ring_n = 0
         self._k_count = 0                          # kicks found so far
         self._k_next = 0                           # index of the first kick the speakers have not reached yet
@@ -250,6 +251,7 @@ class BandKickSignals:
             if low_level <= KICK_DECAY_MAX * max(1e-9, self._p_low[r]):
                 v[self._p_row[r], 3] = self._p_str[r]
                 self._k_times[self._k_count % KICK_QUEUE] = self._p_t[r]
+                self._k_strength[self._k_count % KICK_QUEUE] = self._p_str[r]
                 self._k_count += 1
             self._p_r = (r + 1) % KICK_PENDING
             self._p_n -= 1

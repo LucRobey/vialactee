@@ -10,7 +10,7 @@ import {COLUMNS, arrival, inputName} from '../sound.js';
 const EVERY = 125;          // AXIOM-04: at most 10 questions a second
 const SHOWN = 0.4;          // seconds: how long an instant event stays in the table
 const DEEP = 'vialactee-music-deep';
-const LIVE_BEAT = 92;       // research/scoreboard/live_beat.py, on the same songs
+const LIVE = {beat: 92, kick: 77, bar: 77};     // research/scoreboard/live_beat.py and live_kick.py, on the same songs
 
 const HTML = `
 <section class="bx w2 feel"><header><div><h2 data-id="mood"></h2><p data-id="words"></p></div>
@@ -116,7 +116,7 @@ export function open(box) {
   }
   at.empty.textContent = `Not heard yet: ${SIGNALS.filter(s => !s[4]).map(s => plainName(s[0])).join(', ')}.`;
   const [year, month, day] = MEASURED.date.split('-').map(Number);
-  at.measured.textContent = `measured on ${MEASURED.songs} songs, ${day} ${new Date(year, month - 1).toLocaleString('en', {month: 'long'})}, 100 is perfect, with the music known 5 seconds ahead. With a live input, the beat scores ${LIVE_BEAT}, bar position does not work, and the other signals are not measured.`;
+  at.measured.textContent = `measured on ${MEASURED.songs} songs, ${day} ${new Date(year, month - 1).toLocaleString('en', {month: 'long'})}, 100 is perfect, with the music known 5 seconds ahead. With a live input, the beat scores ${LIVE.beat}, the kick ${LIVE.kick}, the bar position ${LIVE.bar}, and the other signals are not measured.`;
 
   let deep = false;
   const showDeep = value => {

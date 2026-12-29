@@ -22,7 +22,7 @@ from typing import Dict, Any, Optional, Tuple, List
 import numpy as np
 
 from music.BaseAudioAnalyzer import BaseAudioAnalyzer
-from music.BandKickSignals import BandKickSignals
+from music.LiveKick import make_band_kick
 from music.LiveBarPosition import make_bar_position
 from music.LiveBeatPlanner import make_beat_planner
 from music.BeatStrengthSignal import BeatStrengthSignal
@@ -109,7 +109,7 @@ class MultiBandOnsetAudioAnalyzer(BaseAudioAnalyzer):
         self.band_flux_buffer: np.ndarray = np.zeros((self.odf_buffer_size, self.nb_bands), dtype=np.float64)
         self.band_flux_write_idx: int = 0
         self.rolling_flux_baseline: float = 0.0
-        self._band_kick: BandKickSignals = BandKickSignals(self.nb_bands, self.lookahead_seconds)   # MusicSignals.PRODUCED
+        self._band_kick = make_band_kick(self.nb_bands, self.lookahead_seconds)   # MusicSignals.PRODUCED
         self._brightness: BrightnessSignal = BrightnessSignal(self.ingestion, self.lookahead_seconds)
         self._loudness: LoudnessSignal = LoudnessSignal(self.ingestion, self.lookahead_seconds); self._sub_level = SubLevelSignal(self.ingestion, self.lookahead_seconds); self._drums_level = DrumsLevelSignal(self.ingestion, self.lookahead_seconds)
         self._fullness: FullnessSignal = FullnessSignal(self.ingestion, self.lookahead_seconds); self._kick_level = KickLevelSignal(self.lookahead_seconds); self._beat_strength = BeatStrengthSignal(self.lookahead_seconds); self._bar_position = make_bar_position(self.lookahead_seconds); self._breakdown = BreakdownSignal(self.lookahead_seconds); self._bass_level = BassLevelSignal(self.ingestion, self.lookahead_seconds); self._other_level = OtherLevelSignal(self.ingestion, self.lookahead_seconds); self._vocal_present = VocalPresentSignal(self.ingestion, self.lookahead_seconds); self._drums_present = DrumsPresentSignal(self.lookahead_seconds); self._snare = SnareSignal(self.nb_bands, self.lookahead_seconds); self._hat = HatSignal(self._snare, self.nb_bands, self.lookahead_seconds); self._bass_present = BassPresentSignal(self.lookahead_seconds); self._chord = ChordSignal(self.ingestion, self.lookahead_seconds); self._vocal_level = VocalLevelSignal(self._vocal_present, self.lookahead_seconds)
