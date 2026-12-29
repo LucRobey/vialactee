@@ -1,0 +1,36 @@
+{
+ "run": "2026-12-29_bar_position_live",
+ "started": "2026-12-29",
+ "signals": [
+  "bar_position"
+ ],
+ "idea": "M49",
+ "candidate": "BarLiveAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "checked",
+ "grades": [
+  {
+   "date": "2026-12-29",
+   "candidate": "BarLiveAudioAnalyzer",
+   "open": {
+    "bar_position": 0.76646
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-29",
+  "candidate": "BarLiveAudioAnalyzer",
+  "signals": {
+   "bar_position": {
+    "production": 0.8404400000000001,
+    "candidate": 0.8404400000000001,
+    "open": 0.76646
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": null,
+ "decision": null
+}
