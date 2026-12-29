@@ -33,7 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **2026-12-29** | [`2026-12-29_music_lab_cycle_strict_present.md`](2026-12-29_music_lab_cycle_strict_present.md) | Claude | Music lab, `vocal_present` (M53): the strict network votes too; false voices 4.7 to 4.0%, missed singing 33 to 30%; proposed | COMPLETED |
+| **2026-12-29** | [`2026-12-29_music_lab_cycle_strict_present.md`](2026-12-29_music_lab_cycle_strict_present.md) | Claude | Music lab, `vocal_present` (M53): the strict network votes too; false voices 4.7 to 4.0%, missed singing 33 to 30%; approved, in the main analyser | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_strict_ear.md`](2026-12-29_music_lab_cycle_strict_ear.md) | Claude | Music lab, fewer false voices (M52): a second, stricter network; 5.5 to 4.2% and the level follows as well; approved, in the main analyser | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_false_voices.md`](2026-12-29_music_lab_cycle_false_voices.md) | Claude | Music lab, fewer false voices (M51): they fall from 5.5 to 3.3% but the voice level follows less well; archived | COMPLETED |
 | **2026-12-29** | [`2026-12-29_live_kick.md`](2026-12-29_live_kick.md) | Claude Opus 5.6 | The kick drum with live sound: it was never heard; now guessed ahead, 74 on the open songs, 80 on the check songs | COMPLETED |

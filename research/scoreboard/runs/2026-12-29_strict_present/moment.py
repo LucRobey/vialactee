@@ -1,5 +1,5 @@
 """One moment of Where Is My Mind with its numbers: the longest stretch of singing that today's answer misses and the candidate finds."""
-import numpy as np, research.experiments.models.StrictPresentAudioAnalyzer as Q; from explain import truth,SB
+import numpy as np, candidate_as_graded as Q; from explain import truth,SB
 from tools.choreography_probe import load_audio_mono; from research.scoreboard.record import record_track
 W=[]; old=Q.PresentWithEars._listen
 def spy(self,dt):

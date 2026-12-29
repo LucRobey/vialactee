@@ -7,7 +7,7 @@
  "idea": "M53",
  "candidate": "StrictPresentAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-29",
@@ -36,6 +36,10 @@
   "verdict": "propose",
   "summary": "The strict ear and the voice level vote on vocal_present: with live sound false voices 4.7 to 4.0% and missed singing 32.7 to 29.5% on the check songs, score 80.4 to 83.6 (1.5 points of it without Flashback)."
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-29",
+  "decision": "approved",
+  "note": "Owner: yes (2026-12-29). Vote in the main analyzer, pull request into january."
+ },
  "findings": true
 }

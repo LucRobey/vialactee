@@ -2,14 +2,11 @@
 
 Built 2026-12-29 by `python -m research.inbox`. Do not edit by hand.
 
-**1 proposal(s) to answer, 12 clip(s) to watch.**
+**0 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-- **vocal_present** (run `2026-12-29_strict_present`, 2026-12-29): The strict ear and the voice level vote on vocal_present: with live sound false voices 4.7 to 4.0% and missed singing 32.7 to 29.5% on the check songs, score 80.4 to 83.6 (1.5 points of it without Flashback).
-  - On the tracks nobody tuned on: vocal_present 84 (today 80).
-  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_strict_present/PROPOSAL.md), then answer yes or no.
-  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_strict_present/FINDINGS.md).
+Nothing is waiting.
 
 ## Choreography lab: clips waiting for your choice
 
@@ -49,10 +46,10 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 ## Recently closed
 
+- `2026-12-29_strict_present` (vocal_present): approved by you on 2026-12-29
 - `2026-12-29_strict_ear` (vocal_level): approved by you on 2026-12-29
 - `2026-12-29_family_ear` (vocal_level, bass_present, layers): approved by you on 2026-12-29
 - `2026-12-29_false_voices` (vocal_present, vocal_level): dropped by the lab: The three voice networks check each other: false voices of vocal_level 5.5% to 3.3% on the check songs, but its score falls 1.7 points (75.9 to 74.2), past the limit of 1. Main analyser unchanged.
 - `2026-12-29_bar_position_live` (bar_position): approved by you on 2026-12-29
-- `2026-12-28_vocal_level_net` (vocal_level): approved by you on 2026-12-28
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

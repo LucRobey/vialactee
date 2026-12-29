@@ -38,13 +38,13 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
 | bass_present | 86 | 20 | 79 | 20 | right 92% of the time while it is on, 80% while it is off; edges 0.1 s early |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
-| vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
+| vocal_present | 83 | 17 | 81 | 18 | right 70% of the time while it is on, 98% while it is off; edges 0.2 s early |
 | other_present | 83 | 14 | 83 | 19 | right 93% of the time while it is on, 81% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
 | vocal_level | 81 | 15 | 81 | 15 | 63 ms late |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
-| layers | 68 | 17 | 59 | 20 |  |
+| layers | 69 | 17 | 59 | 20 |  |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
 | band_sub | 97 | 20 | 97 | 20 | 0 ms early |
 | band_bass | 83 | 20 | 83 | 20 | 0 ms early |
@@ -103,13 +103,13 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
 | bass_present | 86 | 20 | 79 | 20 | right 92% of the time while it is on, 80% while it is off; edges 0.1 s early |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
-| vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
+| vocal_present | 83 | 17 | 81 | 18 | right 70% of the time while it is on, 98% while it is off; edges 0.2 s early |
 | other_present | 83 | 14 | 83 | 19 | right 93% of the time while it is on, 81% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
 | vocal_level | 81 | 15 | 81 | 15 | 63 ms late |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
-| layers | 68 | 17 | 59 | 20 |  |
+| layers | 69 | 17 | 59 | 20 |  |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
 | band_sub | 97 | 20 | 97 | 20 | 0 ms early |
 | band_bass | 83 | 20 | 83 | 20 | 0 ms early |
