@@ -1,0 +1,55 @@
+{
+ "run": "2026-12-29_family_ear",
+ "started": "2026-12-29",
+ "signals": [
+  "vocal_level",
+  "bass_present",
+  "layers"
+ ],
+ "idea": "M50",
+ "candidate": "FamilyEarAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "proposed",
+ "grades": [
+  {
+   "date": "2026-12-29",
+   "candidate": "FamilyEarAudioAnalyzer",
+   "open": {
+    "vocal_level": 0.8670428571428571,
+    "bass_present": 0.84236,
+    "layers": 0.6645800000000001
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-29",
+  "candidate": "FamilyEarAudioAnalyzer",
+  "signals": {
+   "vocal_level": {
+    "production": 0.6999124999999999,
+    "candidate": 0.7592625,
+    "open": 0.8670428571428571
+   },
+   "bass_present": {
+    "production": 0.87253,
+    "candidate": 0.87791,
+    "open": 0.84236
+   },
+   "layers": {
+    "production": 0.60833,
+    "candidate": 0.6107899999999999,
+    "open": 0.6645800000000001
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-29",
+  "verdict": "propose",
+  "summary": "One network for the four families, learned with 93 more songs. Check songs: vocal_level 70.0 to 75.9; bass_present 87.3 to 87.8 and layers 60.8 to 61.1, no real difference; false voices not rarer."
+ },
+ "decision": null,
+ "findings": true
+}

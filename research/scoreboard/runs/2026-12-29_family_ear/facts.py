@@ -1,0 +1,11 @@
+"""Today and candidate, per song: share of the time without a voice (neither tool hears one) where the level passes 0.3, delay with live sound (ms), bass said where both tools say none, missed bass,
+`layers` exact and within one; milliseconds per tick. facts.py open|check   (recordings of the scoreboard; the delay is the best shift of the correlation, plus LAG_S)"""
+import sys,json; import numpy as np; from pathlib import Path; from research.scoreboard import scoreboard as SB, grade as G
+ids=[f'{i:02d}' for i in (range(1,21,2) if sys.argv[1]=='open' else range(2,21,2))]; O=Path('research/scoreboard/output')
+for m in('MultiBandOnsetAudioAnalyzer','FamilyEarAudioAnalyzer'):
+    q=[]
+    for t in ids:
+        p=O/m/f'{t}.npz'; r=np.load(p); z=np.load(f'research/truth/tracks/{t}.curves.npz'); C={k:z[k] for k in z.files}; T=json.load(open(f'research/truth/tracks/{t}.json',encoding='utf-8')); d=lambda x:np.nan_to_num(x[:len(x)//3*3].astype(float)).reshape(-1,3).mean(1); e=d(r['vocal_level']); n=min(len(e),len(C['loud_db'])); a,b,l=(C[k][:n] for k in('stem_vocals_db','stem_vocals_db_2','loud_db')); no=(l>-50)&(a<-50)&(b<-47); e=e[:n]
+        lag=G.follow_score(e,20.,a,20.,(l>-50)&(C['vocals_agree'][:n]>.5))['lag_ms']; N=len(r['bass_present']); mk=G.regions_to_mask([(x['start'],x['end']) for x in T['regions'].get('bass_present',[]) if x.get('level')!='W'],N,60.); ok=SB._two_tools_agree('bass_present',mk,T,C,60.); bp=np.nan_to_num(r['bass_present'].astype(float))>0
+        L=SB.grade_signal(next(s for s in SB.SPEC['signals'] if s['name']=='layers'),r['layers'],T,C,60.); q.append((100*(e[no]>.3).mean() if no.sum()>200 else np.nan,lag+200,100*bp[ok&~mk].mean() if (ok&~mk).sum()>300 else np.nan,100*(~bp[ok&mk]).mean() if (ok&mk).sum()>300 else np.nan,100*(L.get('detail') or {}).get('within_one',np.nan),float(np.nanmedian(r['frame_ms']))))
+    q=np.array(q,float); print(m,'| mean: voice over 0.3 without one %.1f%% | late %.0f ms (median) | bass where none %.1f%% | bass missed %.1f%% | layers within one %.1f%% | %.3f ms a tick'%(np.nanmean(q[:,0]),np.nanmedian(q[:,1]),*np.nanmean(q[:,2:],0))); print('   no voice, song by song',' '.join(f'{i} {x:.0f}' for i,x in zip(ids,q[:,0])),'| bass where none',' '.join('%.0f'%x for x in q[:,2]))

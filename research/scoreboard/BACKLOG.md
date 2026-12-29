@@ -61,6 +61,7 @@ model's opinion, good to explore, not enough to propose.
 | M47 | `cymbal` | empty; 17 pooled on the check songs in the lab | ADTOF and LarsNet agree (`third_opinion.py`, since 2026-12-28) | archived (2026-12-28_cymbal_net): takes the hi-hats of electronic songs for cymbals | Ask for the ringing, or crashes only; needs other check songs. |
 | M48 | `tom` | empty | ADTOF and LarsNet agree (`third_opinion.py`, since 2026-12-28) | archived (2026-12-28_tom_net): good on Come Together only | A detector of drum fills. |
 | M49 | `bar_position` with live sound | 25.0 live / 84.0 with the look-ahead, check songs | the checked beats of the truth, look-ahead 0 (`live.py` of the run) | done (2026-12-29_bar_position_live): approved by the owner on 2026-12-29 and promoted into `music/BarPositionSignal.py`; beats wait until they can be measured, 78.2 live on the check songs | Piece of My Heart (beats played every other one), Genesis (half a bar off). |
+| M50 | `vocal_level`, `bass_present`, `layers` | 70.0, 87.3, 60.8 on the check songs | Demucs, where Open-Unmix agrees | proposed (2026-12-29_family_ear): one network for the four families, 75.9, 87.8, 61.1 on the check songs | False voices (Sugar, Roadgame), a low guitar taken for a bass (Stayin' Alive). |
 
 ## Blocked: do not take these
 

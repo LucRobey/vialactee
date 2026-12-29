@@ -2,11 +2,14 @@
 
 Built 2026-12-29 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **vocal_level, bass_present, layers** (run `2026-12-29_family_ear`, 2026-12-29): One network for the four families, learned with 93 more songs. Check songs: vocal_level 70.0 to 75.9; bass_present 87.3 to 87.8 and layers 60.8 to 61.1, no real difference; false voices not rarer.
+  - On the tracks nobody tuned on: vocal_level 76 (today 70), bass_present 88 (today 87), layers 61 (today 61).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_family_ear/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_family_ear/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 
