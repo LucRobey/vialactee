@@ -1,0 +1,23 @@
+mark at 102.08 s
+drums_level  before 0.44 now 0.43 gap -0.01 squared 0.000
+bass_level   before 0.44 now 0.32 gap -0.12 squared 0.015
+vocal_level  before 0.52 now 0.02 gap -0.50 squared 0.252
+other_level  before 0.35 now 0.17 gap -0.18 squared 0.033
+loudness     before 0.67 now 0.42 gap -0.25 squared 0.065
+band_sub     before 0.43 now 0.40 gap -0.03 squared 0.001
+band_bass    before 0.68 now 0.49 gap -0.19 squared 0.037
+band_mid     before 0.81 now 0.45 gap -0.36 squared 0.128
+band_high    before 0.69 now 0.53 gap -0.16 squared 0.025
+brightness   before 0.45 now 0.37 gap -0.09 squared 0.007
+fullness     before 0.86 now 0.27 gap -0.59 squared 0.354
+distance 0.958
+replay mark 9.8 s, score 2.13, usual distance 0.254
+replay mark 21.0 s, score 2.11, usual distance 0.335
+replay mark 41.0 s, score 2.10, usual distance 0.387
+replay mark 58.8 s, score 2.26, usual distance 0.416
+replay mark 84.8 s, score 2.29, usual distance 0.418
+replay mark 102.1 s, score 2.17, usual distance 0.442
+replay mark 150.0 s, score 2.12, usual distance 0.513
+replay mark 176.9 s, score 2.19, usual distance 0.431
+replay mark 211.3 s, score 2.19, usual distance 0.407
+one block: 0.011 ms (one tick in six)

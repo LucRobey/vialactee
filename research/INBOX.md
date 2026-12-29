@@ -2,11 +2,14 @@
 
 Built 2026-12-29 by `python -m research.inbox`. Do not edit by hand.
 
-**0 proposal(s) to answer, 12 clip(s) to watch.**
+**1 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-Nothing is waiting.
+- **section_change** (run `2026-12-29_new_part`, 2026-12-29): a new rule finds more new parts of a song (31 to 39 on the check songs), but half of those songs get worse: a blind listening should decide
+  - On the tracks nobody tuned on: section_change 39 (today 31).
+  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_new_part/PROPOSAL.md), then answer yes or no.
+  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_new_part/FINDINGS.md).
 
 ## Choreography lab: clips waiting for your choice
 

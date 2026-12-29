@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-29_new_part",
+ "started": "2026-12-29",
+ "signals": [
+  "section_change"
+ ],
+ "idea": "M54",
+ "candidate": "NewPartAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "proposed",
+ "grades": [
+  {
+   "date": "2026-12-29",
+   "candidate": "NewPartAudioAnalyzer",
+   "open": {
+    "section_change": 0.44376
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-29",
+  "candidate": "NewPartAudioAnalyzer",
+  "signals": {
+   "section_change": {
+    "production": 0.31257,
+    "candidate": 0.39148,
+    "open": 0.44376
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-29",
+  "verdict": "propose",
+  "summary": "a new rule finds more new parts of a song (31 to 39 on the check songs), but half of those songs get worse: a blind listening should decide"
+ },
+ "decision": null,
+ "findings": true
+}
