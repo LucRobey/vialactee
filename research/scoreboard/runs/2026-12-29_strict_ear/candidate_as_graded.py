@@ -16,7 +16,7 @@ from music.MultiBandOnsetAudioAnalyzer import MultiBandOnsetAudioAnalyzer
 from music.VocalLevelSignal import VocalLevelSignal
 from music.VocalPresentSignal import _load, _Memory, _Patterns
 
-NET = Path(__file__).resolve().parents[2] / "scoreboard" / "runs" / "2026-12-29_strict_ear" / "net.npz"
+NET = Path(__file__).resolve().parents[4] / "music" / "StrictEarNet.npz"
 
 
 class StrictEar(FamilyEar):
