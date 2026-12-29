@@ -27,11 +27,11 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `silence` | bridged | 98 | checked | - | - |
 | `bass_present` | produced | 86 | checked | 3 | 88 (`2026-12-29_family_ear`) |
 | `drums_present` | produced | 92 | checked | 2 | 89 (`2026-12-23_drums_present_kick_runs`) |
-| `vocal_present` | produced | 82 | checked | 4 | 81 (`2026-12-23_vocal_present_fine_notes`) |
+| `vocal_present` | produced | 82 | checked | 5 | 81 (`2026-12-23_vocal_present_fine_notes`) |
 | `other_present` | produced | 84 | checked | 1 | 82 (`2026-12-28_layers_count`) |
 | `bass_level` | produced | 71 | checked | 1 | 80 (`2026-12-22_bass_level_low_bands`) |
 | `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
-| `vocal_level` | produced | 81 | checked | 3 | 76 (`2026-12-29_family_ear`) |
+| `vocal_level` | produced | 81 | checked | 4 | 76 (`2026-12-29_family_ear`) |
 | `other_level` | produced | 70 | checked | 2 | 71 (`2026-12-22_voice_timbre`) |
 | `layers` | produced | 64 | checked | 2 | 61 (`2026-12-29_family_ear`) |
 | `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
@@ -48,6 +48,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
 | `2026-12-29_family_ear` | vocal_level, bass_present, layers | FamilyEarAudioAnalyzer | vocal_level 87, bass_present 84, layers 66 | vocal_level 76, bass_present 88, layers 61 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: yes. |
+| `2026-12-29_false_voices` | vocal_present, vocal_level | FalseVoicesAudioAnalyzer | vocal_present 84, vocal_level 86 | vocal_present 80, vocal_level 74 | dropped | The three voice networks check each other: false voices of vocal_level 5.5% to 3.3% on the check songs, but its score falls 1.7 points (75.9 to 74.2), past the limit of 1. Main analyser unchanged. |
 | `2026-12-29_bar_position_live` | bar_position | BarLiveAudioAnalyzer | bar_position 77 | bar_position 84 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: 'yes merge', to the question whether the fix goes into the main analyser with a pull request. |
 | `2026-12-28_vocal_level_net` | vocal_level | VocalLevelNetAudioAnalyzer | vocal_level 86 | vocal_level 70 | decided | approved by the owner 2026-12-28. owner: add it (2026-12-28) |
 | `2026-12-28_tom_net` | tom | - | - | - | dropped | nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check |
