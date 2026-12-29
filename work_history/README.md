@@ -33,6 +33,8 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-12-29** | [`2026-12-29_music_lab_cycle_strict_ear.md`](2026-12-29_music_lab_cycle_strict_ear.md) | Claude | Music lab, fewer false voices (M52): a second, stricter network; 5.5 to 4.2% and the level follows as well; approved, in the main analyser | COMPLETED |
+| **2026-12-29** | [`2026-12-29_music_lab_cycle_false_voices.md`](2026-12-29_music_lab_cycle_false_voices.md) | Claude | Music lab, fewer false voices (M51): they fall from 5.5 to 3.3% but the voice level follows less well; archived | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_family_ear.md`](2026-12-29_music_lab_cycle_family_ear.md) | Claude | Music lab, `vocal_level`, `bass_present`, `layers` (M50): one network that hears the four families; the voice level goes from 70 to 76 on the check songs, the two others hardly move | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_bar_live.md`](2026-12-29_music_lab_cycle_bar_live.md) | Claude | Music lab, `bar_position` with live sound (M49): it stayed on 1; beats now wait until they can be measured, 25% -> 78% right on the check songs | COMPLETED |
 | **2026-12-28** | [`2026-12-28_music_lab_cycle_last_four.md`](2026-12-28_music_lab_cycle_last_four.md) | Claude | Music lab, the last four signals (M45 to M48): `riser` and `beats_per_bar` in the main analyzer, `cymbal` and `tom` archived; truth of toms and cymbals checked by a second tool | COMPLETED |

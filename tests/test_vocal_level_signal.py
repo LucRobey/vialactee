@@ -1,12 +1,12 @@
 """music/VocalLevelSignal.py, the `vocal_level` slot (contract section 6): waits for the speakers, stays in 0..1, reads near 0 in silence and on a
-still chord, forgets on reset, no array per tick (AXIOM-02). How well it follows a voice is measured on the 20 songs (research/scoreboard)."""
+still chord, is the mean of the two ears, forgets on reset, no array per tick (AXIOM-02). How well it follows a voice is measured on the 20 songs (research/scoreboard)."""
 import tracemalloc
 import types
 import unittest
 
 import numpy as np
 
-from music.FamilyEar import FamilyEar
+from music.FamilyEar import STRICT, FamilyEar
 from music.VocalLevelSignal import VocalLevelSignal
 
 
@@ -42,6 +42,22 @@ class TestVocalLevelSignal(unittest.TestCase):
             said = play(make(), [sound] * 600)
             self.assertTrue(all(0.0 <= v <= 1.0 for v in said))
             self.assertLess(np.mean(said[300:]), 0.2)
+
+    def test_it_is_the_mean_of_the_two_ears(self):
+        front, ear, _ = make()
+        strict = FamilyEar(front, STRICT)
+        level, rng, gap = VocalLevelSignal(ear, 0.0, strict), np.random.default_rng(1), 0.0
+        for k in range(300):
+            record = types.SimpleNamespace(loudness=0.5, vocal_level=None)
+            front.multiband_fft_values[:], front.bass_powers[:], front.note_bands[:] = rng.uniform(0, 500, 32), rng.uniform(0, 1e-2, 11), rng.uniform(0, 500, 120)
+            ear.listen(1.0 / 60.0)
+            strict.listen(1.0 / 60.0)
+            level.update(k / 60.0, 1.0 / 60.0, record)
+            self.assertEqual(ear.stepped, strict.stepped)
+            if level._left == 0 and k > 10:                         # the slide has arrived
+                self.assertAlmostEqual(level.level, 0.5 * (ear.voice_level + strict.voice_level))
+            gap = max(gap, abs(ear.voice_level - strict.voice_level))
+        self.assertGreater(gap, 0.01)                               # two different networks
 
     def test_reset_forgets(self):
         parts = make()
