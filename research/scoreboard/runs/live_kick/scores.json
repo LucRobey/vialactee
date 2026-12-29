@@ -1,0 +1,202 @@
+{
+ "open": {
+  "mean": {
+   "kick": 74.3,
+   "found": 75.4,
+   "right": 74.9,
+   "kick_present": 84.5
+  },
+  "tracks": [
+   {
+    "id": "01",
+    "song": "Sweet Child O' Mine.mp3",
+    "kick": 77.6,
+    "found": 80.2,
+    "right": 75.3,
+    "offset_ms": -11.1,
+    "kick_present": 85.8
+   },
+   {
+    "id": "03",
+    "song": "Come Together - Remastered.mp3",
+    "kick": 59.4,
+    "found": 63.7,
+    "right": 55.6,
+    "offset_ms": -5.7,
+    "kick_present": 51.1
+   },
+   {
+    "id": "05",
+    "song": "Message In A Bottle - Remastered 2003.mp3",
+    "kick": 87.6,
+    "found": 83.6,
+    "right": 92.0,
+    "offset_ms": -8.0,
+    "kick_present": 89.7
+   },
+   {
+    "id": "07",
+    "song": "Piece of My Heart - Live at The Grande Ballroom, Detroit, MI - March 1968.mp3",
+    "kick": 39.1,
+    "found": 28.5,
+    "right": 62.3,
+    "offset_ms": -14.9,
+    "kick_present": 81.5
+   },
+   {
+    "id": "09",
+    "song": "You Know I'm No Good.mp3",
+    "kick": 74.3,
+    "found": 76.0,
+    "right": 72.6,
+    "offset_ms": -5.4,
+    "kick_present": 88.1
+   },
+   {
+    "id": "11",
+    "song": "Sucker for Pain (with Wiz Khalifa, Imagine Dragons, Logic & Ty Dolla $ign feat. X Ambassadors).mp3",
+    "kick": 75.3,
+    "found": 81.5,
+    "right": 70.1,
+    "offset_ms": -4.5,
+    "kick_present": 87.3
+   },
+   {
+    "id": "13",
+    "song": "Another One Bites The Dust - Remastered 2011.mp3",
+    "kick": 85.3,
+    "found": 88.8,
+    "right": 82.1,
+    "offset_ms": -5.4,
+    "kick_present": 88.9
+   },
+   {
+    "id": "15",
+    "song": "Roadgame.mp3",
+    "kick": 88.3,
+    "found": 94.2,
+    "right": 83.1,
+    "offset_ms": -6.7,
+    "kick_present": 89.2
+   },
+   {
+    "id": "17",
+    "song": "Genesis.mp3",
+    "kick": 64.8,
+    "found": 70.9,
+    "right": 59.8,
+    "offset_ms": -8.6,
+    "kick_present": 89.0
+   },
+   {
+    "id": "19",
+    "song": "01-Plastic-People.mp3",
+    "kick": 90.9,
+    "found": 86.3,
+    "right": 96.0,
+    "offset_ms": -7.6,
+    "kick_present": 94.5
+   }
+  ]
+ },
+ "check": {
+  "mean": {
+   "kick": 80.3,
+   "found": 79.7,
+   "right": 81.9,
+   "kick_present": 85.9
+  },
+  "tracks": [
+   {
+    "id": "02",
+    "song": "Hotel California - 2013 Remaster.mp3",
+    "kick": 78.7,
+    "found": 75.2,
+    "right": 82.5,
+    "offset_ms": 0.2,
+    "kick_present": 87.6
+   },
+   {
+    "id": "04",
+    "song": "Where Is My Mind_.mp3",
+    "kick": 76.1,
+    "found": 76.5,
+    "right": 75.7,
+    "offset_ms": -12.1,
+    "kick_present": 90.4
+   },
+   {
+    "id": "06",
+    "song": "Bohemian Rhapsody - Remastered 2011.mp3",
+    "kick": 45.6,
+    "found": 39.7,
+    "right": 53.5,
+    "offset_ms": -5.1,
+    "kick_present": 77.3
+   },
+   {
+    "id": "08",
+    "song": "Pumped Up Kicks.mp3",
+    "kick": 56.7,
+    "found": 46.7,
+    "right": 72.2,
+    "offset_ms": 6.0,
+    "kick_present": 59.5
+   },
+   {
+    "id": "10",
+    "song": "Sugar (feat. Francesco Yates).mp3",
+    "kick": 76.5,
+    "found": 78.6,
+    "right": 74.6,
+    "offset_ms": 4.3,
+    "kick_present": 88.7
+   },
+   {
+    "id": "12",
+    "song": "Stayin' Alive - From _Saturday Night Fever_ Soundtrack.mp3",
+    "kick": 98.8,
+    "found": 97.9,
+    "right": 99.8,
+    "offset_ms": -5.0,
+    "kick_present": 90.6
+   },
+   {
+    "id": "14",
+    "song": "Nightcall.mp3",
+    "kick": 95.1,
+    "found": 98.5,
+    "right": 92.0,
+    "offset_ms": -8.1,
+    "kick_present": 93.0
+   },
+   {
+    "id": "16",
+    "song": "Flashback.mp3",
+    "kick": 89.2,
+    "found": 93.2,
+    "right": 85.5,
+    "offset_ms": -3.0,
+    "kick_present": 88.8
+   },
+   {
+    "id": "18",
+    "song": "Palladium.mp3",
+    "kick": 99.3,
+    "found": 98.7,
+    "right": 100.0,
+    "offset_ms": -1.6,
+    "kick_present": 91.7
+   },
+   {
+    "id": "20",
+    "song": "Nobody Rules the Streets.mp3",
+    "kick": 87.4,
+    "found": 91.7,
+    "right": 83.4,
+    "offset_ms": 0.6,
+    "kick_present": 90.9
+   }
+  ]
+ }
+}
