@@ -1,0 +1,4 @@
+MultiBandOnsetAudioAnalyzer | mean: voice over 0.3 without one 0.9% | late 200 ms (median) | bass where none 31.3% | bass missed 7.2% | layers within one 98.5% | 1.656 ms a tick
+   no voice, song by song 01 3 03 2 05 1 07 nan 09 1 11 nan 13 1 15 0 17 0 19 0 | bass where none 55 5 1 95 25 9 12 0 56 54
+FamilyEarAudioAnalyzer | mean: voice over 0.3 without one 3.9% | late 250 ms (median) | bass where none 19.3% | bass missed 12.2% | layers within one 99.1% | 1.641 ms a tick
+   no voice, song by song 01 5 03 4 05 3 07 nan 09 0 11 nan 13 1 15 18 17 0 19 0 | bass where none 10 10 6 11 31 2 10 0 56 58

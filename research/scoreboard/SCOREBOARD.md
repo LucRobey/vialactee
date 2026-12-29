@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-12-28 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2026-12-29 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -36,15 +36,15 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 9% of the time |
 | riser | 66 | 17 | 66 | 17 | finds 66% of them; 78% of what can be judged is real |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
-| bass_present | 84 | 20 | 78 | 20 | right 94% of the time while it is on, 74% while it is off; edges 0.0 s late |
+| bass_present | 86 | 20 | 79 | 20 | right 92% of the time while it is on, 80% while it is off; edges 0.1 s early |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
 | other_present | 83 | 14 | 83 | 19 | right 93% of the time while it is on, 81% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
-| vocal_level | 78 | 15 | 78 | 15 | 13 ms late |
+| vocal_level | 81 | 15 | 80 | 15 | 63 ms late |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
-| layers | 67 | 17 | 60 | 20 |  |
+| layers | 68 | 17 | 59 | 20 |  |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
 | band_sub | 97 | 20 | 97 | 20 | 0 ms early |
 | band_bass | 83 | 20 | 83 | 20 | 0 ms early |
@@ -101,15 +101,15 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 9% of the time |
 | riser | 66 | 17 | 66 | 17 | finds 66% of them; 78% of what can be judged is real |
 | silence | 98 | 19 | 98 | 19 | right 99% of the time while it is on, 97% while it is off; edges 1.4 s early |
-| bass_present | 84 | 20 | 78 | 20 | right 94% of the time while it is on, 74% while it is off; edges 0.0 s late |
+| bass_present | 86 | 20 | 79 | 20 | right 92% of the time while it is on, 80% while it is off; edges 0.1 s early |
 | drums_present | 93 | 17 | 89 | 20 | right 94% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | vocal_present | 81 | 17 | 80 | 18 | right 66% of the time while it is on, 98% while it is off; edges 0.1 s early |
 | other_present | 83 | 14 | 83 | 19 | right 93% of the time while it is on, 81% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
-| vocal_level | 78 | 15 | 78 | 15 | 13 ms late |
+| vocal_level | 81 | 15 | 80 | 15 | 63 ms late |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
-| layers | 67 | 17 | 60 | 20 |  |
+| layers | 68 | 17 | 59 | 20 |  |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
 | band_sub | 97 | 20 | 97 | 20 | 0 ms early |
 | band_bass | 83 | 20 | 83 | 20 | 0 ms early |

@@ -6,24 +6,24 @@ import unittest
 
 import numpy as np
 
+from music.FamilyEar import FamilyEar
 from music.VocalLevelSignal import VocalLevelSignal
-from music.VocalPresentSignal import VocalPresentSignal
 
 
 def make(lookahead=0.0):
-    front = types.SimpleNamespace(multiband_fft_values=np.zeros(32), note_bands=np.zeros(120))
-    voice = VocalPresentSignal(front, lookahead)
-    return front, voice, VocalLevelSignal(voice, lookahead)
+    front = types.SimpleNamespace(multiband_fft_values=np.zeros(32), note_bands=np.zeros(120), bass_powers=np.zeros(11))
+    ear = FamilyEar(front)
+    return front, ear, VocalLevelSignal(ear, lookahead)
 
 
 def play(parts, notes, playing=True):
-    front, voice, level = parts
+    front, ear, level = parts
     out = []
     for k, x in enumerate(notes):
         record = types.SimpleNamespace(loudness=0.5 if playing else None, vocal_present=None, vocal_level=None)
         front.note_bands[:] = x
         front.multiband_fft_values[:] = x[:32]
-        voice.update(k / 60.0, 1.0 / 60.0, record)
+        ear.listen(1.0 / 60.0)
         level.update(k / 60.0, 1.0 / 60.0, record)
         out.append(record.vocal_level)
     return out

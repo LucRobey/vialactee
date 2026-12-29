@@ -1,0 +1,12 @@
+g0 {'steps': 2500} jamendo pieces 81
+  bass over -0.25 | folder 79.8 missed 12 wrongly on 32 | open 75.9 missed 18 wrongly on 30 | 91/2 0/68 0/21 63/0 1/54 8/4 20/24 0/0 0/64 1/60
+  vocals over 0.75 | folder 89.7 missed 10 wrongly on 11 | open 86.7 missed 21 wrongly on 8 | 10/16 11/9 13/5 11/21 8/1 2/nan 15/1 nan/10 77/2 37/5
+  other over 0.75 | folder 90.8 missed 6 wrongly on 40 | open 87.1 missed 4 wrongly on 34 | 0/nan 6/38 0/55 3/nan 5/6 5/79 3/25 1/nan 7/nan 15/0
+  drums over 0.00 | folder 77.2 missed 29 wrongly on 23 | open 79.1 missed 12 wrongly on 33 | 3/15 56/6 0/nan 31/nan 0/43 nan/12 11/60 0/75 0/54 8/0
+  voice level: follows, over 0.3 with no voice | folder [84.7 10. ] | open [78.6  6.6] [89. 86. 91. 72. 96. 76. 94. nan 46. 57.] [10. 10.  3. nan  0. nan  1. nan 14.  7.]
+g1 {'steps': 3500, 'h': 80, 'jam': 0.6} jamendo pieces 279
+  bass over -2.00 | folder 81.3 missed 3 wrongly on 46 | open 71.0 missed 3 wrongly on 54 | 6/41 0/99 0/88 21/15 1/70 2/4 3/59 0/3 0/95 1/71
+  vocals over 0.50 | folder 91.3 missed 9 wrongly on 9 | open 86.8 missed 22 wrongly on 7 | 3/25 10/10 5/6 16/8 6/2 8/nan 17/2 nan/2 96/1 33/5
+  other over 1.00 | folder 90.6 missed 7 wrongly on 39 | open 86.9 missed 10 wrongly on 24 | 1/nan 20/4 0/57 10/nan 4/6 13/58 9/17 0/nan 13/nan 28/0
+  drums over 0.00 | folder 77.5 missed 26 wrongly on 24 | open 81.8 missed 8 wrongly on 33 | 1/20 28/32 0/nan 13/nan 1/39 nan/13 18/43 0/63 0/56 10/0
+  voice level: follows, over 0.3 with no voice | folder [86.8  7.8] | open [79.1  7.3] [89. 88. 94. 77. 97. 66. 94. nan 45. 61.] [20.  8.  6. nan  0. nan  1. nan  9.  6.]

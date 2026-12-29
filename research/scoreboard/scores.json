@@ -1,5 +1,5 @@
 {
- "built": "2026-12-28",
+ "built": "2026-12-29",
  "lookahead_s": 5.0,
  "models": {
   "MultiBandOnsetAudioAnalyzer": {
@@ -207,15 +207,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7157,
-      "all": 0.6676,
+      "checked": 0.7147,
+      "all": 0.603,
       "detail": {
-       "balanced": 0.7157,
-       "when_on": 0.9827,
-       "when_off": 0.4487,
+       "balanced": 0.7147,
+       "when_on": 0.5294,
+       "when_off": 0.9001,
        "share_on_truth": 0.2665,
-       "edge_delay_s": 1.0333,
-       "edges_found": 18
+       "edge_delay_s": -1.1,
+       "edges_found": 12
       }
      },
      "drums_present": {
@@ -277,11 +277,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.8963,
-      "all": 0.8235,
+      "checked": 0.857,
+      "all": 0.7594,
       "detail": {
-       "corr": 0.8235,
-       "lag_ms": 0.0
+       "corr": 0.7594,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -295,10 +295,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.572,
-      "all": 0.5784,
+      "checked": 0.7814,
+      "all": 0.5644,
       "detail": {
-       "within_one": 0.9962
+       "within_one": 0.999
       }
      },
      "loudness": {
@@ -495,7 +495,7 @@
       }
      }
     },
-    "frame_ms": 1.1218
+    "frame_ms": 1.9702
    },
    "02": {
     "signals": {
@@ -701,12 +701,12 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7658,
-      "all": 0.7345,
+      "checked": 0.7942,
+      "all": 0.7512,
       "detail": {
-       "balanced": 0.7658,
-       "when_on": 0.8072,
-       "when_off": 0.7244,
+       "balanced": 0.7942,
+       "when_on": 0.8686,
+       "when_off": 0.7197,
        "share_on_truth": 0.7886,
        "edge_delay_s": 0.1333,
        "edges_found": 152
@@ -771,11 +771,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.903,
-      "all": 0.7465,
+      "checked": 0.9358,
+      "all": 0.8027,
       "detail": {
-       "corr": 0.7465,
-       "lag_ms": 0.0
+       "corr": 0.8027,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -789,10 +789,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.5037,
-      "all": 0.4917,
+      "checked": 0.5156,
+      "all": 0.4994,
       "detail": {
-       "within_one": 0.8952
+       "within_one": 0.9399
       }
      },
      "loudness": {
@@ -989,7 +989,7 @@
       }
      }
     },
-    "frame_ms": 1.1062
+    "frame_ms": 1.9684
    },
    "03": {
     "signals": {
@@ -1195,14 +1195,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9708,
-      "all": 0.9716,
+      "checked": 0.9486,
+      "all": 0.9583,
       "detail": {
-       "balanced": 0.9708,
-       "when_on": 0.9902,
-       "when_off": 0.9515,
+       "balanced": 0.9486,
+       "when_on": 0.9954,
+       "when_off": 0.9017,
        "share_on_truth": 0.9467,
-       "edge_delay_s": 0.0917,
+       "edge_delay_s": 0.1083,
        "edges_found": 16
       }
      },
@@ -1265,11 +1265,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.8574,
-      "all": 0.7676,
+      "checked": 0.8884,
+      "all": 0.7468,
       "detail": {
-       "corr": 0.7676,
-       "lag_ms": 0.0
+       "corr": 0.7468,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -1283,10 +1283,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.6724,
-      "all": 0.6249,
+      "checked": 0.6741,
+      "all": 0.6261,
       "detail": {
-       "within_one": 0.9829
+       "within_one": 0.9834
       }
      },
      "loudness": {
@@ -1483,7 +1483,7 @@
       }
      }
     },
-    "frame_ms": 1.1484
+    "frame_ms": 1.9672
    },
    "04": {
     "signals": {
@@ -1689,15 +1689,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9786,
-      "all": 0.9678,
+      "checked": 0.9657,
+      "all": 0.9561,
       "detail": {
-       "balanced": 0.9786,
-       "when_on": 0.9571,
-       "when_off": 1.0,
+       "balanced": 0.9657,
+       "when_on": 0.9318,
+       "when_off": 0.9995,
        "share_on_truth": 0.8374,
-       "edge_delay_s": -0.0167,
-       "edges_found": 8
+       "edge_delay_s": 0.0167,
+       "edges_found": 7
       }
      },
      "drums_present": {
@@ -1759,11 +1759,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.4458,
-      "all": 0.569,
+      "checked": 0.6572,
+      "all": 0.6933,
       "detail": {
-       "corr": 0.569,
-       "lag_ms": 50.0
+       "corr": 0.6933,
+       "lag_ms": 100.0
       }
      },
      "other_level": {
@@ -1777,10 +1777,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.5706,
-      "all": 0.535,
+      "checked": 0.5647,
+      "all": 0.5388,
       "detail": {
-       "within_one": 0.9736
+       "within_one": 0.9699
       }
      },
      "loudness": {
@@ -1977,7 +1977,7 @@
       }
      }
     },
-    "frame_ms": 1.126
+    "frame_ms": 1.9892
    },
    "05": {
     "signals": {
@@ -2183,14 +2183,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9831,
-      "all": 0.9483,
+      "checked": 0.9654,
+      "all": 0.9329,
       "detail": {
-       "balanced": 0.9831,
-       "when_on": 0.9724,
-       "when_off": 0.9938,
+       "balanced": 0.9654,
+       "when_on": 0.99,
+       "when_off": 0.9409,
        "share_on_truth": 0.8816,
-       "edge_delay_s": -0.0167,
+       "edge_delay_s": -0.0333,
        "edges_found": 5
       }
      },
@@ -2253,11 +2253,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.8957,
-      "all": 0.9109,
+      "checked": 0.9395,
+      "all": 0.9366,
       "detail": {
-       "corr": 0.9109,
-       "lag_ms": 0.0
+       "corr": 0.9366,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -2271,10 +2271,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.9073,
-      "all": 0.8495,
+      "checked": 0.9099,
+      "all": 0.8521,
       "detail": {
-       "within_one": 0.9866
+       "within_one": 0.9919
       }
      },
      "loudness": {
@@ -2471,7 +2471,7 @@
       }
      }
     },
-    "frame_ms": 1.1217
+    "frame_ms": 2.0042
    },
    "06": {
     "signals": {
@@ -2677,15 +2677,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.8951,
-      "all": 0.868,
+      "checked": 0.9127,
+      "all": 0.8833,
       "detail": {
-       "balanced": 0.8951,
-       "when_on": 0.9094,
-       "when_off": 0.8807,
+       "balanced": 0.9127,
+       "when_on": 0.9402,
+       "when_off": 0.8852,
        "share_on_truth": 0.5805,
-       "edge_delay_s": 0.0333,
-       "edges_found": 26
+       "edge_delay_s": 0.0833,
+       "edges_found": 24
       }
      },
      "drums_present": {
@@ -2747,11 +2747,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.7169,
-      "all": 0.7946,
+      "checked": 0.8022,
+      "all": 0.8146,
       "detail": {
-       "corr": 0.7946,
-       "lag_ms": 0.0
+       "corr": 0.8146,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -2765,10 +2765,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.547,
-      "all": 0.4882,
+      "checked": 0.5469,
+      "all": 0.4826,
       "detail": {
-       "within_one": 0.9468
+       "within_one": 0.9621
       }
      },
      "loudness": {
@@ -2965,7 +2965,7 @@
       }
      }
     },
-    "frame_ms": 1.065
+    "frame_ms": 2.002
    },
    "07": {
     "signals": {
@@ -3171,15 +3171,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.3598,
-      "all": 0.383,
+      "checked": 0.7491,
+      "all": 0.4848,
       "detail": {
-       "balanced": 0.3598,
-       "when_on": 0.671,
-       "when_off": 0.0487,
+       "balanced": 0.7491,
+       "when_on": 0.6043,
+       "when_off": 0.8938,
        "share_on_truth": 0.6729,
-       "edge_delay_s": 3.7167,
-       "edges_found": 5
+       "edge_delay_s": 0.7083,
+       "edges_found": 4
       }
      },
      "drums_present": {
@@ -3241,11 +3241,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.7731,
-      "all": 0.7667,
+      "checked": 0.7599,
+      "all": 0.7623,
       "detail": {
-       "corr": 0.7667,
-       "lag_ms": 0.0
+       "corr": 0.7623,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -3260,7 +3260,7 @@
      "layers": {
       "produced": true,
       "checked": null,
-      "all": 0.4171,
+      "all": 0.1202,
       "detail": {}
      },
      "loudness": {
@@ -3457,7 +3457,7 @@
       }
      }
     },
-    "frame_ms": 1.0997
+    "frame_ms": 1.9098
    },
    "08": {
     "signals": {
@@ -3663,15 +3663,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9517,
-      "all": 0.6513,
+      "checked": 0.9782,
+      "all": 0.6868,
       "detail": {
-       "balanced": 0.9517,
-       "when_on": 0.913,
-       "when_off": 0.9904,
+       "balanced": 0.9782,
+       "when_on": 0.9713,
+       "when_off": 0.9851,
        "share_on_truth": 0.9031,
        "edge_delay_s": -0.0833,
-       "edges_found": 42
+       "edges_found": 27
       }
      },
      "drums_present": {
@@ -3733,11 +3733,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.6989,
-      "all": 0.7547,
+      "checked": 0.6981,
+      "all": 0.7661,
       "detail": {
-       "corr": 0.7547,
-       "lag_ms": 0.0
+       "corr": 0.7661,
+       "lag_ms": 100.0
       }
      },
      "other_level": {
@@ -3751,10 +3751,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.4451,
-      "all": 0.4792,
+      "checked": 0.4839,
+      "all": 0.4951,
       "detail": {
-       "within_one": 0.8659
+       "within_one": 0.8887
       }
      },
      "loudness": {
@@ -3951,7 +3951,7 @@
       }
      }
     },
-    "frame_ms": 1.0809
+    "frame_ms": 1.9317
    },
    "09": {
     "signals": {
@@ -4157,15 +4157,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.8689,
-      "all": 0.8256,
+      "checked": 0.8428,
+      "all": 0.7958,
       "detail": {
-       "balanced": 0.8689,
-       "when_on": 0.9917,
-       "when_off": 0.7461,
+       "balanced": 0.8428,
+       "when_on": 0.9987,
+       "when_off": 0.6868,
        "share_on_truth": 0.8903,
-       "edge_delay_s": 0.125,
-       "edges_found": 10
+       "edge_delay_s": 0.1583,
+       "edges_found": 8
       }
      },
      "drums_present": {
@@ -4227,11 +4227,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.9383,
-      "all": 0.9296,
+      "checked": 0.9354,
+      "all": 0.9196,
       "detail": {
-       "corr": 0.9296,
-       "lag_ms": 0.0
+       "corr": 0.9196,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -4245,10 +4245,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.8261,
-      "all": 0.7696,
+      "checked": 0.8291,
+      "all": 0.7683,
       "detail": {
-       "within_one": 0.988
+       "within_one": 0.9882
       }
      },
      "loudness": {
@@ -4445,7 +4445,7 @@
       }
      }
     },
-    "frame_ms": 1.1129
+    "frame_ms": 1.9792
    },
    "10": {
     "signals": {
@@ -4651,14 +4651,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9791,
-      "all": 0.9781,
+      "checked": 0.9813,
+      "all": 0.9803,
       "detail": {
-       "balanced": 0.9791,
+       "balanced": 0.9813,
        "when_on": 1.0,
-       "when_off": 0.9582,
+       "when_off": 0.9626,
        "share_on_truth": 0.6302,
-       "edge_delay_s": 0.025,
+       "edge_delay_s": 0.0667,
        "edges_found": 12
       }
      },
@@ -4721,11 +4721,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.828,
-      "all": 0.8505,
+      "checked": 0.7685,
+      "all": 0.8658,
       "detail": {
-       "corr": 0.8505,
-       "lag_ms": 0.0
+       "corr": 0.8658,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -4739,8 +4739,8 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.9163,
-      "all": 0.8408,
+      "checked": 0.9181,
+      "all": 0.8415,
       "detail": {
        "within_one": 0.9983
       }
@@ -4939,7 +4939,7 @@
       }
      }
     },
-    "frame_ms": 1.1035
+    "frame_ms": 1.993
    },
    "11": {
     "signals": {
@@ -5145,15 +5145,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9407,
-      "all": 0.9256,
+      "checked": 0.9783,
+      "all": 0.9606,
       "detail": {
-       "balanced": 0.9407,
-       "when_on": 0.97,
-       "when_off": 0.9115,
+       "balanced": 0.9783,
+       "when_on": 0.9814,
+       "when_off": 0.9751,
        "share_on_truth": 0.6118,
-       "edge_delay_s": 0.0167,
-       "edges_found": 21
+       "edge_delay_s": 0.05,
+       "edges_found": 19
       }
      },
      "drums_present": {
@@ -5215,11 +5215,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.7838,
-      "all": 0.8037,
+      "checked": 0.7685,
+      "all": 0.7943,
       "detail": {
-       "corr": 0.8037,
-       "lag_ms": 0.0
+       "corr": 0.7943,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -5233,10 +5233,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.5821,
-      "all": 0.6581,
+      "checked": 0.5875,
+      "all": 0.6587,
       "detail": {
-       "within_one": 0.9549
+       "within_one": 0.9928
       }
      },
      "loudness": {
@@ -5433,7 +5433,7 @@
       }
      }
     },
-    "frame_ms": 1.1099
+    "frame_ms": 1.8985
    },
    "12": {
     "signals": {
@@ -5639,15 +5639,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.6072,
-      "all": 0.5987,
+      "checked": 0.5881,
+      "all": 0.5879,
       "detail": {
-       "balanced": 0.6072,
-       "when_on": 0.9992,
-       "when_off": 0.2153,
+       "balanced": 0.5881,
+       "when_on": 0.9998,
+       "when_off": 0.1765,
        "share_on_truth": 0.7823,
-       "edge_delay_s": -0.125,
-       "edges_found": 46
+       "edge_delay_s": -0.1417,
+       "edges_found": 40
       }
      },
      "drums_present": {
@@ -5709,11 +5709,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.6384,
-      "all": 0.7483,
+      "checked": 0.6451,
+      "all": 0.7052,
       "detail": {
-       "corr": 0.7483,
-       "lag_ms": 50.0
+       "corr": 0.7052,
+       "lag_ms": 100.0
       }
      },
      "other_level": {
@@ -5727,10 +5727,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.6014,
-      "all": 0.4911,
+      "checked": 0.6043,
+      "all": 0.4897,
       "detail": {
-       "within_one": 0.999
+       "within_one": 0.9993
       }
      },
      "loudness": {
@@ -5927,7 +5927,7 @@
       }
      }
     },
-    "frame_ms": 1.079
+    "frame_ms": 1.8915
    },
    "13": {
     "signals": {
@@ -6133,12 +6133,12 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7974,
-      "all": 0.7583,
+      "checked": 0.7961,
+      "all": 0.7631,
       "detail": {
-       "balanced": 0.7974,
-       "when_on": 0.7196,
-       "when_off": 0.8751,
+       "balanced": 0.7961,
+       "when_on": 0.6891,
+       "when_off": 0.9031,
        "share_on_truth": 0.4878,
        "edge_delay_s": 0.0417,
        "edges_found": 98
@@ -6203,11 +6203,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.9018,
-      "all": 0.8763,
+      "checked": 0.9206,
+      "all": 0.898,
       "detail": {
-       "corr": 0.8763,
-       "lag_ms": 0.0
+       "corr": 0.898,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -6221,8 +6221,8 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.5153,
-      "all": 0.5439,
+      "checked": 0.5172,
+      "all": 0.5588,
       "detail": {
        "within_one": 0.972
       }
@@ -6421,7 +6421,7 @@
       }
      }
     },
-    "frame_ms": 1.0772
+    "frame_ms": 1.9838
    },
    "14": {
     "signals": {
@@ -6627,14 +6627,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9946,
-      "all": 0.9932,
+      "checked": 0.9975,
+      "all": 0.9962,
       "detail": {
-       "balanced": 0.9946,
-       "when_on": 0.9891,
+       "balanced": 0.9975,
+       "when_on": 0.995,
        "when_off": 1.0,
        "share_on_truth": 0.9526,
-       "edge_delay_s": -1.625,
+       "edge_delay_s": -0.8833,
        "edges_found": 2
       }
      },
@@ -6697,11 +6697,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.7217,
-      "all": 0.7264,
+      "checked": 0.8362,
+      "all": 0.8267,
       "detail": {
-       "corr": 0.7264,
-       "lag_ms": 50.0
+       "corr": 0.8267,
+       "lag_ms": 100.0
       }
      },
      "other_level": {
@@ -6715,10 +6715,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.8641,
-      "all": 0.8109,
+      "checked": 0.8653,
+      "all": 0.812,
       "detail": {
-       "within_one": 0.9918
+       "within_one": 0.9968
       }
      },
      "loudness": {
@@ -6915,7 +6915,7 @@
       }
      }
     },
-    "frame_ms": 1.086
+    "frame_ms": 1.9513
    },
    "15": {
     "signals": {
@@ -7121,14 +7121,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9939,
-      "all": 0.7135,
+      "checked": 0.9969,
+      "all": 0.7164,
       "detail": {
-       "balanced": 0.9939,
-       "when_on": 0.9878,
+       "balanced": 0.9969,
+       "when_on": 0.9937,
        "when_off": 1.0,
        "share_on_truth": 0.8974,
-       "edge_delay_s": -0.5583,
+       "edge_delay_s": -0.3333,
        "edges_found": 2
       }
      },
@@ -7209,10 +7209,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.9801,
-      "all": 0.7693,
+      "checked": 0.9842,
+      "all": 0.7722,
       "detail": {
-       "within_one": 0.9984
+       "within_one": 0.9989
       }
      },
      "loudness": {
@@ -7409,7 +7409,7 @@
       }
      }
     },
-    "frame_ms": 1.126
+    "frame_ms": 1.893
    },
    "16": {
     "signals": {
@@ -7615,15 +7615,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7585,
-      "all": 0.6613,
+      "checked": 0.7595,
+      "all": 0.6726,
       "detail": {
-       "balanced": 0.7585,
-       "when_on": 0.9897,
-       "when_off": 0.5273,
+       "balanced": 0.7595,
+       "when_on": 1.0,
+       "when_off": 0.5189,
        "share_on_truth": 0.1874,
-       "edge_delay_s": 0.0417,
-       "edges_found": 16
+       "edge_delay_s": 0.0167,
+       "edges_found": 14
       }
      },
      "drums_present": {
@@ -7703,10 +7703,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.3327,
-      "all": 0.2937,
+      "checked": 0.3159,
+      "all": 0.2927,
       "detail": {
-       "within_one": 0.9862
+       "within_one": 0.9888
       }
      },
      "loudness": {
@@ -7903,7 +7903,7 @@
       }
      }
     },
-    "frame_ms": 1.0991
+    "frame_ms": 1.9181
    },
    "17": {
     "signals": {
@@ -8109,14 +8109,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7208,
-      "all": 0.5701,
+      "checked": 0.7206,
+      "all": 0.5621,
       "detail": {
-       "balanced": 0.7208,
-       "when_on": 0.9985,
-       "when_off": 0.4431,
+       "balanced": 0.7206,
+       "when_on": 0.9991,
+       "when_off": 0.442,
        "share_on_truth": 0.7934,
-       "edge_delay_s": 0.05,
+       "edge_delay_s": 0.1833,
        "edges_found": 23
       }
      },
@@ -8198,7 +8198,7 @@
      "layers": {
       "produced": true,
       "checked": null,
-      "all": 0.3785,
+      "all": 0.3709,
       "detail": {}
      },
      "loudness": {
@@ -8395,7 +8395,7 @@
       }
      }
     },
-    "frame_ms": 1.0643
+    "frame_ms": 1.8811
    },
    "18": {
     "signals": {
@@ -8601,15 +8601,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.8435,
-      "all": 0.8025,
+      "checked": 0.8453,
+      "all": 0.8008,
       "detail": {
-       "balanced": 0.8435,
-       "when_on": 1.0,
-       "when_off": 0.6871,
+       "balanced": 0.8453,
+       "when_on": 0.9844,
+       "when_off": 0.7062,
        "share_on_truth": 0.4918,
-       "edge_delay_s": -2.2333,
-       "edges_found": 3
+       "edge_delay_s": -1.9167,
+       "edges_found": 2
       }
      },
      "drums_present": {
@@ -8690,7 +8690,7 @@
      "layers": {
       "produced": true,
       "checked": null,
-      "all": 0.671,
+      "all": 0.6655,
       "detail": {}
      },
      "loudness": {
@@ -8887,7 +8887,7 @@
       }
      }
     },
-    "frame_ms": 1.0473
+    "frame_ms": 1.9484
    },
    "19": {
     "signals": {
@@ -9093,14 +9093,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7271,
-      "all": 0.7017,
+      "checked": 0.7111,
+      "all": 0.6875,
       "detail": {
-       "balanced": 0.7271,
-       "when_on": 0.9983,
-       "when_off": 0.4559,
+       "balanced": 0.7111,
+       "when_on": 0.9976,
+       "when_off": 0.4247,
        "share_on_truth": 0.8242,
-       "edge_delay_s": 0.0917,
+       "edge_delay_s": 0.5667,
        "edges_found": 4
       }
      },
@@ -9181,8 +9181,8 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.87,
-      "all": 0.8408,
+      "checked": 0.8713,
+      "all": 0.837,
       "detail": {
        "within_one": 1.0
       }
@@ -9381,7 +9381,7 @@
       }
      }
     },
-    "frame_ms": 1.0584
+    "frame_ms": 1.9043
    },
    "20": {
     "signals": {
@@ -9587,14 +9587,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9512,
-      "all": 0.9257,
+      "checked": 0.9566,
+      "all": 0.934,
       "detail": {
-       "balanced": 0.9512,
-       "when_on": 0.9676,
-       "when_off": 0.9347,
+       "balanced": 0.9566,
+       "when_on": 0.9608,
+       "when_off": 0.9524,
        "share_on_truth": 0.8795,
-       "edge_delay_s": 0.0583,
+       "edge_delay_s": 0.0833,
        "edges_found": 32
       }
      },
@@ -9657,10 +9657,10 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.6466,
-      "all": 0.6386,
+      "checked": 0.731,
+      "all": 0.7499,
       "detail": {
-       "corr": 0.6386,
+       "corr": 0.7499,
        "lag_ms": 50.0
       }
      },
@@ -9675,10 +9675,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.6314,
-      "all": 0.5513,
+      "checked": 0.6277,
+      "all": 0.5495,
       "detail": {
-       "within_one": 0.9602
+       "within_one": 0.9569
       }
      },
      "loudness": {
@@ -9875,7 +9875,7 @@
       }
      }
     },
-    "frame_ms": 1.0671
+    "frame_ms": 1.9666
    }
   },
   "DyadicMetricalAudioAnalyzer": {
@@ -10083,15 +10083,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7157,
-      "all": 0.6676,
+      "checked": 0.7147,
+      "all": 0.603,
       "detail": {
-       "balanced": 0.7157,
-       "when_on": 0.9827,
-       "when_off": 0.4487,
+       "balanced": 0.7147,
+       "when_on": 0.5294,
+       "when_off": 0.9001,
        "share_on_truth": 0.2665,
-       "edge_delay_s": 1.0333,
-       "edges_found": 18
+       "edge_delay_s": -1.1,
+       "edges_found": 12
       }
      },
      "drums_present": {
@@ -10153,11 +10153,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.8963,
-      "all": 0.8235,
+      "checked": 0.857,
+      "all": 0.7594,
       "detail": {
-       "corr": 0.8235,
-       "lag_ms": 0.0
+       "corr": 0.7594,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -10171,10 +10171,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.572,
-      "all": 0.5784,
+      "checked": 0.7814,
+      "all": 0.5644,
       "detail": {
-       "within_one": 0.9962
+       "within_one": 0.999
       }
      },
      "loudness": {
@@ -10371,7 +10371,7 @@
       }
      }
     },
-    "frame_ms": 1.0009
+    "frame_ms": 1.7993
    },
    "02": {
     "signals": {
@@ -10577,12 +10577,12 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7658,
-      "all": 0.7345,
+      "checked": 0.7942,
+      "all": 0.7512,
       "detail": {
-       "balanced": 0.7658,
-       "when_on": 0.8072,
-       "when_off": 0.7244,
+       "balanced": 0.7942,
+       "when_on": 0.8686,
+       "when_off": 0.7197,
        "share_on_truth": 0.7886,
        "edge_delay_s": 0.1333,
        "edges_found": 152
@@ -10647,11 +10647,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.903,
-      "all": 0.7465,
+      "checked": 0.9358,
+      "all": 0.8027,
       "detail": {
-       "corr": 0.7465,
-       "lag_ms": 0.0
+       "corr": 0.8027,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -10665,10 +10665,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.5037,
-      "all": 0.4917,
+      "checked": 0.5156,
+      "all": 0.4994,
       "detail": {
-       "within_one": 0.8952
+       "within_one": 0.9399
       }
      },
      "loudness": {
@@ -10865,7 +10865,7 @@
       }
      }
     },
-    "frame_ms": 1.0206
+    "frame_ms": 1.715
    },
    "03": {
     "signals": {
@@ -11071,14 +11071,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9708,
-      "all": 0.9716,
+      "checked": 0.9486,
+      "all": 0.9583,
       "detail": {
-       "balanced": 0.9708,
-       "when_on": 0.9902,
-       "when_off": 0.9515,
+       "balanced": 0.9486,
+       "when_on": 0.9954,
+       "when_off": 0.9017,
        "share_on_truth": 0.9467,
-       "edge_delay_s": 0.0917,
+       "edge_delay_s": 0.1083,
        "edges_found": 16
       }
      },
@@ -11141,11 +11141,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.8574,
-      "all": 0.7676,
+      "checked": 0.8884,
+      "all": 0.7468,
       "detail": {
-       "corr": 0.7676,
-       "lag_ms": 0.0
+       "corr": 0.7468,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -11159,10 +11159,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.6724,
-      "all": 0.6249,
+      "checked": 0.6741,
+      "all": 0.6261,
       "detail": {
-       "within_one": 0.9829
+       "within_one": 0.9834
       }
      },
      "loudness": {
@@ -11359,7 +11359,7 @@
       }
      }
     },
-    "frame_ms": 1.0396
+    "frame_ms": 1.7115
    },
    "04": {
     "signals": {
@@ -11565,15 +11565,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9786,
-      "all": 0.9678,
+      "checked": 0.9657,
+      "all": 0.9561,
       "detail": {
-       "balanced": 0.9786,
-       "when_on": 0.9571,
-       "when_off": 1.0,
+       "balanced": 0.9657,
+       "when_on": 0.9318,
+       "when_off": 0.9995,
        "share_on_truth": 0.8374,
-       "edge_delay_s": -0.0167,
-       "edges_found": 8
+       "edge_delay_s": 0.0167,
+       "edges_found": 7
       }
      },
      "drums_present": {
@@ -11635,11 +11635,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.4458,
-      "all": 0.569,
+      "checked": 0.6572,
+      "all": 0.6933,
       "detail": {
-       "corr": 0.569,
-       "lag_ms": 50.0
+       "corr": 0.6933,
+       "lag_ms": 100.0
       }
      },
      "other_level": {
@@ -11653,10 +11653,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.5706,
-      "all": 0.535,
+      "checked": 0.5647,
+      "all": 0.5388,
       "detail": {
-       "within_one": 0.9736
+       "within_one": 0.9699
       }
      },
      "loudness": {
@@ -11853,7 +11853,7 @@
       }
      }
     },
-    "frame_ms": 1.0177
+    "frame_ms": 1.617
    },
    "05": {
     "signals": {
@@ -12059,14 +12059,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9831,
-      "all": 0.9483,
+      "checked": 0.9654,
+      "all": 0.9329,
       "detail": {
-       "balanced": 0.9831,
-       "when_on": 0.9724,
-       "when_off": 0.9938,
+       "balanced": 0.9654,
+       "when_on": 0.99,
+       "when_off": 0.9409,
        "share_on_truth": 0.8816,
-       "edge_delay_s": -0.0167,
+       "edge_delay_s": -0.0333,
        "edges_found": 5
       }
      },
@@ -12129,11 +12129,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.8957,
-      "all": 0.9109,
+      "checked": 0.9395,
+      "all": 0.9366,
       "detail": {
-       "corr": 0.9109,
-       "lag_ms": 0.0
+       "corr": 0.9366,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -12147,10 +12147,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.9073,
-      "all": 0.8495,
+      "checked": 0.9099,
+      "all": 0.8521,
       "detail": {
-       "within_one": 0.9866
+       "within_one": 0.9919
       }
      },
      "loudness": {
@@ -12347,7 +12347,7 @@
       }
      }
     },
-    "frame_ms": 1.0939
+    "frame_ms": 1.4734
    },
    "06": {
     "signals": {
@@ -12553,15 +12553,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.8951,
-      "all": 0.868,
+      "checked": 0.9127,
+      "all": 0.8833,
       "detail": {
-       "balanced": 0.8951,
-       "when_on": 0.9094,
-       "when_off": 0.8807,
+       "balanced": 0.9127,
+       "when_on": 0.9402,
+       "when_off": 0.8852,
        "share_on_truth": 0.5805,
-       "edge_delay_s": 0.0333,
-       "edges_found": 26
+       "edge_delay_s": 0.0833,
+       "edges_found": 24
       }
      },
      "drums_present": {
@@ -12623,11 +12623,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.7169,
-      "all": 0.7946,
+      "checked": 0.8022,
+      "all": 0.8146,
       "detail": {
-       "corr": 0.7946,
-       "lag_ms": 0.0
+       "corr": 0.8146,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -12641,10 +12641,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.547,
-      "all": 0.4882,
+      "checked": 0.5469,
+      "all": 0.4826,
       "detail": {
-       "within_one": 0.9468
+       "within_one": 0.9621
       }
      },
      "loudness": {
@@ -12841,7 +12841,7 @@
       }
      }
     },
-    "frame_ms": 1.1065
+    "frame_ms": 1.4675
    },
    "07": {
     "signals": {
@@ -13047,15 +13047,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.3598,
-      "all": 0.383,
+      "checked": 0.7491,
+      "all": 0.4848,
       "detail": {
-       "balanced": 0.3598,
-       "when_on": 0.671,
-       "when_off": 0.0487,
+       "balanced": 0.7491,
+       "when_on": 0.6043,
+       "when_off": 0.8938,
        "share_on_truth": 0.6729,
-       "edge_delay_s": 3.7167,
-       "edges_found": 5
+       "edge_delay_s": 0.7083,
+       "edges_found": 4
       }
      },
      "drums_present": {
@@ -13117,11 +13117,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.7731,
-      "all": 0.7667,
+      "checked": 0.7599,
+      "all": 0.7623,
       "detail": {
-       "corr": 0.7667,
-       "lag_ms": 0.0
+       "corr": 0.7623,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -13136,7 +13136,7 @@
      "layers": {
       "produced": true,
       "checked": null,
-      "all": 0.4171,
+      "all": 0.1202,
       "detail": {}
      },
      "loudness": {
@@ -13333,7 +13333,7 @@
       }
      }
     },
-    "frame_ms": 1.1384
+    "frame_ms": 1.4767
    },
    "08": {
     "signals": {
@@ -13539,15 +13539,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9517,
-      "all": 0.6513,
+      "checked": 0.9782,
+      "all": 0.6868,
       "detail": {
-       "balanced": 0.9517,
-       "when_on": 0.913,
-       "when_off": 0.9904,
+       "balanced": 0.9782,
+       "when_on": 0.9713,
+       "when_off": 0.9851,
        "share_on_truth": 0.9031,
        "edge_delay_s": -0.0833,
-       "edges_found": 42
+       "edges_found": 27
       }
      },
      "drums_present": {
@@ -13609,11 +13609,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.6989,
-      "all": 0.7547,
+      "checked": 0.6981,
+      "all": 0.7661,
       "detail": {
-       "corr": 0.7547,
-       "lag_ms": 0.0
+       "corr": 0.7661,
+       "lag_ms": 100.0
       }
      },
      "other_level": {
@@ -13627,10 +13627,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.4451,
-      "all": 0.4792,
+      "checked": 0.4839,
+      "all": 0.4951,
       "detail": {
-       "within_one": 0.8659
+       "within_one": 0.8887
       }
      },
      "loudness": {
@@ -13827,7 +13827,7 @@
       }
      }
     },
-    "frame_ms": 1.1671
+    "frame_ms": 1.5228
    },
    "09": {
     "signals": {
@@ -14033,15 +14033,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.8689,
-      "all": 0.8256,
+      "checked": 0.8428,
+      "all": 0.7958,
       "detail": {
-       "balanced": 0.8689,
-       "when_on": 0.9917,
-       "when_off": 0.7461,
+       "balanced": 0.8428,
+       "when_on": 0.9987,
+       "when_off": 0.6868,
        "share_on_truth": 0.8903,
-       "edge_delay_s": 0.125,
-       "edges_found": 10
+       "edge_delay_s": 0.1583,
+       "edges_found": 8
       }
      },
      "drums_present": {
@@ -14103,11 +14103,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.9383,
-      "all": 0.9296,
+      "checked": 0.9354,
+      "all": 0.9196,
       "detail": {
-       "corr": 0.9296,
-       "lag_ms": 0.0
+       "corr": 0.9196,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -14121,10 +14121,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.8261,
-      "all": 0.7696,
+      "checked": 0.8291,
+      "all": 0.7683,
       "detail": {
-       "within_one": 0.988
+       "within_one": 0.9882
       }
      },
      "loudness": {
@@ -14321,7 +14321,7 @@
       }
      }
     },
-    "frame_ms": 1.1568
+    "frame_ms": 1.48
    },
    "10": {
     "signals": {
@@ -14527,14 +14527,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9791,
-      "all": 0.9781,
+      "checked": 0.9813,
+      "all": 0.9803,
       "detail": {
-       "balanced": 0.9791,
+       "balanced": 0.9813,
        "when_on": 1.0,
-       "when_off": 0.9582,
+       "when_off": 0.9626,
        "share_on_truth": 0.6302,
-       "edge_delay_s": 0.025,
+       "edge_delay_s": 0.0667,
        "edges_found": 12
       }
      },
@@ -14597,11 +14597,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.828,
-      "all": 0.8505,
+      "checked": 0.7685,
+      "all": 0.8658,
       "detail": {
-       "corr": 0.8505,
-       "lag_ms": 0.0
+       "corr": 0.8658,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -14615,8 +14615,8 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.9163,
-      "all": 0.8408,
+      "checked": 0.9181,
+      "all": 0.8415,
       "detail": {
        "within_one": 0.9983
       }
@@ -14815,7 +14815,7 @@
       }
      }
     },
-    "frame_ms": 1.0704
+    "frame_ms": 1.4762
    },
    "11": {
     "signals": {
@@ -15021,15 +15021,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9407,
-      "all": 0.9256,
+      "checked": 0.9783,
+      "all": 0.9606,
       "detail": {
-       "balanced": 0.9407,
-       "when_on": 0.97,
-       "when_off": 0.9115,
+       "balanced": 0.9783,
+       "when_on": 0.9814,
+       "when_off": 0.9751,
        "share_on_truth": 0.6118,
-       "edge_delay_s": 0.0167,
-       "edges_found": 21
+       "edge_delay_s": 0.05,
+       "edges_found": 19
       }
      },
      "drums_present": {
@@ -15091,11 +15091,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.7838,
-      "all": 0.8037,
+      "checked": 0.7685,
+      "all": 0.7943,
       "detail": {
-       "corr": 0.8037,
-       "lag_ms": 0.0
+       "corr": 0.7943,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -15109,10 +15109,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.5821,
-      "all": 0.6581,
+      "checked": 0.5875,
+      "all": 0.6587,
       "detail": {
-       "within_one": 0.9549
+       "within_one": 0.9928
       }
      },
      "loudness": {
@@ -15309,7 +15309,7 @@
       }
      }
     },
-    "frame_ms": 1.0548
+    "frame_ms": 1.2468
    },
    "12": {
     "signals": {
@@ -15515,15 +15515,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.6072,
-      "all": 0.5987,
+      "checked": 0.5881,
+      "all": 0.5879,
       "detail": {
-       "balanced": 0.6072,
-       "when_on": 0.9992,
-       "when_off": 0.2153,
+       "balanced": 0.5881,
+       "when_on": 0.9998,
+       "when_off": 0.1765,
        "share_on_truth": 0.7823,
-       "edge_delay_s": -0.125,
-       "edges_found": 46
+       "edge_delay_s": -0.1417,
+       "edges_found": 40
       }
      },
      "drums_present": {
@@ -15585,11 +15585,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.6384,
-      "all": 0.7483,
+      "checked": 0.6451,
+      "all": 0.7052,
       "detail": {
-       "corr": 0.7483,
-       "lag_ms": 50.0
+       "corr": 0.7052,
+       "lag_ms": 100.0
       }
      },
      "other_level": {
@@ -15603,10 +15603,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.6014,
-      "all": 0.4911,
+      "checked": 0.6043,
+      "all": 0.4897,
       "detail": {
-       "within_one": 0.999
+       "within_one": 0.9993
       }
      },
      "loudness": {
@@ -15803,7 +15803,7 @@
       }
      }
     },
-    "frame_ms": 1.0249
+    "frame_ms": 1.2166
    },
    "13": {
     "signals": {
@@ -16009,12 +16009,12 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7974,
-      "all": 0.7583,
+      "checked": 0.7961,
+      "all": 0.7631,
       "detail": {
-       "balanced": 0.7974,
-       "when_on": 0.7196,
-       "when_off": 0.8751,
+       "balanced": 0.7961,
+       "when_on": 0.6891,
+       "when_off": 0.9031,
        "share_on_truth": 0.4878,
        "edge_delay_s": 0.0417,
        "edges_found": 98
@@ -16079,11 +16079,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.9018,
-      "all": 0.8763,
+      "checked": 0.9206,
+      "all": 0.898,
       "detail": {
-       "corr": 0.8763,
-       "lag_ms": 0.0
+       "corr": 0.898,
+       "lag_ms": 50.0
       }
      },
      "other_level": {
@@ -16097,8 +16097,8 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.5153,
-      "all": 0.5439,
+      "checked": 0.5172,
+      "all": 0.5588,
       "detail": {
        "within_one": 0.972
       }
@@ -16297,7 +16297,7 @@
       }
      }
     },
-    "frame_ms": 1.0265
+    "frame_ms": 1.1984
    },
    "14": {
     "signals": {
@@ -16503,14 +16503,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9946,
-      "all": 0.9932,
+      "checked": 0.9975,
+      "all": 0.9962,
       "detail": {
-       "balanced": 0.9946,
-       "when_on": 0.9891,
+       "balanced": 0.9975,
+       "when_on": 0.995,
        "when_off": 1.0,
        "share_on_truth": 0.9526,
-       "edge_delay_s": -1.625,
+       "edge_delay_s": -0.8833,
        "edges_found": 2
       }
      },
@@ -16573,11 +16573,11 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.7217,
-      "all": 0.7264,
+      "checked": 0.8362,
+      "all": 0.8267,
       "detail": {
-       "corr": 0.7264,
-       "lag_ms": 50.0
+       "corr": 0.8267,
+       "lag_ms": 100.0
       }
      },
      "other_level": {
@@ -16591,10 +16591,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.8641,
-      "all": 0.8109,
+      "checked": 0.8653,
+      "all": 0.812,
       "detail": {
-       "within_one": 0.9918
+       "within_one": 0.9968
       }
      },
      "loudness": {
@@ -16791,7 +16791,7 @@
       }
      }
     },
-    "frame_ms": 1.0135
+    "frame_ms": 1.1983
    },
    "15": {
     "signals": {
@@ -16997,14 +16997,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9939,
-      "all": 0.7135,
+      "checked": 0.9969,
+      "all": 0.7164,
       "detail": {
-       "balanced": 0.9939,
-       "when_on": 0.9878,
+       "balanced": 0.9969,
+       "when_on": 0.9937,
        "when_off": 1.0,
        "share_on_truth": 0.8974,
-       "edge_delay_s": -0.5583,
+       "edge_delay_s": -0.3333,
        "edges_found": 2
       }
      },
@@ -17085,10 +17085,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.9801,
-      "all": 0.7693,
+      "checked": 0.9842,
+      "all": 0.7722,
       "detail": {
-       "within_one": 0.9984
+       "within_one": 0.9989
       }
      },
      "loudness": {
@@ -17285,7 +17285,7 @@
       }
      }
     },
-    "frame_ms": 1.0204
+    "frame_ms": 1.2359
    },
    "16": {
     "signals": {
@@ -17491,15 +17491,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7585,
-      "all": 0.6613,
+      "checked": 0.7595,
+      "all": 0.6726,
       "detail": {
-       "balanced": 0.7585,
-       "when_on": 0.9897,
-       "when_off": 0.5273,
+       "balanced": 0.7595,
+       "when_on": 1.0,
+       "when_off": 0.5189,
        "share_on_truth": 0.1874,
-       "edge_delay_s": 0.0417,
-       "edges_found": 16
+       "edge_delay_s": 0.0167,
+       "edges_found": 14
       }
      },
      "drums_present": {
@@ -17579,10 +17579,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.3327,
-      "all": 0.2937,
+      "checked": 0.3159,
+      "all": 0.2927,
       "detail": {
-       "within_one": 0.9862
+       "within_one": 0.9888
       }
      },
      "loudness": {
@@ -17779,7 +17779,7 @@
       }
      }
     },
-    "frame_ms": 1.0268
+    "frame_ms": 1.4367
    },
    "17": {
     "signals": {
@@ -17985,14 +17985,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7208,
-      "all": 0.5701,
+      "checked": 0.7206,
+      "all": 0.5621,
       "detail": {
-       "balanced": 0.7208,
-       "when_on": 0.9985,
-       "when_off": 0.4431,
+       "balanced": 0.7206,
+       "when_on": 0.9991,
+       "when_off": 0.442,
        "share_on_truth": 0.7934,
-       "edge_delay_s": 0.05,
+       "edge_delay_s": 0.1833,
        "edges_found": 23
       }
      },
@@ -18074,7 +18074,7 @@
      "layers": {
       "produced": true,
       "checked": null,
-      "all": 0.3785,
+      "all": 0.3709,
       "detail": {}
      },
      "loudness": {
@@ -18271,7 +18271,7 @@
       }
      }
     },
-    "frame_ms": 1.0129
+    "frame_ms": 1.4887
    },
    "18": {
     "signals": {
@@ -18477,15 +18477,15 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.8435,
-      "all": 0.8025,
+      "checked": 0.8453,
+      "all": 0.8008,
       "detail": {
-       "balanced": 0.8435,
-       "when_on": 1.0,
-       "when_off": 0.6871,
+       "balanced": 0.8453,
+       "when_on": 0.9844,
+       "when_off": 0.7062,
        "share_on_truth": 0.4918,
-       "edge_delay_s": -2.2333,
-       "edges_found": 3
+       "edge_delay_s": -1.9167,
+       "edges_found": 2
       }
      },
      "drums_present": {
@@ -18566,7 +18566,7 @@
      "layers": {
       "produced": true,
       "checked": null,
-      "all": 0.671,
+      "all": 0.6655,
       "detail": {}
      },
      "loudness": {
@@ -18763,7 +18763,7 @@
       }
      }
     },
-    "frame_ms": 0.9617
+    "frame_ms": 1.3921
    },
    "19": {
     "signals": {
@@ -18969,14 +18969,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.7271,
-      "all": 0.7017,
+      "checked": 0.7111,
+      "all": 0.6875,
       "detail": {
-       "balanced": 0.7271,
-       "when_on": 0.9983,
-       "when_off": 0.4559,
+       "balanced": 0.7111,
+       "when_on": 0.9976,
+       "when_off": 0.4247,
        "share_on_truth": 0.8242,
-       "edge_delay_s": 0.0917,
+       "edge_delay_s": 0.5667,
        "edges_found": 4
       }
      },
@@ -19057,8 +19057,8 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.87,
-      "all": 0.8408,
+      "checked": 0.8713,
+      "all": 0.837,
       "detail": {
        "within_one": 1.0
       }
@@ -19257,7 +19257,7 @@
       }
      }
     },
-    "frame_ms": 0.919
+    "frame_ms": 1.3268
    },
    "20": {
     "signals": {
@@ -19463,14 +19463,14 @@
      },
      "bass_present": {
       "produced": true,
-      "checked": 0.9512,
-      "all": 0.9257,
+      "checked": 0.9566,
+      "all": 0.934,
       "detail": {
-       "balanced": 0.9512,
-       "when_on": 0.9676,
-       "when_off": 0.9347,
+       "balanced": 0.9566,
+       "when_on": 0.9608,
+       "when_off": 0.9524,
        "share_on_truth": 0.8795,
-       "edge_delay_s": 0.0583,
+       "edge_delay_s": 0.0833,
        "edges_found": 32
       }
      },
@@ -19533,10 +19533,10 @@
      },
      "vocal_level": {
       "produced": true,
-      "checked": 0.6466,
-      "all": 0.6386,
+      "checked": 0.731,
+      "all": 0.7499,
       "detail": {
-       "corr": 0.6386,
+       "corr": 0.7499,
        "lag_ms": 50.0
       }
      },
@@ -19551,10 +19551,10 @@
      },
      "layers": {
       "produced": true,
-      "checked": 0.6314,
-      "all": 0.5513,
+      "checked": 0.6277,
+      "all": 0.5495,
       "detail": {
-       "within_one": 0.9602
+       "within_one": 0.9569
       }
      },
      "loudness": {
@@ -19751,7 +19751,7 @@
       }
      }
     },
-    "frame_ms": 0.9652
+    "frame_ms": 1.4213
    }
   }
  },

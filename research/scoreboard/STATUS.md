@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-28 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-29 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -25,15 +25,15 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `buildup` | bridged | - | - | - | - |
 | `riser` | produced | 66 | checked | 1 | 66 (`2026-12-28_riser_climb`) |
 | `silence` | bridged | 98 | checked | - | - |
-| `bass_present` | produced | 84 | checked | 2 | 87 (`2026-12-27_bass_present_simple`) |
+| `bass_present` | produced | 86 | checked | 3 | 88 (`2026-12-29_family_ear`) |
 | `drums_present` | produced | 92 | checked | 2 | 89 (`2026-12-23_drums_present_kick_runs`) |
 | `vocal_present` | produced | 82 | checked | 4 | 81 (`2026-12-23_vocal_present_fine_notes`) |
 | `other_present` | produced | 84 | checked | 1 | 82 (`2026-12-28_layers_count`) |
 | `bass_level` | produced | 71 | checked | 1 | 80 (`2026-12-22_bass_level_low_bands`) |
 | `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
-| `vocal_level` | produced | 78 | checked | 2 | 70 (`2026-12-28_vocal_level_net`) |
+| `vocal_level` | produced | 81 | checked | 3 | 76 (`2026-12-29_family_ear`) |
 | `other_level` | produced | 70 | checked | 2 | 71 (`2026-12-22_voice_timbre`) |
-| `layers` | produced | 64 | checked | 1 | 61 (`2026-12-28_layers_count`) |
+| `layers` | produced | 64 | checked | 2 | 61 (`2026-12-29_family_ear`) |
 | `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
 | `band_sub` | produced | 97 | checked | 1 | 97 (`2026-12-22_band_sub_level`) |
 | `band_bass` | produced | 83 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
@@ -47,6 +47,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-29_family_ear` | vocal_level, bass_present, layers | FamilyEarAudioAnalyzer | vocal_level 87, bass_present 84, layers 66 | vocal_level 76, bass_present 88, layers 61 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: yes. |
 | `2026-12-29_bar_position_live` | bar_position | BarLiveAudioAnalyzer | bar_position 77 | bar_position 84 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: 'yes merge', to the question whether the fix goes into the main analyser with a pull request. |
 | `2026-12-28_vocal_level_net` | vocal_level | VocalLevelNetAudioAnalyzer | vocal_level 86 | vocal_level 70 | decided | approved by the owner 2026-12-28. owner: add it (2026-12-28) |
 | `2026-12-28_tom_net` | tom | - | - | - | dropped | nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check |
