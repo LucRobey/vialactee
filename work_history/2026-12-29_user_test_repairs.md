@@ -3,7 +3,7 @@
 > **Date:** 2026-12-29  
 > **Agent / Model:** Claude Opus 5.6  
 > **Primary Goal:** Repair the 12 problems that 30 simulated users found in the full app, each with a test that failed before.  
-> **Status:** IN REVIEW  
+> **Status:** COMPLETED  
 > **Commits:** on branch `claude/project-thread-2ke283`, for `full-app` (pushed: yes)  
 > **Skills Used:** none  
 > **Skill Friction:** none
@@ -63,5 +63,5 @@
 
 ## 6. Open Items & Next Steps
 
-* The owner tries it, then says yes to the merge.
+* The owner tried it and said yes to the merge on 2026-12-29.
 * Found by the same test and not part of this work: see the report "Vialactée: 30 users try the full app".
