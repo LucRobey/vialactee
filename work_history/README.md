@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-12-29** | [`2026-12-29_live_kick.md`](2026-12-29_live_kick.md) | Claude Opus 5.6 | The kick drum with live sound: it was never heard; now guessed ahead, 74 on the open songs, 80 on the check songs | COMPLETED |
 | **2026-12-28** | [`2026-12-28_git_locks.md`](2026-12-28_git_locks.md) | Claude | Git locks: what the commit protocol forbids is now refused before a commit and before a push; two test runs at the same time no longer fail on Windows | COMPLETED |
 | **2026-12-28** | [`2026-12-28_music_lab_cycle_vocal_level.md`](2026-12-28_music_lab_cycle_vocal_level.md) | Claude | Music lab, `vocal_level` (M38): how loud the singer is; 70 on the check songs with singing; songs with almost none are no longer graded | COMPLETED |
 | **2026-12-28** | [`2026-12-28_music_lab_cycle_chord.md`](2026-12-28_music_lab_cycle_chord.md) | Claude | Music lab, `chord` (M43): which chord is playing; right 88% of the time on the check songs where two tools agree; the grading of chords fixed | COMPLETED |
