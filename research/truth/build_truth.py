@@ -32,7 +32,7 @@ import numpy as np
 from research.truth import buildups, measures, meter, risers, third_opinion
 from research.truth.labels import apply_labels, finalize
 from research.truth.report import write_report
-from research.truth.sections import section_changes
+from research.truth.sections import level_of, section_changes
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -295,7 +295,7 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
                    **{f"{s}_level_agreement": info.get(f"{s}_level_agreement") for s in STEMS}},
     }
     changes = section_changes(beats, curves, measures.CURVE_HZ, info["duration"])
-    truth["sections"]["items"] = [{**c, "level": "M1"} for c in changes]
+    truth["sections"]["items"] = [{**c, "level": level_of(c["t"], info["duration"])} for c in changes]
     truth["sections"]["boundaries"] = [c["t"] for c in changes]
     # No tool finds build-ups or drops. A weak first guess (level W, never used to grade) saves the owner's time
     # in the review tool: research/truth/buildups.py.
