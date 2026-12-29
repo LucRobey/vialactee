@@ -47,7 +47,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
-| `2026-12-29_bar_position_live` | bar_position | BarLiveAudioAnalyzer | bar_position 77 | bar_position 84 | **waiting for the owner** | With live sound the bar count answered 1 all the time (25.0, chance): beats were never measured. Beats now wait until they can be: 78.2 on the check songs, nothing changes with the look-ahead (84.0). |
+| `2026-12-29_bar_position_live` | bar_position | BarLiveAudioAnalyzer | bar_position 77 | bar_position 84 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: 'yes merge', to the question whether the fix goes into the main analyser with a pull request. |
 | `2026-12-28_vocal_level_net` | vocal_level | VocalLevelNetAudioAnalyzer | vocal_level 86 | vocal_level 70 | decided | approved by the owner 2026-12-28. owner: add it (2026-12-28) |
 | `2026-12-28_tom_net` | tom | - | - | - | dropped | nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check |
 | `2026-12-28_riser_climb` | riser | RiserClimbAudioAnalyzer | riser 67 | riser 66 | decided | approved by the owner 2026-12-28. luc, 2026-12-28: yes |
