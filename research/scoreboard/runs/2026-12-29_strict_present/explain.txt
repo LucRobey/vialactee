@@ -1,0 +1,7 @@
+1. moments that differ: {'vocal_present': 13173, 'layers': 13173}
+2. layers, check songs MultiBandOnsetAudioAnalyzer 60.5
+2. layers, check songs StrictPresentAudioAnalyzer 61.4
+3. live MultiBandOnsetAudioAnalyzer false 4.7 missed 32.7 changes 14.9 02:6/18 04:4/65 06:10/10 08:0/34 10:2/5 12:14/52 14:8/29 16:0/nan 18:0/nan 20:0/48
+3. live StrictPresentAudioAnalyzer false 4.0 missed 29.5 changes 16.7 02:6/16 04:4/52 06:8/10 08:0/33 10:7/3 12:7/45 14:8/31 16:0/nan 18:0/nan 20:1/47
+3. live StrictPresentAudioAnalyzer 0.1 s later false 5.3 missed 31.1 changes 16.7 02:8/20 04:5/53 06:10/11 08:1/33 10:8/3 12:10/47 14:10/34 16:0/nan 18:0/nan 20:2/48
+4. seconds sung / not, where the tools agree {'02': (140, 208), '04': (110, 116), '06': (230, 57), '08': (170, 51), '10': (156, 47), '12': (163, 53), '14': (117, 114), '16': (5, 209), '18': (0, 62), '20': (106, 79)}

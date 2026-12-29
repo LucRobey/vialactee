@@ -46,10 +46,10 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 ## Recently closed
 
+- `2026-12-29_strict_present` (vocal_present): approved by you on 2026-12-29
 - `2026-12-29_strict_ear` (vocal_level): approved by you on 2026-12-29
 - `2026-12-29_family_ear` (vocal_level, bass_present, layers): approved by you on 2026-12-29
 - `2026-12-29_false_voices` (vocal_present, vocal_level): dropped by the lab: The three voice networks check each other: false voices of vocal_level 5.5% to 3.3% on the check songs, but its score falls 1.7 points (75.9 to 74.2), past the limit of 1. Main analyser unchanged.
 - `2026-12-29_bar_position_live` (bar_position): approved by you on 2026-12-29
-- `2026-12-28_vocal_level_net` (vocal_level): approved by you on 2026-12-28
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).
