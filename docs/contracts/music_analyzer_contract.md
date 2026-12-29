@@ -299,12 +299,12 @@ The source of truth (`research/truth/`, one file per track, built offline) says 
 
 | Slot | Kind | Type & Range | Meaning | Truth it is graded against | Status |
 | :--- | :-: | :--- | :--- | :--- | :--- |
-| `signals.kick` | event | `float`, 0 to 1, 0 = no hit | A kick drum hit on this frame, with its strength. | `drums.pieces.kick`: found within 50 ms: hits, misses, false alarms (F1) | 🟢 PRODUCED by `BandKickSignals.update` |
+| `signals.kick` | event | `float`, 0 to 1, 0 = no hit | A kick drum hit on this frame, with its strength. | `drums.pieces.kick`: found within 50 ms: hits, misses, false alarms (F1) | 🟢 PRODUCED by `BandKickSignals.update` (with live sound guessed ahead by `LiveKick`) |
 | `signals.snare` | event | `float`, 0 to 1, 0 = no hit | A snare or clap hit on this frame, with its strength. | `drums.pieces.snare`: found within 50 ms: hits, misses, false alarms (F1) | 🟢 PRODUCED by `SnareSignal.update` (83 ms late with live sound) |
 | `signals.hat` | event | `float`, 0 to 1, 0 = no hit | A hi-hat hit on this frame, with its strength. | `drums.pieces.hat`: found within 50 ms: hits, misses, false alarms (F1) | 🟢 PRODUCED by `HatSignal.update` (83 ms late with live sound) |
 | `signals.tom` | event | `float`, 0 to 1, 0 = no hit | A tom hit on this frame, with its strength. | `drums.pieces.tom`: found within 50 ms: hits, misses, false alarms (F1) | ⚪ EMPTY |
 | `signals.cymbal` | event | `float`, 0 to 1, 0 = no hit | A crash or ride cymbal hit on this frame, with its strength. | `drums.pieces.cymbal`: found within 50 ms: hits, misses, false alarms (F1) | ⚪ EMPTY |
-| `signals.kick_present` | state | `bool`, true / false | The kick drum keeps coming, whatever its pattern. | `regions.kick_present`: share of the time correct; delay at each edge | 🟢 PRODUCED by `BandKickSignals.update` |
+| `signals.kick_present` | state | `bool`, true / false | The kick drum keeps coming, whatever its pattern. | `regions.kick_present`: share of the time correct; delay at each edge | 🟢 PRODUCED by `BandKickSignals.update` (with live sound by `LiveKick`, from past kicks only) |
 | `signals.kick_level` | value | `float`, 0 to 1 | Level of the low thump of the drums: jumps at each kick, falls back within a fraction of a second; a held bass note reads low. | `curves.kick_db`: follows the truth curve (correlation) and its delay, where two drum separations agree | 🟢 PRODUCED by `KickLevelSignal.update` |
 
 ### 6.4 Moments and structure

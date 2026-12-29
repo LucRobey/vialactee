@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-12-29** | [`2026-12-29_live_kick.md`](2026-12-29_live_kick.md) | Claude Opus 5.6 | The kick drum with live sound: it was never heard; now guessed ahead, 74 on the open songs, 80 on the check songs | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_family_ear.md`](2026-12-29_music_lab_cycle_family_ear.md) | Claude | Music lab, `vocal_level`, `bass_present`, `layers` (M50): one network that hears the four families; the voice level goes from 70 to 76 on the check songs, the two others hardly move | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_bar_live.md`](2026-12-29_music_lab_cycle_bar_live.md) | Claude | Music lab, `bar_position` with live sound (M49): it stayed on 1; beats now wait until they can be measured, 25% -> 78% right on the check songs | COMPLETED |
 | **2026-12-28** | [`2026-12-28_music_lab_cycle_last_four.md`](2026-12-28_music_lab_cycle_last_four.md) | Claude | Music lab, the last four signals (M45 to M48): `riser` and `beats_per_bar` in the main analyzer, `cymbal` and `tom` archived; truth of toms and cymbals checked by a second tool | COMPLETED |
