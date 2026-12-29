@@ -5,6 +5,10 @@ Promoted from the music lab on 2026-12-29 with the owner's approval (research/sc
 MultiBandOnsetAudioAnalyzer (the main analyzer) calls `listen()` once per tick. Read by music/VocalLevelSignal.py (`voice_level`) and
 music/BassPresentSignal.py (`bass`); `layers` follows through `bass_present`.
 
+The main analyzer has two of them since 2026-12-29 (owner's approval, research/scoreboard/runs/2026-12-29_strict_ear/PROPOSAL.md): the
+second one (STRICT) is the same network, trained again on the same songs with a false voice costing 12 times more. Only its
+`voice_level` is used.
+
 How, twenty times a second:
 
     b, l, n = means over the step of ln(1 + 32 bands), ln(11 low powers, 54 to 162 Hz), ln(1 + 120 fine bands)
@@ -31,6 +35,7 @@ import numpy as np
 from music.VocalPresentSignal import LEVEL_KEEP, STEP_S, _load, _Memory, _Patterns
 
 NET = Path(__file__).with_name("FamilyEarNet.npz")
+STRICT = Path(__file__).with_name("StrictEarNet.npz")
 LATE_S: float = 0.2
 LATE_STEPS: int = 2                       # `bass` is given this much later, in step with the 0.5 s mean of the bass level
 
@@ -38,11 +43,11 @@ LATE_STEPS: int = 2                       # `bass` is given this much later, in 
 class FamilyEar:
     """Listens once per tick; `stepped` is true on the ticks where `out` has a new answer."""
 
-    def __init__(self, ingestion: Any) -> None:
+    def __init__(self, ingestion: Any, weights: Path = NET) -> None:
         self.ingestion = ingestion
         self.available: bool = (len(getattr(ingestion, "multiband_fft_values", ())) == 32 and len(getattr(ingestion, "bass_powers", ())) == 11
                                 and len(getattr(ingestion, "note_bands", ())) == 120)
-        net = _load(NET)
+        net = _load(weights)
         self._mean, self._scale, self._memory = net["mean"], net["scale"], _Memory(net)
         self._w, self._b = net["all_w"], net["all_b"]
         self._f1, self._f2 = _Patterns(net["c1_w"], net["c1_b"], 120, 3), _Patterns(net["c2_w"], net["c2_b"], 40, 4)

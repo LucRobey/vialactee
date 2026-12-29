@@ -42,7 +42,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | other_present | 83 | 14 | 83 | 19 | right 93% of the time while it is on, 81% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
-| vocal_level | 81 | 15 | 80 | 15 | 63 ms late |
+| vocal_level | 81 | 15 | 81 | 15 | 63 ms late |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
 | layers | 68 | 17 | 59 | 20 |  |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
@@ -107,7 +107,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | other_present | 83 | 14 | 83 | 19 | right 93% of the time while it is on, 81% while it is off; edges 0.1 s early |
 | bass_level | 72 | 19 | 70 | 20 | 52 ms early |
 | drums_level | 76 | 20 | 74 | 20 | 22 ms early |
-| vocal_level | 81 | 15 | 80 | 15 | 63 ms late |
+| vocal_level | 81 | 15 | 81 | 15 | 63 ms late |
 | other_level | 70 | 20 | 69 | 20 | 20 ms late |
 | layers | 68 | 17 | 59 | 20 |  |
 | loudness | 95 | 20 | 95 | 20 | 50 ms early |
