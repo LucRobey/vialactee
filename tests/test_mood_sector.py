@@ -362,6 +362,18 @@ class TestSceneDriven(unittest.TestCase):
         mood.update(10.0, "GROOVE")  # same applied scene -> no overwrite
         self.assertEqual(mood.get_status().target_palette, "Ethereal")
 
+    def test_auto_scene_turned_on_again_gives_the_colours_back(self):
+        """The scene has not changed since, and the music still takes its colours back at once."""
+        mood = create_mood_service(auto_scene=True)
+        mood.update(SCENE_DWELL["GROOVE"], "GROOVE")
+        mood.set_auto_scene(False)
+        mood.request_palette("Solar Ember")
+        mood.update(10.0, "GROOVE")
+        self.assertEqual(mood.get_status().target_palette, "Solar Ember")
+        mood.set_auto_scene(True)
+        mood.update(0.1, "GROOVE")
+        self.assertIn(mood.get_status().target_palette, SCENE_TO_PALETTES["GROOVE"])
+
     def test_hold_cancelled_by_set_auto_scene_and_zero(self):
         """set_auto_scene(True), hold=0.0, and negative hold all cancel an active hold."""
         mood = create_mood_service(auto_scene=True)

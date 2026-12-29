@@ -45,6 +45,12 @@ class Light:
         """The only brightness of the installation, never above its limit."""
         self.brightness = max(0, min(self.brightness_limit, percent))
 
+    def press_plain(self, on):
+        """Asking for plain light is asking to see it: it ends Blackout."""
+        self.plain_pressed = on
+        if on:
+            self.blackout = False
+
     def new_picture(self, colours, now):
         self._picture[:] = np.frombuffer(colours, np.uint8)
         self._picture_time = now

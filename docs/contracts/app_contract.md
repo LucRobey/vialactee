@@ -35,7 +35,8 @@ Three rules follow:
 | `GET engine/pictures` | yes | `Decks.pictures()`: 3 bytes for each lamp of Deck A, then of Deck B, before the crossfader. Asked at most 10 times a second |
 | `POST engine/do` | yes | `{"action", "payload"}`; answers `{"result", "state"}`. 2 MB at most |
 
-Master, Blackout, Plain light, the Storage Places and Tap use the `/do` and `/state` of the phone page.
+Master, Blackout, Plain light, the Storage Places and Tap use the `/do` and `/state` of the phone page. Asking for Plain light ends Blackout.
+`gave_up` in `/state`: the engine stopped 3 times in 5 minutes and stays stopped. The page then offers `/do {"restart": true}`.
 A question that reaches the engine more than 2 s late is refused (408), never done late.
 
 **AXIOM-04:** `engine/state` is asked twice a second. A page that needs music faster than that asks for it at most 10 times a second. Preview Output does not come from the engine; the previews of the two decks do.
@@ -137,9 +138,9 @@ Read and checked by [`core/SceneBook.py`](../../core/SceneBook.py). A **scene** 
 | `strip_effects`, `room_effects` | The allowed effects, each with its chance: `rarely`, `normal`, `often`. An effect that is not there is refused |
 | `refused` | Allowed in the scene, but not in these zones |
 | `shares` | How often a look is a mix of strip effects, one room effect, or one saved look. 0 leaves that kind out |
-| `colors` | Lists of colours drawn from: the name of one of the app, or the id of one in `color_lists`. Empty: the music decides |
+| `colors` | Lists of colours drawn from: the name of one of the app, or the id of one in `color_lists`. Empty: the music decides. With a list, the effects with the tag `color:own-hue` are kept out |
 | `every` | Seconds between two changes of look, 5 to 600 |
-| `fades` | Transitions it may use. Empty: all. `no_flash` leaves out the sharp ones and the effects that flash |
+| `fades` | Transitions it may use. Empty: all. `no_flash` leaves out the sharp ones and the effects that flash. An effect kept out by `no_flash` or by `colors` never plays, also from a `lock` (the algorithm then chooses for that zone) or a saved look |
 | `max_effects` | Different effects at once, at most |
 | `one_zone` | Percent of the changes that touch one zone only |
 | `lead`, `memory`, `repeat`, `free` | Fine settings of the draw: weight of the music's energy, looks remembered, penalty of a repeat, percent of draws that ignore Rarely and Often in rules |
@@ -195,7 +196,7 @@ One reader: [`config/chandeliers.py`](../../config/chandeliers.py) (AXIOM-03). `
 **What the page asks** ([`core/ChandelierCommands.py`](../../core/ChandelierCommands.py)): `chandelier`, `chandelier_check`, `chandelier_save`, `chandelier_new`, `chandelier_open`, `chandelier_remove`.
 
 - Saving only the name or the zones changes them at once.
-- Saving other strips, or opening another chandelier, **starts the engine again** (about 5 seconds, with plain light). It comes back with the same scene if that chandelier has it. Do not keep the only copy of something in the engine's memory.
+- Saving other strips, or opening another chandelier, **starts the engine again** (about 5 seconds, with plain light). Each chandelier comes back with its own last scene and new effects (`scenes` in the show memory). One that has none takes the scene of the same name. Do not keep the only copy of something in the engine's memory.
 - Light Guard looks at the drawing twice a second and follows by itself: the lamps, the preview, the patch.
 
 | Address of Light Guard | Answer |
@@ -220,7 +221,7 @@ Each deck has everything a scene needs: its segments with their effects, its tra
 | `fade`, `time` | The fade of the desk, for Auto Fade and a scene that is clicked |
 | `cues` | `{list, name, cue, number, count, scene, running, paused, waits, left, held, note, changes}` |
 
-`cues.waits`: this cue has no duration, Go is needed. `cues.left`: seconds. `cues.held`: Blackout or Plain light, the clock waits. `cues.changes` grows at each change of a list: then ask `cue_lists` again.
+`cues.waits`: this cue has no duration, Go is needed. `cues.left`: seconds. `cues.held`: Blackout or Plain light, the clock waits. A list that ended has no `cue`: Run starts it from its first one. `cues.changes` grows at each change of a list: then ask `cue_lists` again.
 
 | Action | Payload | Does |
 |---|---|---|
@@ -234,7 +235,7 @@ Each deck has everything a scene needs: its segments with their effects, its tra
 | `cue_list_save` | `{list}` | Saves one list and answers it as kept, with the ids it gave. An old `version` is refused |
 | `cue_list_delete` | `{list}` | |
 | `cue_run` | `{list?, cue?}` | Run or Resume. Without ids, from where it was |
-| `cue_pause`, `cue_go`, `cue_back` | | |
+| `cue_pause`, `cue_go`, `cue_back` | | A second `cue_go` within 1 s does nothing: it is a double click |
 
 Section `cue_lists`:
 
@@ -243,13 +244,13 @@ Section `cue_lists`:
  "cues": [{"id": "q-3c4d", "scene": "place:Free", "fade": "smooth", "duration": 600.0, "time": 2.0}]}
 ```
 
-- `scene` is the **id** of a scene (section 5), so a renamed scene stays in its cues. A cue whose scene is gone is skipped.
+- `scene` is the **id** of a scene (section 5), so a renamed scene stays in its cues. A cue whose scene is gone is skipped. When the cue that plays is deleted, the next one starts.
 - `duration` 0 waits for Go. It counts from the start of the fade. `time` is the fade, in seconds.
 - `fade`: `smooth`, `soft` (any soft one), `any`, `cut`, or the name of a technique of the transition sector.
 
 Section `desk`: `{"fade": "smooth", "time": 2.0}`.
 
-The evening does not need a page: the list runs in the engine. Its place and its time left are in the show memory (`core/ShowKeeper.py`), so the same cue comes back after a crash. Light Guard tells the engine twice a second whether the show is hidden (`held`, in the question on port 9011).
+The evening does not need a page: the list runs in the engine. Its place and its time left are in the show memory (`core/ShowKeeper.py`), so the same cue comes back after a crash. After more than 5 minutes, or a stop on purpose, only the last scene of each chandelier and the Master stay (`show_memory.new_evening`). Light Guard tells the engine twice a second whether the show is hidden (`held`, in the question on port 9011).
 
 ## 8. The light played by hand (Live page)
 

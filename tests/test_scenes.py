@@ -215,6 +215,29 @@ def test_no_flash_leaves_out_what_flashes(mm):
     assert permitted_fades(check_scene({"name": "x", "no_flash": True, "fades": ["explosion"]})) == ("fade_in_out",)
 
 
+def test_a_lock_on_an_effect_that_flashes_gives_way_to_no_flash(mm):
+    scene = {"zones": [{"group": UP, "lock": "Hyper Strobe"}, {"group": "rest"}], "strip_effects": {"Middle Bar": "normal"}}
+    assert {look.effects["v1"] for look in draws(mm, scene, 20)} == {"Hyper Strobe"}
+    assert {look.effects["v1"] for look in draws(mm, {**scene, "no_flash": True}, 20)} == {"Middle Bar"}
+
+
+def test_a_color_list_leaves_out_the_effects_with_their_own_colors(mm):
+    own = {e["name"] for e in ask(mm, "scene_book")["effects"] if "color:own-hue" in e["tags"]}
+    assert len(own) == 10
+    look = saved(mm, "combination", name="Rainbows", kind="look", parts=[{"group": "rest", "effect": "Rainbow"}])
+    scene = {**ask(mm, "scene_book")["blank"], "combinations": [look["id"]], "shares": {"mix": 40, "room": 30, "saved": 30}}
+    scene["zones"] = [{"group": "rest"}]
+    assert own & {e for one in draws(mm, scene, 200) for e in one.effects.values()}
+    scene["colors"] = ["Solar Ember"]
+    drawn = draws(mm, scene, 200)
+    assert len(drawn) == 200 and not own & {e for one in drawn for e in one.effects.values()}
+    locked = {"zones": [{"group": UP, "lock": "Rainbow"}, {"group": "rest"}], "strip_effects": {"Middle Bar": "normal"}}
+    assert {one.effects["v1"] for one in draws(mm, {**locked, "colors": ["Solar Ember"]}, 20)} == {"Middle Bar"}
+    assert {one.effects["v1"] for one in draws(mm, {**locked, "colors": ["a deleted list"]}, 20)} == {"Rainbow"}
+    why = ask(mm, "scene_try", scene={"name": "x", "strip_effects": {"Rainbow": "normal"}, "colors": ["Solar Ember"]})["problem"]
+    assert "Rainbow" in why and "own colors" in why
+
+
 def test_the_draw_is_quick(mm):
     import time
     rules = saved(mm, "combination", name="Rules", kind="rules", twice="never", rules=[dict(a="party", verdict="always", b="calm")])

@@ -42,17 +42,17 @@ const HOW = [
   ['Make effects play well together', 'Open **Combinations** in the Scene Builder. A saved look puts one effect on each zone. Rules say which effects go together, and which never meet. Then pick the combination in a scene. A change reaches every scene that uses it.'],
   ['Get another look', 'Press **New look**. The algorithm draws again, inside the limits of the scene. On the deck marked **Next**, no lamp changes.'],
   ['Keep the look I see now', 'In the Scene Builder, open a scene and press **Save this look as a combination**. Your scenes can then pick it.'],
-  ['Prepare a whole evening', 'In the Scene List, press **Edit cues**, then **+ New list** and **+ Add a cue**. A cue with a duration moves on by itself. A cue without one waits for **Go ▶**. If the scene of a cue was deleted, the cue is skipped. The list goes on when you close the page.'],
+  ['Prepare a whole evening', 'In the Scene List, press **Edit cues**, then **+ New list** and **+ Add a cue**. A cue with a duration moves on by itself. A cue without one waits for **Go ▶**. If the scene of a cue was deleted, the cue is skipped. After the end, **▶ Run** starts again from the first cue. The list goes on when you close the page.'],
   ['Change something by hand during the evening', 'Bring another scene on stage, as on any night. The Cue List pauses, and the bottom line says at which cue. **▶ Resume** brings that cue back.'],
   ['Put an effect on by hand', 'On the Live page, choose **Everything**, a zone, or press a strip in the picture. Then choose an effect. It stays until you press **Back to the show**, or bring a scene on stage. **Hold this look** keeps what plays now.'],
-  ['Stop the light at once', 'Press **Blackout** in the bottom line. The line turns red and says why the lights are off. Press it again to bring them back. The clock of the Cue List waits meanwhile.'],
+  ['Stop the light at once', 'Press **Blackout** in the bottom line. The line turns red and says why the lights are off. Press it again to bring them back. On the simple phone page, **Plain light** also ends it, with a steady light. The clock of the Cue List waits meanwhile.'],
   ['Choose where the sound comes from', 'In the Device Manager, under **Where the music comes from**: what this computer plays, or a cable. When the input changes, the show goes on.'],
   ['Connect an LED controller', 'In the Device Manager, press **Search for controllers** and choose yours, then the type of your LEDs. Press **Check the lamps, then save** and say what you see. **Deep settings** shows what to choose on the page of the controller itself.'],
   ['Correct the beat', 'Press **Tap** in time with the music, 4 times or more. **Automatic tempo** gives the tempo back to the app.'],
   ['Set up a new chandelier', 'On the Chandelier page, press **Another chandelier...** and give the new one a name. Press **+ Add a strip** for each strip, and place it. **Show it on the lamps** lights one strip alone, to check it. Then open **2. Zones**: the app suggests some from the positions. The controller and the kind of LEDs are chosen in **Choose the controller**.'],
   ['Use the app on a phone', 'Take the same Wi-Fi as the computer of the show. Its Light Guard window gives the address and the PIN. Several screens can be open at once, and all of them show the same evening.'],
   ['Know if my work is kept', 'It is kept on the computer of the show when you press **Save**. Every screen then sees it. The copy of before stays beside it, in case the file is damaged.'],
-  ['Understand a message at the top', 'If the engine stops, Light Guard starts it again, and the same scene comes back in a few seconds. Master and **Blackout** go on working. If the lamps do not answer, look at the cable and the power of the controller.'],
+  ['Understand a message at the top', 'If the engine stops, Light Guard starts it again, and the same scene comes back in a few seconds. If it stops too often, press **Start the show again**. Master and **Blackout** go on working. If the lamps do not answer, look at the cable and the power of the controller.'],
 ];
 
 /* word, meaning, where to see it, "deep" when it is in the deep settings */
@@ -80,7 +80,7 @@ const WORDS = [
     ['Rules', 'A combination that says which effects go together, and which never do.', 'builder/combinations'],
     ['Locked', 'A zone that keeps one effect while the algorithm chooses for the others.', 'builder'],
     ['Algorithm', 'The part of the app that draws each new look. It uses chance, inside your limits.', 'builder'],
-    ['Color list', 'Four colors that go together, with a name.', 'builder/colors'],
+    ['Color list', 'Four colors that go together, with a name. In a scene with a color list, the effects with their own colors stay out.', 'builder/colors'],
     ['Transition', 'How one look becomes the next one.', 'builder', 'deep'],
   ]],
   ['During the evening', [

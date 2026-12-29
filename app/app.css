@@ -8,6 +8,7 @@
 #door input{width:100%;height:64px;font-size:32px;letter-spacing:.3em;text-align:center;margin:12px 0}
 #door button{width:100%;min-height:52px}
 #trouble{background:var(--p);border-left:3px solid var(--warn);border-radius:6px;padding:10px 14px;margin:0 0 12px;max-width:none}
+#again{min-height:44px;margin:0 0 12px}
 
 .scenes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr);gap:12px;align-items:start}
 .scenes .mid{gap:12px}
@@ -37,6 +38,15 @@
   #msg:empty{display:none}
   body #show .nowp,body.dark #show .nowp{display:block;flex:1 0 100%;max-width:none}
   #show #blackout{min-height:52px}
+}
+
+/* the bottom line takes two lines before anything leaves the screen: Blackout is always there */
+@media(min-width:761px) and (max-width:1040px){
+  footer{flex-wrap:wrap;gap:4px 10px}
+  #msg{flex:1 1 100%}#msg:empty{display:none}
+  #show{flex:1;flex-wrap:wrap;gap:6px 12px}
+  #show .nowp{flex:1 1 calc(100% - 260px);max-width:none}
+  #show .psd{flex:none}.mst{flex:1}.mst input{width:100%}
 }
 
 @media(min-width:901px){#bar{margin-inline:12px}}

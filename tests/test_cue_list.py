@@ -167,9 +167,7 @@ def test_a_list_changed_while_it_runs(mm):
     del kept["cues"][2]
     mm.cues.save(kept)
     wait(mm, 3)
-    assert mm.cues.running and mm._storage_place == "Test Day Room"
-    mm.cues.go()
-    assert mm._storage_place == "Free" and mm.cues.state()["number"] == 3
+    assert mm.cues.running and mm._storage_place == "Free" and mm.cues.state()["number"] == 3
     with pytest.raises(SetupError):
         mm.cues.delete(kept["id"])
     mm.cues.pause()
@@ -252,3 +250,41 @@ def test_nothing_is_written_while_a_cue_plays(mm):
             clock[0] += DT
             seen.append(mm.cues.memory())
     assert all(values == seen[0] for values in seen)
+
+
+def test_run_after_the_end_starts_again_from_the_first_cue(mm):
+    mm.cues.save(cues(("Test Day", 1), ("Test Day Room", 1), loop=False))
+    mm.cues.run()
+    wait(mm, 5)
+    assert mm.cues.state()["cue"] is None and mm.cues.note == "End of the Cue List."     # the button says Run again
+    assert mm.cues.run() == ""
+    wait(mm, 0.5)
+    assert mm.cues.running and mm._storage_place == "Test Day" and mm.cues.state()["number"] == 1
+
+
+def test_a_cue_deleted_while_it_plays_gives_way_to_the_next_one(mm):
+    kept = mm.cues.save(cues(("Test Day", 60), ("Test Day Room", 60), ("Free", 60), loop=False))
+    mm.cues.run()
+    wait(mm, 3)
+    del kept["cues"][0]
+    kept = mm.cues.save(kept)
+    wait(mm, 1)
+    assert mm.cues.running and mm._storage_place == "Test Day Room" and mm.cues.state()["number"] == 1
+    assert "deleted" in mm.cues.note and mm.cues.state()["left"] > 58
+    mm.cues.run(cue=kept["cues"][1]["id"])
+    wait(mm, 1)
+    del kept["cues"][1]
+    mm.cues.save(kept)
+    wait(mm, 1)
+    assert not mm.cues.running and mm.cues.note == "End of the Cue List."       # it was the last one
+
+
+def test_a_double_press_on_go_is_one_go(mm):
+    mm.cues.save(cues(("Free", 0), ("Test Day", 0), ("Test Day Room", 0)))
+    mm.cues.run()
+    wait(mm, 2)
+    assert mm.cues.go() == ""
+    wait(mm, 0.3)
+    assert mm.cues.go() == "" and mm.cues.state()["number"] == 2
+    wait(mm, 1)
+    assert mm.cues.go() == "" and mm.cues.state()["number"] == 3

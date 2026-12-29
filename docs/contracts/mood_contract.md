@@ -60,6 +60,7 @@ Meanwhile, `modifiers()` is **always** updated whenever `scene` is passed to `up
 - `hold=None`: auto-mode resumes at the next committed scene change. A debounce that was already running restarts and can still commit after its dwell.
 - `hold>0` (UI `select_mood`): the governor is not fed for `hold` seconds, including the expiry frame. A scene change during the hold is debounced from scratch afterwards. If the scene is back to the last applied one, nothing happens.
 - A later `hold=None` request does not cancel an existing hold. `hold=0.0` and `set_auto_scene(True)` cancel it.
+- Turning auto-mode on again (it was off) gives the colours back at once: the palette of the current scene is requested without a dwell, even if that scene was the last one applied.
 
 Scenes with no entry (any name other than the 4 above) change nothing.
 

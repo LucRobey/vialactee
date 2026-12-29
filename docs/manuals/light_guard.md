@@ -24,7 +24,7 @@ The keys work only in the Light Guard window, after a click in it:
 | Key | What it does |
 |---|---|
 | `B` | Blackout: every lamp off at once. Again to come back |
-| `P` | Plain light instead of the show. Again to come back |
+| `P` | Plain light instead of the show. Again to come back. During Blackout: ends it, with plain light |
 | `T` | Lamp test: red, green, blue, then one light that walks along all the lamps. Again to stop |
 | `+` `-` | Brightness, by steps of 5%, never above the limit |
 | `R` | Start the app again now, also after it stopped too often |
@@ -42,6 +42,7 @@ The first time, Windows asks if Python may use the network: say yes for private 
 | Storage Places | Starts one, from the next beat. It also ends Plain light, but not Blackout |
 | Master | The brightness, never above the limit |
 | Tap | Press in time with the music, 4 times or more. `Auto` goes back to the beat that the app finds. Only there with live sound (`python Main.py --light-guard --mic`) |
+| Start the show again | Only there after the app stopped too often |
 | Plain light, Blackout | As the keys. They work, with Master, even when the app is stuck |
 | Sound heard | The app receives sound, and not only silence |
 | Lamps answering | The controller answers on the network. If not, the page says so in less than 10 s. **It cannot see a strip that is unplugged from the controller**: Art-Net does not tell |
@@ -107,7 +108,7 @@ in another window. A full chandelier needs 9 universes:
 | A second app starts | No change: it is refused while the first one plays |
 | A second Light Guard starts | No change: it stops with a message |
 | An effect is stuck | As above: hold, then plain light, then the show without this effect |
-| The app stops 3 times in 5 minutes | Plain light until you press `R` |
+| The app stops 3 times in 5 minutes | Plain light until you press `R`, or **Start the show again** on the page |
 | Light Guard itself dies | What the controller is set to do. Light Guard cannot decide it |
 
 ## Automatic restart
@@ -120,7 +121,8 @@ Only when Light Guard started the app (`start_show.bat` or `--app`):
   The effects stay for 10 seconds, then the show goes on as usual.
 - An effect that was stuck is left out until you stop Light Guard with `Ctrl+C`.
 - `start_show.bat` starts Light Guard again if it stops by itself. Blackout, plain light and
-  the brightness are remembered. After more than 5 minutes, it is a new evening.
+  the brightness are remembered. After more than 5 minutes, or after `Ctrl+C`, it is a new evening:
+  only the last scene and the brightness come back. A brightness of 0 does not.
 - What the app printed is in `show_memory/app_output.txt`, and its log in `vialactee.log`.
 
 To start everything with Windows, put a shortcut to `start_show.bat` in the folder that

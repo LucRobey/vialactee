@@ -26,6 +26,7 @@ MOST_CUES = 500
 MOST_LISTS = 100
 HELD_NEWS_S = 3.0       # Light Guard tells it twice a second: older news says nothing about now
 MIN_LEFT_S = 5.0        # after a crash the cue is seen again, even if it was about to end
+GO_AGAIN_S = 1.0        # a second press on Go this soon is a double click, not a wish for the cue after
 OF_THE_APP = "place:"   # id of a scene that comes with the app: this, then its name
 
 
@@ -91,6 +92,7 @@ class CueList:
         self._elapsed = 0.0
         self._began = 0.0                   # the same as a time of day, for the show memory
         self._ready = ""                    # the coming cue that was put on the free deck
+        self._since_go = GO_AGAIN_S
         self._held_until = 0.0
         self.note = ""                      # what happened by itself: a cue skipped, the end of the list
 
@@ -209,6 +211,9 @@ class CueList:
 
     def go(self) -> str:
         """The next cue now, or the first one. A list that does not run is not started: only its cue changes."""
+        if self._since_go < GO_AGAIN_S:
+            return ""
+        self._since_go = 0.0
         return self._move(1)
 
     def back(self) -> str:
@@ -247,6 +252,7 @@ class CueList:
             logger.warning("(CL) %s", skipped)
             index = found + step
         self.running = self.paused = False
+        self._cue, self._index, self._elapsed = "", 0, 0.0      # Run starts the evening again from its first cue
         self.note = f"{skipped}{'End of the Cue List.' if skipped or not self.current_list['loop'] else 'No cue of this list can play.'}"
         return self.note
 
@@ -297,12 +303,15 @@ class CueList:
 
     def advance(self, dt: float) -> None:
         """Once per frame."""
+        self._since_go += dt
         if not self.running:
             return
         cue = self._now()
-        if cue is None:                     # deleted while it played: its scene stays until the next one
+        if cue is None:                     # deleted while it played: on to the one that took its place
             if not self._cues():
                 self.running, self.note = False, "This Cue List is empty now."
+            elif not self._start(self._place() + 1):
+                self.note = f"The cue that played was deleted. {self.note}".strip()
             return
         if not self.held:
             self._elapsed += dt

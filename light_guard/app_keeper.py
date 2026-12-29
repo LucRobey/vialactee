@@ -42,6 +42,7 @@ class AppKeeper(threading.Thread):
 
     def restart(self):
         """The restart key: start the app now, and forget how often it stopped."""
+        self.gave_up = False
         self._restart_asked.set()
 
     def wait_for_new_app(self):

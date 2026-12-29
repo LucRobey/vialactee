@@ -63,6 +63,7 @@ class SceneGovernor:
         self._pending: Optional[str] = None
         self._timer: float = 0.0
         self._applied: Optional[str] = None
+        self._at_once: bool = False
         self._next_variant: Dict[str, int] = {k: 0 for k in SCENE_TO_PALETTES}
 
     def update(self, dt: float, scene: str) -> Optional[str]:
@@ -77,7 +78,8 @@ class SceneGovernor:
             self._timer = 0.0
         self._timer += dt
 
-        if self._timer >= SCENE_DWELL.get(scene, DEFAULT_DWELL):
+        if self._at_once or self._timer >= SCENE_DWELL.get(scene, DEFAULT_DWELL):
+            self._at_once = False
             self._applied = scene
             self._pending = None
             i = self._next_variant[scene]
@@ -89,6 +91,10 @@ class SceneGovernor:
         """Restarts a running debounce while keeping the last applied scene."""
         self._pending = None
         self._timer = 0.0
+
+    def start_again(self) -> None:
+        """The music chooses again after a person or a scene did: its colours come back at once."""
+        self._applied, self._pending, self._timer, self._at_once = None, None, 0.0, True
 
 
 class ModifierGovernor:

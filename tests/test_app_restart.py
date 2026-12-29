@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+import core.ByHand as ByHand
 import core.EffectGuard as EffectGuard
 import core.PanelCommands as PanelCommands
 from core.Mode_master import Mode_master
@@ -143,8 +144,14 @@ def test_keys_come_back_only_in_the_same_show(tmp_path, monkeypatch):
     monkeypatch.setattr(show_memory, "age", lambda path: 301)
     light = new_light()
     assert not KeysMemory(tmp_path, light).came_back
-    assert not light.blackout
+    assert (light.blackout, light.plain_pressed, light.brightness) == (False, False, 10)      # the Master stays
     assert show_memory.left_out(tmp_path) == []
+    memory = KeysMemory(tmp_path, light)
+    light.set_brightness(0)
+    memory.save(0)
+    light = new_light()
+    KeysMemory(tmp_path, light)
+    assert light.brightness == 30       # never a dark start
 
 
 @pytest.mark.parametrize("content", ["", "{", "[]", '{"left_out": 3}'])
@@ -244,3 +251,35 @@ def test_a_strange_file_does_not_stop_the_app(tmp_path):
                       {"effects": {"v1": ["?"]}, "place": 12, "left_out": ["No Such Effect"]})
     app, _ = new_app(tmp_path)
     assert len(effects(app)) == len(app.segments_list)
+
+
+def test_after_a_night_only_the_scene_comes_back(tmp_path):
+    app, keeper = new_app(tmp_path)
+    assert PanelCommands.start_storage_place(app, "Metronome Pillars") == ""
+    app.transitions.set_locked(True)
+    assert show_memory.write(show_memory.show_file(tmp_path), {**keeper._show(), "left_out": ["Rainbow"]})
+    show_memory.new_evening(tmp_path)
+    again, keeper = new_app(tmp_path)
+    assert keeper.restored and again._storage_place == "Metronome Pillars"
+    assert not again.transitions.get_status().is_locked and "Rainbow" not in again.broken_effects
+    ByHand.take(again)                  # by hand at the end of the night: the scene of before
+    assert again._storage_place == ""
+    assert show_memory.write(show_memory.show_file(tmp_path), keeper._show())
+    show_memory.new_evening(tmp_path)
+    assert new_app(tmp_path)[0]._storage_place == "Metronome Pillars"
+
+
+def test_each_chandelier_keeps_its_own_show(tmp_path):
+    app, keeper = new_app(tmp_path)
+    assert PanelCommands.start_storage_place(app, "Metronome Pillars") == ""
+    for segment in app.segments_list:
+        segment.force_mode("Rainbow")
+    show = {**keeper._show(), "chandelier": "other", "scenes": {"other": "place:Metronome Pillars"}}
+    assert show_memory.write(show_memory.show_file(tmp_path), show)
+    again, keeper = new_app(tmp_path)       # never opened before: the scene of the same name, with its own effects
+    assert again._storage_place == "Metronome Pillars" and set(effects(again).values()) != {"Rainbow"}
+    show["scenes"]["full"] = "place:Test Day"
+    assert show_memory.write(show_memory.show_file(tmp_path), show)
+    again, keeper = new_app(tmp_path)
+    assert again._storage_place == "Test Day"
+    assert keeper._show()["scenes"] == {"other": "place:Metronome Pillars", "full": "place:Test Day"}

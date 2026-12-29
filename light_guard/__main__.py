@@ -201,7 +201,7 @@ def press(key, light):
     if key in "bB":
         light.blackout = not light.blackout
     elif key in "pP":
-        light.plain_pressed = not light.plain_pressed
+        light.press_plain(light.blackout or not light.plain_pressed)
     elif key in "tT":
         light.testing = not light.testing
     elif key in "+=":
@@ -294,7 +294,7 @@ def main():
     patch_desk = PatchDesk(guard, light, settings, strips,
                            chosen.settings.with_name(lamp_patch.FILE_NAME), patch)
     full_app = FullApp(guard, chandelier.places, patch_desk)
-    print(open_page(Desk(guard, light, app, lambda: patch_desk.simulated), Pin(), settings.page_port,
+    print(open_page(Desk(guard, light, app, lambda: patch_desk.simulated, keeper), Pin(), settings.page_port,
                     patch_desk, full_app), flush=True)
     stop_asked = threading.Event()
     signal.signal(signal.SIGTERM, signal.default_int_handler)
@@ -313,7 +313,7 @@ def main():
     guard.stop()
     if keeper:
         keeper.stop()
-    show_memory.forget(memory)      # stopped on purpose: the next start is a new evening
+    show_memory.new_evening(memory)     # stopped on purpose
 
 
 if __name__ == "__main__":

@@ -39,7 +39,8 @@ HEADERS = {
 class Desk:
     """What the page can see and do."""
 
-    def __init__(self, guard, light, app, simulated=lambda: False):
+    def __init__(self, guard, light, app, simulated=lambda: False, keeper=None):
+        self._keeper = keeper       # None when the app was started by itself
         self._simulated = simulated
         self._guard = guard
         self._light = light
@@ -60,6 +61,7 @@ class Desk:
             "simulated": self._simulated(),
             "colours": band(self._guard.sent, light.brightness_limit),
             "app": self._app.state(),
+            "gave_up": self._gave_up(),
         }
 
     def do(self, wish):
@@ -71,7 +73,10 @@ class Desk:
         if name == "blackout" and isinstance(value, bool):
             light.blackout = value
         elif name == "plain" and isinstance(value, bool):
-            light.plain_pressed = value
+            light.press_plain(value)
+        elif name == "restart" and value is True:
+            if self._gave_up():             # a second press must not stop the app that starts
+                self._keeper.restart()
         elif name == "master" and type(value) is int:
             light.set_brightness(value)
         elif name == "place" and isinstance(value, str):
@@ -86,6 +91,10 @@ class Desk:
         else:
             return "Not understood."
         return ""
+
+    def _gave_up(self):
+        """The app stopped too often: it stays stopped until a person asks for it."""
+        return self._keeper is not None and self._keeper.gave_up
 
     def _ask_app(self, action, **payload):
         result = self._app.ask(action, **payload)

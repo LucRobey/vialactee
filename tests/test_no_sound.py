@@ -302,3 +302,27 @@ def test_a_sound_card_that_hangs_is_given_up():
         thread.stop()
 
     asyncio.run(scenario())
+
+
+def test_a_strip_that_is_off_stays_dark_in_silence():
+    from core.EffectGuard import OFF
+    from tests.test_storage_places import make_mode_master
+    mm = make_mode_master()
+    dark, lit = mm.segments_list[:2]
+    dark.force_mode(OFF)
+    for segment in (dark, lit):
+        segment.leds[:] = 0
+
+    def frames(count):
+        for _ in range(count):
+            mm.calm.advance(1 / 30, False)
+            for segment in (dark, lit):
+                segment.update_leds()
+
+    frames(90)
+    assert not dark.leds[dark.indexes].any() and lit.leds[lit.indexes].any()
+    dark.force_mode("Rainbow")          # turned on in the silence: it joins the others, without a jump
+    frames(1)
+    first = int(dark.leds[dark.indexes].max())
+    frames(60)
+    assert first < 10 < int(dark.leds[dark.indexes].max())

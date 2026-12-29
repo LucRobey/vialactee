@@ -88,17 +88,19 @@ def test_show_comes_back_softly():
     assert lamp(guard, 4.1) == (255, 0, 0)
 
 
-def test_blackout_wins_over_everything():
+def test_blackout_wins_over_everything_until_plain_light_is_asked():
     guard = light()
     play(guard, 0, 2)
+    press("p", guard)
     press("b", guard)
     assert not any(guard.at(2))
-    press("p", guard)
+    press("t", guard)
     assert not any(guard.at(3))
+    press("t", guard)
     play(guard, 3, 9, picture=None)
     assert not any(guard.at(9))
-    press("B", guard)
-    assert lamp(guard, 9.1) == tuple(PLAIN)
+    press("p", guard)
+    assert lamp(guard, 9.1) == tuple(PLAIN) and not guard.blackout
 
 
 def test_plain_light_key_and_back():
