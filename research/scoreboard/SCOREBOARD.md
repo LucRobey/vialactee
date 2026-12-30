@@ -31,7 +31,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
 | drop | - | 0 | 4 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
-| section_change | 44 | 6 | 32 | 20 | finds 28% of them; 41% of what it reports is real; typically 435 ms late |
+| section_change | 48 | 6 | 44 | 20 | finds 44% of them; 46% of what it reports is real; typically 733 ms late |
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 9% of the time |
 | riser | 66 | 17 | 66 | 17 | finds 66% of them; 78% of what can be judged is real |
@@ -96,7 +96,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | kick_present | 92 | 19 | 92 | 20 | right 97% of the time while it is on, 87% while it is off; edges 0.2 s early |
 | kick_level | 68 | 18 | 60 | 20 | 32 ms late |
 | drop | - | 0 | 4 | 6 | finds 8% of them; 1% of what it reports is real; typically 17 ms early |
-| section_change | 44 | 6 | 32 | 20 | finds 28% of them; 41% of what it reports is real; typically 435 ms late |
+| section_change | 48 | 6 | 44 | 20 | finds 44% of them; 46% of what it reports is real; typically 733 ms late |
 | breakdown | 88 | 10 | 89 | 11 | right 83% of the time while it is on, 95% while it is off; edges 0.2 s early |
 | buildup | - | 0 | - | 0 | the truth has none on these tracks; the signal is on 9% of the time |
 | riser | 66 | 17 | 66 | 17 | finds 66% of them; 78% of what can be judged is real |

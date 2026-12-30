@@ -2,14 +2,11 @@
 
 Built 2026-12-30 by `python -m research.inbox`. Do not edit by hand.
 
-**1 proposal(s) to answer, 12 clip(s) to watch.**
+**0 proposal(s) to answer, 12 clip(s) to watch.**
 
 ## Music lab: proposals waiting for your yes or no
 
-- **section_change** (run `2026-12-29_new_part`, 2026-12-29): a new rule finds more new parts of a song (31 to 39 on the check songs), and in the blind listening 20 of its 21 marks are right (today 15 of 20), about 1.5 s late: proposed for the main analyzer
-  - On the tracks nobody tuned on: section_change 39 (today 31).
-  - Read [`PROPOSAL.md`](scoreboard/runs/2026-12-29_new_part/PROPOSAL.md), then answer yes or no.
-  - What was found, with the mathematics: [`FINDINGS.md`](scoreboard/runs/2026-12-29_new_part/FINDINGS.md).
+Nothing is waiting.
 
 ## Choreography lab: clips waiting for your choice
 
@@ -51,8 +48,8 @@ Start the clip page (`choreography-clips`, http://127.0.0.1:8768): the waiting c
 
 - `2026-12-29_strict_present` (vocal_present): approved by you on 2026-12-29
 - `2026-12-29_strict_ear` (vocal_level): approved by you on 2026-12-29
+- `2026-12-29_new_part` (section_change): approved by you on 2026-12-30
 - `2026-12-29_family_ear` (vocal_level, bass_present, layers): approved by you on 2026-12-29
 - `2026-12-29_false_voices` (vocal_present, vocal_level): dropped by the lab: The three voice networks check each other: false voices of vocal_level 5.5% to 3.3% on the check songs, but its score falls 1.7 points (75.9 to 74.2), past the limit of 1. Main analyser unchanged.
-- `2026-12-29_bar_position_live` (bar_position): approved by you on 2026-12-29
 
 Where everything stands: [`scoreboard/STATUS.md`](scoreboard/STATUS.md) (signals) and [`choreography/STATUS.md`](choreography/STATUS.md) (modes).

@@ -1,7 +1,8 @@
 """One moment worked through (Another One Bites The Dust, near 102 s) and the time the rule costs per tick."""
-import time
+import os, sys, time
 import numpy as np
-from research.experiments.models.NewPartAudioAnalyzer import LEVELS, LONG, SHORT, NewPartAudioAnalyzer
+sys.path.insert(0, os.path.dirname(__file__))
+from candidate_as_graded import LEVELS, LONG, SHORT, NewPartAudioAnalyzer
 z = np.load("research/scoreboard/output/NewPartAudioAnalyzer/13.npz", allow_pickle=True)
 i = [k for k in np.flatnonzero(np.nan_to_num(z["section_change"]) > 0) if k > 95 * 60][0]
 print("mark at %.2f s" % (i / 60))

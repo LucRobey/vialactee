@@ -7,7 +7,7 @@
  "idea": "M54",
  "candidate": "NewPartAudioAnalyzer",
  "baseline": "MultiBandOnsetAudioAnalyzer",
- "state": "proposed",
+ "state": "decided",
  "grades": [
   {
    "date": "2026-12-29",
@@ -36,6 +36,10 @@
   "verdict": "propose",
   "summary": "a new rule finds more new parts of a song (31 to 39 on the check songs), and in the blind listening 20 of its 21 marks are right (today 15 of 20), about 1.5 s late: proposed for the main analyzer"
  },
- "decision": null,
+ "decision": {
+  "date": "2026-12-30",
+  "decision": "approved",
+  "note": "The owner, 2026-12-30: 'Yes, do that.' Promoted into music/SectionChangeSignal.py."
+ },
  "findings": true
 }
