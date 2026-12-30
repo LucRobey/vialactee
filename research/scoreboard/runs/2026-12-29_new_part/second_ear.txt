@@ -1,0 +1,14 @@
+within 1 s, today: open 9.3  check 24.4  six songs judged by ear 28.7  second listening 29.5
+within 1 s, new  : open 13.6  check 24.6  six songs judged by ear 15.3  second listening 21.1
+within 2 s, today: open 27.1  check 36.2  six songs judged by ear 43.5  second listening 45.1
+    {'01': 22, '02': 43, '03': 14, '04': 57, '05': 36, '06': 60, '07': 0, '08': 33, '09': 20, '10': 13, '11': 33, '12': 18, '13': 17, '14': 33, '15': 25, '16': 29, '17': 73, '18': 25, '19': 30, '20': 50}
+    second listening, middle lateness ms: [10, 3, 1553]
+within 2 s, new  : open 44.4  check 42.8  six songs judged by ear 47.7  second listening 46.7
+    {'01': 47, '02': 31, '03': 40, '04': 38, '05': 33, '06': 62, '07': 0, '08': 46, '09': 40, '10': 63, '11': 62, '12': 40, '13': 67, '14': 20, '15': 44, '16': 47, '17': 46, '18': 20, '19': 64, '20': 61}
+    second listening, middle lateness ms: [1383, 893, 1003]
+within 3 s, today: open 29.7  check 45.6  six songs judged by ear 51.7  second listening 55.9
+within 3 s, new  : open 50.6  check 52.7  six songs judged by ear 60.8  second listening 67.8
+within 4 s, today: open 36.2  check 47.4  six songs judged by ear 62.6  second listening 62.0
+within 4 s, new  : open 54.0  check 56.3  six songs judged by ear 65.1  second listening 76.4
+within 5 s, today: open 38.6  check 50.0  six songs judged by ear 64.2  second listening 65.3
+within 5 s, new  : open 55.9  check 62.4  six songs judged by ear 72.3  second listening 85.3

@@ -46,13 +46,13 @@ FIELDS: Tuple[str, ...] = (
 
 # Slots that `Listener` fills from a signal the sector already produces.
 BRIDGED: Tuple[str, ...] = (
-    "beat", "bpm", "drop", "section_change", "buildup", "silence",
+    "beat", "bpm", "drop", "buildup", "silence",
 )
 
 # Slots that the production analyzer writes itself (music/BandKickSignals.py, BrightnessSignal.py, LoudnessSignal.py,
-# FullnessSignal.py, KickLevelSignal.py, BeatStrengthSignal.py, SubLevelSignal.py, DrumsLevelSignal.py, BreakdownSignal.py, BassLevelSignal.py, OtherLevelSignal.py, VocalPresentSignal.py, DrumsPresentSignal.py, SnareSignal.py, HatSignal.py, BassPresentSignal.py, ChordSignal.py, VocalLevelSignal.py, LayersSignal.py, RiserSignal.py, BeatsPerBarSignal.py and BarPositionSignal.py, called by MultiBandOnsetAudioAnalyzer and every model built on it). They stay None until the first audio has reached the speakers.
+# FullnessSignal.py, KickLevelSignal.py, BeatStrengthSignal.py, SubLevelSignal.py, DrumsLevelSignal.py, BreakdownSignal.py, BassLevelSignal.py, OtherLevelSignal.py, VocalPresentSignal.py, DrumsPresentSignal.py, SnareSignal.py, HatSignal.py, BassPresentSignal.py, ChordSignal.py, VocalLevelSignal.py, LayersSignal.py, RiserSignal.py, BeatsPerBarSignal.py, SectionChangeSignal.py and BarPositionSignal.py, called by MultiBandOnsetAudioAnalyzer and every model built on it). They stay None until the first audio has reached the speakers.
 PRODUCED: Tuple[str, ...] = ("no_beat", "bar_position", "beat_strength", "kick", "kick_present", "kick_level", "drums_level", "loudness",
-                             "band_sub", "band_bass", "band_mid", "band_high", "brightness", "fullness", "breakdown", "bass_level", "other_level", "vocal_present", "drums_present", "snare", "hat", "bass_present", "chord", "vocal_level", "other_present", "layers", "riser", "beats_per_bar")
+                             "band_sub", "band_bass", "band_mid", "band_high", "brightness", "fullness", "breakdown", "bass_level", "other_level", "vocal_present", "drums_present", "snare", "hat", "bass_present", "chord", "vocal_level", "other_present", "layers", "riser", "beats_per_bar", "section_change")
 
 
 # Event slots: true (or a strength above 0) on one tick only. Same list as kind == "event" in the signal list.
