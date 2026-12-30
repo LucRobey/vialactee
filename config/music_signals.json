@@ -74,7 +74,7 @@
     {"name": "section_change", "group": "moments", "kind": "event", "type": "bool", "range": "true / false",
      "meaning": "The song moves to a new part on this frame.",
      "truth": "sections.items", "graded": "found within one bar: hits, misses, false alarms (F1)",
-     "status": "bridged", "source": "Listener.is_verse_chorus_change"},
+     "status": "produced", "source": "SectionChangeSignal.update"},
     {"name": "breakdown", "group": "moments", "kind": "state", "type": "bool", "range": "true / false",
      "meaning": "The kick has left and the music goes on: the calm before the return. Also true after the last kick of a song, since the return cannot be known.",
      "truth": "regions.breakdown", "graded": "share of the time correct; delay at each edge",

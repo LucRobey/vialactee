@@ -25,6 +25,7 @@ LEVEL_CURVES: Tuple[Tuple[str, str], ...] = (
 ENTER_DB: float = 12.0          # a family rising or falling by this much has entered or left
 REFINE_S: float = 2.0           # the exact instant is searched by comparing this many seconds before and after
 SNAP_S: float = 0.35            # ...and moved onto a main beat when one is this close
+ENDING_S: float = 10.0          # a change this close to the end of the song is the song ending, not a new part: it never grades
 
 
 def bar_lines(beats: Sequence[dict], duration: float) -> np.ndarray:
@@ -100,6 +101,11 @@ def _describe(delta: np.ndarray, names: List[str]) -> List[str]:
         elif name == "fullness" and abs(d) >= 1.0:
             words.append((abs(d), "fuller" if d > 0 else "sparser"))
     return [w for _, w in sorted(words, reverse=True)[:3]]
+
+
+def level_of(t: float, duration: float) -> str:
+    """M1, one tool alone; W (never grades) for the ending of the song."""
+    return "W" if t > duration - ENDING_S else "M1"
 
 
 def section_changes(beats: Sequence[dict], curves: Dict[str, np.ndarray], hz: int, duration: float) -> List[dict]:

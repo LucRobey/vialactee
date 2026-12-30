@@ -192,6 +192,11 @@ class TestSectionChanges(unittest.TestCase):
         self.assertIn("kick in", changes[0]["why"])
         self.assertIn("kick out", changes[1]["why"])
 
+    def test_the_ending_of_the_song_never_grades(self):
+        from research.truth.sections import level_of
+
+        self.assertEqual([level_of(t, 200.0) for t in (100.0, 189.0, 191.0, 199.0)], ["M1", "M1", "W", "W"])
+
     def test_steady_music_has_no_section_change(self):
         hz, duration = 20, 64.0
         beats = [{"t": 0.5 * i, "main": True, "bar_pos": i % 4 + 1, "no_beat": False} for i in range(128)]
