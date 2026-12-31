@@ -11,6 +11,7 @@ Signals read from listener.signals, each with a fallback for when the slot is em
 None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
 
     breakdown    fallback: no kick for 4 s
+    band_sub, drums_level   live only: say sooner than breakdown that the kick has left or returned (kit.Floor)
     loudness     fallback: the energy
     kick         fallback: every other trusted beat
     other_level  fallback: the middle of the spectrum
@@ -42,7 +43,7 @@ class The_tide_mode(KitMode):
         self._line = 0.5
         self._crest = 0.0
         self._glow = 0.0
-        self._away = Hold(0.5, 0.0)
+        self._away = Hold(0.2, 0.0)
         self._drained = False
         self._wave = 7.0 * self.spatial.x_norm
         self._height = np.zeros_like(self.alt)

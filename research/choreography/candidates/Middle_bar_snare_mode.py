@@ -15,6 +15,7 @@ from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
+from research.choreography.kit import SnareAhead
 from utils.heard import Heard
 
 
@@ -39,6 +40,7 @@ class Middle_bar_snare_mode(Mode.Mode):
         self.max_size: int = int((self.nb_of_leds + 1) / 2)
         self.size: float = 0.0
         self._snare: float = 0.0
+        self._snares = SnareAhead(listener)
         self._cap: int = max(1, self.nb_of_leds // 24)      # LEDs in a cap: two of them would not be seen
         self.breath_phase: float = 2.0 * math.pi * self.segment_phase_offset
 
@@ -91,9 +93,11 @@ class Middle_bar_snare_mode(Mode.Mode):
         self.smooth_segment_vectorized(0.7, start_idx, end_idx, self.bar_color)
 
         # 3b. Secondary (spectrum): bass energy lights the two outer cap LEDs of the bar in pure white
-        snare = getattr(getattr(self.listener, "signals", None), "snare", None)
+        sig = getattr(self.listener, "signals", None)
+        snare = getattr(sig, "snare", None)
         bands = getattr(self.listener, "asserved_fft_band", None)
         if snare is not None:
+            snare = self._snares(float(snare), bool(getattr(sig, "beat", 0.0)), getattr(sig, "bpm", None), self.dt)
             self._snare *= math.exp(-self.dt / 0.16)
             self._snare = max(self._snare, 0.6 + 0.4 * float(snare)) if snare > 0.0 else self._snare
             bass = self._snare

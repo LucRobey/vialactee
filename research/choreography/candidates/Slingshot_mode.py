@@ -12,6 +12,7 @@ None of these signals is rated by the owner yet (docs/contracts/music_analyzer_c
 
     kick       fallback: every other trusted beat
     breakdown  fallback: no kick for 4 s
+    band_sub, drums_level   live only: say sooner than breakdown that the kick has left or returned (kit.Floor)
     loudness   fallback: the energy
 
 A lab candidate: not registered, never runs on the installation. No array is created in run().
@@ -35,7 +36,7 @@ class Slingshot_mode(KitMode):
         self._since = 10.0
         self._power = 0.0
         self._hot = 0.0
-        self._break = Hold(1.0, 0.0)
+        self._break = Hold(0.2, 0.0)
         self._shot = Ration(0.34)
 
     def draw(self, dt: float) -> None:
@@ -44,9 +45,9 @@ class Slingshot_mode(KitMode):
         self._wait += dt
         self._since += dt
         away = self._break(ears.breakdown, dt)
-        if ears.kick > 0.0 and self._shot.take():
+        if (ears.kick > 0.0 or ears.landed) and self._shot.take():
             self._reach = 0.35 + 0.65 * (1.0 - math.exp(-max(0.0, self._wait - 0.4) / FULL_WAIT_S))
-            self._power = 0.6 + 0.4 * ears.kick
+            self._power = 0.6 + 0.4 * (1.0 if ears.landed else ears.kick)
             self._wait = self._since = 0.0
         self._hot = follow(self._hot, 1.0 if away else 0.0, 1.5, 0.15, dt)
 

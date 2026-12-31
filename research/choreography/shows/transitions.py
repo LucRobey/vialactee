@@ -19,7 +19,7 @@ from research.choreography.candidates.Rally_mode import Rally_mode
 from research.choreography.candidates.Singers_lantern_mode import Singers_lantern_mode
 from research.choreography.candidates.The_band_mode import The_band_mode
 from research.choreography.candidates.The_bounce_mode import The_bounce_mode
-from research.choreography.kit import VOICE, WHITE, Hold, clamp, follow
+from research.choreography.kit import VOICE, WHITE, Floor, Hold, clamp, follow
 from research.choreography.shows.stage import Layer, Show
 
 WALK = ("v1", "h10", "h11", "h00", "v2", "h20", "v3", "h31", "h32", "h30", "v4")     # a walk around the room
@@ -33,39 +33,36 @@ def mix(old: np.ndarray, new: np.ndarray, share: np.ndarray) -> np.ndarray:
 class The_floor_comes_back(Show):
     """The kick leaves: the old picture drains up out of the pillars over 6 s, until only the canopy plays.
     The kick returns: the new picture fills the pillars from the floor in 0.3 s, then the rest of the room.
-    After a riser the landing is the big one: the whole room at once. Reads breakdown, kick, riser."""
+    After a long break the landing is the big one: the whole room at once. Reads band_sub, drums_level, breakdown."""
 
-    DRAIN_S, FILL_S = 6.0, 0.3
+    DRAIN_S, FILL_S, LONG_S = 6.0, 0.3, 15.0
 
     def setup(self) -> None:
         stage = self.stage
         self.pictures = [Layer(stage, Band_vu_mode), Layer(stage, Beat_blast_kick_mode)]
-        self.away = Hold(0.0, 0.0)
-        self.gone = 0.0                         # seconds since the kick left
+        self.floor = Floor(stage.listener)
+        self.gone = 0.0                         # seconds since the pillars started to drain
         self.landed = 10.0
         self.waiting = False
         self.big = False
-        self.since_riser = 99.0
-        self.blank = np.zeros((stage.total, 3))
 
     def draw(self) -> np.ndarray:
         stage, dt = self.stage, self.stage.dt
         old, new = self.pictures[0].draw(), self.pictures[1].draw()
-        self.since_riser = 0.0 if stage.s("riser", False) else self.since_riser + dt
-        away = bool(stage.s("breakdown", False))
+        away = self.floor(dt)
         if away and not self.waiting and self.landed > 3.0:
             self.waiting, self.gone = True, 0.0
-            self.note("the kick leaves: the picture starts to drain")
+            self.note("the kick has left: the picture starts to drain")
         self.landed += dt
         if self.waiting:
             self.gone += dt
             if not away:
                 self.waiting = False
-                if self.gone > 4.0:             # long enough to be a real return: the new picture lands
+                if self.gone > 2.0:             # long enough to be a real return: the new picture lands
                     self.pictures.reverse()
                     old, new = new, old
-                    self.landed, self.big = 0.0, self.since_riser < 5.0
-                    self.note("the kick is back: the new picture lands" + (" on the whole room (after a riser)" if self.big else ""))
+                    self.landed, self.big = 0.0, self.gone > self.LONG_S
+                    self.note("the kick is back: the new picture lands" + (" on the whole room (after a long break)" if self.big else ""))
         if self.waiting:
             line = 1.12 * clamp(self.gone / self.DRAIN_S)
             keep = np.clip((stage.alt - line) / 0.1 + 1.0, 0.0, 1.0)
@@ -85,13 +82,11 @@ class The_floor_comes_back(Show):
 
 
 class The_voice_walks_in(Show):
-    """Two seconds before the singer comes in, one inner pillar takes the new picture; the room follows once the
-    voice is there. When the voice leaves, that pillar keeps the singer's picture for two more bars.
-    Reads vocal_present and vocal_level, five seconds ahead: it cannot work with a live microphone."""
+    """The singer comes in: at the first note one inner pillar opens in the colour of the voice. The room waits, and
+    follows on the next first beat of a bar, from that pillar outward. When the voice leaves, the pillar keeps the
+    singer's picture for two more bars. Reads vocal_present, vocal_level, beat, bar_position, bpm."""
 
-    needs_ahead = True
-
-    EARLY_S, QUIET_S = 2.0, 8.0
+    WAIT_S = 2.6                            # the longest wait for a first beat
 
     def setup(self) -> None:
         self.band = Layer(self.stage, The_bounce_mode)
@@ -99,48 +94,44 @@ class The_voice_walks_in(Show):
         self.door = self.stage.mask("v2")
         self.far = np.abs(self.stage.x - 292.0 / 431.0) + 0.3 * np.abs(self.stage.alt - 0.4)
         self.far = self.far / self.far.max()
-        self.voice = Hold(0.25, 3.0)
-        self.quiet = 99.0
+        self.voice = Hold(0.1, 3.0)             # the pillar believes the first note
+        self.sung = 0.0                         # seconds since the entrance
+        self.follows = False                    # the room has followed
         self.open = 0.0                         # the pillar
         self.room = 0.0                         # the rest
         self.after = 0.0
-        self.called = False
         self.breath = 0.0
-
-    def entrance_in(self) -> float:
-        """Seconds before the next real entrance of the voice, or a large number. Weak ones are refused."""
-        sung = [bool(m.vocal_present) for m in self.stage.ahead]
-        for i, on in enumerate(sung):
-            if on:
-                rest = sung[i:]
-                return i * self.stage.dt if len(rest) < 30 or sum(rest) > 0.4 * len(rest) else 99.0
-        return 99.0
 
     def draw(self) -> np.ndarray:
         stage, dt = self.stage, self.stage.dt
         band, song = self.band.draw(), self.song.draw()
+        before = self.voice.state
         singing = self.voice(bool(stage.s("vocal_present", False)), dt)
-        self.quiet = 0.0 if stage.s("vocal_present", False) else self.quiet + dt
-        if not singing and not self.called and self.quiet > self.QUIET_S and self.entrance_in() <= self.EARLY_S:
-            self.called = True
-            self.note("the pillar changes: the voice comes in 2 s")
+        if singing and not before:
+            self.sung, self.follows = 0.0, self.room > 0.0
+            self.breath = 1.0
+            if not self.follows:
+                self.note("the first note: one pillar opens")
         if singing:
-            if self.room == 0.0:
-                self.note("the voice is there: the room follows")
-            self.called = False
+            self.sung += dt
+            first = bool(stage.s("beat", False)) and int(stage.s("bar_position", 1)) in (0, 1)
+            if not self.follows and (first and self.sung > 0.5 or self.sung > self.WAIT_S):
+                self.follows = True
+                self.note("first beat of the bar: the room follows")
             self.after = 2.0 * 4.0 * 60.0 / max(60.0, float(stage.s("bpm", 120.0)))
         else:
             self.after = max(0.0, self.after - dt)
-        self.open = clamp(self.open + (dt / 0.5 if singing or self.called or self.after > 0.0 else -dt / 1.0))
-        self.room = clamp(self.room + (dt / 1.2 if singing else -dt / 1.5))
+        self.open = clamp(self.open + (dt / 0.2 if singing or self.after > 0.0 else -dt / 1.0))
+        self.room = clamp(self.room + (dt / 0.9 if singing and self.follows else -dt / 1.5))
         share = np.clip((1.25 * self.room - self.far) / 0.25, 0.0, 1.0)
         share = np.maximum(share, self.door * self.open)
-        self.breath = clamp(self.breath + dt / 2.0) if self.called else follow(self.breath, 0.0, 0.3, 0.3, dt)
-        if self.breath > 0.01:                          # the pillar breathes in: a warm light opens before the voice
+        band = band * (1.0 - 0.6 * self.open * (1.0 - self.room) * (1.0 if singing else 0.0))      # the room holds its breath
+        self.breath = follow(self.breath, 0.0, 0.3, 0.9, dt)
+        if self.breath > 0.01 and singing:              # the pillar opens wide on the first note
             door = stage.seg["v2"]
             away = np.abs(2.0 * stage.along[door] - 1.0)
-            glow = np.exp(-(away / (0.06 + 0.4 * self.breath)) ** 2) * (0.35 + 0.65 * self.breath)
-            song[door] = np.maximum(song[door] * (1.0 - min(1.0, 4.0 * self.breath)), glow[:, None] * VOICE)
+            glow = np.exp(-(away / (0.15 + 0.6 * self.open)) ** 2) * self.breath
+            song[door] = np.maximum(song[door], glow[:, None] * VOICE)
         return mix(band, song, share)
 
 
@@ -230,7 +221,7 @@ class One_strip_per_bar(Show):
 
 class Change_one_thing(Show):
     """A picture has a place, a colour and a movement. Every four bars one of the three changes and the two others
-    carry on; all three change together only when the kick returns after a break. Reads beat, breakdown."""
+    carry on; all three change together only when the kick returns after a break. Reads beat, band_sub, drums_level, breakdown."""
 
     PLACES = (("v1", "v2", "v3", "v4"), ("h00", "h20", "h30", "v2", "v3"), ("h10", "h11", "h31", "h32", "v1", "v4"))
     COLOURS = ((np.array([0.0, 230.0, 255.0]), np.array([90.0, 0.0, 255.0])),
@@ -245,13 +236,14 @@ class Change_one_thing(Show):
         self.weight = [np.array([1.0, 0.0, 0.0]) for _ in range(3)]
         self.beats = 0
         self.next = 1
-        self.gone = 0.0
+        self.floor = Floor(self.stage.listener)
 
     def draw(self) -> np.ndarray:
         stage, dt = self.stage, self.stage.dt
         self.beats += int(bool(stage.s("beat", False)))
-        away = bool(stage.s("breakdown", False))
-        if not away and self.gone > 5.0:
+        gone = self.floor.gone
+        away = self.floor(dt)
+        if self.floor.landed and gone > 5.0:
             self.now = [(n + 1) % 3 for n in self.now]
             self.beats = 0
             self.note("the kick is back: everything changes")
@@ -260,7 +252,6 @@ class Change_one_thing(Show):
             self.now[self.next] = (self.now[self.next] + 1) % 3
             self.note(self.NAMES[self.next] + " changes")
             self.next = (self.next + 1) % 3
-        self.gone = self.gone + dt if away else 0.0
         for w, n in zip(self.weight, self.now):
             goal = np.zeros(3)
             goal[n] = 1.0

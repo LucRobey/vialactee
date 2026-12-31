@@ -4,11 +4,11 @@ A mode draws one strip. A transition or a show idea needs the whole room and sev
 draws all 1,304 LEDs from `Layer`s (one mode on some strips) and from a few helpers. The song is played once
 through the production Listener, and every show of that song is drawn on the way.
 
-A show may look ahead (`needs_ahead`): with the 5 s delay of the installation (spotify and aux presets) the analyzer
-has already heard what the speakers will play. The analyzer keeps that to itself today: each signal waits in its own
-delay line. So the lab plays the song twice, and `Stage.ahead` is what the first pass heard over the next 4 s (not 5,
-because the analyzer needs about the last second to make up its mind). To build such a show for real, the analyzer
-must first show its next seconds. A live microphone has no such thing.
+The song is played live (playback.py): no show knows what comes next. With `lookahead_s`, for a place where the
+installation plays the music itself and delays it, `Stage.ahead` holds what the analyzer has already heard and the
+speakers have not played yet: the lab plays the song twice and gives the first pass, 4 s of it, not 5, because the
+analyzer needs about the last second to make up its mind. The installation keeps that to itself today. A show may use
+it to be more precise, and must work when it is empty.
 
 None of the signals of listener.signals read here is rated by the owner yet.
 """
@@ -21,9 +21,10 @@ from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tu
 
 import numpy as np
 
+from research.choreography.feeds import FPS
 from research.choreography.kit import clamp
 from research.choreography.layout import Layout, load_layout
-from research.choreography.render import FPS, LOOKAHEAD_S
+from research.choreography.playback import frame_shift, open_listener, play_tick
 
 SR: int = 44100
 AHEAD_S: float = 4.0
@@ -104,7 +105,7 @@ class Layer:
 class Show:
     """A picture of the whole room. Subclasses set up in `setup()` and return (LEDs, 3) values from `draw()`."""
 
-    needs_ahead: bool = False
+    uses_ahead: bool = False            # reads Stage.ahead when there is one
 
     def __init__(self, stage: Stage) -> None:
         self.stage = stage
@@ -147,37 +148,32 @@ def solo(mode_cls: Any, segments: Optional[Sequence[str]] = None) -> Callable[[S
 
 
 def perform(mono: np.ndarray, shows: Dict[str, Tuple[Callable[[Stage], Show], Sequence[Tuple[float, float]]]],
-            live: bool = False, record: Optional[List[Moment]] = None,
+            lookahead_s: float = 0.0, record: Optional[List[Moment]] = None,
             guard: bool = True) -> Dict[str, dict]:
     """Play a song once and keep, for each show, the frames of its passages [(start, end), ...] in seconds.
 
     `shows`: name -> (what builds the show, its passages). Every show is drawn from the start of the song, because
     several remember what they have heard. With `guard`, the frames go through the flash limit of Light Guard, the
-    last step before the lamps of the installation: what is kept is what the room would show. `record` is filled by a first pass when a show looks ahead. Returns name -> {"frames": uint8 array,
+    last step before the lamps of the installation: what is kept is what the room would show. `record` is filled by a
+    first pass when there is a look-ahead and a show uses it. Returns name -> {"frames": uint8 array,
     "taken": share of the light the guard took away, "log": decisions, "draw_ms": mean time to draw one frame, "worst_ms"}.
     """
     from light_guard.flash_limit import FlashLimit
     from modes.Mode import Mode
     from mood.api import create_mood_service
-    from music.api import Listener
-    from tools.choreography_probe import HOP, OfflineClock, step_listener
-    from tools.listener_config import build_listener_infos
+    from tools.choreography_probe import OfflineClock
 
-    if record is None and not live and any(getattr(make, "needs_ahead", False) for make, _ in shows.values()):
+    if record is None and lookahead_s > 0.0 and any(getattr(make, "uses_ahead", False) for make, _ in shows.values()):
         record = []
         until = max(b for _, spans in shows.values() for _, b in spans) + AHEAD_S
-        perform(mono, {"ear": (lambda stage: _Ear(stage, record), [(until - 0.1, until)])})
+        perform(mono, {"ear": (lambda stage: _Ear(stage, record), [(until - 0.1, until)])}, lookahead_s)
     random.seed(42)
     np.random.seed(42)
-    delay = 0.0 if live else LOOKAHEAD_S
-    lead = int(round(delay * FPS))
+    lead = frame_shift(lookahead_s)
     last = int(round(max(b for _, spans in shows.values() for _, b in spans) * FPS))
-    cfg = build_listener_infos()
-    cfg["fakeDelay"] = delay
     out: Dict[str, dict] = {}
     with OfflineClock() as clock:
-        listener = Listener(cfg)
-        listener.dynamic_audio_latency = 0.0
+        listener = open_listener(lookahead_s)
         mood = create_mood_service(auto_scene=True)
         Mode.bind_mood_colors(mood.colors())
         Mode.bind_mood_modifiers(mood.modifiers())
@@ -189,8 +185,8 @@ def perform(mono: np.ndarray, shows: Dict[str, Tuple[Callable[[Stage], Show], Se
             limits = {name: FlashLimit(stage.total) for name in shows} if guard else {}
             taken = {name: [0.0, 0.0] for name in shows}
             cost = {name: [0.0, 0.0, 0] for name in shows}
-            for k in range(last + lead):
-                step_listener(listener, mono, k * HOP, clock)
+            for k in range(min(0, lead), last + lead):
+                play_tick(listener, mono, k, clock, lookahead_s)
                 scene = getattr(listener.context, "scene", None)
                 mood.update(1.0 / FPS, str(getattr(scene, "value", scene)) if scene is not None else None)
                 Mode.bind_mood_modifiers(mood.modifiers())

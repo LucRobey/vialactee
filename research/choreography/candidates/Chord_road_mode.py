@@ -16,7 +16,7 @@ A lab candidate: not registered, never runs on the installation. No array is cre
 """
 import numpy as np
 
-from research.choreography.kit import KitMode, chord_colours, chord_parts, follow
+from research.choreography.kit import is_live, KitMode, chord_colours, chord_parts, follow
 
 BLOCKS: int = 6
 SURE_S: float = 0.35
@@ -36,6 +36,7 @@ class Chord_road_mode(KitMode):
         self._now = self._heard = None
         self._heard_for = 0.0
         self._dim = 1.0
+        self._sure = 0.15 if is_live(self.listener) else SURE_S     # live: the chord comes 0.4 s late already
         self._beats = 0
 
     def _enter(self, ink) -> None:
@@ -57,7 +58,7 @@ class Chord_road_mode(KitMode):
             if parts != self._heard:
                 self._heard, self._heard_for = parts, 0.0
             self._heard_for += dt
-            if parts is not None and parts != self._now and self._heard_for >= SURE_S:
+            if parts is not None and parts != self._now and self._heard_for >= self._sure:
                 self._now = parts
                 self._enter(self._inks[parts[0] + (12 if parts[1] else 0)])
         self._dim = follow(self._dim, 0.5 if name is not None and parts is None else 1.0, 0.3, 0.5, dt)

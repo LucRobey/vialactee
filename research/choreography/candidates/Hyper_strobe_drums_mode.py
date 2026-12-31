@@ -15,6 +15,7 @@ from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
+from research.choreography.kit import SnareAhead
 from utils.heard import Heard
 
 FLASH_GAP_S: float = 0.4
@@ -76,6 +77,8 @@ class Hyper_strobe_drums_mode(Mode.Mode):
         self.heard = Heard(self)
         self._since_flash: float = 10.0
         self._by_snare: bool = False
+        self._snare: float = 0.0
+        self._snares = SnareAhead(listener)
 
         self.flux_threshold = float(infos.get("strobe_flux_threshold", 0.7))
         self.decay_ratio = float(infos.get("strobe_decay_ratio", 0.3))
@@ -91,6 +94,9 @@ class Hyper_strobe_drums_mode(Mode.Mode):
             return
         self.heard.update()
         heard = self.heard
+        sig = getattr(self.listener, "signals", None)
+        snare = getattr(sig, "snare", None)
+        self._snare = 0.0 if snare is None else self._snares(float(snare), bool(getattr(sig, "beat", 0.0)), getattr(sig, "bpm", None), self.dt)
         self._since_flash += self.dt
 
         ctx = getattr(self.listener, "context", None)
@@ -119,8 +125,7 @@ class Hyper_strobe_drums_mode(Mode.Mode):
             trigger = beat_trigger or flux_trigger
             gain = 1.0
             if heard.knows:
-                snare = getattr(getattr(self.listener, "signals", None), "snare", None)
-                self._by_snare = snare is not None and snare > 0.0
+                self._by_snare = self._snare > 0.0
                 kicked = heard.hit or self.drop_hit or self._by_snare
                 onset = heard.drumless and flux_trigger
                 trigger = (kicked or onset) and self._since_flash >= FLASH_GAP_S

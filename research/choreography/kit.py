@@ -7,6 +7,7 @@ None of the signals of listener.signals read here is rated by the owner yet.
 from __future__ import annotations
 
 import math
+from bisect import insort
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -114,6 +115,122 @@ class Ration:
         return True
 
 
+def is_live(listener: Any) -> bool:
+    """True when the listener has no look-ahead: what it says about a sound comes after the sound."""
+    ahead = getattr(getattr(listener, "analyzer", None), "lookahead_seconds", None)
+    return isinstance(ahead, _NUMBERS) and float(ahead) < 1.0
+
+
+class Floor:
+    """Has the kick left, and is it back? `away` while it is gone, `landed` on the one frame where it returns.
+
+    With live sound `breakdown` says it 2 to 4 s late, at both ends. The deep sound of the kick (`band_sub`) says it
+    sooner: about 2 s after the last kick, and 0.1 to 0.4 s after the first one that returns. A lone deep hit in the
+    middle of a break is not a return: either the deep sound was gone for LONG_S, or several hits must follow.
+    With a look-ahead, or without band_sub, `breakdown` is used.
+    """
+
+    LOUD, QUIET_S, LONG_S = 0.6, 1.6, 4.0
+
+    def __init__(self, listener: Any) -> None:
+        self.listener, self.live = listener, is_live(listener)
+        self.away = self.landed = False
+        self.gone = 0.0                     # seconds since the kick was heard for the last time, while away
+        self.high = 0.0                     # how strong the deep sound gets in this song
+        self.quiet = 0.0
+        self.hits = (-9.0, -9.0, -9.0)
+        self.t = 0.0
+        self.said = False
+        self.deep = False
+
+    def _slot(self, name: str) -> Optional[float]:
+        value = getattr(getattr(self.listener, "signals", None), name, None)
+        return float(value) if isinstance(value, _NUMBERS) else None
+
+    def __call__(self, dt: float, breakdown: Optional[bool] = None) -> bool:
+        """Call once per frame. `breakdown` replaces the slot of that name when it is given."""
+        self.t += dt
+        self.landed = False
+        said = bool(self._slot("breakdown")) if breakdown is None else breakdown
+        began, self.said = said and not self.said, said
+        sub = self._slot("band_sub") if self.live else None
+        if sub is None:
+            self.gone = self.gone + dt if said else 0.0
+            self.landed, self.away = self.away and not said, said
+            return self.away
+        drums = self._slot("drums_level")
+        self.high = max(sub, self.high * math.exp(-dt / 40.0))
+        deep = self.high > 0.5 and sub > self.LOUD * self.high and (drums is None or drums > 0.5)
+        hit, self.deep = deep and not self.deep, deep
+        waited = self.quiet
+        self.quiet = 0.0 if deep else self.quiet + dt
+        if hit:
+            self.hits = (self.hits[1], self.hits[2], self.t)
+        if self.away:
+            self.gone += dt
+            if hit and (waited > self.LONG_S or self.t - self.hits[0] < 2.0):
+                self.away, self.landed = False, True
+        elif self.high > 0.5 and self.quiet > self.QUIET_S or began:
+            self.away, self.gone = True, self.quiet
+        return self.away
+
+
+class SnareAhead:
+    """The snare to light now. With live sound the analyzer writes each snare after it was heard, and its light would
+    come 0.23 s late; the drummer repeats, so the next snare is guessed from the ones 2, 4, 8 and 16 beats before, as
+    music/LiveKick.py does for the kick. With a look-ahead the analyzer's snare is on time and passes unchanged.
+
+    It cannot guess the first snares after a pause, nor a fill played once: those are not lit.
+    """
+
+    LAGS = (2.0, 4.0, 8.0, 16.0)
+    HEARD_LATE_S = 5.0 / 60.0           # music/SnareSignal.py answers this long after the sound reached the analyzer
+    NEAR_S = 0.06
+    ALIVE_BEATS = 4.4
+
+    def __init__(self, listener: Any) -> None:
+        self.live, self.listener = is_live(listener), listener
+        self.lamp_s = float(getattr(listener.analyzer, "hardware_latency", 0.0) or 0.0) if self.live else 0.0
+        self.last = -1e9                                    # place of the last snare heard, counted in beats
+        self.due: List[Tuple[float, float, float]] = []     # (place where it comes back, after how many beats, strength), in order
+        self.t = self.beat_t = 0.0
+        self.count, self.x, self.period = 0, 0.0, 0.5
+        self.lit = -1e9
+
+    def __call__(self, heard: float, beat: bool, bpm: Optional[float], dt: float) -> float:
+        if not self.live:
+            return heard
+        self.t += dt
+        if bpm is not None and bpm > 30.0:
+            self.period = 60.0 / bpm
+        if beat:
+            passed = (self.t - self.beat_t) / self.period
+            self.count += max(1, int(round(passed))) if passed < 8.0 else 64      # after a long silence: a new count
+            self.beat_t = self.t
+        before, self.x = self.x, self.count + (self.t - self.beat_t) / self.period
+        if heard > 0.0:
+            late = self.HEARD_LATE_S + float(getattr(self.listener, "dynamic_audio_latency", 0.0) or 0.0) + self.lamp_s
+            self.last = self.x - late / self.period
+            for lag in self.LAGS:
+                insort(self.due, (self.last + lag, lag, heard))
+        near, due = self.NEAR_S / self.period, self.due
+        while due and due[0][0] < self.x - near:
+            due.pop(0)
+        if self.x - self.last > self.ALIVE_BEATS or self.x - self.lit < 0.2:
+            return 0.0
+        votes, power, now, seen = 0, 0.0, False, 0.0
+        for place, lag, strength in due:
+            if place > self.x + near:
+                break
+            now = now or before < place <= self.x           # one of them is exactly now
+            if lag != seen:
+                votes, power, seen = votes + 1, power + strength, lag
+        if votes < 2 or not now:
+            return 0.0
+        self.lit = self.x
+        return power / votes
+
+
 class Ears:
     """What one mode instance hears on this frame. `update()` once per frame, then read the fields."""
 
@@ -122,6 +239,9 @@ class Ears:
         self.kick = self.snare = 0.0
         self.beat = False
         self.no_beat = self.breakdown = self.silent = False
+        self.landed = False             # the kick is back, on this frame
+        self._floor = Floor(mode.listener)
+        self._snares = SnareAhead(mode.listener)
         self.since_kick = 0.0
         self.energy = 0.0
 
@@ -161,11 +281,12 @@ class Ears:
         even = int(getattr(listener, "beat_count", 0) or 0) % 2 == 0
         kick, snare, beat = self.slot("kick"), self.slot("snare"), self.slot("beat")
         self.kick = (0.7 if trusted and even else 0.0) if kick is None else clamp(kick)
-        self.snare = (0.7 if trusted and not even else 0.0) if snare is None else clamp(snare)
         self.beat = tick if beat is None else beat > 0.0
+        self.snare = (0.7 if trusted and not even else 0.0) if snare is None else clamp(self._snares(snare, self.beat, self.slot("bpm"), dt))
         self.since_kick = 0.0 if self.kick > 0.0 else self.since_kick + dt
         self.no_beat = self.flag("no_beat", False)
-        self.breakdown = self.flag("breakdown", self.since_kick > 4.0)
+        self.breakdown = self._floor(dt, self.flag("breakdown", self.since_kick > 4.0))
+        self.landed = self._floor.landed
 
 
 class KitMode(Mode):

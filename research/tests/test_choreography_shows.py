@@ -11,7 +11,7 @@ from research.choreography.profile import flashes_per_second, light
 from research.choreography.shows import ideas, transitions
 from research.choreography.shows.film import find
 from research.choreography.shows.programme import PROGRAMME
-from research.choreography.shows.stage import Moment, Stage
+from research.choreography.shows.stage import SR, Stage, perform
 
 FPS = 60
 CODES = [i.code for i in PROGRAMME]
@@ -72,13 +72,69 @@ def test_a_wild_drummer_never_makes_more_than_three_flashes(code):
         assert flashes_per_second(lit[:, zone].mean(axis=1), FPS) <= 3.0
 
 
-def test_the_promise_keeps_its_word():
+def test_the_promise_waits_for_the_kick():
     def score(k, ears, stage):
-        kick = lambda i: float(i >= 600 and i % 30 == 0)
-        ears.signals.kick = kick(k)
-        stage.ahead = [Moment(kick(i), False, "N") for i in range(k + 1, k + 241)]
-    _, show = play("The_promise", 640, score)
-    assert [t for t, text in show.log if "meets" in text] == [10.0]
+        s = ears.signals
+        s.breakdown, s.kick = 120 <= k < 600, float(not 120 <= k < 600 and k % 30 == 0)
+        s.loudness = 0.7
+    frames, show = play("The_promise", 640, score)
+    middle = show.inward < 0.03
+    assert [t for t, text in show.log if "meet" in text] == [10.0]
+    assert frames[400:600][:, middle].max() < 40 and frames[606][middle].max() > 150, "only the kick closes the thread"
+
+
+def test_the_live_room_never_knows_what_comes_next():
+    """Two songs that are the same for 4 s: the room shows the same thing for 4 s."""
+    rng = np.random.default_rng(1)
+    one = (0.2 * rng.standard_normal(6 * SR)).astype(np.float32)
+    one[:: SR // 2] = 1.0
+    two = one.copy()
+    two[4 * SR :] = 0.0
+    shows = {code: (find(code), [(0.0, 5.0)]) for code in ("The_band_mode", "The_promise", "Home_and_away")}
+    a, b = perform(one, shows), perform(two, shows)
+    for code in shows:
+        np.testing.assert_array_equal(a[code]["frames"][: 4 * FPS], b[code]["frames"][: 4 * FPS])
+    assert any((a[code]["frames"][4 * FPS :] != b[code]["frames"][4 * FPS :]).any() for code in shows)
+
+
+def live_ears(**slots):
+    analyzer = SimpleNamespace(lookahead_seconds=0.0, hardware_latency=5 / 60)
+    return SimpleNamespace(analyzer=analyzer, dynamic_audio_latency=0.0625, signals=SimpleNamespace(**slots))
+
+
+def test_the_live_snare_is_guessed_where_it_will_fall():
+    snare, lit = kit.SnareAhead(live_ears()), []
+    late = round((5 / 60 + 0.0625 + 5 / 60) * FPS)                   # the analyzer says it this much after its light was due
+    for k in range(900):
+        played = k < 600 and (k - late) % 60 == 30                   # beats 2 and 4 at 120 beats a minute, until 10 s
+        if snare(0.8 if played else 0.0, k % 30 == 0, 120.0, 1 / FPS) > 0.0:
+            lit.append(k)
+    assert lit and all(min(k % 60, 60 - k % 60) in range(28, 33) for k in lit)
+    assert min(lit) < 330 and max(lit) < 760, "found within two bars, and silent soon after the drummer stops"
+
+
+def test_the_live_floor_hears_the_kick_leave_and_return():
+    ears = live_ears(band_sub=0.0, drums_level=0.8, breakdown=False)
+    floor, moves = kit.Floor(ears), []
+    for k in range(1500):
+        kicks = not 600 <= k < 1200 and k % 30 < 8
+        ears.signals.band_sub = 0.9 if kicks or k in range(660, 668) else 0.1        # one lone deep hit at 11 s
+        before = floor.away
+        floor(1 / FPS)
+        if floor.away != before:
+            moves.append((round(k / FPS, 1), floor.away))
+    assert [away for _, away in moves] == [True, False]
+    assert 10.0 < moves[0][0] < 13.0 and moves[1][0] == 20.0
+
+
+def test_the_voice_opens_one_pillar_then_the_room():
+    def score(k, ears, stage):
+        s = ears.signals
+        s.vocal_present, s.vocal_level = k >= 400, 0.8 if k >= 400 else 0.0
+        s.beat, s.bar_position, s.bpm = k % 30 == 0, 1 + k // 30 % 4, 120.0
+    _, show = play("The_voice_walks_in", 640, score)
+    times = [t for t, _ in show.log]
+    assert len(times) == 2 and times[0] < 7.0 and times[1] == 8.0
 
 
 def test_the_memory_recognises_a_passage_and_not_a_new_one():

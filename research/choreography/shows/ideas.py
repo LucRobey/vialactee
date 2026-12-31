@@ -18,7 +18,7 @@ from research.choreography.candidates.Groove_loop_mode import Groove_loop_mode
 from research.choreography.candidates.Layer_cake_mode import Layer_cake_mode
 from research.choreography.candidates.Rally_mode import Rally_mode
 from research.choreography.candidates.Slingshot_mode import Slingshot_mode
-from research.choreography.kit import VOICE, WHITE, AutoRange, Hold, Ration, chord_parts, clamp, follow, hue_colour
+from research.choreography.kit import VOICE, WHITE, AutoRange, Floor, Hold, Ration, chord_parts, clamp, follow, hue_colour
 from research.choreography.shows.stage import Layer, Show
 from research.choreography.shows.transitions import WALK
 
@@ -131,45 +131,53 @@ class Same_chorus_same_picture(Show):
 
 
 class The_promise(Show):
-    """A sign used for nothing else: a thin warm thread leaves both ends of the canopy and meets in the middle exactly
-    when the kick returns. Reads kick five seconds ahead: it cannot work with a live microphone."""
+    """A sign used for nothing else. The kick has left: a thin warm thread starts from both ends of the canopy and grows
+    toward the middle. The longer the wait, the closer the two halves, but they never touch by themselves: only the
+    kick makes them meet. Nobody knows when, the installation neither. Reads band_sub, drums_level, breakdown, loudness."""
 
-    needs_ahead = True
+    HALF_WAY_S = 5.0
 
     def setup(self) -> None:
         self.base = Layer(self.stage, Beat_blast_kick_mode)
-        self.since = 0.0
-        self.due: Optional[float] = None                # song time of the promised kick
-        self.began = 0.0
-        self.fade = 0.0
-        x = self.stage.x
-        self.inward = np.abs(2.0 * x - 1.0)             # 1 at both ends of the canopy, 0 at its centre
+        self.floor = Floor(self.stage.listener)
+        lamps = np.flatnonzero(self.stage.canopy)          # counted lamp by lamp: the canopy has gaps
+        self.inward = np.ones(self.stage.total)            # 1 at both ends of the canopy, 0 at its middle lamp
+        self.inward[lamps[np.argsort(self.stage.x[lamps])]] = np.abs(np.linspace(-1.0, 1.0, len(lamps)))
+        self.reach = 0.0                                   # how far the thread has come, 1 = the two halves touch
+        self.shown = 0.0
         self.burst = 9.0
+        self.loud = 0.5
 
     def draw(self) -> np.ndarray:
         stage, dt = self.stage, self.stage.dt
         out = self.base.draw().copy()
-        kicked = bool(stage.s("kick", 0.0))
-        if self.due is None and self.since > 3.0:
-            coming = stage.next_kicks()
-            if len(coming) >= 3 and coming[2] - coming[0] < 2.5 and self.since + coming[0] > 6.0 and coming[0] > 1.0:
-                self.due, self.began = stage.t + coming[0], stage.t
-                self.note(f"the kick comes back in {coming[0]:.1f} s: the thread starts")
-        self.since = 0.0 if kicked else self.since + dt
+        was, gone = self.shown, self.floor.gone
+        away = self.floor(dt)
         self.burst += dt
-        gone = 0.0
-        if self.due is not None:
-            gone = clamp((stage.t - self.began) / max(0.1, self.due - self.began))
-            self.fade = 1.0
-            if stage.t >= self.due - 1e-6:
-                self.due, self.burst = None, 0.0
-                self.note("the thread meets, the kick is there")
-        out *= (1.0 - 0.9 * stage.canopy * (1.0 if self.due is not None else clamp(1.0 - self.burst / 0.8)))[:, None]
-        if self.due is not None:
-            thread = np.where(self.inward > 1.0 - gone, 0.4, 0.0) + 1.2 * np.exp(-((self.inward - (1.0 - gone)) / 0.02) ** 2)
-            out += (thread * stage.canopy)[:, None] * VOICE
+        self.loud = follow(self.loud, stage.level("loudness"), 0.2, 0.6, dt)
+        if away:
+            if was == 0.0:
+                self.note("the kick has left: the thread starts")
+                self.reach = 0.0
+            self.shown = clamp(self.shown + dt / 0.8)
+            waited = max(0.0, self.floor.gone - 1.6)
+            self.reach = follow(self.reach, 0.92 * waited / (waited + self.HALF_WAY_S), 0.3, 0.3, dt)
+        elif self.floor.landed and gone > 3.0:
+            self.burst, self.shown = 0.0, 0.0
+            self.note(f"the kick is back after {gone:.0f} s: the two halves meet")
+        else:
+            self.shown = clamp(self.shown - dt / 0.5)
+        dark = max(self.shown, clamp(1.0 - self.burst / 0.8))
+        out *= (1.0 - 0.9 * stage.canopy * dark)[:, None]
+        if self.shown > 0.0:
+            nervous = 0.012 * self.reach * self.loud * math.sin(31.0 * stage.t)     # it trembles more and more
+            edge = 1.0 - self.reach + nervous
+            thread = np.where(self.inward > edge, 0.25 + 0.3 * self.reach, 0.0) + (0.7 + 0.5 * self.reach) * np.exp(-((self.inward - edge) / 0.02) ** 2)
+            out += (self.shown * thread * stage.canopy)[:, None] * VOICE
         elif self.burst < 1.5:
-            out += (0.9 * math.exp(-self.burst / 0.35) * stage.canopy)[:, None] * VOICE
+            closed = clamp(self.burst / 0.08)                                       # the gap closes at once, then it glows
+            light = np.where(self.inward > (1.0 - self.reach) * (1.0 - closed), 1.0, 0.0) * math.exp(-self.burst / 0.4)
+            out += (light * stage.canopy)[:, None] * VOICE
         return out
 
 
@@ -228,7 +236,9 @@ class Home_and_away(Show):
     """The song lives in a family of chords. Inside the family the colours stay at home; a chord from outside lets one
     foreign colour in at the far ends of the strips, for as long as it lasts. Reads chord."""
 
-    needs_ahead = True
+    SURE_S = 0.4                                        # live: a stranger must last this long to be believed
+
+    uses_ahead = True                                   # with a look-ahead: the next second is known already
 
     def setup(self) -> None:
         self.wash, self.family = Wash(self.stage), Family()
@@ -240,10 +250,10 @@ class Home_and_away(Show):
     def draw(self) -> np.ndarray:
         stage, dt = self.stage, self.stage.dt
         outside = self.family.outside(self.family.listen(stage.s("chord", "N"), dt))
-        # ignore a stranger that will not last: the next 1.5 s are already known
+        # ignore a stranger that does not last
         soon = [self.family.outside(None if (p := chord_parts(m.chord)) is None else p[0] + 12 * p[1]) for m in list(stage.ahead)[: int(1.0 / dt)]]
         self.out_for = self.out_for + dt if outside else 0.0
-        believed = outside and (self.was or not soon or sum(soon) > 0.7 * len(soon))
+        believed = outside and (self.was or (sum(soon) > 0.7 * len(soon) if soon else self.out_for > self.SURE_S))
         if believed and not self.was:
             self.note(f"away: the chord {stage.s('chord', 'N')} is not of the family")
         elif self.was and not believed:
@@ -305,7 +315,7 @@ class The_held_chord(Show):
 class Earned_light(Show):
     """The full room is a reward. Two pillars at first, four with the kick, the bridges with the voice or after a
     while, everything for 15 s on the first real return of the kick, and four fifths afterwards. Opens by itself
-    after two minutes. Reads kick_present, vocal_present, breakdown."""
+    after two minutes. Reads kick_present, vocal_present, band_sub, drums_level, breakdown."""
 
     def setup(self) -> None:
         stage = self.stage
@@ -314,7 +324,7 @@ class Earned_light(Show):
         self.open = np.array([1.0, 0.0, 0.0, 0.0])
         self.kick = Hold(2.0, 9e9)
         self.voice = Hold(1.0, 9e9)
-        self.gone = 0.0
+        self.floor = Floor(stage.listener)
         self.party: Optional[float] = None
 
     def draw(self) -> np.ndarray:
@@ -325,11 +335,11 @@ class Earned_light(Show):
             self.note("the kick is there: four pillars")
         if (self.voice(bool(stage.s("vocal_present", False)), dt) and not voice):
             self.note("the voice is there: the bridges open")
-        away = bool(stage.s("breakdown", False))
-        if self.party is None and stage.t > 45.0 and (not away and self.gone > 6.0 or stage.t > 120.0):
+        gone = self.floor.gone
+        self.floor(dt)
+        if self.party is None and stage.t > 45.0 and (self.floor.landed and gone > 6.0 or stage.t > 120.0):
             self.party = stage.t
             self.note("the full room, for the first time")
-        self.gone = self.gone + dt if away else 0.0
         party = self.party is not None
         goal = np.array([1.0, float(self.kick.state or party), float(self.voice.state or party), float(party)])
         self.open += np.clip(goal - self.open, -dt, dt / (0.25 if party else 1.0))
@@ -431,7 +441,7 @@ class The_diary(Show):
 
 class The_round(Show):
     """The pillars sing in canon: the first plays live, each of the others repeats it one beat later. In a break the
-    delays shrink to nothing and the four are together again when the kick returns. Reads beat, bpm, breakdown."""
+    delays shrink to nothing and the four are together again when the kick returns. Reads beat, bpm, band_sub, drums_level, breakdown."""
 
     ORDER = ("v1", "v2", "v3", "v4")
 
@@ -444,13 +454,14 @@ class The_round(Show):
         self.period = 0.5
         self.out = np.zeros((self.stage.total, 3))
         self.was_away = False
+        self.floor = Floor(self.stage.listener)
         self.tints = [np.array(c) for c in ((0.15, 1.0, 1.0), (0.5, 0.45, 1.0), (1.0, 0.3, 0.9), (1.0, 0.55, 0.15))]
 
     def draw(self) -> np.ndarray:
         stage, dt = self.stage, self.stage.dt
         self.past[self.k % 600] = self.voice.draw()[stage.seg["v1"]]
         self.period = follow(self.period, 60.0 / max(50.0, float(stage.s("bpm", 120.0))), 0.5, 0.5, dt)
-        away = bool(stage.s("breakdown", False))
+        away = self.floor(dt)
         if away != self.was_away:
             self.note("the kick leaves: the pillars come together" if away else "together on the kick, then the canon starts again")
             self.was_away = away

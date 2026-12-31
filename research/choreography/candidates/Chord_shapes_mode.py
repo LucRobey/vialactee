@@ -18,8 +18,9 @@ None of these signals is rated by the owner yet (docs/contracts/music_analyzer_c
 A lab candidate: not registered, never runs on the installation. No array is created in run().
 """
 import math
+from typing import Any
 
-from research.choreography.kit import KitMode, Ration, chord_parts, follow, hue_colour
+from research.choreography.kit import is_live, KitMode, Ration, chord_parts, follow, hue_colour
 
 # indexed by the root, C first; neighbours in harmony (a fifth apart) look clearly different
 POSES = (
@@ -53,7 +54,9 @@ class Chord_shapes_mode(KitMode):
         self._warm = [hue_colour(0.91 + 0.26 * ((i * 5) % 12) / 11.0) for i in range(12)]    # pink, red, orange, gold
         self._cool = [hue_colour(0.44 + 0.34 * ((i * 5) % 12) / 11.0) for i in range(12)]    # green, cyan, blue, violet
         self._pose, self._minor = 0, False
-        self._heard = None
+        self._heard: Any = None
+        self._live = is_live(self.listener)
+        self._slide = 0.22 if self._live else SLIDE_S       # a change that is not on the beat glides
         self._heard_for = 0.0
         self._stood = 10.0
         self._beats = 0
@@ -75,7 +78,7 @@ class Chord_shapes_mode(KitMode):
         if parts != self._heard:
             self._heard, self._heard_for = parts, 0.0
         self._heard_for += dt
-        if parts is None or self._heard_for < SURE_S:
+        if parts is None or self._heard_for < (0.1 if self._live else SURE_S):
             return self._pose, self._minor
         return parts
 
@@ -84,15 +87,15 @@ class Chord_shapes_mode(KitMode):
         pose, minor = self._wanted(dt)
         self._stood += dt
         if (pose, minor) != (self._pose, self._minor) and self._stood >= STAND_S:
-            if ears.beat or ears.no_beat or self._heard_for > 0.8:
+            if self._live or ears.beat or ears.no_beat or self._heard_for > 0.8:   # live: the chord is late already
                 self._pose, self._minor, self._stood = pose, minor, 0.0
         self._kick.tick(dt)
         self._swell *= math.exp(-dt / 0.16)
         if ears.kick > 0.0 and self._kick.take():
             self._swell = 0.5 + 0.5 * ears.kick
-        self._open = follow(self._open, 1.0 if self._mine[self._pose] else 0.0, SLIDE_S, SLIDE_S, dt)
+        self._open = follow(self._open, 1.0 if self._mine[self._pose] else 0.0, self._slide, self._slide, dt)
         target = (self._cool if self._minor else self._warm)[self._pose]
         for c in range(3):
-            self._ink[c] = follow(self._ink[c], target[c], SLIDE_S, SLIDE_S, dt)
+            self._ink[c] = follow(self._ink[c], target[c], self._slide, self._slide, dt)
         if self._open > 0.02:
             self.bar(self.uc, -0.1, 1.05 * self._open, self._ink, 0.62 + 0.38 * self._swell, 0.06)
