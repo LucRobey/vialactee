@@ -92,7 +92,7 @@ class TestDataShapes(unittest.TestCase):
     def test_music_snapshot_constructible_with_no_arguments(self):
         m = MusicSnapshot()
         self.assertEqual(m.scene, "CHILL")
-        self.assertEqual(m.lookahead_seconds, 5.0)
+        self.assertEqual(m.lookahead_seconds, 0.0)
 
     def test_installation_snapshot_dimensions_are_optional(self):
         self.assertIsNone(InstallationSnapshot().room_bounds)

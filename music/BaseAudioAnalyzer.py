@@ -44,7 +44,7 @@ class BaseAudioAnalyzer(ABC):
         self.ingestion = ingestion
         self.infos = infos
         self.config = config
-        self.lookahead_seconds: float = float(infos.get("fakeDelay", 5.0))
+        self.lookahead_seconds: float = float(infos.get("fakeDelay", 0.0))
         self.hardware_latency: float = resolve_hardware_latency(infos)
 
         # 0. Truth-mirrored signal record: one slot per signal of config/music_signals.json, all None until a

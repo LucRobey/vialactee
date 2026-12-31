@@ -46,11 +46,11 @@ The root configuration file governing server launch, audio ingestion, hardware d
 
 | Key | Type | Default | Accepted Values | Subsystem | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `audio_preset` | string | `"spotify"` | `"spotify"`, `"spotify_aux"`, `"aux"`, `"mic"`, `"live_computer"`, `"live_aux"`, `"live_usb"`, `"custom"` | `Configuration_manager`, `Local_Microphone`, `AudioAnalyzer` | High-level audio routing preset. Automatically sets device IDs, channels, and delay. |
+| `audio_preset` | string | `"mic"` | `"mic"`, `"live_computer"`, `"live_aux"`, `"live_usb"`, `"spotify"`, `"spotify_aux"`, `"aux"`, `"custom"` | `Configuration_manager`, `Local_Microphone`, `AudioAnalyzer` | High-level audio routing preset. Automatically sets device IDs, channels, and delay. |
 | `useMicrophone` | boolean | `true` | `true`, `false` | `Local_Microphone`, `AudioIngestion` | Master switch for audio capture. If `false`, audio ingestion is disabled entirely. |
 | `input_device_id` | int / string / null | `null` | Device index or partial name | `Local_Microphone` | Explicit input audio device override. Ignored unless preset is `"custom"` or device not found. |
 | `output_device_id` | int / string / null | `null` | Device index or partial name | `Local_Microphone` | Explicit output audio device override for delayed lookahead playback. |
-| `fakeDelay` | float | `5.0` | $\ge 0.0$ (typically `0.0` or `5.0`) | `AudioAnalyzer`, `Listener`, `Local_Microphone` | Lookahead anticipation duration in seconds. When $> 0$, audio is delayed before speaker output. |
+| `fakeDelay` | float | `0.0` | $\ge 0.0$ (typically `0.0` or `5.0`) | `AudioAnalyzer`, `Listener`, `Local_Microphone` | Lookahead anticipation duration in seconds: `0.0` is live sound, the default; `"spotify"`, `"spotify_aux"` and `"aux"` set `5.0`. When $> 0$, audio is delayed before speaker output. |
 | `live_input_name` | string / null | `null` | Part of a device name | `Configuration_manager`, `Local_Microphone` | With a `live_*` preset: which input (or, for `live_computer`, which output) to listen to, when the right one is not found alone. Also `--live-name`. |
 | `live_input_latency` | object | `{}` | `{"computer": s, "aux": s, "usb": s}` | `Local_Microphone` | Seconds between the music being heard and its sound reaching the program, beyond what the sound card reports, for each `live_*` input. To be measured once per computer (slow-motion video): on Windows the reported times are not reliable. Without it the lights come that much late. |
 | `hardware_profile` | string | `"full"` | `"full"`, `"small"` | `Configuration_manager`, `HardwareFactory`, `Mode_master` | Physical chandelier profile. `"full"` (1,304 LEDs, 11 segs, 2 channels) or `"small"` (249 LEDs, 3 segs, 1 channel). |
@@ -83,15 +83,17 @@ The root configuration file governing server launch, audio ingestion, hardware d
 
 The `"audio_preset"` setting automates audio input and output device selection and sets the appropriate delay mode without requiring manual device IDs.
 
+**Live sound is the default** (`"mic"`, and the `live_*` presets): no look-ahead, only the sound heard so far. Presets 1 to 3 are the option with 5 s of look-ahead, for places where the program plays the music itself, such as a bar. A song file (`--song`) always goes to the output Windows is set to use, or the one the preset picks, with that output's `output_latency_by_device`; it is analyzed live unless the preset is one of the three.
+
 ```json
 {
-    "audio_preset": "spotify"
+    "audio_preset": "mic"
 }
 ```
 
 ### Supported Presets Detailed
 
-#### 1. `"spotify"` (Default — Spotify In, Windows Output with 5s Prediction)
+#### 1. `"spotify"` (Option — Spotify In, Windows Output with 5s Prediction)
 * **Goal:** Play Spotify on your computer, analyze 5s ahead for predictive lights, and play out with 5s delay through **the output Windows is set to use** (built-in speakers, or a Bluetooth speaker once you select it in Windows).
 * **Input Device:** Virtual Audio Cable (`"Line 1 (Virtual Audio Cable)"` / `"CABLE Output"`).
 * **Output Device:** The Windows default output, unless it is the virtual cable; then the first device named `"speakers"` / `"haut-parleur"`.
@@ -114,7 +116,7 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **`fakeDelay`:** `5.0s`.
 * **Audio Flow:** Audio enters through the 3.5mm jack, is analyzed 5s in advance, and plays out of the speakers 5 seconds later in sync with the chandelier.
 
-#### 4. `"mic"` (Ambient Room Microphone — Real-Time)
+#### 4. `"mic"` (Default — Ambient Room Microphone, Real-Time)
 * **Goal:** Chandelier reacts to live music or voices in the room via the laptop/PC microphone.
 * **Input Device:** Default system microphone.
 * **Output Device:** `None` (read-only `sd.InputStream`, output muted to prevent room acoustic feedback).
@@ -314,12 +316,12 @@ A Storage Place says what may play, and where. The file is read at startup by [`
 
 ## 9. Quick Configuration Recipes
 
-### Recipe A: Studio Desktop Testing (Spotify on PC, Pygame Simulation)
+### Recipe A: Studio Desktop Testing (Spotify on PC Heard Live, Pygame Simulation)
 ```json
 {
     "startServer": false,
     "useMicrophone": true,
-    "audio_preset": "spotify",
+    "audio_preset": "live_computer",
     "HARDWARE_MODE": "simulation",
     "hardware_profile": "small",
     "show_music_analyser_panel": true,
@@ -327,7 +329,7 @@ A Storage Place says what may play, and where. The file is read at startup by [`
 }
 ```
 
-### Recipe B: Live Party with External Sound System (Spotify 5s Lookahead to AUX)
+### Recipe B: Bar with External Sound System (Option: Spotify with 5s Lookahead to AUX)
 ```json
 {
     "startServer": true,
@@ -343,11 +345,11 @@ A Storage Place says what may play, and where. The file is read at startup by [`
 }
 ```
 
-### Recipe C: Guest DJ via AUX Cable
+### Recipe C: Live Band or Guest DJ via AUX Cable
 ```json
 {
     "useMicrophone": true,
-    "audio_preset": "aux",
+    "audio_preset": "live_aux",
     "HARDWARE_MODE": "esp32",
     "hardware_profile": "full",
     "luminosity": 100,

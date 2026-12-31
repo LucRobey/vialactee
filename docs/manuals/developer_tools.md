@@ -46,6 +46,7 @@ python tools/mode_studio.py -m "chaser" --leds 120 --bands 8 --model DyadicMetri
 | `--mode`, `-m` | First mode file of `modes/` in alphabetical order | Substring of the mode's module name, underscores included (e.g. `"shockwave"`, `"chaser"`, `"band_vu"`). |
 | `--leds`, `-l` | `80` | Number of simulated LEDs on the virtual strip. |
 | `--bands`, `-b` | `16` (`{8, 16}`) | Visual FFT band count (`listener.nb_of_fft_band`) exposed to modes (`asserved_fft_band` and coarse Mel `band_flux`). Defaults to `16` to match `Main.py` production (`8` is the former count, kept for comparison); the beat tracker always uses its internal 32-band log-Mel filterbank (`[visual FFT 16 · analyzer 32]`). |
+| `--lookahead` | `0` | Seconds the analyzer hears before the speakers: `0` is live sound, as on the installation; `5` is the option of the preset `spotify`. Music Studio has it too. |
 | `--model` | `MultiBandOnsetAudioAnalyzer` | Audio analyzer model, chosen at launch: `MultiBandOnsetAudioAnalyzer` (the main analyzer of the installation since 2026-11-27; `production` and `default` are other names for it), `DyadicMetricalAudioAnalyzer` (the same plus half-beats, the main analyzer until then), `AudioAnalyzer` (also `baseline`), or the class name of a research model in `research/experiments/models/`. |
 
 ### 2.2 HUD Layout (`1480 × 940`)

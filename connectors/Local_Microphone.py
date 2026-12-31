@@ -27,7 +27,7 @@ class Local_Microphone:
     def __init__(self, listener, infos):
         self.listener = listener
         self.useMicrophone          = infos.get("useMicrophone", True)
-        self.simulate_delay         = infos.get("fakeDelay", 5.0)
+        self.simulate_delay         = infos.get("fakeDelay", 0.0)
         self.input_device_id        = infos.get("input_device_id", None)
         self.output_device_id       = infos.get("output_device_id", None)
         # Live presets: "computer", "aux" or "usb", and a part of the device's name when it is not found alone

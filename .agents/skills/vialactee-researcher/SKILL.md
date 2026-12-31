@@ -61,7 +61,7 @@ class NoBeatSlotAudioAnalyzer(MultiBandOnsetAudioAnalyzer):      # the main anal
 
 Rules that decide whether the score means anything:
 
-- **Speaker time.** The analyzer hears the music `self.lookahead_seconds` (5 s) before the speakers play it. A slot must say what is being heard *now*. So measure when the audio arrives, keep the value in a delay line, and write it when the speakers reach it. [`music/BandKickSignals.py`](../../../music/BandKickSignals.py) is the working example (`_measure`, `_write_slots`). The 5 s of future are an advantage: a state signal may look both ways.
+- **Speaker time.** The analyzer hears the music `self.lookahead_seconds` before the speakers play it: 0 with live sound, the default and the target, and 5 s in the scoreboard, which has not been moved to live sound yet. A slot must say what is being heard *now*. So measure when the audio arrives, keep the value in a delay line, and write it when the speakers reach it. [`music/BandKickSignals.py`](../../../music/BandKickSignals.py) is the working example (`_measure`, `_write_slots`). A signal must work with 0: a gain that exists only thanks to the 5 s of future does not count for the installation, so report the live score too.
 - **`None` until you know.** Leave the slot `None` until the first audio has reached the speakers. `None` means "does not know"; never write a guess.
 - **No new array per tick.** Create arrays in `__init__`, use plain numbers in the update (AXIOM-02). The installation is a Raspberry Pi.
 - **Subclass and add.** Call `super()` first and do not change what it computed, unless changing an existing signal is the idea (then say so in the plan: the gate will watch every other signal).

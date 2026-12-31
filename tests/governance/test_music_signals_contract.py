@@ -128,7 +128,7 @@ class TestMusicSignalsContract(unittest.TestCase):
     def test_listener_fills_only_the_bridged_slots(self):
         for model in sorted(ANALYZER_REGISTRY):
             with self.subTest(model=model):
-                listener = Listener({"useMicrophone": False, "analyzer_model": model})
+                listener = Listener({"useMicrophone": False, "analyzer_model": model, "fakeDelay": 5.0})
                 self.assertIs(listener.signals, listener.analyzer.signals)
                 self.assertTrue(all(v is None for v in listener.signals.as_dict().values()))
                 for _ in range(8):
@@ -167,7 +167,7 @@ class TestMusicSignalsContract(unittest.TestCase):
                 self.assertTrue(all(v is None for v in listener.signals.as_dict().values()))
 
     def test_a_slot_written_by_the_analyzer_is_seen_through_the_listener(self):
-        listener = Listener({"useMicrophone": False})
+        listener = Listener({"useMicrophone": False, "fakeDelay": 5.0})   # nothing measured reaches the slots yet
         listener.analyzer.signals.tom = 0.7                # two slots that nothing produces yet
         listener.analyzer.signals.vocal_present = True
         listener.update(1.0 / 60.0)

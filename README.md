@@ -17,7 +17,7 @@ It listens to acoustic room audio in real time, extracts dual-resolution Mel spe
   ```
 
 ### 2. Run Desktop Simulation (Pygame GUI)
-To launch the chandelier simulator on PC with a microphone or Spotify loopback:
+To launch the chandelier simulator on PC with a microphone or another sound input:
 ```bash
 python Main.py
 ```
@@ -29,11 +29,11 @@ This spawns:
 
 #### Sound: where it comes from, where it goes
 Set `"audio_preset"` in `config/app_config.json` (all presets: [Audio Presets](./docs/reference/configuration_schemas.md#3-audio-presets-audio_preset)):
-- **Spotify on this PC** (`"spotify"`, the default): send Spotify to a virtual audio cable in the Windows volume mixer. The program analyzes the music, then plays it 5 seconds later, so the lights know what is coming.
-- **A phone or a deck on the line input** (`"aux"`): same 5-second delay.
-- **Live, with no delay:** `python Main.py --live computer` (what this Windows computer plays), `--live aux` or `--live usb`. The next beat is guessed ahead.
-- **An MP3 or WAV file:** `python Main.py --song "Palladium"` (a path, or a name found in `assets/musics/mp3_files/`).
-- **Which output:** with `"spotify"` and `"aux"`, and for a file played under them, the sound goes to the output Windows is set to use. `"spotify_aux"` picks a headphone or line output by its name instead.
+- **Live, with no delay (the default, `"mic"`):** the program listens to the room through the computer's microphone. It knows only the sound heard so far, and guesses the next beat ahead.
+- **Live from a cable or from this computer:** `python Main.py --live usb` or `--live aux` (a sound card, a mixing desk), `--live computer` (what this Windows computer plays, Spotify included). To keep one: `"live_usb"`, `"live_aux"` or `"live_computer"`.
+- **Option, 5 seconds of look-ahead:** the program receives the music, then plays it 5 seconds later, so the lights know what is coming. Only where the program plays the music itself, such as a bar. `"spotify"`: send Spotify to a virtual audio cable in the Windows volume mixer. `"aux"`: a phone or a deck on the line input.
+- **An MP3 or WAV file:** `python Main.py --song "Palladium"` (a path, or a name found in `assets/musics/mp3_files/`). Analyzed live too, unless the preset is one with the 5 seconds.
+- **Which output:** with `"spotify"` and `"aux"`, and for a file, the sound goes to the output Windows is set to use. `"spotify_aux"` picks a headphone or line output by its name instead.
 - **Bluetooth speaker:** connect it and select it as the Windows output *before* starting the program (the device list is read once at start). A Bluetooth speaker plays late and its driver does not say by how much: give the delay in `"output_latency_by_device"`, for example `{"JBL": 0.2}` (part of the device name, seconds), and adjust by ear.
 
 ### 3. Run Fast CI & Governance Verification
@@ -50,7 +50,7 @@ Vialactée is strictly governed by **The 9 Untouchable Golden Axioms (Tier 0)**:
 2. **[AXIOM-02: Zero Dynamic Heap Allocations](./docs/axioms/AXIOM-02_ZERO_ALLOCATION.md)**: 0 heap allocations inside the render hot loop; decoupled WebSocket telemetry.
 3. **[AXIOM-03: Physical Chandelier Geometry](./docs/axioms/AXIOM-03_HARDWARE_GEOMETRY.md)**: Unified JSON single truth; vertical strips physically wired bottom-up (`step.y = -1`).
 4. **[AXIOM-04: Network Transport Protocols](./docs/axioms/AXIOM-04_NETWORK_PROTOCOLS.md)**: UDP datagrams $\le 1,202\text{ B}$ (safe from MTU fragmentation); $\le 10\text{ Hz}$ telemetry.
-5. **[AXIOM-05: Predictive Lookahead Sync](./docs/axioms/AXIOM-05_LOOKAHEAD_SYNC.md)**: Speaker cone back-projection ($T_{\text{speaker}}$) with $< 50\text{ ms}$ perceptual sync; live sound has no delay, its beats are predicted ahead.
+5. **[AXIOM-05: Predictive Lookahead Sync](./docs/axioms/AXIOM-05_LOOKAHEAD_SYNC.md)**: $< 50\text{ ms}$ perceptual sync. Live sound is the default: no delay, beats predicted ahead; the 5 s look-ahead ($T_{\text{speaker}}$ back-projection) is an option.
 6. **[AXIOM-06: Perceptual Invariance & Real-Beat Gating](./docs/axioms/AXIOM-06_PERCEPTUAL_RHYTHM.md)**: Graceful volume decay on low confidence; strobes gated by `is_real_beat`.
 7. **[AXIOM-07: Code Governance & 500-Line Ratchet](./docs/axioms/AXIOM-07_CODE_GOVERNANCE.md)**: 500-line cap on production files; grandfathered files only shrink.
 8. **[AXIOM-08: Clean-Room Zero-Regression Gate](./docs/axioms/AXIOM-08_RESEARCH_REGRESSION.md)**: Immutable benchmark ground truth; zero regression gate on beat models.
