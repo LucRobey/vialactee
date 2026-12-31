@@ -224,7 +224,7 @@ class MusicalContextEngine:
             self._update_modulation_facade()
             return
 
-        lookahead = float(getattr(getattr(self.listener, "analyzer", None), "lookahead_seconds", 5.0))
+        lookahead = float(getattr(getattr(self.listener, "analyzer", None), "lookahead_seconds", 0.0))
 
         # Case B: BUILDUP Scene Progression & Landing
         if self._current_scene is MusicalScene.BUILDUP:

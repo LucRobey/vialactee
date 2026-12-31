@@ -72,7 +72,7 @@ def draw(path, effects, seconds):
     """The pictures of each effect, all hearing the same song: {effect: pictures}."""
     from core.Mode_master import Mode_master
     from music.api import Listener
-    from tools.choreography_probe import HOP, OfflineClock, load_audio_mono, step_listener
+    from tools.choreography_probe import HOP, OfflineClock, load_audio_mono, step_listener, window_lag
     from tools.listener_config import build_listener_infos
 
     song = load_audio_mono(str(path))
@@ -89,7 +89,7 @@ def draw(path, effects, seconds):
     with patch("time.monotonic", lambda: now[0]), OfflineClock() as clock:
         listener = Listener(dict(infos))
         listener.is_externally_clocked = True
-        listener.dynamic_audio_latency = 0.0
+        listener.dynamic_audio_latency = window_lag(listener) / 44100.0
         apps = {}
         for name in effects:
             strips = [np.zeros((size, 3), np.uint8).view(Strip) for size in outputs]
@@ -100,7 +100,7 @@ def draw(path, effects, seconds):
             app.handle_panel_command({"type": "set_locked", "locked": True})
             apps[name] = app, strips
         for step in range((seconds + WARM_UP_S) * 60):
-            step_listener(listener, song, (first_step + step) * HOP, clock)
+            step_listener(listener, song, (first_step + step) * HOP - window_lag(listener), clock)
             now[0] += 1 / 60
             if step % 2:
                 picture = step // 2 - WARM_UP_S * APP_RATE

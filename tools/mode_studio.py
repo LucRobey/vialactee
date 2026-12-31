@@ -99,17 +99,21 @@ def load_studio_model_class(model_name: str, repo_root: str) -> Type[BaseAudioAn
 
 class AudioStreamer:
     """
-    Sample-accurate audio streamer using sounddevice with 5.0s predictive lookahead.
-    Feeds future audio chunks to Listener.process_raw_audio() while streaming
+    Sample-accurate audio streamer using sounddevice with the look-ahead of the listener (0 by default: live sound).
+    Feeds audio chunks to Listener.process_raw_audio() while streaming
     speaker-time audio to physical speakers in perfect synchronization.
     """
+    HALF_WINDOW = 2048      # samples: half of the analyzer's window
 
     def __init__(self, audio_file_path: str, listener: Listener, sample_rate: int = 44100):
         self.file_path = audio_file_path
         self.listener = listener
         self.sample_rate = sample_rate
-        self.lookahead_seconds = getattr(listener.analyzer, 'lookahead_seconds', 5.0)
+        self.lookahead_seconds = getattr(listener.analyzer, 'lookahead_seconds', 0.0)
         self.lookahead_samples = int(self.lookahead_seconds * self.sample_rate)
+        # Live sound: the analyzer's window ends at the sound heard now, so its centre is half a window old
+        self.window_lag = 0 if self.lookahead_seconds > 0 else self.HALF_WINDOW
+        listener.dynamic_audio_latency = self.window_lag / self.sample_rate
 
         # Load audio data via soundfile (supports fast MP3/WAV read)
         print(f"Loading audio: {os.path.basename(audio_file_path)}...")
@@ -196,7 +200,7 @@ class AudioStreamer:
         return float(self.get_actual_speaker_sample()) / float(self.sample_rate)
 
     def seek(self, target_seconds: float, sync_offset_seconds: float = 0.0) -> None:
-        """Seek to a specific song timestamp and re-prime the 5s lookahead buffer."""
+        """Seek to a specific song timestamp and prime the analyzer again."""
         target_sample = int(np.clip(target_seconds * self.sample_rate, 0, max(0, self.total_samples - 1024)))
         self.speaker_sample_pos = target_sample
         if hasattr(self.listener, 'reset'):
@@ -207,10 +211,12 @@ class AudioStreamer:
 
     def prime_analyzer(self, sync_offset_seconds: float = 0.0) -> None:
         """
-        Fast-forwards 300 frames (~5s lookahead) leading up to current speaker position.
+        Runs the 300 frames (5 s) that lead to where the analyzer listens.
         Ensures ODF lookahead buffer, template bank, and delay ring buffer are primed immediately.
         """
-        start_ingest = self.get_actual_speaker_sample() + int(sync_offset_seconds * self.sample_rate)
+        # The 300 ticks end where the analyzer listens: the look-ahead after the speakers, or, live, the sound heard now
+        start_ingest = (self.get_actual_speaker_sample() + int(sync_offset_seconds * self.sample_rate)
+                        + self.lookahead_samples - self.window_lag - 300 * self.hop_samples)
         now = time.time()
 
         for i in range(300):
@@ -248,6 +254,7 @@ class AudioStreamer:
         target_ingest = (
             actual_speaker
             + self.lookahead_samples
+            - self.window_lag
             + int(sync_offset_seconds * self.sample_rate)
         )
 
@@ -496,6 +503,7 @@ class StudioApp:
         nb_leds: int = 80,
         model_name: str = "MultiBandOnsetAudioAnalyzer",
         nb_fft_bands: int = PRODUCTION_VISUAL_FFT_BANDS,
+        lookahead_seconds: float = 0.0,
     ):
         pygame.init()
         pygame.font.init()
@@ -547,14 +555,12 @@ class StudioApp:
         self.nb_bands = int(nb_fft_bands)
 
         # 1. Initialize Listener with exact production config and injected analyzer
-        listener_infos = build_listener_infos(self.nb_bands)
+        listener_infos = build_listener_infos(self.nb_bands, lookahead_seconds)
         self.listener = Listener(listener_infos, analyzer_class=self.model_class)
         self.analyzer_bands = int(
             getattr(self.listener.analyzer, "nb_bands", 0)
             or len(self.listener.ingestion.multiband_fft_values)
         )
-        # In mode_studio (direct digital audio feed), zero out the artificial microphone ADC buffer delay
-        self.listener.dynamic_audio_latency = 0.0
 
         # Load persisted A/V sync calibration offset (milliseconds)
         self.sync_config_file = os.path.join(_HERE, "studio_sync.json")
@@ -587,7 +593,7 @@ class StudioApp:
         self.status_msg_time = time.time()
         self.status_color = self.ACCENT_GREEN if success else self.ACCENT_RED
 
-        # Prime lookahead buffer so initial playback begins locked
+        # Prime the analyzer so initial playback begins locked
         self.streamer.prime_analyzer(self.sync_offset_ms / 1000.0)
 
     def get_text(self, font: pygame.font.Font, text: str, color: Tuple[int, int, int]) -> pygame.Surface:
@@ -1410,7 +1416,7 @@ class StudioApp:
         tag_surf = self.get_text(self.font_mono, f"[{s_tag}]", s_col)
         self.screen.blit(tag_surf, (x + 22 + s_surf.get_width(), sy + 20))
 
-        live_s_surf = self.get_text(self.font_tiny, f"Live (+5s): {int(s_live * 100)}%", self.TEXT_DIM)
+        live_s_surf = self.get_text(self.font_tiny, f"Live (+{self.listener.analyzer.lookahead_seconds:.0f}s): {int(s_live * 100)}%", self.TEXT_DIM)
         self.screen.blit(live_s_surf, (x + w - live_s_surf.get_width() - 16, sy + 22))
 
         # Meter with Schmitt deadband [s_low, s_high]
@@ -1451,7 +1457,7 @@ class StudioApp:
         t_tag_surf = self.get_text(self.font_mono, f"[{t_tag}]", t_col)
         self.screen.blit(t_tag_surf, (x + 22 + t_surf.get_width(), ty + 20))
 
-        live_t_surf = self.get_text(self.font_tiny, f"Live (+5s): {int(t_live * 100)}%", self.TEXT_DIM)
+        live_t_surf = self.get_text(self.font_tiny, f"Live (+{self.listener.analyzer.lookahead_seconds:.0f}s): {int(t_live * 100)}%", self.TEXT_DIM)
         self.screen.blit(live_t_surf, (x + w - live_t_surf.get_width() - 16, ty + 22))
 
         # Meter with Schmitt deadband [t_low, t_high]
@@ -1904,6 +1910,8 @@ def main():
         default=PRODUCTION_VISUAL_FFT_BANDS,
         help="Visual FFT band count fed to modes (default 16 = production; 8 for legacy comparison). The analyzer keeps its own 32-band filterbank."
     )
+    parser.add_argument("--lookahead", type=float, default=0.0,
+                        help="Seconds the analyzer hears before the speakers (default 0: live sound; 5 as with the preset 'spotify')")
     args = parser.parse_args()
     if args.bands not in (8, 16):
         print(f"[Warning] --bands={args.bands} is non-standard (expected 8 for production or 16 for transition preview).")
@@ -1951,6 +1959,7 @@ def main():
             nb_leds=args.leds,
             model_name=args.model,
             nb_fft_bands=args.bands,
+            lookahead_seconds=args.lookahead,
         )
         app.run()
     finally:

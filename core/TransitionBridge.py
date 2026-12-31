@@ -51,7 +51,7 @@ def build_music_snapshot(listener: Any) -> MusicSnapshot:
     """Freeze what the sector needs to know about the music this frame."""
     ctx = getattr(listener, "context", None)
     analyzer = getattr(listener, "analyzer", None)
-    lookahead = _f(getattr(analyzer, "lookahead_seconds", 5.0), 5.0)
+    lookahead = _f(getattr(analyzer, "lookahead_seconds", 0.0), 0.0)
 
     if ctx is None:
         return MusicSnapshot(

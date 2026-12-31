@@ -122,7 +122,7 @@ class Transition_Director:
 
         # Lookahead: Check live audio feed for incoming events before they render
         if music is not None:
-            lookahead = max(0.0, float(getattr(music, "lookahead_seconds", 5.0)))
+            lookahead = max(0.0, float(getattr(music, "lookahead_seconds", 0.0)))
             if getattr(music, "live_is_song_change", False):
                 self.upcoming_song_change_countdown = lookahead
                 self._song_change_armed = True
@@ -226,7 +226,7 @@ class Transition_Director:
 
         if is_drop_pred:
             if not self._drop_buildup_armed and not self.is_in_transition and not self.is_pending and not self.locked and self.cooldown_remaining <= 0.0:
-                lookahead = drop_countdown if drop_countdown > 0.0 else max(0.0, float(getattr(music, "lookahead_seconds", 5.0)))
+                lookahead = drop_countdown if drop_countdown > 0.0 else max(0.0, float(getattr(music, "lookahead_seconds", 0.0)))
                 if lookahead > 0.4:
                     self._drop_buildup_armed = True
                     self.is_pending = True

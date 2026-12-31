@@ -2,7 +2,7 @@
     "startServer": false,
     "useMicrophone": true,
     "analyzer_model": "MultiBandOnsetAudioAnalyzer",
-    "audio_preset": "spotify",
+    "audio_preset": "mic",
     "output_latency_by_device": {
         "WONDERBOOM 2": 0.19
     },

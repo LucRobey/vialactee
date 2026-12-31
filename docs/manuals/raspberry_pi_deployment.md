@@ -33,8 +33,9 @@ This script:
    aplay -l
    ```
 2. Configure `audio_preset` in `config/app_config.json`:
-   - `"mic"`: Real-time room microphone (`fakeDelay: 0.0`).
-   - `"aux"`: External line-in through 3.5mm / USB capture with 5.0s lookahead delay (`fakeDelay: 5.0`).
+   - `"mic"` (default): Real-time room microphone (`fakeDelay: 0.0`).
+   - `"live_usb"`, `"live_aux"`: Real-time USB sound card or line input (`fakeDelay: 0.0`).
+   - `"aux"` (option): External line-in through 3.5mm / USB capture with 5.0s lookahead delay (`fakeDelay: 5.0`).
    - `"custom"`: Explicit `input_device_id` and `output_device_id`.
 
 ### B. Bluetooth A2DP Sink (Smartphone Streaming)
@@ -55,7 +56,7 @@ To stream music directly from a smartphone to the Raspberry Pi:
    ```
 
 ### C. Bluetooth Speaker as the Sound Output
-This is the other direction: the program plays the delayed sound through a Bluetooth speaker. The presets `"spotify"` and `"aux"` send the sound to the system's default output (on Windows, the output selected in the sound settings), so connect and select the speaker *before* starting the program: the device list is read once at start. A Bluetooth speaker plays late and its driver does not report the delay, so give it in `config/app_config.json` with `"output_latency_by_device"`, for example `{"JBL": 0.2}` (part of the device name, seconds), and adjust by ear. Details: section 3 of [`docs/reference/configuration_schemas.md`](../reference/configuration_schemas.md).
+This is the other direction: the program plays the delayed sound through a Bluetooth speaker. The presets `"spotify"` and `"aux"` (the option with 5 s of look-ahead) send the sound to the system's default output (on Windows, the output selected in the sound settings), so connect and select the speaker *before* starting the program: the device list is read once at start. A Bluetooth speaker plays late and its driver does not report the delay, so give it in `config/app_config.json` with `"output_latency_by_device"`, for example `{"JBL": 0.2}` (part of the device name, seconds), and adjust by ear. Details: section 3 of [`docs/reference/configuration_schemas.md`](../reference/configuration_schemas.md).
 
 ---
 

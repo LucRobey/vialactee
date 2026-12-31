@@ -53,7 +53,7 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 | `is_verse_chorus_change` | `listener.is_verse_chorus_change` | Speaker-time structural trigger, gated by `5.0 s` security cooldown and `TRANSITION_DUAL` lock. |
 | `live_is_song_change` | `listener.live_is_song_change` | Starts `lookahead_seconds` countdown timer in `transitions/director.py`, gated by security cooldown. |
 | `live_is_verse_chorus_change` | `listener.live_is_verse_chorus_change` | Starts `lookahead_seconds` structural countdown timer in `transitions/director.py`, gated by security cooldown. |
-| `lookahead_seconds` | `analyzer.lookahead_seconds` | Lookahead horizon (`5.0 s`) used to initialize boundary countdowns. |
+| `lookahead_seconds` | `analyzer.lookahead_seconds` | Lookahead horizon (`0.0 s` with live sound, the default; `5.0 s` as an option) used to initialize boundary countdowns. With `0.0 s` a boundary counts as arrived at once. |
 
 ---
 
@@ -200,8 +200,8 @@ Each transition in `TRANSITION_FAMILIES` belongs to a `frozenset` of one or more
 | Director timer (`auto_transition_time`, default 20 s), skipped if `locked` (locking also withdraws any queued, not-yet-started transition; a running one finishes) | `update()` (reason: `timer`) | yes | auto |
 | Song change countdown arrival at speakers (`upcoming_song_change_countdown <= 0.0`) | `update()` (reason: `song_change`) | no | auto |
 | Structural change countdown arrival at speakers (`upcoming_structural_change_countdown <= 0.0`) | `update()` (reason: `structural_change`) | no | auto |
-| Pre-drop lookahead alignment (`drop_countdown > 0` or `scene == BUILDUP`) | `update()` (reason: `pre_drop_buildup`) | no | `explosion` ($D = \text{lookahead} / 0.80$) |
-| Real-time drop impact transient (`is_drop_impact = True`) | `update()` (reason: `drop_impact`) | no | `explosion` 0.4 s (snaps active explosion to $\ge 0.80$) |
+| Pre-drop lookahead alignment (`drop_countdown > 0` or `scene == BUILDUP`), only with the look-ahead | `update()` (reason: `pre_drop_buildup`) | no | `explosion` ($D = \text{lookahead} / 0.80$) |
+| Real-time drop impact transient (`is_drop_impact = True`), only with the look-ahead: `DROP_IMPACT` follows `BUILDUP` | `update()` (reason: `drop_impact`) | no | `explosion` 0.4 s (snaps active explosion to $\ge 0.80$) |
 | UI `go_to_next_configuration` / Simulator Transition Tester | `request_next(technique=..., duration=...)` (reason: `request_next`) | yes (1.2 s beat window) | auto or explicit `technique` & optional `duration` ($N$ s) |
 | UI `manual_drop` | `request_drop()` (reason: `request_drop`) | no | forced `explosion` 0.4 s |
 | UI `select_transition` | retired | n/a | n/a |

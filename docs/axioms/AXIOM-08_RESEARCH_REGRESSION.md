@@ -13,7 +13,7 @@
    - Correcting the truth is a separate piece of work, **truth building**, done on the owner's ruling (2026-11-22): the tools are rerun, or the owner corrects by ear in the review tool, and the truth is rebuilt. It is never part of a research run.
    - Only truth that is strong enough may grade: timed or accepted by the owner's ear (`H`, `A`), two tools agreeing (`M2`), or an exact measurement (`X`). One tool alone (`M1`) is indicative. Weak truth (`W`) never counts.
 2. **Grading goes through the real path.**
-   A candidate is graded by the scoreboard (`research/scoreboard/`): inside the production `Listener`, with the look-ahead the installation has, each signal read at speaker time and compared with the truth value it mirrors (`config/music_signals.json`). A run may not change the grading tools, the signal list or the track split.
+   A candidate is graded by the scoreboard (`research/scoreboard/`): inside the production `Listener`, with the 5 s look-ahead (the default of the installation until 2026-12-31; live sound is now its default, and the scoreboard has not been moved to it yet), each signal read at speaker time and compared with the truth value it mirrors (`config/music_signals.json`). A run may not change the grading tools, the signal list or the track split.
 3. **Tune on the open tracks, check once on the others.**
    The tracks are split in two (`research/scoreboard/split.json`; the list is the owner's). A candidate may be tuned on the open tracks as often as needed. It is checked on the other tracks **once**, gets one number per signal, and the run is then frozen: a new idea is a new run.
 4. **The per-signal gate.**

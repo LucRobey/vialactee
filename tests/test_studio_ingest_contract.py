@@ -33,6 +33,7 @@ def _make_streamer(listener, steps_behind):
     s.sample_rate = 44100
     s.hop_samples = 735
     s.lookahead_samples = 0
+    s.window_lag = 0
     s.mono_data = np.zeros(44100 * 5, dtype=np.float32)
     s.total_samples = len(s.mono_data)
     s.ingest_sample_pos = 0

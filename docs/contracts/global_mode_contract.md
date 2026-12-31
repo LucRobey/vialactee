@@ -92,7 +92,7 @@ Global modes operate within a strict architectural sandbox. Concrete modes never
 Audio signals originate in `music/` and pass through `music/Listener.py` and `music/MusicalContextEngine.py`. 
 
 #### The Dual Time-Horizon Invariant ($T_{\text{lookahead}}$ vs $T_{\text{speaker}}$)
-The beat tracking engine employs a 5.0-second lookahead window (`fakeDelay = 5.0s`) to identify tempo and phase without causal tracking lag:
+**Live sound is the default (`fakeDelay = 0`): there is no look-ahead, and both horizons are the same instant.** A Global Mode must work with that: never count on `BUILDUP`, `DROP_IMPACT`, `drop_hit`, `drop_decay` or `drop_countdown`, which stay silent live. With the optional 5.0-second look-ahead (`fakeDelay = 5.0s`) the two horizons separate:
 1. **Lookahead Horizon ($T_{\text{lookahead}} = t$):** Raw signals exiting the DSP front-end are prefixed with `live_*` (e.g. `live_asserved_total_power`, `live_beat_trust`, `live_is_song_change`). **Forbidden in visual modes.** Reading lookahead signals causes visual impacts to anticipate physical sounds by up to 5 seconds.
 2. **Speaker Horizon ($T_{\text{speaker}} = t - 5.0\text{s}$):** Signals delayed through the circular ring buffer in `music/Listener.py`. **Mandatory for all Global Modes.** Ensures visual motion aligns with sound waves reaching spectators' ears within $< 50\text{ ms}$ (AXIOM-05).
 
