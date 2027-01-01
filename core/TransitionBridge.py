@@ -51,6 +51,7 @@ def build_music_snapshot(listener: Any) -> MusicSnapshot:
     """Freeze what the sector needs to know about the music this frame."""
     ctx = getattr(listener, "context", None)
     analyzer = getattr(listener, "analyzer", None)
+    signals = getattr(listener, "signals", None)
     lookahead = _f(getattr(analyzer, "lookahead_seconds", 0.0), 0.0)
 
     if ctx is None:
@@ -91,6 +92,8 @@ def build_music_snapshot(listener: Any) -> MusicSnapshot:
         lookahead_seconds=lookahead,
         drop_countdown=_f(getattr(ctx, "drop_countdown", 0.0)),
         is_drop_imminent=bool(getattr(ctx, "is_drop_imminent", False)),
+        bar_position=int(_f(getattr(signals, "bar_position", None))),
+        is_kick_away=getattr(signals, "kick_present", None) is False,
     )
 
 

@@ -63,7 +63,7 @@ class Listener:
         self._claimed = tuple(n for n in getattr(self.analyzer, 'claimed_slots', ()) if n in BRIDGED)
         self._claimed_values = [None] * len(self._claimed)
         # One-frame signals held for the display loop (begin_display_frame); inactive until the display uses it.
-        self._hold = DisplayHold()
+        self._hold, self._ticked_s = DisplayHold(), 0.0
 
         # Ring buffer dimensions
         lookahead = getattr(self.analyzer, 'lookahead_seconds', 0.0)
@@ -155,6 +155,7 @@ class Listener:
         if hasattr(self.analyzer, 'reset'):
             self.analyzer.reset()
 
+    frame_dt: Optional[float] = None    # seconds of music between two drawn frames (`dt` is one analyzer tick)
     def update(self, fixed_dt: Optional[float] = None) -> None:
         self._delayed_is_song_change = False
         self._delayed_is_verse_chorus_change = False
@@ -170,7 +171,7 @@ class Listener:
             self.dt = current_time - self.last_env_time
             self.fps_ratio = max(0.001, self.dt * 60.0)
         self.last_env_time = current_time
-
+        self._ticked_s += self.dt
         if not self.ingestion.useMicrophone:
             self.ingestion.apply_fake_fft(self.fps_ratio)
         self.ingestion.update_band_means_and_smoothed_values(self.fps_ratio)
@@ -242,6 +243,7 @@ class Listener:
         the previous frame visible for this frame. Without it a signal lasting one 1/60 s tick is missed by a
         30 FPS reader about half the time."""
         self._hold.publish(self._tick_signals)
+        self.frame_dt, self._ticked_s = max(1e-4, self._ticked_s), 0.0
         self.context._publish_events()
 
     def tap_beat(self, at: Optional[float] = None) -> Optional[Dict[str, Any]]:

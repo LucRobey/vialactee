@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2027-01-01** | [`2027-01-01_owner_choice_enters_the_show.md`](2027-01-01_owner_choice_enters_the_show.md) | Claude | The 15 lab ideas chosen by the owner enter the show: 4 Global Modes, 5 local modes, 5 upgraded modes, 1 transition; these modes now run at their true speed at 30 FPS | IN REVIEW |
 | **2027-01-01** | [`2027-01-01_live_snare_bar_breakdown.md`](2027-01-01_live_snare_bar_breakdown.md) | Claude | Live sound: the snare is guessed ahead and lit on time, the first beat of the bar is counted right with the lamps' delay, the end of a break is heard after 0.1 s | COMPLETED |
 | **2026-12-31** | [`2026-12-31_live_sound_by_default.md`](2026-12-31_live_sound_by_default.md) | Claude Opus 5.6 | Live sound, with no look-ahead, is the default of the program, the tools and the documents; the 5 s look-ahead stays as an option | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_strict_present.md`](2026-12-29_music_lab_cycle_strict_present.md) | Claude | Music lab, `vocal_present` (M53): the strict network votes too; false voices 4.7 to 4.0%, missed singing 33 to 30%; approved, in the main analyser | COMPLETED |

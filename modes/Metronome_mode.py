@@ -8,6 +8,13 @@ Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no
 rated by the owner yet. Without a beat the metronome stops ticking and breathes with the loudness; while the
 kick is away its ticks are softer.
 While `kick` is empty the mode behaves as it did without them.
+
+Since 2027-01-01 (owner's choice in the choreography lab): The bright tick falls on the first beat of the bar instead of every other beat.
+
+Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
+
+    bar_position   fallback (empty, or 0 = unknown): every other beat, as today
 """
 from typing import List, Dict, Any
 import math
@@ -23,6 +30,7 @@ class Metronome_mode(Mode.Mode):
 
     Lead: beat (metronomic pulse). Secondary: none. Macro: accent color.
     """
+    FRAME_DT: bool = True
     LEAD = "beat"
     SECONDARY = ()
 
@@ -81,6 +89,11 @@ class Metronome_mode(Mode.Mode):
             "green": np.array([57.0, 255.0, 20.0], dtype=np.float64),
         }
 
+    def _bright_tick(self, count: int) -> bool:
+        """The first beat of the bar; every other beat while the bar is not known."""
+        position = getattr(getattr(self.listener, "signals", None), "bar_position", None)
+        return int(position) == 1 if position else count % 2 == 0
+
     def run(self) -> None:
         if self.nb_of_leds <= 0:
             return
@@ -108,7 +121,7 @@ class Metronome_mode(Mode.Mode):
             tick = flash_env * (BREAK_TICK + (1.0 - BREAK_TICK) * self.heard.here)
             effective_val = max(0.0, min(1.0, lock * tick + (1.0 - lock) * acoustic_env))
 
-            if count % 2 == 0 or not self.alternate_sub_beats:
+            if self._bright_tick(count) or not self.alternate_sub_beats:
                 self.base_color[:] = self.highlight_color
             else:
                 custom = self.custom_accents.get(self.accent_color)

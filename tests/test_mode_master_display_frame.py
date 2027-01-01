@@ -51,5 +51,22 @@ class TestDisplayFrame(unittest.TestCase):
         self.assertEqual(order[:2], ["tick", "collect"])
 
 
+
+def test_a_mode_gets_the_time_between_two_drawn_frames():
+    """Two analyzer ticks per drawn frame: FRAME_DT modes count 1/30 s, the others keep reading one tick."""
+    from modes.Rally_mode import Rally_mode
+    from modes.Rainbow_mode import Rainbow_mode
+    from music.api import Listener
+    import numpy as np
+
+    listener = Listener({"useMicrophone": False})
+    made = [cls("m", "Segment v1", listener, None, list(range(20)), np.zeros((20, 3), dtype=np.int32), {}) for cls in (Rally_mode, Rainbow_mode)]
+    for _ in range(3):
+        listener.update(fixed_dt=1 / 60)
+        listener.update(fixed_dt=1 / 60)
+        listener.begin_display_frame()
+    assert abs(made[0].dt - 1 / 30) < 1e-9 and abs(made[1].dt - 1 / 60) < 1e-9
+
+
 if __name__ == "__main__":
     unittest.main()

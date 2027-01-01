@@ -7,7 +7,7 @@ Governance and behavioral stimulus tests for Law 7 (One Lead Timescale) in docs/
 4. docs/reference/modes_catalog.md shows the exact same Lead and Secondary as the code.
 5. DriverMuteProxy exposes all Listener/MusicalContextEngine attributes read by modes and faithfully
    mutes each of the 5 channels (beat, level, spectrum, transient, macro) across 8 and 16 bands.
-6. Stimulus measurement across all 13 modes verifies provenance, in-process determinism, finite metrics
+6. Stimulus measurement across all 18 modes verifies provenance, in-process determinism, finite metrics
    (8 and 16 bands), and enforces calibrated Phase 4a/4b lead-dominance thresholds on conforming modes.
 """
 import ast
@@ -45,7 +45,7 @@ from tools.choreography_matrix import (
 )
 
 
-# All 13 registered modes conform to Law 7 (Batches 1-4 redesigns landed).
+# All 18 registered modes conform to Law 7 (Batches 1-4 redesigns landed).
 CONFORMING_MODES_PHASE_4A = frozenset({
     "Bary_rainbow_mode",
     "Shining_stars_mode",
@@ -60,6 +60,12 @@ CONFORMING_MODES_PHASE_4A = frozenset({
     "Middle_bar_mode",
     "Chromatic_chaser_mode",
     "Extending_waves_mode",
+    # chosen by the owner on 2027-01-01
+    "Layer_cake_mode",
+    "Rally_mode",
+    "Groove_loop_mode",
+    "Chord_road_mode",
+    "Singers_lantern_mode",
 })
 
 # Calibrated thresholds from the Phase 4a 13 x 4 empirical measurement matrix:
@@ -393,7 +399,7 @@ class TestChoreographyStimulusMeasurement(unittest.TestCase):
     def test_all_registered_modes_stimulus_and_calibrated_dominance(self):
         """Run the 13 x 4 synthetic stimulus suite (16 bands); verify finite metrics and enforce dominance on conforming modes."""
         results = measure_all_registered_modes(**MATRIX_CONFIG, nb_bands=DEFAULT_NB_BANDS)
-        self.assertEqual(len(results), 13)
+        self.assertEqual(len(results), 18)
 
         conforming_failures = []
         for r in results:
@@ -434,7 +440,7 @@ class TestChoreographyStimulusMeasurement(unittest.TestCase):
     def test_all_registered_modes_8_bands_diagnostic(self):
         """Run the 13 x 4 synthetic stimulus suite at 8 bands (legacy compatibility diagnostic: finite metrics, prints report)."""
         results_8 = measure_all_registered_modes(**MATRIX_CONFIG, nb_bands=8)
-        self.assertEqual(len(results_8), 13)
+        self.assertEqual(len(results_8), 18)
         for r in results_8:
             mode_name = r["mode"]
             for key in ("r_std_full", "r_diff_full", "r_std_mute_lead", "r_std_mute_sec", "r_std_mute_all"):
