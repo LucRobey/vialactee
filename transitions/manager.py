@@ -29,6 +29,7 @@ from transitions.stagger import (
     generate_staggered_configs,
     select_stagger_pattern,
 )
+from transitions.style import StyleLean, factors
 from transitions.walk import TECHNIQUE as WALK, StripWalk
 
 MIN_SHOWSTOPPER_DURATION: float = 1.5
@@ -86,6 +87,9 @@ class LocalTransitionManager:
         self._orders: List[SegmentOrder] = []
         self.walk: StripWalk = StripWalk()
         self._last_auto_technique: str = ""
+        self.style: StyleLean = StyleLean()
+        self._drawn: Tuple[str, Dict[str, float]] = ("", {})   # the style that counted in the last draw, and how
+        self.last_pick: Tuple[str, Tuple[Tuple[str, float], ...]] = ("", ())
         if segments:
             self.set_installation(segments, modes)
 
@@ -135,6 +139,7 @@ class LocalTransitionManager:
         self._segments_by_name = {s.name: s for s in self.segments}
         if modes:
             self.modes = tuple(modes)
+        self.style.set_modes(self.modes)
         self._compiled_policy = None
         if self.segments:
             self._compile_active_policy()
@@ -236,10 +241,12 @@ class LocalTransitionManager:
             return {}
         target = target_dna if isinstance(target_dna, dict) else self.evaluate_target_dna()
         cp = self.compiled_policy
+        lean = self.style.log_weights()
         res = cast_transition(
-            cp, target, self.segments, self.memory,
+            cp, target, self.segments, self.memory, lean=lean,
             max_reroll_groups=max_reroll_groups, wildcard=wildcard, allow_partial=allow_partial,
         )
+        self._drawn = (self.style.heard, lean) if lean and not res.wildcard_triggered else ("", {})
         self.last_cast_result = res
         return dict(res.orders_by_segment_name)
 
@@ -442,6 +449,8 @@ class LocalTransitionManager:
 
     def _remember(self, allocation: Dict[str, str], cast_result: Optional[CastResult]) -> None:
         """Record cast and groupings in history, ONLY when orders are emitted or a walk starts (§4 Step 7)."""
+        style, lean = self._drawn if cast_result is not None else ("", {})
+        self.last_pick = (style, factors(lean, allocation.values()))
         if cast_result is not None:
             self.memory.record(cast_result.full_cast_by_id, cast_result.groupings_by_zone)
         elif self.segments:

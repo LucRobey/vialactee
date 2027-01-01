@@ -61,6 +61,7 @@ class MusicSnapshot:
     is_drop_imminent: bool = False
     bar_position: int = 0               # 1 = first beat of the bar; 0 = not known
     is_kick_away: bool = False
+    style: str = ""                     # "rock and roll", "pop", "electro", "techno", "other"; "" = not known
 
 
 # =============================================================================
@@ -69,10 +70,12 @@ class MusicSnapshot:
 
 @dataclass(frozen=True)
 class ModeProfile:
-    """Read-only profile of one mode: its name, 4D DNA, and tags."""
+    """Read-only profile of one mode: its name, 4D DNA, tags, and the music it suits."""
     name: str
     dna: Tuple[float, float, float, float] = (0.5, 0.5, 0.5, 0.5)
     tags: Tuple[str, ...] = ()
+    style: float = 0.0                                    # -2 = rock, 0 = everything, 2 = electronic
+    style_exceptions: Tuple[Tuple[str, float], ...] = ()  # (style, -2 = rarely .. 2 = often)
 
 
 # =============================================================================
@@ -165,6 +168,17 @@ class TransitionStatus:
     technique: Optional[str] = None
     cooldown_remaining: float = 0.0
     is_pending: bool = False
+    style: str = ""                                # the style heard, "" = not known
+    style_state: str = "no_effect"                 # "on" | "off" | "no_effect"
+    last_pick_style: str = ""                      # the style that counted in the last change, "" = none did
+    last_pick: Tuple[Tuple[str, float], ...] = ()  # (mode, what the style multiplied its chance by)
+
+    def style_summary(self) -> Dict[str, Any]:
+        """The style and the reason for the last change, as the web page and the desktop panel receive them."""
+        return {
+            "heard": self.style, "state": self.style_state, "pickStyle": self.last_pick_style,
+            "pick": [{"mode": mode, "factor": factor} for mode, factor in self.last_pick],
+        }
 
 
 AVAILABLE_TRANSITIONS: Tuple[str, ...] = (
@@ -291,6 +305,10 @@ class TransitionService:
         Locking also withdraws any transition still queued (not yet started); one already
         running finishes normally. Manual requests (`request_next`, `request_drop`) still work.
         """
+        raise NotImplementedError
+
+    def set_style_choice(self, enabled: bool) -> None:
+        """Whether the style of the music counts in the draw of the modes. Never causes a change."""
         raise NotImplementedError
 
     def settle(self, seconds: float) -> None:

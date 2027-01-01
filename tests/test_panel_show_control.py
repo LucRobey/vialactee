@@ -59,6 +59,14 @@ class TestHudShowControl(unittest.TestCase):
         self.assertTrue(self.hud.handle_event(key(pygame.K_h), MagicMock(), self.visualizer.send_control_command))
         self.assertEqual(self.sent[-1], {"type": "set_locked", "locked": True})
 
+    def test_style_switch_sends_the_other_state(self):
+        self._render({"style": {"heard": "techno", "state": "on", "pickStyle": "techno", "pick": [{"mode": "Rally", "factor": 0.4}]}})
+        self.hud.handle_event(click(self.hud._rect_style.center), MagicMock(), self.visualizer.send_control_command)
+        self.assertEqual(self.sent[-1], {"type": "set_style_choice", "enabled": False})
+        self._render({"style": {"heard": "", "state": "off", "pickStyle": "", "pick": []}})
+        self.hud.handle_event(key(pygame.K_s), MagicMock(), self.visualizer.send_control_command)
+        self.assertEqual(self.sent[-1], {"type": "set_style_choice", "enabled": True})
+
     def test_b_taps_the_beat_and_shift_b_goes_back_to_auto(self):
         self._render({"is_locked": False})
         self.assertTrue(self.hud.handle_event(key(pygame.K_b), MagicMock(), self.visualizer.send_control_command))
@@ -236,7 +244,9 @@ class TestUdpSenderPanelLink(unittest.TestCase):
         self.sender.sock = MagicMock()
         self.transitions = MagicMock()
         self.transitions.get_status.return_value = MagicMock(
-            is_in_transition=False, is_pending=False, progress=0.0, technique=None, is_locked=True)
+            is_in_transition=False, is_pending=False, progress=0.0, technique=None, is_locked=True,
+            style="", style_state="no_effect", last_pick=(),
+            style_summary=lambda: {"heard": "", "state": "no_effect", "pickStyle": "", "pick": []})
         self.sender._transitions = self.transitions
         self.sender._control_sock = MagicMock()
 
@@ -313,6 +323,13 @@ class TestModeMasterPanelCommands(unittest.TestCase):
         self.assertTrue(self.mm.get_state_snapshot()["transitionLocked"])
         self.assertTrue(self.mm.handle_panel_command({"type": "set_locked", "locked": False}))
         self.assertFalse(self.mm.get_state_snapshot()["transitionLocked"])
+
+    def test_style_choice_is_applied_and_kept(self):
+        with patch.object(self.mm, "_persist_app_config_value") as keep:
+            self.assertTrue(self.mm.handle_panel_command({"type": "set_style_choice", "enabled": False}))
+            self.assertFalse(self.mm.handle_panel_command({"type": "set_style_choice", "enabled": "no"}))
+        keep.assert_called_once_with("style_choice", False)
+        self.assertEqual(self.mm.get_state_snapshot()["style"]["state"], "off")
 
     def test_segment_mode_pick_is_instant_and_validated(self):
         catalog = self.mm._panel_mode_catalog()

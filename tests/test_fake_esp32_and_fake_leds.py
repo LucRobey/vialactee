@@ -238,7 +238,7 @@ class TestFakeLedsAndFakeESP32(unittest.TestCase):
             self.visualizer.set_hud_only(True)
             self.assertTrue(self.visualizer.hud_only)
             self.assertEqual(self.visualizer._current_window_size[0], 732)
-            self.assertLess(self.visualizer._current_window_size[1], 480)
+            self.assertLess(self.visualizer._current_window_size[1], 560)
 
             with patch.object(self.visualizer, "handle_events"):
                 self.visualizer.show()

@@ -50,6 +50,7 @@ class TestModeMasterSnapshot(unittest.TestCase):
             "transitionLocked",
             "transitionState",
             "transitionProgress",
+            "style",
             "luminosity",
             "sensibility",
             "autoTransitionTime",

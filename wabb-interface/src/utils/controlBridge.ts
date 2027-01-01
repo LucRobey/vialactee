@@ -84,7 +84,16 @@ export type SystemStatus = {
   };
 };
 
+/** The style of the music, and what it did to the modes of the last change (`TransitionStatus.style_summary`). */
+export type StyleChoice = {
+  heard: string;
+  state: 'on' | 'off' | 'no_effect';
+  pickStyle: string;
+  pick: { mode: string; factor: number }[];
+};
+
 export type ModeMasterState = {
+  style: StyleChoice;
   hardwareProfile?: string;
   selectedTransition: string;
   transitionLocked: boolean;
@@ -167,6 +176,16 @@ export const normalizeModeMasterState = (value: unknown): ModeMasterState | null
     },
   };
 
+  const styleRaw = isRecord(value.style) ? value.style : {};
+  const style: StyleChoice = {
+    heard: typeof styleRaw.heard === 'string' ? styleRaw.heard : '',
+    state: styleRaw.state === 'on' || styleRaw.state === 'off' ? styleRaw.state : 'no_effect',
+    pickStyle: typeof styleRaw.pickStyle === 'string' ? styleRaw.pickStyle : '',
+    pick: Array.isArray(styleRaw.pick)
+      ? styleRaw.pick.filter(isRecord).map(p => ({ mode: String(p.mode ?? ''), factor: Number(p.factor ?? 1) }))
+      : [],
+  };
+
   const segments: ModeMasterSegmentState[] = Array.isArray(value.segments)
     ? value.segments.filter(isRecord).map(seg => ({
         id: String(seg.id ?? ''),
@@ -218,6 +237,7 @@ export const normalizeModeMasterState = (value: unknown): ModeMasterState | null
   return {
     hardwareProfile: typeof value.hardwareProfile === 'string' ? value.hardwareProfile : undefined,
     selectedTransition: typeof value.selectedTransition === 'string' ? value.selectedTransition : 'CUT',
+    style,
     transitionLocked: Boolean(value.transitionLocked),
     transitionState: typeof value.transitionState === 'string' ? value.transitionState : null,
     transitionProgress: typeof value.transitionProgress === 'number' ? value.transitionProgress : 0,
