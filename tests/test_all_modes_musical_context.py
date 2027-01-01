@@ -1,7 +1,7 @@
 """
-Unit & Governance Tests for all 13 visual animation modes in modes/.
+Unit & Governance Tests for all 18 visual animation modes in modes/.
 Verifies:
-1. Instantiation and execution of all 13 modes.
+1. Instantiation and execution of all 18 modes.
 2. Continuous, non-snapping behavior across MusicalContextEngine scenes (CHILL, GROOVE, BUILDUP, DROP_IMPACT).
 3. Resilience when the Anticipation Flywheel is completely lost (beat_trust == 0, is_beat == False).
 4. Delegation and harmonization with the mood sector's mood_colors and mood_modifiers.
@@ -33,6 +33,11 @@ from modes.Bary_rainbow_mode import Bary_rainbow_mode
 from modes.Proportion_rainbow_mode import Proportion_rainbow_mode
 from modes.Rainbow_mode import Rainbow_mode
 from modes.Shining_stars_mode import Shining_stars_mode
+from modes.Layer_cake_mode import Layer_cake_mode
+from modes.Rally_mode import Rally_mode
+from modes.Groove_loop_mode import Groove_loop_mode
+from modes.Chord_road_mode import Chord_road_mode
+from modes.Singers_lantern_mode import Singers_lantern_mode
 from modes.Impact_shockwave_mode import Impact_shockwave_mode
 
 
@@ -49,6 +54,11 @@ ALL_MODE_CLASSES = [
     Proportion_rainbow_mode,
     Rainbow_mode,
     Shining_stars_mode,
+    Layer_cake_mode,
+    Rally_mode,
+    Groove_loop_mode,
+    Chord_road_mode,
+    Singers_lantern_mode,
     Impact_shockwave_mode,
 ]
 
@@ -107,8 +117,8 @@ class TestAllModesMusicalContext(unittest.TestCase):
         )
 
     def test_all_modes_instantiation_and_mood_colors(self):
-        """All 13 modes must instantiate and expose mood_colors and mood_modifiers matching the mood service."""
-        self.assertEqual(len(ALL_MODE_CLASSES), 13)
+        """All 18 modes must instantiate and expose mood_colors and mood_modifiers matching the mood service."""
+        self.assertEqual(len(ALL_MODE_CLASSES), 18)
         for mode_cls in ALL_MODE_CLASSES:
             mode = self._instantiate_mode(mode_cls, num_leds=40)
             self.assertEqual(mode.mood_colors.shape, (4, 3))
@@ -116,7 +126,7 @@ class TestAllModesMusicalContext(unittest.TestCase):
             np.testing.assert_array_equal(mode.mood_colors, PALETTES["Cyberpunk"])
 
     def test_all_modes_run_across_scenes(self):
-        """All 13 modes must execute run() cleanly without error across CHILL, GROOVE, BUILDUP, and DROP_IMPACT."""
+        """All 18 modes must execute run() cleanly without error across CHILL, GROOVE, BUILDUP, and DROP_IMPACT."""
         num_leds = 60
         for mode_cls in ALL_MODE_CLASSES:
             mode = self._instantiate_mode(mode_cls, num_leds=num_leds)

@@ -67,7 +67,7 @@ python tools/mode_studio.py -m "chaser" --leds 120 --bands 8 --model DyadicMetri
 | :--- | :--- |
 | `[R]` | **Hot-Reload** the current mode's `.py` file from disk (`importlib.reload`) without restarting audio |
 | `[Space]` | Pause / Resume audio playback |
-| `[↑]` / `[↓]` | Cycle through every mode found in `modes/` (the 13 standard modes and the 16 Global Modes) |
+| `[↑]` / `[↓]` | Cycle through every mode found in `modes/` (the 18 standard modes and the 20 Global Modes) |
 | `[←]` / `[→]` | Seek `-5s` / `+5s` in the active song (or click the timeline bar) |
 | `[B]` / `[D]` / `[C]` | Trigger synthetic `BUILDUP` (`4s` ramp -> drop) / immediate `DROP_IMPACT` / reset drop cooldown |
 | `[N]` / `[P]` | Next / Previous song in `assets/musics/mp3_files/` |
@@ -157,7 +157,7 @@ The procedures are the skills [`vialactee-researcher`](../../.agents/skills/vial
 
 ## 5. Choreography Stimulus Matrix & Real-Audio Probe (`tools/choreography_matrix.py`, `tools/choreography_probe.py`)
 
-Evaluates the 13 standard modes (`standard_modes`) of [`config/modes.json`](../../config/modes.json) against either a deterministic synthetic music stimulus (`tools/choreography_matrix.py`) or offline real audio through the production `Listener` and `Mood` service ([`tools/choreography_probe.py`](../../tools/choreography_probe.py)) under selective driver mutes ([`utils/driver_mute.py`](../../utils/driver_mute.py)) to verify **Law 1: Always Alive Without the Flywheel** and **Law 7: One Lead Timescale** ([`docs/contracts/mode_contract.md`](../contracts/mode_contract.md#7-one-lead-timescale-choreographic-clarity)).
+Evaluates the 18 standard modes (`standard_modes`) of [`config/modes.json`](../../config/modes.json) against either a deterministic synthetic music stimulus (`tools/choreography_matrix.py`) or offline real audio through the production `Listener` and `Mood` service ([`tools/choreography_probe.py`](../../tools/choreography_probe.py)) under selective driver mutes ([`utils/driver_mute.py`](../../utils/driver_mute.py)) to verify **Law 1: Always Alive Without the Flywheel** and **Law 7: One Lead Timescale** ([`docs/contracts/mode_contract.md`](../contracts/mode_contract.md#7-one-lead-timescale-choreographic-clarity)).
 
 ### 5.1 Usage & CLI Flags
 
@@ -171,7 +171,7 @@ python -m tools.choreography_matrix --profile groove_lock
 # Run diagnostic evaluation at 8 FFT bands (the former count)
 python -m tools.choreography_matrix --bands 8 --profile high_lock
 
-# Probe all 13 modes offline on a real audio file (45s window starting at 25s)
+# Probe all 18 modes offline on a real audio file (45s window starting at 25s)
 python -m tools.choreography_matrix --track "assets/musics/mp3_files/Another One Bites The Dust - Remastered 2011.mp3" --start 25 --duration 45
 ```
 
@@ -213,7 +213,7 @@ Modes not yet in `CONFORMING_MODES_PHASE_4A` are pre-redesign modes tracked diag
 
 **How to recalibrate:** `CALIBRATED_FOR` in `test_mode_choreography.py` locks `(SYNTHETIC_CLIP_VERSION, DEFAULT_NB_BANDS, PROFILE_NAMES, MATRIX_CONFIG)`. If you intentionally modify the synthetic stimulus clip (`step_synthetic_music`), default band count, profiles, or `MATRIX_CONFIG`:
 1. Increment `SYNTHETIC_CLIP_VERSION` in `tools/choreography_matrix.py`.
-2. Run `python -m tools.choreography_matrix` (with `PYTHONHASHSEED=0`), inspect the `13 x 4` tables across all 3 profiles, and verify `CALIBRATED_LEAD_FRACTION_F` and `CALIBRATED_SEC_RETAINED_G` across all modes in `CONFORMING_MODES_PHASE_4A`.
+2. Run `python -m tools.choreography_matrix` (with `PYTHONHASHSEED=0`), inspect the `18 x 4` tables across all 3 profiles, and verify `CALIBRATED_LEAD_FRACTION_F` and `CALIBRATED_SEC_RETAINED_G` across all modes in `CONFORMING_MODES_PHASE_4A`.
 3. Update `CALIBRATED_FOR` (and `f` / `g` if required) in `tests/governance/test_mode_choreography.py`.
 
 ## 8. Git Locks (`tools/locks.py`)

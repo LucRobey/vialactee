@@ -4,6 +4,7 @@ transitions/service.py - Default implementation of the front door (TransitionSer
 Wires the sector's internals (director clock, manager decisions, engine blending)
 directly behind the doors defined in transitions/api.py.
 """
+import random
 from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
@@ -20,7 +21,9 @@ from transitions.api import (
 )
 from transitions.director import Transition_Director
 from transitions.manager import LocalTransitionManager, TRANSITION_TECHNIQUES
+from transitions.walk import TECHNIQUE as WALK
 
+WALK_SHARE: float = 0.2         # of the timed changes
 DROP_TECHNIQUE: Dict[str, Any] = {"type": "explosion", "duration": 0.4}
 
 # Automatic (director-fired) triggers that ripple across the installation per segment.
@@ -91,10 +94,12 @@ class DefaultTransitionService(TransitionService):
                 quantize_downbeat=False,
                 allow_partial=False,
             )
+        elif director_fired and self._manager.walk.active and self._director.last_trigger_reason in ("structural_change", "timer"):
+            self._director.is_pending = False          # the strips are on their way: a new part or the timer does not stop them
         elif director_fired:
             self._reason = self._director.last_trigger_reason or "timer"
             self._manager.schedule_transition(
-                transition_config=self._director.pending_transition_config,
+                transition_config=self._walk_now(music) or self._director.pending_transition_config,
                 quantize_downbeat=self._director.pending_quantize_downbeat,
                 staggered=self._reason in STAGGERED_AUTO_REASONS,
                 max_reroll_groups=PART_REROLL_GROUPS if self._reason == "structural_change" else None,
@@ -138,6 +143,7 @@ class DefaultTransitionService(TransitionService):
         self._director.reset_cooldown()
         self._director.is_pending = True
         self._manager._pending_transition = None
+        self._manager.walk.cancel()
 
     def set_locked(self, locked: bool) -> None:
         self._director.locked = bool(locked)
@@ -152,6 +158,7 @@ class DefaultTransitionService(TransitionService):
             d._drop_buildup_armed = False
             self._drop_requested = False
             self._manager._pending_transition = None
+            self._manager.walk.cancel()
 
     def settle(self, seconds: float) -> None:
         self._director.settle_remaining = float(seconds)
@@ -182,10 +189,16 @@ class DefaultTransitionService(TransitionService):
             auto_interval=float(d.configuration_duration),
             technique=d.transition_type,
             cooldown_remaining=float(d.cooldown_remaining),
-            is_pending=bool(d.is_pending or self._manager._pending_transition is not None),
+            is_pending=bool(d.is_pending or self._manager._pending_transition is not None or self._manager.walk.active),
         )
 
     # --- internals -----------------------------------------------------------
+
+    def _walk_now(self, music: MusicSnapshot) -> Optional[Dict[str, Any]]:
+        """Now and then the timer changes the room one strip per bar. Only on a steady groove whose bar is known; a new
+        song, a new part or a request must be seen at once."""
+        groove = self._reason == "timer" and music.is_rhythmic and music.bar_position > 0 and not music.is_kick_away
+        return dict(TRANSITION_TECHNIQUES[WALK]) if groove and random.random() < WALK_SHARE else None
 
     def _resolve(
         self,

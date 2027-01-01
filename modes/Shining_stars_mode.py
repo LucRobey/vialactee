@@ -6,6 +6,14 @@ Star trail fade scales smoothly with mood_trail, twinkle density scales with ene
 star count per sub-segment (1..2) scales with band_flux intensity, star colours are sampled across the
 256-entry palette_lut per frequency band, and star brightness scales with band spectral energy and attack punch.
 Adheres strictly to docs/contracts/mode_contract.md with zero runtime heap allocations.
+
+Since 2027-01-01 (owner's choice in the choreography lab): The number of stars in each group is the number of families that play (drums, bass, voice, instruments), 1 to 4,
+once that number has held for a second.
+
+Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
+
+    layers   fallback: the number of stars of today
 """
 from typing import List, Dict, Any
 import zlib
@@ -20,6 +28,7 @@ class Shining_stars_mode(Mode.Mode):
 
     Lead: transient (dominant band flux decides when stars light and scales 1..2 stars per subsegment). Secondary: spectrum (band decides color and star brightness). Macro: density via mood_pace, trail via mood_trail.
     """
+    FRAME_DT: bool = True
     LEAD = "transient"
     SECONDARY = ("spectrum",)
     sub_segment_size_default = 40
@@ -93,6 +102,9 @@ class Shining_stars_mode(Mode.Mode):
         self._rand_pool = [rng.randint(0, 100000) for _ in range(256)]
         self._rand_idx = 0
         self._fallback_tick: int = 0
+        self._layers = self._layers_new = 0      # how many families play, once it has held for a second
+        self._layers_for = 0.0
+        self._since_many = 10.0                  # a full handful of stars at most every 0.5 s: a flash is rationed
 
     def apply_settings(self, settings: Dict[str, Any]) -> Dict[str, Any]:
         applied = super().apply_settings(settings)
@@ -129,6 +141,14 @@ class Shining_stars_mode(Mode.Mode):
     def run(self) -> None:
         if self.nb_of_leds <= 0:
             return
+
+        self._since_many += self.dt
+        layers = getattr(getattr(self.listener, "signals", None), "layers", None)
+        layers = 0 if layers is None else max(1, int(layers))
+        self._layers_for = self._layers_for + self.dt if layers == self._layers_new else 0.0
+        self._layers_new = layers
+        if layers == 0 or self._layers_for >= 1.0:
+            self._layers = layers
 
         ctx = getattr(self.listener, "context", None)
         has_real_ctx = isinstance(getattr(ctx, "is_silent", None), bool)
@@ -221,11 +241,20 @@ class Shining_stars_mode(Mode.Mode):
         if max_flux > current_threshold:
             self._fallback_tick = 0
             dom_cutoff = 0.50 * max_flux
+            many = False
             for band_index in range(n_flux):
                 flux_val = float(band_flux[band_index])
-                if flux_val > current_threshold and flux_val >= dom_cutoff:
+                if flux_val > current_threshold and flux_val >= (dom_cutoff if self._since_many >= 0.5 else max_flux):
                     stars_per_seg = 2 if flux_val >= (1.8 * current_threshold) else 1
+                    if self._layers > 0:
+                        stars_per_seg = self._layers
+                    if self._since_many >= 0.5:
+                        many = True
+                    else:
+                        stars_per_seg = 1       # between two handfuls: one star of the loudest band
                     self._spawn_band_stars(band_index, n_leds, step, stars_per_seg=stars_per_seg)
+            if many:
+                self._since_many = 0.0
         elif lock < 0.35 and n_bands_avail > 0:
             self._fallback_tick += 1
             if self._fallback_tick >= 10:

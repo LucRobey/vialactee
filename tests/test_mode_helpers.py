@@ -289,14 +289,15 @@ class TestModesJsonRegistryAndTags(unittest.TestCase):
             self.assertEqual(spec.get("values"), vals)
         self.assertTrue(self.vocab["axis"].get("optional"))
 
-    def test_all_13_modes_present_with_valid_dna_and_tags(self):
-        self.assertEqual(len(self.modes), 13)
+    def test_all_18_modes_present_with_valid_dna_and_tags(self):
+        self.assertEqual(len(self.modes), 18)
         expected_axes = {
             "Power Bar": "axis:vertical", "Middle Bar": "axis:horizontal",
             "Opposite Sides": "axis:horizontal", "Coloured Middle Wave": "axis:horizontal",
             "Extending Waves": "axis:horizontal", "Rainbow": None, "Bary Rainbow": None,
             "Shining Stars": None, "Proportion Rainbow": None, "Hyper Strobe": None,
             "Chromatic Chaser": None, "Metronome": None, "Impact Shockwave": None,
+            "Layer Cake": None, "Rally": None, "Groove Loop": None, "Chord Road": None, "Singer's Lantern": None,
         }
         for name, expected_axis in expected_axes.items():
             self.assertIn(name, self.modes_by_name)
@@ -336,8 +337,8 @@ class TestModesJsonRegistryAndTags(unittest.TestCase):
             for node in ast.walk(tree):
                 if isinstance(node, ast.ClassDef) and node.name == entry["class"]:
                     for item in node.body:
-                        if isinstance(item, ast.Assign):
-                            for target in item.targets:
+                        if isinstance(item, (ast.Assign, ast.AnnAssign)):
+                            for target in getattr(item, "targets", None) or [item.target]:
                                 if isinstance(target, ast.Name) and target.id == "LEAD":
                                     if isinstance(item.value, ast.Constant):
                                         code_lead = item.value.value

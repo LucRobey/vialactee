@@ -10,6 +10,14 @@ Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no
 rated by the owner yet. The bar is pumped by the heard kick, softly while the kick is away, not at all
 without a beat.
 While `kick` is empty the mode behaves as it did without them.
+
+Since 2027-01-01 (owner's choice in the choreography lab): The snare lights the two white caps; today the bass does, which only repeats the kick that already pumps the bar.
+The caps are also longer, because two LEDs were not seen from across the room.
+
+Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
+
+    snare   fallback: the two lowest bands, as today
 """
 from typing import List, Dict, Any
 import math
@@ -23,6 +31,7 @@ class Middle_bar_mode(Mode.Mode):
 
     Lead: beat (bar length). Secondary: spectrum (bass lights the caps). Macro: trail, color, tension.
     """
+    FRAME_DT: bool = True
     LEAD = "beat"
     SECONDARY = ("spectrum",)
 
@@ -38,6 +47,8 @@ class Middle_bar_mode(Mode.Mode):
 
         self.max_size: int = int((self.nb_of_leds + 1) / 2)
         self.size: float = 0.0
+        self._snare: float = 0.0
+        self._cap: int = max(1, self.nb_of_leds // 24)      # LEDs in a cap: two of them would not be seen
         self.breath_phase: float = 2.0 * math.pi * self.segment_phase_offset
 
         # Pre-allocated scratch color (ZERO runtime heap allocation)
@@ -89,16 +100,23 @@ class Middle_bar_mode(Mode.Mode):
         self.smooth_segment_vectorized(0.7, start_idx, end_idx, self.bar_color)
 
         # 3b. Secondary (spectrum): bass energy lights the two outer cap LEDs of the bar in pure white
+        sig = getattr(self.listener, "signals", None)
+        snare = getattr(sig, "snare", None)
         bands = getattr(self.listener, "asserved_fft_band", None)
-        bass = 0.0
-        if bands is not None and len(bands) >= 2:
+        if snare is not None:
+            self._snare *= math.exp(-self.dt / 0.16)
+            self._snare = max(self._snare, 0.6 + 0.4 * float(snare)) if snare > 0.0 else self._snare
+            bass = self._snare
+        elif bands is not None and len(bands) >= 2:
             bass = float(np.clip(0.5 * (float(bands[0]) + float(bands[1])), 0.0, 1.0))
+        else:
+            bass = 0.0
         if bass > 0.01 and not is_silent:
             w_rgb = self.white
             for c in range(3):
                 self.cap_color[c] = (1.0 - bass) * self.bar_color[c] + bass * float(w_rgb[c])
-            self.smooth_segment_vectorized(0.85, start_idx, min(end_idx, start_idx + 1), self.cap_color)
-            self.smooth_segment_vectorized(0.85, max(start_idx, end_idx - 1), end_idx, self.cap_color)
+            self.smooth_segment_vectorized(0.85, start_idx, min(end_idx, start_idx + self._cap), self.cap_color)
+            self.smooth_segment_vectorized(0.85, max(start_idx, end_idx - self._cap), end_idx, self.cap_color)
         fade_out = float(np.clip(0.5 / max(0.5, self.mood_trail), 0.1, 0.9))
         if start_idx > 0:
             self.fade_to_black_segment_vectorized(fade_out, 0, start_idx - 1)

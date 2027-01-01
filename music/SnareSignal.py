@@ -16,7 +16,7 @@ declared when the score is over THRESHOLD and stops rising, at least APART_S aft
 Strength: level of the bands from 1.8 to 5 kHz against the loudest recent hit (mostly close to 1, it tells little).
 
 - on nine check songs where two drum tools agree, it finds 92% of the snares and 88% of what it reports is one;
-- with live sound (no look-ahead) each hit is written 5 ticks, 83 ms, after it is heard;
+- with live sound (no look-ahead) each hit is known 5 ticks, 83 ms, after it is heard: music/LiveSnare.py then guesses the next ones;
 - known mistakes: Plastic People from 280 to 300 s; toms and hand percussion can pass for a snare.
 
 Real-time (AXIOM-02): fixed-size arrays created in __init__, filled in place.
@@ -129,6 +129,10 @@ class SnareSignal:
         self._h *= z
         self._h += new
         self._before, self.score = self.score, float(np.dot(self._out, self._h)) + self._out_b
+
+    def update_from(self, analyzer: Any, now: float, dt: float) -> None:
+        """One tick, reading the bands of a MultiBandOnsetAudioAnalyzer (or a model built on it)."""
+        self.update(now, dt, analyzer.ingestion.multiband_fft_values, analyzer.signals)
 
     def update(self, now: float, dt: float, bands: Any, signals: Any) -> None:
         if not self.available:

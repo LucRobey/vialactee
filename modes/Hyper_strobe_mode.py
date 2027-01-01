@@ -9,12 +9,22 @@ Heard signals (listener.signals, through utils/heard.py): kick, kick_present, no
 rated by the owner yet. It strobes on the heard kick and no longer on predicted beats; while the kick is
 away, sound onsets give half-strength flashes over a breathing glow. Heard-kick flashes are at least 0.34 s apart.
 While `kick` is empty the mode behaves as it did without them.
+
+Since 2027-01-01 (owner's choice in the choreography lab): The kick strobes in one colour and the snare in another; they share one ration, a flash every 0.4 s at most.
+
+Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
+
+    snare   fallback: only the kick strobes, as today
+    kick, kick_present, no_beat   through utils/heard.py
 """
 from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
-from utils.heard import PUNCH_GAP_S, Heard
+from utils.heard import Heard
+
+FLASH_GAP_S: float = 0.4
 
 BREAK_FLASH: float = 0.5    # strength of a flash on a sound onset while the kick is away
 
@@ -24,6 +34,7 @@ class Hyper_strobe_mode(Mode.Mode):
 
     Lead: transient (is_real_beat counts as an event). Secondary: none. Macro: decay via mood_trail.
     """
+    FRAME_DT: bool = True
     LEAD = "transient"
     SECONDARY = ()
 
@@ -72,6 +83,8 @@ class Hyper_strobe_mode(Mode.Mode):
         super().__init__(name, segment_name, listener, leds, indexes, rgb_list, infos)
         self.heard = Heard(self)
         self._since_flash: float = 10.0
+        self._by_snare: bool = False
+        self._snare: float = 0.0
 
         self.flux_threshold = float(infos.get("strobe_flux_threshold", 0.7))
         self.decay_ratio = float(infos.get("strobe_decay_ratio", 0.3))
@@ -87,6 +100,8 @@ class Hyper_strobe_mode(Mode.Mode):
             return
         self.heard.update()
         heard = self.heard
+        sig = getattr(self.listener, "signals", None)
+        self._snare = float(getattr(sig, "snare", None) or 0.0)
         self._since_flash += self.dt
 
         ctx = getattr(self.listener, "context", None)
@@ -115,9 +130,10 @@ class Hyper_strobe_mode(Mode.Mode):
             trigger = beat_trigger or flux_trigger
             gain = 1.0
             if heard.knows:
-                kicked = heard.hit or self.drop_hit
+                self._by_snare = self._snare > 0.0
+                kicked = heard.hit or self.drop_hit or self._by_snare
                 onset = heard.drumless and flux_trigger
-                trigger = (kicked or onset) and self._since_flash >= PUNCH_GAP_S
+                trigger = (kicked or onset) and self._since_flash >= FLASH_GAP_S
                 gain = 1.0 if kicked else BREAK_FLASH
 
             if trigger:
@@ -134,6 +150,8 @@ class Hyper_strobe_mode(Mode.Mode):
                 else:
                     tag_col = mood[2]
                     tag_w = accent_blend
+                if heard.knows:                     # one colour per drum
+                    tag_col, tag_w = (mood[1], 1.0) if self._by_snare else (mood[0], 1.0)
                 for c in range(3):
                     self.strobe_color[c] = gain * ((1.0 - tag_w) * float(hi[c]) + tag_w * float(tag_col[c]))
                 self.smooth_segment_vectorized(1.0, 0, self.nb_of_leds - 1, self.strobe_color)

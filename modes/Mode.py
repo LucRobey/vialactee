@@ -34,7 +34,7 @@ class Mode:
     white = (255, 255, 255)
     _mood_colors: np.ndarray = _FALLBACK_MOOD_COLORS
     _mood_modifiers: np.ndarray = _FALLBACK_MOOD_MODIFIERS
-
+    FRAME_DT: bool = False      # see dt
     @classmethod
     def bind_mood_colors(cls, colors: np.ndarray) -> None:
         """Bind the live (4, 3) int32 mood colour view, shared by every mode."""
@@ -306,9 +306,10 @@ class Mode:
 
     @property
     def dt(self) -> float:
-        """Seconds since the previous frame (falls back to 1/60 when unavailable)."""
+        """Seconds since the previous frame; without FRAME_DT one analyzer tick, half of it in the installation."""
         try:
-            value = float(getattr(self.listener, "dt", 1.0 / 60.0))
+            value = getattr(self.listener, "frame_dt", None) if self.FRAME_DT else None
+            value = float(value if isinstance(value, float) else getattr(self.listener, "dt", 1.0 / 60.0))
         except (TypeError, ValueError):
             return 1.0 / 60.0
         return value if value > 0.0 else 1.0 / 60.0

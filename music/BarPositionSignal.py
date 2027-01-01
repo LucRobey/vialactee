@@ -29,6 +29,9 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
 - Waiting beats (run 2026-12-29_bar_position_live, work list M49, owner approved 2026-12-29): a beat is measured once the NOTE_BEATS
   intervals after it have been heard, and its evidence goes to position p + the positions counted since. With the 5 s look-ahead no
   beat waits. Before, with live sound (no look-ahead) no beat was ever measured and the answer stayed on 1.
+- Live beats are sent early (2027-01-01, the owner: "let's fix them"): LiveBeatPlanner lights a beat before its sound is heard, by the age
+  of the sound plus the delay of the lamps. The beat is measured that much later, where its drum is. Before, with the lamps' delay set
+  (0.08 s), the sound just before the drum was measured and the count was often one beat off.
 - Looking ahead: the beats the flywheel predicts within the look-ahead already heard add half their evidence, each
   shifted by its distance in beats. Position = the best of S + look-ahead + W_HABIT * H.
 - The habit H (run 2026-12-22_bar_downbeat_memory, work list M30, owner approved 2026-12-22): the mean evidence of each
@@ -159,6 +162,7 @@ class BarPositionSignal:
         for z in self._z:
             z.clear()
         self.counted, self.beat_entry, self.interval = 0, -1, 30      # read by music/BeatsPerBarSignal.py
+        self.early_s = 0.0          # live sound: a beat is sent this long before its sound is heard
         self._new_count()
 
     def _new_count(self) -> None:
@@ -280,7 +284,7 @@ class BarPositionSignal:
         np.maximum(S8, S8.max() - CAP_S, out=S8)
 
     def _beat(self, now: float, ahead_s: float) -> None:
-        """Count the beat that reaches the speakers ahead_s from now."""
+        """Count the beat that reaches the speakers ahead_s from now. Its sound is heard `early_s` after that."""
         t_beat = now + ahead_s
         if self._last is not None and t_beat - self._last > RESET_S:
             self._new_count()
@@ -307,7 +311,7 @@ class BarPositionSignal:
             self._fade(self._H, self._tmp, step)
             self._fade(self._H8, self._tmp8, step)
             self._turn += step
-        a = self._speaker_entry(now) + int(round(ahead_s * FPS))
+        a = self._speaker_entry(now) + int(round((ahead_s + self.early_s) * FPS))
         self.counted, self.beat_entry, self.interval = self.counted + 1, a, h
         self._waiting.append((a, h, self._turn))
         while self._waiting and self._waiting[0][0] + NOTE_BEATS * self._waiting[0][1] <= self._n - 1:
@@ -387,5 +391,6 @@ class BarPositionSignal:
         phase, bpm = beats.phase_and_bpm(analyzer) if beats is not None else (analyzer.speaker_phase, analyzer.bpm)
         ratio = float(getattr(analyzer, "effective_bpm", bpm)) / max(1.0, float(bpm))
         self.half = HALF_LO < ratio < HALF_HI
+        self.early_s = max(0.0, float(getattr(beats, "_lead", 0.0)))      # only LiveBeatPlanner sends its beats early
         self.update(now, dt, analyzer.dE, analyzer.ingestion.multiband_fft_values, analyzer.is_beat,
                     phase, bpm, analyzer.signals, getattr(analyzer.ingestion, "chroma_values", None))
