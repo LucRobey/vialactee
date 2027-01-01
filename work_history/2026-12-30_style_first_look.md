@@ -4,7 +4,7 @@
 > **Session ID:** lab agent  
 > **Agent / Model:** Claude  
 > **Primary Goal:** See whether a ready-made network can tell rock and roll, pop, electro and techno.  
-> **Status:** WAITS FOR THE OWNER (which answers are wrong)  
+> **Status:** WAITS FOR THE OWNER (download of test songs)  
 > **Commits:** branch `claude/project-thread-ab4f9n`  
 > **Skills Used:** `dataviz`  
 > **Skill Friction:** none
@@ -29,5 +29,7 @@ For each of the 400 styles the network gives a value between 0 and 1. Each style
 Adding values favours families with many styles: electro has about 80, techno 8. Pop loses because the network files most pop songs under "Pop Rock". The sums need weights, to be set on the owner's answers.
 
 ## 6. Next
-- [ ] The owner says which songs are wrong.
+- [x] 2027-01-01: the owner looked at the chart: "the chart looks good". A general yes, not a score song by song: the groups stay as drawn.
+- [x] How far can the weights move before one of the 69 groups changes? Techno: up to 1.9 times (first to move: Plastic People, from electro). Pop: almost not at all (1.02 times: Stayin' Alive, from rock). Dividing each sum by its number of styles changes 24 of the 69 groups, so it is dropped.
+- [ ] No song of the folder is known to be techno, so "0 techno" may be right: techno needs songs whose style is known. Candidate: the MTG-Jamendo list (Creative Commons; style given by the artists): 1181 songs are techno without pop, rock, house or trance, by 247 artists. Plan: 40 songs for each of the four styles, one per artist, half to set the weights, half to check. Waits for the owner's yes.
 - [ ] Weights for pop and techno, checked on songs not used to set them.
