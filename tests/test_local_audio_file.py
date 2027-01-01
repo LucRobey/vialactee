@@ -88,6 +88,24 @@ class TestLocalAudioFile(unittest.TestCase):
         self.assertGreater(self.listener._ring_count, 0)
         self.assertEqual(player.ingest_sample_pos, 300 * player.hop_samples)
 
+    def test_live_sound_never_hears_what_the_speakers_have_not_played(self):
+        infos = {**self.infos, "fakeDelay": 0.0}
+        listener = Listener(infos)
+        player = Local_AudioFile(listener, infos, song_path=self.test_wav_path)
+        self.assertAlmostEqual(listener.dynamic_audio_latency, 2048 / 44100)    # age of the window's centre
+        n = player.total_samples
+        player.mono_data = np.arange(1, n + 1, dtype=np.float32) / n            # each sample says where it is
+        heard = []
+        listener.process_raw_audio = lambda chunk: heard.append(int(round(float(chunk.max()) * n)))
+        player.seek(1.0)
+        self.assertEqual(len(heard), 300)
+        self.assertLessEqual(max(heard), 44100)
+        for tick in range(1, 31):
+            player.speaker_sample_pos = 44100 + tick * player.hop_samples
+            self.assertEqual(player.advance_ingest_frame(0.0), 1)
+            self.assertLessEqual(max(heard), player.speaker_sample_pos)
+        self.assertGreater(max(heard), player.speaker_sample_pos - 2 * player.hop_samples)
+
     def test_advance_ingest_frame(self):
         player = Local_AudioFile(self.listener, self.infos, song_path=self.test_wav_path)
         player.prime_analyzer(0.0)

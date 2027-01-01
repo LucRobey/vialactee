@@ -19,7 +19,7 @@ graph LR
     DualMel --> Bands32["32 Mel Bands<br/>(Rhythm Onsets)"]
     FFT --> Chroma["12-Note Chromagram<br/>(Pitch Analysis)"]
     Bands16 --> ADSR["Vectorized ADSR Envelopes<br/>(Attack/Decay Smoothing)"]
-    ADSR --> DelayQueue["5.0s Lookahead Delay Queue<br/>(Listener Facade)"]
+    ADSR --> DelayQueue["Delay Queue: empty with live sound,<br/>5.0s with the look-ahead (Listener Facade)"]
     DelayQueue --> VisualModes["Visual Modes (Segment.rgb_list)"]
     Bands32 --> MultiBand["MultiBandOnsetAudioAnalyzer (main analyzer)"]
 ```
@@ -60,9 +60,11 @@ Implemented in `music/AudioIngestion.py`:
 
 ---
 
-## 3. The 5.0-Second Lookahead Delay Queue
+## 3. The Delay Queue (Option: 5.0-Second Lookahead)
 
-Implemented in `music/Listener.py`:
+**Live sound is the default:** `fakeDelay` is 0, the queue holds nothing back, $T_{\text{ingest}}$ and $T_{\text{speaker}}$ are the same instant, and beats and kicks are guessed ahead from the past (`rhythm_engine.md` §2.D3). A song file played live is fed so that the analyzer's window ends at the sound heard now.
+
+With the presets `spotify`, `spotify_aux` and `aux`, implemented in `music/Listener.py`:
 - Ingested audio is held in a 5.0-second FIFO circular queue.
 - Rhythm tracking and novelty detection operate on the incoming live head of the audio ($T_{\text{ingest}}$).
 - Visual animations receive the delayed audio features ($T_{\text{ingest}} - 5.0\text{ s}$), aligning visual animations with physical speaker output cone arrival time ($T_{\text{speaker}}$).

@@ -30,10 +30,11 @@ logger = logging.getLogger(__name__)
 
 class Local_AudioFile:
     """
-    Sample-accurate audio streamer using sounddevice with 5.0s predictive lookahead.
-    Feeds future audio chunks to Listener.process_raw_audio() while streaming
+    Sample-accurate audio streamer using sounddevice with the look-ahead of the listener (0 by default: live sound).
+    Feeds audio chunks to Listener.process_raw_audio() while streaming
     speaker-time audio to physical speakers in perfect synchronization.
     """
+    HALF_WINDOW = 2048      # samples: half of the analyzer's window
 
     def __init__(self, listener: Any, infos: Dict[str, Any], song_path: Optional[str] = None):
         self.listener = listener
@@ -89,11 +90,12 @@ class Local_AudioFile:
                 pass
 
         # Lookahead setup
-        self.lookahead_seconds = getattr(self.listener.analyzer, 'lookahead_seconds', 5.0)
+        self.lookahead_seconds = getattr(self.listener.analyzer, 'lookahead_seconds', 0.0)
         self.lookahead_samples = int(self.lookahead_seconds * self.sample_rate)
+        # Live sound: the analyzer's window ends at the sound heard now, so its centre is half a window old
+        self.window_lag = 0 if self.lookahead_seconds > 0 else self.HALF_WINDOW
 
-        # In direct audio file mode, zero out microphone ADC buffer delay
-        self.listener.dynamic_audio_latency = 0.0
+        self.listener.dynamic_audio_latency = self.window_lag / self.sample_rate
         # Flag Mode_master to avoid double-stepping the ring buffer
         self.listener.is_externally_clocked = True
 
@@ -257,7 +259,7 @@ class Local_AudioFile:
         return float(self.get_actual_speaker_sample()) / float(self.sample_rate)
 
     def seek(self, target_seconds: float, sync_offset_seconds: float = 0.0) -> None:
-        """Seek to a specific song timestamp and re-prime the 5s lookahead buffer."""
+        """Seek to a specific song timestamp and prime the analyzer again."""
         target_sample = int(np.clip(target_seconds * self.sample_rate, 0, max(0, self.total_samples - 1024)))
         self.speaker_sample_pos = target_sample
         self.is_finished = False
@@ -320,10 +322,12 @@ class Local_AudioFile:
 
     def prime_analyzer(self, sync_offset_seconds: float = 0.0) -> None:
         """
-        Fast-forwards 300 frames (~5s lookahead) leading up to current speaker position.
+        Runs the 300 frames (5 s) that lead to where the analyzer listens.
         Ensures ODF lookahead buffer, template bank, and delay ring buffer are primed immediately.
         """
-        start_ingest = self.get_actual_speaker_sample() + int(sync_offset_seconds * self.sample_rate)
+        # The 300 ticks end where the analyzer listens: the look-ahead after the speakers, or, live, the sound heard now
+        start_ingest = (self.get_actual_speaker_sample() + int(sync_offset_seconds * self.sample_rate)
+                        + self.lookahead_samples - self.window_lag - 300 * self.hop_samples)
         now = time.time()
 
         for i in range(300):
@@ -369,6 +373,7 @@ class Local_AudioFile:
         target_ingest = (
             actual_speaker
             + self.lookahead_samples
+            - self.window_lag
             + int(sync_offset_seconds * self.sample_rate)
         )
 
@@ -403,7 +408,7 @@ class Local_AudioFile:
         self.is_playing = True
         self.listener.audio_stream_state = "running"
         self.listener.audio_stream_error = None
-        logger.info(f"(Local_AudioFile) Playing '{os.path.basename(self.file_path)}' with 5.0s predictive lookahead...")
+        logger.info(f"(Local_AudioFile) Playing '{os.path.basename(self.file_path)}' with {self.lookahead_seconds:.1f} s of look-ahead")
 
         try:
             while not self._stop_requested:

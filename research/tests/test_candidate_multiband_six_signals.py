@@ -16,7 +16,7 @@ class TestMultiBandSixSignals(unittest.TestCase):
         self.assertFalse(hasattr(listener.analyzer, "subpulse_active"))      # the half-beat arbiter belongs to production only
 
     def test_the_six_slots_wait_for_the_speakers(self):
-        listener = Listener({"useMicrophone": False}, analyzer_class=MultiBandSixSignalsAudioAnalyzer)      # 5 s look-ahead
+        listener = Listener({"useMicrophone": False, "fakeDelay": 5.0}, analyzer_class=MultiBandSixSignalsAudioAnalyzer)
         for _ in range(8):
             listener.update(1.0 / 60.0)
         values = listener.signals.as_dict()
