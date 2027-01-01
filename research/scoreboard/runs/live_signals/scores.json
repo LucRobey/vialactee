@@ -1,0 +1,232 @@
+{
+ "open": {
+  "mean": {
+   "snare": 74.7,
+   "bar_position": 76.8,
+   "breakdown": 90.2,
+   "return_late_s_median": 0.1
+  },
+  "tracks": [
+   {
+    "id": "01",
+    "song": "Sweet Child O' Mine.mp3",
+    "snare": 87.8,
+    "offset_ms": -5.6,
+    "bar_position": 93.9,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "03",
+    "song": "Come Together - Remastered.mp3",
+    "snare": 62.2,
+    "offset_ms": 1.4,
+    "bar_position": 76.4,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "05",
+    "song": "Message In A Bottle - Remastered 2003.mp3",
+    "snare": 75.6,
+    "offset_ms": -5.5,
+    "bar_position": 83.1,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "07",
+    "song": "Piece of My Heart - Live at The Grande Ballroom, Detroit, MI - March 1968.mp3",
+    "snare": 41.5,
+    "offset_ms": -5.6,
+    "bar_position": 22.6,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "09",
+    "song": "You Know I'm No Good.mp3",
+    "snare": 75.5,
+    "offset_ms": 2.0,
+    "bar_position": 88.8,
+    "breakdown": 89.0,
+    "return_late_s": [
+     0.3
+    ]
+   },
+   {
+    "id": "11",
+    "song": "Sucker for Pain (with Wiz Khalifa, Imagine Dragons, Logic & Ty Dolla $ign feat. X Ambassadors).mp3",
+    "snare": 84.7,
+    "offset_ms": -3.3,
+    "bar_position": 98.2,
+    "breakdown": 85.8,
+    "return_late_s": [
+     0.1,
+     12.8,
+     28.6
+    ]
+   },
+   {
+    "id": "13",
+    "song": "Another One Bites The Dust - Remastered 2011.mp3",
+    "snare": 80.8,
+    "offset_ms": -5.2,
+    "bar_position": 100.0,
+    "breakdown": 89.8,
+    "return_late_s": [
+     0.1
+    ]
+   },
+   {
+    "id": "15",
+    "song": "Roadgame.mp3",
+    "snare": 93.4,
+    "offset_ms": -6.0,
+    "bar_position": 72.7,
+    "breakdown": 91.4,
+    "return_late_s": [
+     0.0
+    ]
+   },
+   {
+    "id": "17",
+    "song": "Genesis.mp3",
+    "snare": 67.6,
+    "offset_ms": -3.5,
+    "bar_position": 43.7,
+    "breakdown": 89.9,
+    "return_late_s": [
+     3.3
+    ]
+   },
+   {
+    "id": "19",
+    "song": "01-Plastic-People.mp3",
+    "snare": 77.7,
+    "offset_ms": -3.8,
+    "bar_position": 88.5,
+    "breakdown": 95.3,
+    "return_late_s": [
+     0.1,
+     0.1,
+     0.1
+    ]
+   }
+  ]
+ },
+ "check": {
+  "mean": {
+   "snare": 76.0,
+   "bar_position": 77.7,
+   "breakdown": 80.4,
+   "return_late_s_median": 0.1
+  },
+  "tracks": [
+   {
+    "id": "02",
+    "song": "Hotel California - 2013 Remaster.mp3",
+    "snare": 78.3,
+    "offset_ms": -5.6,
+    "bar_position": 56.9,
+    "breakdown": 89.5,
+    "return_late_s": [
+     0.1
+    ]
+   },
+   {
+    "id": "04",
+    "song": "Where Is My Mind_.mp3",
+    "snare": 84.8,
+    "offset_ms": 2.6,
+    "bar_position": 76.7,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "06",
+    "song": "Bohemian Rhapsody - Remastered 2011.mp3",
+    "snare": 71.1,
+    "offset_ms": -1.3,
+    "bar_position": 54.7,
+    "breakdown": 79.6,
+    "return_late_s": [
+     0.1,
+     0.1
+    ]
+   },
+   {
+    "id": "08",
+    "song": "Pumped Up Kicks.mp3",
+    "snare": 94.5,
+    "offset_ms": -6.8,
+    "bar_position": 98.2,
+    "breakdown": 54.5,
+    "return_late_s": [
+     0.1
+    ]
+   },
+   {
+    "id": "10",
+    "song": "Sugar (feat. Francesco Yates).mp3",
+    "snare": 82.5,
+    "offset_ms": -8.7,
+    "bar_position": 75.6,
+    "breakdown": 88.8,
+    "return_late_s": [
+     0.4,
+     0.3,
+     1.3
+    ]
+   },
+   {
+    "id": "12",
+    "song": "Stayin' Alive - From _Saturday Night Fever_ Soundtrack.mp3",
+    "snare": 92.3,
+    "offset_ms": -0.6,
+    "bar_position": 80.5,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "14",
+    "song": "Nightcall.mp3",
+    "snare": 93.9,
+    "offset_ms": -8.8,
+    "bar_position": 96.0,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "16",
+    "song": "Flashback.mp3",
+    "snare": 92.3,
+    "offset_ms": -11.7,
+    "bar_position": 83.0,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "18",
+    "song": "Palladium.mp3",
+    "snare": 0.0,
+    "offset_ms": -3.1,
+    "bar_position": 96.1,
+    "breakdown": null,
+    "return_late_s": []
+   },
+   {
+    "id": "20",
+    "song": "Nobody Rules the Streets.mp3",
+    "snare": 70.8,
+    "offset_ms": -6.6,
+    "bar_position": 59.0,
+    "breakdown": 89.4,
+    "return_late_s": [
+     1.5,
+     0.1
+    ]
+   }
+  ]
+ }
+}

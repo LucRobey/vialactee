@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2027-01-01** | [`2027-01-01_live_snare_bar_breakdown.md`](2027-01-01_live_snare_bar_breakdown.md) | Claude | Live sound: the snare is guessed ahead and lit on time, the first beat of the bar is counted right with the lamps' delay, the end of a break is heard after 0.1 s | COMPLETED |
 | **2026-12-31** | [`2026-12-31_live_sound_by_default.md`](2026-12-31_live_sound_by_default.md) | Claude Opus 5.6 | Live sound, with no look-ahead, is the default of the program, the tools and the documents; the 5 s look-ahead stays as an option | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_strict_present.md`](2026-12-29_music_lab_cycle_strict_present.md) | Claude | Music lab, `vocal_present` (M53): the strict network votes too; false voices 4.7 to 4.0%, missed singing 33 to 30%; approved, in the main analyser | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_new_part.md`](2026-12-29_music_lab_cycle_new_part.md) | Claude | Music lab, `section_change` (M54): the owner's ear in the reference of three songs; a new rule goes from 31 to 39 on the check songs, five of them get worse; in a blind listening 20 of its 21 marks are right (today 15 of 20), 1.5 s late; approved, in the main analyzer | DONE |
@@ -203,3 +204,5 @@ Whenever an agent performs work on this repository:
 | **2026-12-25** | [`2026-12-25_music_lab_cycle_snare.md`](2026-12-25_music_lab_cycle_snare.md) | Claude | Music lab M40: `snare` from a small network, a second drum tool in the truth; 86.3 open, 85.0 check |
 | **2026-12-25** | [`2026-12-25_snare_promoted.md`](2026-12-25_snare_promoted.md) | Claude | Owner approved M40: `snare` in the main analyzer (`music/SnareSignal.py`), on `january`; as graded on the 20 songs, nothing else moved |
 | **2026-12-26** | [`2026-12-26_stalagmites_follow_snare.md`](2026-12-26_stalagmites_follow_snare.md) | Claude | Stalagmites: setting `follow_snare`, off by default; the owner chose blind between the two, two songs each |
+| **2026-12-29** | [`2026-12-29_who_is_playing_lab_modes_and_shows.md`](2026-12-29_who_is_playing_lab_modes_and_shows.md) | Claude | 17 lab modes and 13 prototypes of transitions and show ideas on the new signals (players, voice, chord, snare), filmed for the owner; nothing on the installation changed |
+| **2026-12-31** | [`2026-12-31_choreography_lab_goes_live.md`](2026-12-31_choreography_lab_goes_live.md) | Claude | The choreography lab plays live sound by default (look-ahead as an option); the 30 ideas adapted, two rebuilt without the future; three analyzer repairs found and made in the lab only |
