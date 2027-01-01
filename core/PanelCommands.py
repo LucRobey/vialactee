@@ -5,6 +5,7 @@ Each handler takes the Mode_master and the command dict, runs synchronously on t
 render loop, and returns True when the command was applied.
 
 - set_locked {locked}:           HOLD / LIVE, freezes or resumes automatic transitions.
+- set_style_choice {enabled}:    whether the style of the music counts in the draw of the modes; kept in app_config.json.
 - set_segment_mode {segment, mode}: puts one segment (or, for a Global Mode, every segment) on a mode.
 - set_global_mode {mode}:        puts every segment on a Global Mode and switches to global scope.
 - set_mode_scope {scope, mode?}: "global" (unison Global Modes) or "local" (per-segment allocation).
@@ -73,6 +74,16 @@ def _swap_all_to_global(mode_master: Any, norm_name: str) -> None:
 
 def _set_locked(mode_master: Any, command: Dict[str, Any]) -> bool:
     mode_master.transitions.set_locked(bool(command.get("locked")))
+    return True
+
+
+def set_style_choice(mode_master: Any, command: Dict[str, Any]) -> bool:
+    """Shared with the web UI (live_deck/set_style_choice)."""
+    enabled = command.get("enabled")
+    if not isinstance(enabled, bool):
+        return False
+    mode_master.transitions.set_style_choice(enabled)
+    mode_master._persist_app_config_value("style_choice", enabled)
     return True
 
 
@@ -219,6 +230,7 @@ def _auto_beat(mode_master: Any, command: Dict[str, Any]) -> bool:
 
 _HANDLERS: Dict[str, Callable[[Any, Dict[str, Any]], bool]] = {
     "set_locked": _set_locked,
+    "set_style_choice": set_style_choice,
     "set_segment_mode": _set_segment_mode,
     "set_global_mode": _set_global_mode,
     "set_mode_scope": _set_mode_scope,

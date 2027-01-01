@@ -153,7 +153,8 @@ class Udp_Sender(HardwareInterface):
                 if mood_st is not None else None
             )
             trans_sig = (
-                (bool(st.is_in_transition), bool(st.is_pending), round(float(st.progress), 2), st.technique, is_locked)
+                (bool(st.is_in_transition), bool(st.is_pending), round(float(st.progress), 2), st.technique, is_locked,
+                 st.style, st.style_state, st.last_pick)
                 if st is not None else None
             )
             curr = (trans_sig, mood_sig)
@@ -169,6 +170,7 @@ class Udp_Sender(HardwareInterface):
                     "progress": round(float(st.progress), 3),
                     "technique": st.technique,
                     "is_locked": is_locked,
+                    "style": st.style_summary(),
                 })
             if mood_st is not None:
                 payload.update({

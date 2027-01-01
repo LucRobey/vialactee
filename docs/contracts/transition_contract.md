@@ -13,14 +13,14 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 | # | Door | Dir | Shape (in `api.py`) | Notes |
 | :-: | :--- | :-: | :--- | :--- |
 | 1 | Music | in | `MusicSnapshot` | Read-only, speaker-time + lookahead triggers. Fields have defaults; the trust of each `music/` signal is stated only in [`music_analyzer_contract.md`](music_analyzer_contract.md). |
-| 2 | Installation | in | `InstallationSnapshot`, `SegmentDescriptor`, `ModeProfile` | Segments (`id`, `orientation`, `tags`, `available_modes`, `active_mode`, `is_blocked`), `ModeProfile` (`name`, `dna`, `tags`), and `room_bounds`. |
-| 3 | Requests | in | `configure`, `allocate_initial`, `request_next`, `request_drop`, `set_locked`, `settle`, `set_auto_interval` | Policy configuration (`configure(policy)`), startup allocation (`allocate_initial(music)`), UI, and manual input. |
+| 2 | Installation | in | `InstallationSnapshot`, `SegmentDescriptor`, `ModeProfile` | Segments (`id`, `orientation`, `tags`, `available_modes`, `active_mode`, `is_blocked`), `ModeProfile` (`name`, `dna`, `tags`, `style`, `style_exceptions`), and `room_bounds`. |
+| 3 | Requests | in | `configure`, `allocate_initial`, `request_next`, `request_drop`, `set_locked`, `set_style_choice`, `settle`, `set_auto_interval` | Policy configuration (`configure(policy)`), startup allocation (`allocate_initial(music)`), UI, and manual input. |
 | 3b | Layers | in | `set_layers(layers, start)` with `LayerSpec` | The Storage Place being played: each segment belongs to one layer, with a named effect or AUTO and its allowed list. `()` removes the limits. A place that cannot play raises `PolicyError` and changes nothing. |
 | 4 | Orders | out | `TransitionOrders` containing one `SegmentOrder` per segment | Each entry has its own mode, technique, duration, direction, `start_offset`, and `mode_handshake`. |
 | 5 | Acknowledgement | in | `OrderAck` | The caller says which segments accepted (a segment already in transition refuses). |
 | 6 | Blending | out | `blend(dest, incoming, progress, technique, coords)` | **In place**, returns nothing, zero allocation per frame. |
 | 7 | Progress | out | `TransitionStatus.progress` | Used by the optional mode enter/exit hooks and the UI. |
-| 8 | Status | out | `get_status()` → `TransitionStatus` | State, progress, locked, interval, current technique, `is_pending`. |
+| 8 | Status | out | `get_status()` → `TransitionStatus` | State, progress, locked, interval, current technique, `is_pending`, the style heard, whether it counts, and what it did to the modes of the last change (`style_summary()`). |
 | 9 | Palette request | out | `TransitionOrders.palette` (`PaletteRequest`) | The mood sector (`mood/`, see [`mood_contract.md`](mood_contract.md)) stays **outside** the room; `TransitionBridge.apply_orders` forwards the request to `mood.api`. |
 
 **Ownership.** The room owns: when to transition, what to play where, how it looks, and timing. The outside owns: segments and their buffers, modes, the palette manager, and the UI. Modes never decide when or how they are replaced; the `on_transition_enter/exit` hooks stay on the mode side and receive progress from the caller.
@@ -29,7 +29,7 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 
 ### `MusicSnapshot` Field Table
 
-`core/TransitionBridge.build_music_snapshot(listener)` freezes 23 fields from `Listener` and `listener.context` into `MusicSnapshot`. The trust rating of each source signal is defined by its producer in [`music_analyzer_contract.md`](music_analyzer_contract.md) (this table does not repeat it). Because several of these signals are only moderately or weakly trusted there, `transitions/` enforces internal **beat-quantization timeouts (`1.2 s`)** and **post-transition security cooldowns (`5.0 s`)** so noisy boundary flags cannot machine-gun mode changes:
+`core/TransitionBridge.build_music_snapshot(listener)` freezes 24 fields from `Listener` and `listener.context` into `MusicSnapshot`. The trust rating of each source signal is defined by its producer in [`music_analyzer_contract.md`](music_analyzer_contract.md) (this table does not repeat it). Because several of these signals are only moderately or weakly trusted there, `transitions/` enforces internal **beat-quantization timeouts (`1.2 s`)** and **post-transition security cooldowns (`5.0 s`)** so noisy boundary flags cannot machine-gun mode changes:
 
 | `MusicSnapshot` Field | Source | How `transitions/` Safeguards Consumption |
 | :--- | :--- | :--- |
@@ -55,6 +55,7 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 | `live_is_verse_chorus_change` | `listener.live_is_verse_chorus_change` | Starts `lookahead_seconds` structural countdown timer in `transitions/director.py`, gated by security cooldown. |
 | `lookahead_seconds` | `analyzer.lookahead_seconds` | Lookahead horizon (`0.0 s` with live sound, the default; `5.0 s` as an option) used to initialize boundary countdowns. With `0.0 s` a boundary counts as arrived at once. |
 | `bar_position` | `signals.bar_position` | 1 = first beat of the bar, 0 = not known. Times `one_strip_per_bar`; falls back to counting four beats. |
+| `style` | `signals.style` | Multiplies the chance of each mode by 4 at most, or by 1/4 ([`transitions/style.py`](../../transitions/style.py)), at every change, also at a new song. Never starts a change. Pop, other and unknown change nothing. |
 | `is_kick_away` | `signals.kick_present` is false | Makes `one_strip_per_bar` wait, 12 s at most. |
 
 ---
@@ -63,11 +64,12 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 
 > This part describes the implementation inside the sealed room and its boundary glue. Sections marked **[GAP]** are not wired or not implemented yet.
 
-Source files (first eleven inside the room, remaining outside):
+Source files (first twelve inside the room, remaining outside):
 [`transitions/api.py`](../../transitions/api.py) (doors & DTOs) ·
 [`transitions/policy.py`](../../transitions/policy.py) (coherence policy compiler, static satisfiability & 200-cast feasibility probe) ·
 [`transitions/casting.py`](../../transitions/casting.py) (joint transition caster & Gibbs refinement) ·
 [`transitions/layers.py`](../../transitions/layers.py) (narrows the compiled policy to the layers of a Storage Place) ·
+[`transitions/style.py`](../../transitions/style.py) (the style of the music in the draw) ·
 [`transitions/memory.py`](../../transitions/memory.py) (ring buffer & exponential variety decay) ·
 [`transitions/manager.py`](../../transitions/manager.py) (decision & parameter rolling) ·
 [`transitions/director.py`](../../transitions/director.py) (clock + trigger) ·
@@ -133,7 +135,7 @@ Timing rules in `LocalTransitionManager.update(dt, music)`:
 | **Technique** | `is_drop_impact`, `energy`, `is_rhythmic`, `salience` | See §3.3. |
 | **Beat alignment** | `beat_phase`, `beat_trust`, `is_beat` | See §1. |
 | **Musical triggers & lookahead** | `live_is_song_change`, `live_is_verse_chorus_change`, `is_song_change`, `is_verse_chorus_change`, `lookahead_seconds`, `drop_countdown`, `is_drop_imminent`, `scene`, `is_drop_impact` | Tracked by `director.update(dt, music)`, see §4. |
-| **Mode Profiles** | `ModeProfile` (`name`, `dna`, `tags`) from `config/modes.json` | 4-float DNA tuple `(energy, punch, rhythm, complexity)` + vocabulary tags (`lead`, `axis`, `form`, `origin`, `color`, `layer`). |
+| **Mode Profiles** | `ModeProfile` (`name`, `dna`, `tags`, `style`, `style_exceptions`) from `config/modes.json` | 4-float DNA tuple `(energy, punch, rhythm, complexity)` + vocabulary tags (`lead`, `axis`, `form`, `origin`, `color`, `layer`). |
 | **Geometry & Tags** | `SegmentDescriptor` (`name`, `id`, `orientation`, `tags`, `available_modes`, `active_mode`, `is_blocked`) | Segment tags (`tier:*`, `half:*`, `pos:*`, `size:*`, plus implicit `orientation:*`) drive both policy rules and stagger ordering. |
 
 **[GAP]** Analyzer gradients (`salience_gradient`, `power_gradient`, `is_structural_cut`) and `is_silent` are not consumed by the transition sector yet.

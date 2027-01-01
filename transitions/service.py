@@ -48,6 +48,7 @@ class DefaultTransitionService(TransitionService):
             service_infos["min_time_between_transitions"] = 5.0
         self._director = Transition_Director(service_infos)
         self._manager = LocalTransitionManager(self._director)
+        self._manager.style.enabled = bool(service_infos.get("style_choice", True))
         self._reason = ""
         self._drop_requested = False
         self._last_orders: Dict[str, str] = {}
@@ -85,6 +86,7 @@ class DefaultTransitionService(TransitionService):
 
     def update(self, dt: float, music: MusicSnapshot) -> Optional[TransitionOrders]:
         self._manager.music = music
+        self._manager.style.heard = music.style
         director_fired = self._director.update(dt, music)
         if self._drop_requested:
             self._drop_requested = False
@@ -160,6 +162,9 @@ class DefaultTransitionService(TransitionService):
             self._manager._pending_transition = None
             self._manager.walk.cancel()
 
+    def set_style_choice(self, enabled: bool) -> None:
+        self._manager.style.enabled = bool(enabled)
+
     def settle(self, seconds: float) -> None:
         self._director.settle_remaining = float(seconds)
 
@@ -179,7 +184,7 @@ class DefaultTransitionService(TransitionService):
         engine.apply_transition(dest_buffer, incoming_buffer, progress, technique, coords)
 
     def get_status(self) -> TransitionStatus:
-        d = self._director
+        d, style = self._director, self._manager.style
         return TransitionStatus(
             state=d.state,
             progress=float(d.transition_progress),
@@ -190,6 +195,10 @@ class DefaultTransitionService(TransitionService):
             technique=d.transition_type,
             cooldown_remaining=float(d.cooldown_remaining),
             is_pending=bool(d.is_pending or self._manager._pending_transition is not None or self._manager.walk.active),
+            style=style.heard,
+            style_state=style.state,
+            last_pick_style=self._manager.last_pick[0],
+            last_pick=self._manager.last_pick[1],
         )
 
     # --- internals -----------------------------------------------------------

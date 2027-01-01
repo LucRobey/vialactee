@@ -61,6 +61,7 @@ The root configuration file governing server launch, audio ingestion, hardware d
 | `show_music_analyser_panel` | boolean | `true` | `true`, `false` | `Main.py`, `Fake_leds` | In simulation, overlays the real-time DSP HUD (FFT bands, flux, BPM, beat triggers) on Pygame. |
 | `luminosity` | int | `50` | `0` to `100` | `AudioIngestion`, `Mode_master` | Master brightness percentage. Persisted across sessions when altered via Web UI. |
 | `sensibility` | int | `50` | `1` to `100` | `AudioIngestion`, `Mode_master` | Audio sensitivity gain percentage. Lower = less reactive, higher = triggers on quiet sounds. |
+| `style_choice` | bool | `true` | `true`, `false` | `transitions` (style) | Whether the style of the music counts when modes are drawn. Changed live from the Live Deck or the desktop panel (hotkey `S`) and persisted. Absent from the file until it is changed. |
 | `auto_transition_time` | int | `80` | $\ge 10$ (seconds) | `Mode_master`, `transitions` (director) | Interval between automatic timer-driven transitions. Changed live from the Live Deck and persisted. |
 | `startup_grace_period` | float | `3.0` | $\ge 0.0$ (seconds) | `transitions` (director) | Initial stabilization grace period upon boot where automatic and musical transitions are suppressed. |
 | `analyzer_model` | string | `"MultiBandOnsetAudioAnalyzer"` | `"DyadicMetricalAudioAnalyzer"`, `"MultiBandOnsetAudioAnalyzer"`, `"AudioAnalyzer"` | `Listener`, `Mode_master`, `mode_studio`, `music_studio` | Active rhythm tracking model instantiated by `Listener`. `"MultiBandOnsetAudioAnalyzer"` (default, the main analyzer since 2026-11-27) provides 32-band onset derivatives and anti-phase disambiguation, plays beats planned on the onsets (`music/BeatPlanner.py`, since 2026-12-04), and writes the twelve signals `no_beat`, `bar_position`, `beat_strength`, `kick`, `kick_present`, `kick_level`, `band_bass`, `band_mid`, `band_high`, `brightness`, `loudness`, `fullness` of `listener.signals`; `"DyadicMetricalAudioAnalyzer"` (the default until 2026-11-27) is the same model plus a metrical sub-pulse arbiter that inserts half-beats and can double the reported tempo; `"AudioAnalyzer"` provides the single-ODF baseline and does not write the twelve signals; unknown names log a warning and use the default. |
@@ -218,6 +219,7 @@ Maps human-readable visual mode names to Python module/class names in `/modes/`,
       "module": "Rainbow_mode",
       "class": "Rainbow_mode",
       "dna": { "energy": 0.35, "punch": 0.10, "rhythm": 0.20, "complexity": 0.30 },
+      "style": 0,
       "tags": ["lead:spectrum", "form:field", "origin:global", "color:own-hue", "layer:bed"]
     }
   ]
@@ -225,7 +227,8 @@ Maps human-readable visual mode names to Python module/class names in `/modes/`,
 ```
 
 * **Two Lists:** `standard_modes` holds the 18 modes drawn segment by segment; `global_modes` holds the 20 Global Modes (`IS_GLOBAL = True`, see [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md)) drawn on the whole chandelier at once, with the same entry format. Every segment loads both lists; the transition sector casts from `standard_modes`, or from `global_modes` when the global scope is selected.
-* **Dynamic Discovery:** `Mode_master` reads `modes.json` at startup, dynamically imports `modes.<module>.<class>`, and passes `ModeProfile(name, dna, tags)` into `TransitionService` via `TransitionBridge.build_mode_profiles()`.
+* **Dynamic Discovery:** `Mode_master` reads `modes.json` at startup, dynamically imports `modes.<module>.<class>`, and passes `ModeProfile(name, dna, tags, style, style_exceptions)` into `TransitionService` via `TransitionBridge.build_mode_profiles()`.
+* **Style (optional):** `style` says which music a mode suits, from `-2` (rock) through `0` (everything) to `2` (electronic). `style_exceptions` (`{ "techno": -0.5 }`) gives the value to use for one style, as it is: `2` = often, `-2` = rarely. A mode without them is never favoured nor held back. What they do: [`transitions/style.py`](../../transitions/style.py). The values are first guesses, not checked by the owner yet.
 * **Vocabulary Enforcement:** `tests/test_mode_helpers.py` verifies that every mode in `standard_modes` defines valid `dna` floats in `[0.0, 1.0]`, carries valid `namespace:value` tags matching `vocabulary`, and has `lead:<X>` matching its Python `LEAD` constant.
 
 ---

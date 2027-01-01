@@ -153,6 +153,12 @@ async def _handle_lock_current_configuration(mm: Any, payload: Dict[str, Any]) -
     return {"applied": True}
 
 
+@router.register("live_deck", "set_style_choice")
+async def _handle_set_style_choice(mm: Any, payload: Dict[str, Any]) -> Dict[str, Any]:
+    applied = PanelCommands.set_style_choice(mm, payload)
+    return {"applied": True} if applied else {"applied": False, "reason": "invalid_value"}
+
+
 @router.register("live_deck", "start_storage_place")
 async def _handle_start_storage_place(mm: Any, payload: Dict[str, Any]) -> Dict[str, Any]:
     reason = PanelCommands.start_storage_place(mm, payload.get("name"))

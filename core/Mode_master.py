@@ -279,6 +279,7 @@ class Mode_master:
             "transitionLocked": transition_status.is_locked,
             "transitionState": transition_status.state,
             "transitionProgress": transition_status.progress,
+            "style": transition_status.style_summary(),
             "luminosity": int(round(max(0.0, min(1.0, float(getattr(self.listener, "luminosite", 0.0)))) * 100)),
             "sensibility": int(round(max(0.0, float(getattr(self.listener, "sensi", 0.0))) * 100)),
             "autoTransitionTime": int(round(transition_status.auto_interval)),

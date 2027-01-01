@@ -152,7 +152,7 @@ graph TD
 | `mode_settings` | `set_mode_setting` |
 | `system` | `restart_python_loop`, `restart_raspberry_pi` |
 
-- **State snapshot (`get_state_snapshot()`):** Returns `hardwareProfile`, `selectedTransition` (`"DYNAMIC"`), `transitionLocked`, `transitionState`, `transitionProgress`, `luminosity`, `sensibility`, `autoTransitionTime`, `availableModes`, `activeMood`, `availableMoods`, `storagePlace`, `storagePlaces`, `brokenEffects`, `segments` (`id`, `name`, `mode`, `direction`, `blocked`, `targetMode`, `inTransition`), `modeSettingsCatalog`, `modeSettings`, and `system`. Broadcast by `Connector` as `{"type": "mode_master_state", "payload": state}`.
+- **State snapshot (`get_state_snapshot()`):** Returns `hardwareProfile`, `selectedTransition` (`"DYNAMIC"`), `transitionLocked`, `transitionState`, `transitionProgress`, `style`, `luminosity`, `sensibility`, `autoTransitionTime`, `availableModes`, `activeMood`, `availableMoods`, `storagePlace`, `storagePlaces`, `brokenEffects`, `segments` (`id`, `name`, `mode`, `direction`, `blocked`, `targetMode`, `inTransition`), `modeSettingsCatalog`, `modeSettings`, and `system`. Broadcast by `Connector` as `{"type": "mode_master_state", "payload": state}`.
 
 ---
 

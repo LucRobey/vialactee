@@ -94,6 +94,7 @@ def build_music_snapshot(listener: Any) -> MusicSnapshot:
         is_drop_imminent=bool(getattr(ctx, "is_drop_imminent", False)),
         bar_position=int(_f(getattr(signals, "bar_position", None))),
         is_kick_away=getattr(signals, "kick_present", None) is False,
+        style=str(getattr(signals, "style", None) or ""),
     )
 
 
@@ -130,7 +131,10 @@ def build_mode_profiles(
             _f(dna_raw.get("complexity", 0.5), 0.5),
         )
         tags = tuple(str(t) for t in (entry.get("tags") or ()))
-        profiles.append(ModeProfile(name=str(entry["name"]), dna=dna, tags=tags))
+        profiles.append(ModeProfile(
+            name=str(entry["name"]), dna=dna, tags=tags, style=_f(entry.get("style")),
+            style_exceptions=tuple((str(k), _f(v)) for k, v in (entry.get("style_exceptions") or {}).items()),
+        ))
     return tuple(profiles)
 
 
