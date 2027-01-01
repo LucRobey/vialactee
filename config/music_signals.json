@@ -161,6 +161,11 @@
     {"name": "chord", "group": "harmony", "kind": "state", "type": "str", "range": "a chord name such as G#:min, or N for no chord",
      "meaning": "The chord being played, as a major or minor chord.",
      "truth": "chords.items", "graded": "share of the time with the right chord",
-     "status": "produced", "source": "ChordSignal.update"}
+     "status": "produced", "source": "ChordSignal.update"},
+
+    {"name": "style", "group": "song", "kind": "state", "type": "str", "range": "rock and roll, pop, electro, techno, other",
+     "meaning": "What kind of music is playing, over the last 2 minutes at most. Pop is almost never said; electro and techno are close.",
+     "truth": "style.name", "graded": "share of the time with the style of the whole song",
+     "status": "produced", "source": "StyleSignal.update"}
   ]
 }

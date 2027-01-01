@@ -4,7 +4,7 @@
 > **Session ID:** lab agent  
 > **Agent / Model:** Claude  
 > **Primary Goal:** Make the live style change its mind less, and measure how long it takes to notice a new song (both asked by the owner).  
-> **Status:** WAITS FOR THE OWNER (goes in the main analyzer, or not)  
+> **Status:** DONE, approved: `2027-01-01_style_promoted.md`  
 > **Commits:** branch `claude/project-thread-ab4f9n`  
 > **Skills Used:** `dataviz` (earlier the same day)  
 > **Skill Friction:** none
@@ -37,4 +37,4 @@ Jamendo check half, with a perfect silence between songs: changes a minute 0.56 
 - "Right" is what the network says of the whole song, not an ear. The silence limit is a guess, and about 30 of 100 silences fall inside songs.
 
 ## 5. Next
-- [ ] The owner says yes or no to `style` in the main analyzer (what it needs: section 6 of `2027-01-01_style_live.md`).
+- [x] The owner said yes (2027-01-01) to `style` in the main analyzer (what it needs: section 6 of `2027-01-01_style_live.md`).

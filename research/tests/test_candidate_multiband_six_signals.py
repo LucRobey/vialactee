@@ -29,7 +29,7 @@ class TestMultiBandSixSignals(unittest.TestCase):
             listener.update(1.0 / 60.0)
         values = listener.signals.as_dict()
         for name in FIELDS:
-            if name in BRIDGED or name in PRODUCED:
+            if name in BRIDGED or name in PRODUCED and name != "style":      # 10 s of sound, and a file not in Git
                 self.assertIsNotNone(values[name], name)
             else:
                 self.assertIsNone(values[name], name)

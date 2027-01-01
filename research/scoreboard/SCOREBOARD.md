@@ -1,6 +1,6 @@
 # Scoreboard: the live analyzer against the source of truth
 
-Built 2026-12-30 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
+Built 2027-01-01 by `research/scoreboard/scoreboard.py`. 20 tracks, each played through the production `Listener` with the 5 s look-ahead. Every signal is read at speaker time from `listener.signals` and compared with the truth value it mirrors (`config/music_signals.json`).
 
 How to read the numbers (all from 0 to 100, averaged over the tracks):
 
@@ -15,7 +15,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 
 *the model running on the installation (main analyzer since 2026-11-27)*
 
-### The 34 signals it produces today
+### The 35 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -53,6 +53,7 @@ How to read the numbers (all from 0 to 100, averaged over the tracks):
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 | chord | 90 | 19 | 79 | 20 | checked only while two tools hear the same chord; the other column is against one tool |
+| style | 90 | 2 | 94 | 20 | the other column compares with the same network on the whole song: how steady it is, not whether it is right |
 
 ### The 2 empty slots
 
@@ -80,7 +81,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 *the same model plus the half-beat sub-pulse (main until 2026-11-27), selectable*
 
-### The 34 signals it produces today
+### The 35 signals it produces today
 
 | Signal | On checked truth | tracks | On all truth | tracks | What happens |
 |---|---|---|---|---|---|
@@ -118,6 +119,7 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 | brightness | 95 | 20 | 95 | 20 | 0 ms early |
 | fullness | 90 | 20 | 90 | 20 | 35 ms early |
 | chord | 90 | 19 | 79 | 20 | checked only while two tools hear the same chord; the other column is against one tool |
+| style | 90 | 2 | 94 | 20 | the other column compares with the same network on the whole song: how steady it is, not whether it is right |
 
 ### The 2 empty slots
 
@@ -168,4 +170,4 @@ Each line takes a signal the analyzer already has and grades it as if it filled 
 
 ## What each signal is graded against
 
-`beat` against `beats.t`, `bpm` against `beats.bpm`, `no_beat` against `regions.no_beat`, `bar_position` against `beats.bar_pos`, `beats_per_bar` against `meter.beats_per_bar`, `beat_strength` against `beats.strength`, `kick` against `drums.pieces.kick`, `snare` against `drums.pieces.snare`, `hat` against `drums.pieces.hat`, `tom` against `drums.pieces.tom`, `cymbal` against `drums.pieces.cymbal`, `kick_present` against `regions.kick_present`, `kick_level` against `curves.kick_db`, `drop` against `drops`, `section_change` against `sections.items`, `breakdown` against `regions.breakdown`, `buildup` against `regions.buildup`, `riser` against `regions.riser`, `silence` against `regions.silence`, `bass_present` against `regions.bass_present`, `drums_present` against `regions.drums_present`, `vocal_present` against `regions.vocal_present`, `other_present` against `regions.other_present`, `bass_level` against `curves.stem_bass_db`, `drums_level` against `curves.stem_drums_db`, `vocal_level` against `curves.stem_vocals_db`, `other_level` against `curves.stem_other_db`, `layers` against `curves.layers`, `loudness` against `curves.loud_db`, `band_sub` against `curves.sub_db`, `band_bass` against `curves.bass_db`, `band_mid` against `curves.mid_db`, `band_high` against `curves.high_db`, `brightness` against `curves.bright_oct`, `fullness` against `curves.fullness`, `chord` against `chords.items`.
+`beat` against `beats.t`, `bpm` against `beats.bpm`, `no_beat` against `regions.no_beat`, `bar_position` against `beats.bar_pos`, `beats_per_bar` against `meter.beats_per_bar`, `beat_strength` against `beats.strength`, `kick` against `drums.pieces.kick`, `snare` against `drums.pieces.snare`, `hat` against `drums.pieces.hat`, `tom` against `drums.pieces.tom`, `cymbal` against `drums.pieces.cymbal`, `kick_present` against `regions.kick_present`, `kick_level` against `curves.kick_db`, `drop` against `drops`, `section_change` against `sections.items`, `breakdown` against `regions.breakdown`, `buildup` against `regions.buildup`, `riser` against `regions.riser`, `silence` against `regions.silence`, `bass_present` against `regions.bass_present`, `drums_present` against `regions.drums_present`, `vocal_present` against `regions.vocal_present`, `other_present` against `regions.other_present`, `bass_level` against `curves.stem_bass_db`, `drums_level` against `curves.stem_drums_db`, `vocal_level` against `curves.stem_vocals_db`, `other_level` against `curves.stem_other_db`, `layers` against `curves.layers`, `loudness` against `curves.loud_db`, `band_sub` against `curves.sub_db`, `band_bass` against `curves.bass_db`, `band_mid` against `curves.mid_db`, `band_high` against `curves.high_db`, `brightness` against `curves.bright_oct`, `fullness` against `curves.fullness`, `chord` against `chords.items`, `style` against `style.name`.

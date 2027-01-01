@@ -33,7 +33,8 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **2027-01-01** | [`2027-01-01_style_in_a_row.md`](2027-01-01_style_in_a_row.md) | Claude | Music lab (M55): a steadier style, tested on the owner's 69 songs in a row: half as many changes of mind, a new style noticed after 8 s instead of 15 | WAITS FOR THE OWNER |
+| **2027-01-01** | [`2027-01-01_style_promoted.md`](2027-01-01_style_promoted.md) | Claude | New signal `style` in the main analyzer: rock and roll, pop, electro, techno or other (M55, owner approved) | COMPLETED |
+| **2027-01-01** | [`2027-01-01_style_in_a_row.md`](2027-01-01_style_in_a_row.md) | Claude | Music lab (M55): a steadier style, tested on the owner's 69 songs in a row: half as many changes of mind, a new style noticed after 8 s instead of 15 | DONE |
 | **2027-01-01** | [`2027-01-01_style_live.md`](2027-01-01_style_live.md) | Claude | Music lab (M55): the style of music, live: same answers as the lab, steady, follows a new song in about 16 s; rock and electronic music clear, techno 62%, pop never | DONE |
 | **2027-01-01** | [`2027-01-01_style_techno.md`](2027-01-01_style_techno.md) | Claude | Music lab (M55): techno or electro? A rule learned on 80 known songs, scored on 80 others: techno 0 to 16 of 20, electro 20 to 17; pop is not recognised | DONE |
 | **2027-01-01** | [`2027-01-01_owner_choice_enters_the_show.md`](2027-01-01_owner_choice_enters_the_show.md) | Claude | The 15 lab ideas chosen by the owner enter the show: 4 Global Modes, 5 local modes, 5 upgraded modes, 1 transition; these modes now run at their true speed at 30 FPS | IN REVIEW |

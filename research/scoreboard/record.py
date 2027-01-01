@@ -30,6 +30,7 @@ def record_track(mono: np.ndarray, analyzer_class: Optional[Any] = None, lookahe
     """Run the Listener over a 44.1 kHz mono song. Returns arrays with one row per frame, at speaker time."""
     from music.api import Listener
     from music.MusicSignals import FIELDS
+    from music.StyleSignal import STYLES
     from tools.choreography_probe import HOP, OfflineClock, step_listener
     from tools.listener_config import build_listener_infos
 
@@ -65,7 +66,7 @@ def record_track(mono: np.ndarray, analyzer_class: Optional[Any] = None, lookahe
             for f in numeric:
                 v = getattr(sig, f)
                 if v is not None:
-                    out[f][i] = float(v)
+                    out[f][i] = float(STYLES.index(v) if f == "style" else v)       # a name is kept as its place in STYLES
             if beat_now:                       # a beat counted between two frames is still a beat
                 out["beat"][i] = 1.0
                 tag[i] = TAG_CODES.get(listener.beat_tag, -1)

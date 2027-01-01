@@ -41,6 +41,7 @@ from music.BassPresentSignal import BassPresentSignal
 from music.ChordSignal import ChordSignal
 from music.HatSignal import HatSignal
 from music.SnareSignal import SnareSignal
+from music.StyleSignal import StyleSignal
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SPEC_PATH = os.path.join(REPO_ROOT, "config", "music_signals.json")
@@ -54,7 +55,7 @@ OWNERS = {"Listener": Listener, "MusicalContextEngine": MusicalContextEngine, "B
           "BeatStrengthSignal": BeatStrengthSignal, "BarPositionSignal": BarPositionSignal,
           "SubLevelSignal": SubLevelSignal, "DrumsLevelSignal": DrumsLevelSignal,
           "BreakdownSignal": BreakdownSignal, "BassLevelSignal": BassLevelSignal, "OtherLevelSignal": OtherLevelSignal,
-          "VocalPresentSignal": VocalPresentSignal, "DrumsPresentSignal": DrumsPresentSignal, "SnareSignal": SnareSignal, "HatSignal": HatSignal, "BassPresentSignal": BassPresentSignal, "ChordSignal": ChordSignal, "VocalLevelSignal": VocalLevelSignal, "LayersSignal": LayersSignal, "RiserSignal": RiserSignal, "BeatsPerBarSignal": BeatsPerBarSignal, "SectionChangeSignal": SectionChangeSignal}
+          "VocalPresentSignal": VocalPresentSignal, "DrumsPresentSignal": DrumsPresentSignal, "SnareSignal": SnareSignal, "HatSignal": HatSignal, "BassPresentSignal": BassPresentSignal, "ChordSignal": ChordSignal, "VocalLevelSignal": VocalLevelSignal, "LayersSignal": LayersSignal, "RiserSignal": RiserSignal, "BeatsPerBarSignal": BeatsPerBarSignal, "SectionChangeSignal": SectionChangeSignal, "StyleSignal": StyleSignal}
 PRODUCING_MODEL = "MultiBandOnsetAudioAnalyzer"                                   # the main analyzer
 PRODUCING_MODELS = ("MultiBandOnsetAudioAnalyzer", "DyadicMetricalAudioAnalyzer")  # and the model built on it
 
@@ -154,7 +155,9 @@ class TestMusicSignalsContract(unittest.TestCase):
                     listener.update(1.0 / 60.0)
                 values = listener.signals.as_dict()
                 for name in FIELDS:
-                    if name in BRIDGED or (name in PRODUCED and model in PRODUCING_MODELS):
+                    if name == "style":                    # 10 s of sound and a file that is not in Git: tests/test_style_signal.py
+                        self.assertIsNone(values[name])
+                    elif name in BRIDGED or (name in PRODUCED and model in PRODUCING_MODELS):
                         self.assertIsNotNone(values[name], f"slot '{name}' is still empty")
                     else:
                         self.assertIsNone(values[name], f"slot '{name}' should be empty: nothing produces it yet")

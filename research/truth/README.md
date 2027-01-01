@@ -63,6 +63,7 @@ the analyzer. M1 is shown by the scoreboard as indicative only ("all truth"); W 
 |---|---|---|
 | `beats` | time, main beat or half-beat, votes of the three trackers, tempo, position in the bar, strength, drum pieces on the beat | M2 where two trackers agree |
 | `meter` | beats per bar, and whether the two trackers count bars the same way | M2 / M1 per beat (`bar_pos_level`) |
+| `style` | the style of the whole song, from `styles.json` (since 2027-01-01) | M1: the group given by the network that the live `style` uses, so it cannot say whether that network is right; A on 17 and 20 |
 | `regions.no_beat`, `regions.beat_confirmed` | no beat to follow; stretches the owner confirmed have a beat | H / A on all 20 tracks since 2026-11-27 (14 have a no-beat stretch, 6 have none) |
 | `regions.kick_present`, `regions.breakdown`, `moments` | where the kick keeps coming; where it leaves and returns, with the loudness jump | M2 where the trained model agrees with the measurement |
 | `drops` | a kick return with a jump in loudness of 3 dB or more (M1); other places where the music comes back, as possible drops (`buildups.py`, W) | M1 / W until the owner checks them |

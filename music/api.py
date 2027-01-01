@@ -25,6 +25,7 @@ from music.MusicalContextEngine import (
     MusicalContextEngine,
 )
 from music.MusicSignals import MusicSignals
+from music.StyleSignal import STYLES
 
 
 # =============================================================================
@@ -210,7 +211,7 @@ __all__ = [
     "resolve_analyzer_class",
     "MusicalScene",
     "MusicalContextEngine",
-    "MusicSignals",
+    "MusicSignals", "STYLES",
     "ListenerProtocol",
     "MusicalContextProtocol",
 ]

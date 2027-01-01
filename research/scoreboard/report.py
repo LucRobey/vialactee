@@ -35,6 +35,8 @@ def _note(kind: str, name: str, details: List[dict]) -> str:
         return f"double tempo {_pct(avg('double'))}% of the time, half tempo {_pct(avg('half'))}%"
     if name == "chord":
         return "checked only while two tools hear the same chord; the other column is against one tool"
+    if name == "style":
+        return "the other column compares with the same network on the whole song: how steady it is, not whether it is right"
     if kind == "event":
         if avg("n_est") == 0:
             return "it never fires on these tracks"
