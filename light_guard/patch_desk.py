@@ -36,7 +36,7 @@ class PatchDesk:
         """What never changes: asked once by the page."""
         return {
             "controllers": {key: {"name": c.name, "own_page": c.own_page, "help": c.help,
-                                  "outputs": c.outputs,
+                                  "outputs": c.outputs, "numbering": c.numbering, "page_adds": c.page_adds,
                                   "address": SIMULATED_IP if key == SIMULATED else None}
                             for key, c in CONTROLLERS.items()},
             "leds": {key: {"name": name, "colour_order": order}

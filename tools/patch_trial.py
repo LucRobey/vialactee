@@ -107,7 +107,7 @@ class App(threading.Thread):
 def nebula(lamps, order="GRB", **changes):
     return {"controller": "nebula", "controller_ip": "127.0.0.2",
             "led": "sk6812w" if len(order) == 4 else "ws2812b", "lamps": list(lamps),
-            "colour_order": order, "numbering": 1, "universes": None, **changes}
+            "colour_order": order, "numbering": 0, "universes": None, **changes}
 
 
 def look(controller, strips):
@@ -194,7 +194,7 @@ def lengths(guard, controller):
         shown = wait_for(controller, strips, is_show)
         # Longer strips on the same outputs: what comes after the last lamp must be dark.
         longer = [Strip(first, 680 if most <= 4 else 1020, "GRB", 6)
-                  for first in (FIRST_UNIVERSES if most <= 4 else (1, 7))]
+                  for first in (FIRST_UNIVERSES if most <= 4 else (0, 6))]
         rest = wait_for(controller, longer, lambda seen: not any(
             strip[count:].any() for strip, count in zip(seen, lamps)))
         checks.append(Check(
@@ -351,7 +351,7 @@ def main():
     app.start()
     for letters in ("RGBW", "RGB"):
         # More universes than a NEBULA at first: the settings before the patch use 1 to 9.
-        controller = FakeController(len(letters), "1-12")
+        controller = FakeController(len(letters), "0-12")
         guard = None
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
             try:

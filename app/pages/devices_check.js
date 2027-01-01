@@ -20,6 +20,7 @@ export function openCheck(box, {draft, lists, table, keep, ask, take, stopped}) 
   const at = parts(box), outputs = () => draft.lamps.map((n, i) => n ? i : -1).filter(i => i >= 0);
   let color, order, seen, output, firsts, busy = false, typing, counting = Promise.resolve(), open = true;
   const me = {begun: false, begin, warn, close() { open = false; clearTimeout(typing); box.replaceChildren() }};
+  const onPage = row => row.first + lists.controllers[draft.controller].page_adds;
   const firstsOf = rows => JSON.stringify(rows.map(row => row.first));
 
   function begin() {
@@ -57,7 +58,7 @@ export function openCheck(box, {draft, lists, table, keep, ask, take, stopped}) 
   const question = (...lines) => at.question.replaceChildren(...lines.filter(Boolean).map(textContent => make('p', {textContent})));
   /** Another number of LEDs can move the universes of the next output. */
   const moved = () => firstsOf(table) === firsts ? ''
-    : `Change the universes on the controller's own page: ${table.map(row => `output ${row.output} starts at ${row.first}`).join(', ')}.`;
+    : `Change the universes on the controller's own page: ${table.map(row => `output ${row.output} starts at ${onPage(row)}`).join(', ')}.`;
 
   function warn({lamps}, {guard, lost}) {
     const text = lost ? 'No contact with Light Guard.' : guard?.blackout ? 'Blackout is on: press it again, at the bottom.'
@@ -113,9 +114,11 @@ export function openCheck(box, {draft, lists, table, keep, ask, take, stopped}) 
 
   at.trouble.onclick = () => {
     const white = draft.colour_order.length === 4;
-    at.hints.replaceChildren(...['Nothing: look at the power of the LEDs and at the cable between them and the controller.',
+    const row = table.find(one => one.output === output + 1);
+    at.hints.replaceChildren(...[row && `Nothing on this output: on the controller's own page, its first universe must be ${onPage(row)}.`,
+      'Nothing: look at the power of the LEDs and at the cable between them and the controller.',
       `Several colors at once: look at the LED type, here and on the controller's own page. You chose ${lists.leds[draft.led].name}, ${white ? 'with' : 'without'} a white LED.`,
-      'Light in the wrong place: some controllers count their universes from 0 and others from 1.'].map(textContent => make('li', {textContent})));
+      'Light in the wrong place: some controllers count their universes from 0 and others from 1.'].filter(Boolean).map(textContent => make('li', {textContent})));
     at.numbering.hidden = !!draft.universes;
     at.helpers.hidden = !at.helpers.hidden;
   };

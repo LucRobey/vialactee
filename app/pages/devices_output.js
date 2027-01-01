@@ -28,7 +28,7 @@ const HTML = `
     <div data-id="universes"></div>
     <div data-id="ownbox"><h3>To choose on the controller's own page</h3>
       <p class="dim">Open the address of the controller in a browser. The app cannot do it for you.</p><ul data-id="own"></ul></div>
-    <div class="sc"><table><thead><tr><th>Output</th><th>LEDs</th><th>Universes</th></tr></thead><tbody data-id="table"></tbody></table></div>
+    <div class="sc"><table><thead><tr><th>Output</th><th>LEDs</th><th>Universes</th><th data-id="ownhead">On its own page</th></tr></thead><tbody data-id="table"></tbody></table></div>
   </details></div>
 <div data-id="busy" hidden><h3>Check the lamps</h3><p>The lamps are being checked on another screen.</p><div class="r"><button data-id="end">Stop the check</button></div></div>
 <div data-id="test" hidden></div>`;
@@ -119,7 +119,10 @@ export function openOutput(box) {
     at.wrong.textContent = answer.why_not;
     at.keep.disabled = at.checkfirst.disabled = at.check.disabled = !!answer.why_not;
     table = answer.table || [];
-    at.table.replaceChildren(...table.map(row => make('tr', {}, ...[row.output, row.lamps, row.first === row.last ? row.first : `${row.first} to ${row.last}`]
+    const adds = lists.controllers[draft.controller].page_adds, span = (a, b) => a === b ? a : `${a} to ${b}`;
+    at.ownhead.hidden = !adds;
+    at.table.replaceChildren(...table.map(row => make('tr', {}, ...[row.output, row.lamps, span(row.first, row.last),
+      ...(adds ? [span(row.first + adds, row.last + adds)] : [])]
       .map(textContent => make('td', {textContent})))));
   }
   /** Another controller, or other LEDs: as many lamps as it takes. */
@@ -133,6 +136,7 @@ export function openOutput(box) {
     draft.controller = controller;
     draft.controller_ip = address ?? lists.controllers[controller].address
       ?? (state.kept.controller !== 'simulated' ? state.kept.controller_ip : before === 'simulated' ? '' : draft.controller_ip);
+    if (controller !== before) draft.numbering = (controller === state.kept.controller ? state.kept : lists.controllers[controller]).numbering;
     if (same([controller, draft.led], [state.kept.controller, state.kept.led])) {
       Object.assign(draft, structuredClone({lamps: state.kept.lamps, universes: state.kept.universes}));
     } else fit();

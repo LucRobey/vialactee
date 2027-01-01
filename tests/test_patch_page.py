@@ -31,18 +31,18 @@ STRIPS = [785, 519]
 
 def nebula(**changes):
     return {"controller": "nebula", "controller_ip": "10.77.64.86", "led": "ws2812b",
-            "lamps": [300, 200], "colour_order": "GRB", "numbering": 1, "universes": None,
+            "lamps": [300, 200], "colour_order": "GRB", "numbering": 0, "universes": None,
             **changes}
 
 
 # ---- which patches are good --------------------------------------------------------
 
 @pytest.mark.parametrize("change, firsts", [
-    ({}, [1, 5]), ({"numbering": 0}, [0, 4]),
-    ({"lamps": [681, 5]}, [1, 7]),          # more than 4 universes: 6 for each port
-    ({"led": "sk6812w", "colour_order": "GRBW", "lamps": [512, 5]}, [1, 5]),
+    ({}, [0, 4]), ({"numbering": 1}, [1, 5]),
+    ({"lamps": [681, 5]}, [0, 6]),          # more than 4 universes: 6 for each port
+    ({"led": "sk6812w", "colour_order": "GRBW", "lamps": [512, 5]}, [0, 4]),
     ({"universes": [3, 9]}, [3, 9]),
-    ({"controller": "other"}, [1, 3]),
+    ({"controller": "other", "numbering": 1}, [1, 3]),
 ])
 def test_first_universe_of_each_output(change, firsts):
     assert first_universes(read_patch(nebula(**change), STRIPS)) == firsts
@@ -50,7 +50,7 @@ def test_first_universe_of_each_output(change, firsts):
 
 def test_what_to_write_on_the_controllers_page():
     assert table(read_patch(nebula(lamps=[171, 0]), STRIPS)) == [
-        {"output": 1, "lamps": 171, "first": 1, "last": 2}]
+        {"output": 1, "lamps": 171, "first": 0, "last": 1}]
 
 
 @pytest.mark.parametrize("change", [
@@ -64,6 +64,18 @@ def test_what_to_write_on_the_controllers_page():
 def test_wrong_patches_are_refused(change):
     with pytest.raises(WrongPatch):
         read_patch(nebula(**change), STRIPS)
+
+
+def test_the_first_universe_when_a_controller_is_chosen():
+    assert {key: c.numbering for key, c in CONTROLLERS.items()} == {
+        "nebula": 0, "pixlite": 1, "eurolite": 1, "other": 1, "simulated": 1}
+
+
+def test_a_saved_choice_keeps_its_first_universe(tmp_path):
+    for numbering in (0, 1):
+        file = tmp_path / "patch.json"
+        file.write_text(json.dumps(nebula(numbering=numbering)), encoding="utf-8")
+        assert first_universes(saved_patch(file, STRIPS)) == [numbering, numbering + 4]
 
 
 def test_lists_are_good():
@@ -126,7 +138,7 @@ def test_lamps_that_are_left_go_dark():
         sent.reset_mock()
         new.sender.send(bytes([7]) * 300)
         got = {c.args[0][14]: c.args[0][18:] for c in sent.call_args_list}
-        assert got == {1: bytes([7]) * 300 + bytes(212), 2: bytes(512), 5: bytes(512)}
+        assert got == {0: bytes([7]) * 300 + bytes(212), 1: bytes(512), 4: bytes(512)}
         assert sent.call_args_list[0].args[0][12] == 2     # the numbers go on
         elsewhere = replace(settings, controller_ip="10.0.0.9")
         sent.reset_mock()

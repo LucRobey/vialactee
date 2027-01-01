@@ -83,11 +83,12 @@ class Devices(chandelier_trial.Trial):
     # ---- the strips, as eyes see them ----
 
     def shown(self):
-        """The LEDs of each strip. The person has copied the universes of the page to the page of the controller."""
+        """The LEDs of each strip. Output 1 of a NEBULA is at Art-Net 0, whatever the page sends. For output 2,
+        the person has copied the universes of the page to the page of the controller."""
         with self.play.nebula._lock:
             universes = {n: bytes(u.shown) for n, u in self.play.nebula.controller._universes.items()}
-        firsts = {row["output"]: row["first"] for row in self.patch()["table"]}
-        return {output: [lamp[:3] for lamp in Strip(firsts.get(output, 1), length, self.order, 6).colours(universes)]
+        firsts = {row["output"]: row["first"] for row in self.patch()["table"]} | {1: 0}
+        return {output: [lamp[:3] for lamp in Strip(firsts.get(output, 0), length, self.order, 6).colours(universes)]
                 for output, length in self.lengths.items()}
 
     def color_seen(self):
@@ -147,6 +148,7 @@ class Devices(chandelier_trial.Trial):
             else:
                 return False
             if output == 1:
+                self.told = self.text("question").partition("own page: ")[2]
                 self.picture("check")
             self.click("right")
         return self.wait(lambda: self.window.locator("[data-id=form]").is_visible(), 5) is not None
@@ -194,6 +196,11 @@ class Devices(chandelier_trial.Trial):
         found = self.wait(lambda: self.window.locator("[data-id=found] button").count() > 0, 9)
         self.window.locator("[data-id=found] button").first.click()
         self.window.select_option("[data-id=controller]", "nebula")
+        firsts = {}
+        for controller in ("nebula", "other", "nebula"):
+            self.window.select_option("[data-id=controller]", controller)
+            firsts[controller] = self.window.locator("[data-id=numbering]").input_value()
+        check(firsts == {"nebula": "0", "other": "1"}, "the first universe of a controller", firsts)
         self.window.select_option("[data-id=led]", "ws2812b")
         self.wait(lambda: self.window.locator("[data-id=checkfirst]").is_enabled(), 3)
         before = self.file.read_bytes() if self.file.exists() else None
@@ -225,6 +232,9 @@ class Devices(chandelier_trial.Trial):
               "the controller, the colors and the LEDs",
               f"found in {rehearsal.seconds(found)}, {patch['controller']} at {patch['controller_ip']}, {patch['colour_order']} (secret: {order}), "
               f"{patch['lamps']} (secret: {list(lengths.values())}), the strips show {'the show' if shows else 'SOMETHING ELSE'}")
+
+        if name == "Living room":       # from 5 universes on output 1 to 2: output 2 moves, in the numbers of a NEBULA
+            check(self.told == "output 1 starts at 1, output 2 starts at 5.", "the universes to write on the NEBULA", self.told)
 
         # 3: the network cable
         nebula.cable = False
