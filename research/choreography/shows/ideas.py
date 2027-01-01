@@ -133,7 +133,7 @@ class Same_chorus_same_picture(Show):
 class The_promise(Show):
     """A sign used for nothing else. The kick has left: a thin warm thread starts from both ends of the canopy and grows
     toward the middle. The longer the wait, the closer the two halves, but they never touch by themselves: only the
-    kick makes them meet. Nobody knows when, the installation neither. Reads band_sub, drums_level, breakdown, loudness."""
+    kick makes them meet. Nobody knows when, the installation neither. Reads breakdown, loudness."""
 
     HALF_WAY_S = 5.0
 
@@ -160,7 +160,7 @@ class The_promise(Show):
                 self.note("the kick has left: the thread starts")
                 self.reach = 0.0
             self.shown = clamp(self.shown + dt / 0.8)
-            waited = max(0.0, self.floor.gone - 1.6)
+            waited = max(0.0, self.floor.gone - Floor.LATE_S)
             self.reach = follow(self.reach, 0.92 * waited / (waited + self.HALF_WAY_S), 0.3, 0.3, dt)
         elif self.floor.landed and gone > 3.0:
             self.burst, self.shown = 0.0, 0.0
@@ -315,7 +315,7 @@ class The_held_chord(Show):
 class Earned_light(Show):
     """The full room is a reward. Two pillars at first, four with the kick, the bridges with the voice or after a
     while, everything for 15 s on the first real return of the kick, and four fifths afterwards. Opens by itself
-    after two minutes. Reads kick_present, vocal_present, band_sub, drums_level, breakdown."""
+    after two minutes. Reads kick_present, vocal_present, breakdown."""
 
     def setup(self) -> None:
         stage = self.stage
@@ -441,7 +441,7 @@ class The_diary(Show):
 
 class The_round(Show):
     """The pillars sing in canon: the first plays live, each of the others repeats it one beat later. In a break the
-    delays shrink to nothing and the four are together again when the kick returns. Reads beat, bpm, band_sub, drums_level, breakdown."""
+    delays shrink to nothing and the four are together again when the kick returns. Reads beat, bpm, breakdown."""
 
     ORDER = ("v1", "v2", "v3", "v4")
 

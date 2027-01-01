@@ -12,7 +12,6 @@ None of these signals is rated by the owner yet (docs/contracts/music_analyzer_c
 
     kick       fallback: every other trusted beat
     breakdown  fallback: no kick for 4 s
-    band_sub, drums_level   live only: say sooner than breakdown that the kick has left or returned (kit.Floor)
     loudness   fallback: the energy
 
 A lab candidate: not registered, never runs on the installation. No array is created in run().

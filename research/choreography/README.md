@@ -26,7 +26,7 @@ Only the owner's choice promotes a mode.
 | `records.py` | reads and writes the three small records below, and holds the "waiting" rule |
 | `clip_server.py`, `clips.html` | the page where the owner watches versions side by side and chooses. Waiting clips come first |
 | `candidates/` | lab modes. Not registered: the installation never runs these files. Four of them were copied into `modes/` on 2026-11-27 (see the end of `BACKLOG.md`); for a name that exists in both places, the lab draws the copy here |
-| `kit.py` | shared parts for lab modes that show who is playing: the live snare guessed ahead (`SnareAhead`), the kick that leaves and returns (`Floor`), signal reading with fallbacks, smoothing, punch ration, bars and spots of light |
+| `kit.py` | shared parts for lab modes that show who is playing: the kick that leaves and returns (`Floor`), signal reading with fallbacks, smoothing, punch ration, bars and spots of light |
 | `shows/` | prototypes that need the whole room: `stage.py` (several shows in one pass of a song, through the flash limit of Light Guard), `transitions.py`, `ideas.py`, `programme.py` (what to film), `film.py` (makes the clips) |
 | `verdicts.jsonl` | every choice the owner makes, appended. Committed: it is the owner's word |
 | `queue.json` | the clips nominated for the owner. Committed. An entry waits until a verdict line names its clip |

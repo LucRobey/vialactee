@@ -33,7 +33,7 @@ def mix(old: np.ndarray, new: np.ndarray, share: np.ndarray) -> np.ndarray:
 class The_floor_comes_back(Show):
     """The kick leaves: the old picture drains up out of the pillars over 6 s, until only the canopy plays.
     The kick returns: the new picture fills the pillars from the floor in 0.3 s, then the rest of the room.
-    After a long break the landing is the big one: the whole room at once. Reads band_sub, drums_level, breakdown."""
+    After a long break the landing is the big one: the whole room at once. Reads breakdown."""
 
     DRAIN_S, FILL_S, LONG_S = 6.0, 0.3, 15.0
 
@@ -221,7 +221,7 @@ class One_strip_per_bar(Show):
 
 class Change_one_thing(Show):
     """A picture has a place, a colour and a movement. Every four bars one of the three changes and the two others
-    carry on; all three change together only when the kick returns after a break. Reads beat, band_sub, drums_level, breakdown."""
+    carry on; all three change together only when the kick returns after a break. Reads beat, breakdown."""
 
     PLACES = (("v1", "v2", "v3", "v4"), ("h00", "h20", "h30", "v2", "v3"), ("h10", "h11", "h31", "h32", "v1", "v4"))
     COLOURS = ((np.array([0.0, 230.0, 255.0]), np.array([90.0, 0.0, 255.0])),

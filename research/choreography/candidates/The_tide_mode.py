@@ -11,7 +11,6 @@ Signals read from listener.signals, each with a fallback for when the slot is em
 None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
 
     breakdown    fallback: no kick for 4 s
-    band_sub, drums_level   live only: say sooner than breakdown that the kick has left or returned (kit.Floor)
     loudness     fallback: the energy
     kick         fallback: every other trusted beat
     other_level  fallback: the middle of the spectrum

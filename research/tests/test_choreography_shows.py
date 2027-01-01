@@ -97,36 +97,6 @@ def test_the_live_room_never_knows_what_comes_next():
     assert any((a[code]["frames"][4 * FPS :] != b[code]["frames"][4 * FPS :]).any() for code in shows)
 
 
-def live_ears(**slots):
-    analyzer = SimpleNamespace(lookahead_seconds=0.0, hardware_latency=5 / 60)
-    return SimpleNamespace(analyzer=analyzer, dynamic_audio_latency=0.0625, signals=SimpleNamespace(**slots))
-
-
-def test_the_live_snare_is_guessed_where_it_will_fall():
-    snare, lit = kit.SnareAhead(live_ears()), []
-    late = round((5 / 60 + 0.0625 + 5 / 60) * FPS)                   # the analyzer says it this much after its light was due
-    for k in range(900):
-        played = k < 600 and (k - late) % 60 == 30                   # beats 2 and 4 at 120 beats a minute, until 10 s
-        if snare(0.8 if played else 0.0, k % 30 == 0, 120.0, 1 / FPS) > 0.0:
-            lit.append(k)
-    assert lit and all(min(k % 60, 60 - k % 60) in range(28, 33) for k in lit)
-    assert min(lit) < 330 and max(lit) < 760, "found within two bars, and silent soon after the drummer stops"
-
-
-def test_the_live_floor_hears_the_kick_leave_and_return():
-    ears = live_ears(band_sub=0.0, drums_level=0.8, breakdown=False)
-    floor, moves = kit.Floor(ears), []
-    for k in range(1500):
-        kicks = not 600 <= k < 1200 and k % 30 < 8
-        ears.signals.band_sub = 0.9 if kicks or k in range(660, 668) else 0.1        # one lone deep hit at 11 s
-        before = floor.away
-        floor(1 / FPS)
-        if floor.away != before:
-            moves.append((round(k / FPS, 1), floor.away))
-    assert [away for _, away in moves] == [True, False]
-    assert 10.0 < moves[0][0] < 13.0 and moves[1][0] == 20.0
-
-
 def test_the_voice_opens_one_pillar_then_the_room():
     def score(k, ears, stage):
         s = ears.signals

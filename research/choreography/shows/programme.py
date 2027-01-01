@@ -42,7 +42,7 @@ PROGRAMME = (
     Item(LOCAL, "Singers_lantern_mode", "Singer's Lantern", "The louder someone sings, the wider the light opens.",
          "Watch it close down to an ember when the singer breathes.", "09", ((40, 62),)),
     Item(LOCAL, "Slingshot_mode", "Slingshot", "The light is pulled back while the kick is away, and the kick lets it go.",
-         "A shot at 2 seconds, a long wait, a big shot at 15 seconds, then the small regular ones.", "19", ((86, 110),)),
+         "A shot at 2 seconds, a long wait, a big shot at 16 seconds, then the small regular ones.", "19", ((86, 110),)),
 
     Item(UPGRADE, "Metronome_bar_mode", "Metronome: the first beat of the bar", "The bright tick falls on beat 1 only.",
          "Today every other beat is bright. New: one in four.", "14", ((100, 114),), "Metronome_mode"),

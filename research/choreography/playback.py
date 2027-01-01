@@ -5,8 +5,8 @@ The owner decided on 2026-12-30 that the installation runs on live sound. So the
 
 Live means that nothing comes early and that nothing is free. At each tick the analyzer gets the 4096 samples that
 have just been played, one tick late for the sound card, and the light it asks for appears `LAMP_TICKS` later.
-The Listener is told both delays, as on the installation, so that its live beat and its live kick aim at the lamps.
-Everything it answers instead of guessing (a level, a voice, a snare) is seen about 0.15 s late, or more.
+The Listener is told both delays, as on the installation, so that its live beat, kick and snare aim at the lamps.
+Everything it answers instead of guessing (a level, a voice, a chord) is seen about 0.15 s late, or more.
 
 With a look-ahead the analyzer hears each sound `lookahead_s` before the speakers play it, and nothing is late.
 """
@@ -41,25 +41,7 @@ def open_listener(lookahead_s: float = 0.0) -> Any:
         infos["audio_output_latency"] = 0.0
     listener = Listener(infos)
     listener.dynamic_audio_latency = 0.0 if lookahead_s > 0.0 else HALF_WINDOW / 44100.0 + CARD_TICKS / FPS
-    if lookahead_s <= 0.0:
-        _bar_after_the_beat(listener)
     return listener
-
-
-def _bar_after_the_beat(listener: Any) -> None:
-    """Let `bar_position` listen to each beat where its sound is.
-
-    The live beat is sent early, by the age of the sound plus the delay of the lamps (here 0.15 s). BarPositionSignal
-    measures the sound at the moment the beat is sent, so it listens just before the drum and counts from the wrong
-    beat (songs 09, 14 and 19: right on 8 to 30% of the beats, and on 74 to 100% with this correction). The repair belongs in
-    music/; until it is made there the lab does it here. Remove this when BarPositionSignal does it itself.
-    """
-    bar: Any = getattr(listener.analyzer, "_bar_position", None)
-    entry_of = getattr(bar, "_speaker_entry", None)
-    if entry_of is None:
-        return
-    early = int(round((HALF_WINDOW / 44100.0 + (CARD_TICKS + LAMP_TICKS) / FPS) * FPS))
-    bar._speaker_entry = lambda now: entry_of(now) + early
 
 
 def play_tick(listener: Any, mono: np.ndarray, k: int, clock: Any, lookahead_s: float = 0.0) -> None:

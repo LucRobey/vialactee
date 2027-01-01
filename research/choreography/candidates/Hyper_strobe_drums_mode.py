@@ -15,7 +15,6 @@ from typing import List, Dict, Any
 import math
 import numpy as np
 import modes.Mode as Mode
-from research.choreography.kit import SnareAhead
 from utils.heard import Heard
 
 FLASH_GAP_S: float = 0.4
@@ -78,7 +77,6 @@ class Hyper_strobe_drums_mode(Mode.Mode):
         self._since_flash: float = 10.0
         self._by_snare: bool = False
         self._snare: float = 0.0
-        self._snares = SnareAhead(listener)
 
         self.flux_threshold = float(infos.get("strobe_flux_threshold", 0.7))
         self.decay_ratio = float(infos.get("strobe_decay_ratio", 0.3))
@@ -95,8 +93,7 @@ class Hyper_strobe_drums_mode(Mode.Mode):
         self.heard.update()
         heard = self.heard
         sig = getattr(self.listener, "signals", None)
-        snare = getattr(sig, "snare", None)
-        self._snare = 0.0 if snare is None else self._snares(float(snare), bool(getattr(sig, "beat", 0.0)), getattr(sig, "bpm", None), self.dt)
+        self._snare = float(getattr(sig, "snare", None) or 0.0)
         self._since_flash += self.dt
 
         ctx = getattr(self.listener, "context", None)
