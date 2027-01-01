@@ -162,6 +162,7 @@ Orchestrator lifecycle methods and internal component references (not visual sig
 | `reset` | Method (`reset()`) | Resets ingestion, analyzer, ring buffers, and `context` on track change. |
 | `update` | Method (`update()`) | Advances one 1/60 s tick of ingestion, analyzer, ring buffer, and `context`. Called by the audio connector, for an audio file and for live sound alike; the connector then sets `listener.is_externally_clocked = True` (an attribute the connector puts on the listener, not one `Listener` defines) so that the display loop does not call it too. The display loop calls it only when no audio connector clocks the listener. |
 | `begin_display_frame` | Method (`begin_display_frame()`) | Called by the display loop once per frame: shows the one-frame signals that fired since the previous frame (§1.1). |
+| `frame_dt` | `Optional[float]` | Seconds of music between the last two calls of `begin_display_frame()`, 1/30 in the installation; `None` before the first call. `dt` is one analyzer tick, half of it there. A mode gets it as `self.dt` with `FRAME_DT = True`. |
 | `sound` | `SoundPresence` | Decides `sound_heard`, and takes back the beats that fall in a silence. |
 | `audio_lost` | `bool` | Set by the audio connector while the sound card gives nothing: the analyzer is then fed silence, and `sound_heard` does not wait for the look-ahead. |
 | `on_tick` | Callable or `None` | Called after each tick with (beat now, seconds until a light for the next beat must leave or `None`, `sound_heard`). Used by `connectors/Midi_beat.py`. |

@@ -59,6 +59,8 @@ class MusicSnapshot:
     lookahead_seconds: float = 0.0      # live sound; 5.0 with the presets that delay the music
     drop_countdown: float = 0.0
     is_drop_imminent: bool = False
+    bar_position: int = 0               # 1 = first beat of the bar; 0 = not known
+    is_kick_away: bool = False
 
 
 # =============================================================================
@@ -196,6 +198,7 @@ AVAILABLE_TRANSITIONS: Tuple[str, ...] = (
     "gravity_drop",
     "weird_glitch",
     "global_change",
+    "one_strip_per_bar",
 )
 
 

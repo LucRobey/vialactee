@@ -29,6 +29,7 @@ from transitions.stagger import (
     generate_staggered_configs,
     select_stagger_pattern,
 )
+from transitions.walk import TECHNIQUE as WALK, StripWalk
 
 MIN_SHOWSTOPPER_DURATION: float = 1.5
 
@@ -83,6 +84,7 @@ class LocalTransitionManager:
         self._downbeat_timeout: float = 1.20
         self._dwell_timer: float = 0.0
         self._orders: List[SegmentOrder] = []
+        self.walk: StripWalk = StripWalk()
         self._last_auto_technique: str = ""
         if segments:
             self.set_installation(segments, modes)
@@ -120,6 +122,7 @@ class LocalTransitionManager:
         self._compiled_policy = apply_layers(self._base_policy, layers, self.segments)
         self._layers = tuple(layers)
         self._pending_transition = None  # drawn under the previous layers
+        self.walk.cancel()
 
     def set_installation(
         self,
@@ -128,6 +131,7 @@ class LocalTransitionManager:
     ) -> None:
         """Update installation segment descriptors and mode profiles, recompiling policy."""
         self.segments = list(segments)
+        self.walk.cancel()
         self._segments_by_name = {s.name: s for s in self.segments}
         if modes:
             self.modes = tuple(modes)
@@ -190,6 +194,14 @@ class LocalTransitionManager:
                     pending["config"],
                     pending.get("cast_result"),
                 )
+
+        elif self.walk.active:
+            strip = self.walk.step(dt, self.music)
+            if strip is not None:
+                cfg = TRANSITION_TECHNIQUES[WALK]
+                self._orders.append(SegmentOrder(segment=strip[0], target_mode=strip[1], technique=WALK, duration=cfg["duration"]))
+                if self.director is not None:
+                    self.director.start_transition(dict(cfg))
 
     # 1. MUSIC MATCHMAKER: Live Context -> Target DNA
 
@@ -313,6 +325,7 @@ class LocalTransitionManager:
         allow_partial: bool = True,
     ) -> None:
         """Queues or immediately triggers an installation mode transition (supports micro-transitions via max_reroll_groups)."""
+        self.walk.cancel()
         if allocation is not None:
             target_alloc = allocation
             cast_res = None
@@ -331,7 +344,10 @@ class LocalTransitionManager:
                     if is_partial
                     else self.roll_auto_transition_technique(staggered=True)
                 )
-            target_cfg = self.generate_staggered_configs(target_alloc, base_config=base_cfg, pattern=stagger_pattern)
+            if base_cfg["type"] == WALK:
+                target_cfg = base_cfg
+            else:
+                target_cfg = self.generate_staggered_configs(target_alloc, base_config=base_cfg, pattern=stagger_pattern)
         elif transition_config is not None:
             target_cfg = transition_config
         elif is_partial:
@@ -360,6 +376,14 @@ class LocalTransitionManager:
         """Builds SegmentOrders for non-blocked segments, records history, and starts Transition_Director."""
         self._orders.clear()
         if not allocation:
+            if self.director is not None:
+                self.director.is_pending = False
+            return
+
+        if isinstance(transition_config, dict) and transition_config.get("type") == WALK:
+            if self.walk.begin(allocation, self.segments):
+                self._remember(allocation, cast_result)
+                self._dwell_timer = 0.0
             if self.director is not None:
                 self.director.is_pending = False
             return
@@ -397,20 +421,7 @@ class LocalTransitionManager:
                     primary_tech = str(seg_cfg["type"])
 
         if emitted > 0:
-            # Record cast and groupings in history ONLY when orders are emitted (§4 Step 7)
-            if cast_result is not None:
-                self.memory.record(cast_result.full_cast_by_id, cast_result.groupings_by_zone)
-            elif self.segments:
-                cp = self.compiled_policy
-                manual_cast: Dict[str, str] = {}
-                for s in self.segments:
-                    sid = cp.segment_name_to_id.get(s.name, s.name)
-                    if not s.is_blocked and s.name in allocation:
-                        manual_cast[sid] = allocation[s.name]
-                    elif s.active_mode:
-                        manual_cast[sid] = s.active_mode
-                self.memory.record(manual_cast)
-
+            self._remember(allocation, cast_result)
             set_transition_params(roll_transition_params(primary_tech))
             if self.director is not None:
                 cfg = (
@@ -428,6 +439,21 @@ class LocalTransitionManager:
             self._dwell_timer = 0.0
         elif self.director is not None:
             self.director.is_pending = False
+
+    def _remember(self, allocation: Dict[str, str], cast_result: Optional[CastResult]) -> None:
+        """Record cast and groupings in history, ONLY when orders are emitted or a walk starts (§4 Step 7)."""
+        if cast_result is not None:
+            self.memory.record(cast_result.full_cast_by_id, cast_result.groupings_by_zone)
+        elif self.segments:
+            cp = self.compiled_policy
+            manual_cast: Dict[str, str] = {}
+            for s in self.segments:
+                sid = cp.segment_name_to_id.get(s.name, s.name)
+                if not s.is_blocked and s.name in allocation:
+                    manual_cast[sid] = allocation[s.name]
+                elif s.active_mode:
+                    manual_cast[sid] = s.active_mode
+            self.memory.record(manual_cast)
 
     def _discover_segment_cohorts(self) -> Tuple[List[str], List[List[str]]]:
         """Discovers vertical pillars and horizontal rings from installation segments."""

@@ -29,6 +29,7 @@ from transitions.catalog.horizontal_wipe import SPECS as _HORIZONTAL_WIPE_SPECS,
 from transitions.catalog.iris import SPECS as _IRIS_SPECS
 from transitions.catalog.liquid_geyser import SPEC as _LIQUID_GEYSER_SPEC
 from transitions.catalog.luma_melt import SPEC as _LUMA_MELT_SPEC
+from transitions.catalog.one_strip_per_bar import SPEC as _ONE_STRIP_PER_BAR_SPEC
 from transitions.catalog.pendulum_sweep import SPEC as _PENDULUM_SWEEP_SPEC
 from transitions.catalog.prism_sweep import SPEC as _PRISM_SWEEP_SPEC
 from transitions.catalog.shatter_ice import SPEC as _SHATTER_ICE_SPEC
@@ -69,6 +70,7 @@ ALL_SPECS: Tuple[TransitionSpec, ...] = (
     _FLASH_CUT_SPEC,
     _STACCATO_SHUTTER_SPEC,
     _TRANSFORMER_CUT_SPEC,
+    _ONE_STRIP_PER_BAR_SPEC,
 )
 
 CATALOG: Dict[str, TransitionSpec] = {}

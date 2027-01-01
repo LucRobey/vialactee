@@ -1,11 +1,11 @@
-# Modes Visual Catalog (All 13 Active Modes)
+# Modes Visual Catalog (All 18 Active Modes)
 
 > **Location:** `docs/reference/modes_catalog.md` (Tier 1 Canonical Specification)  
-> **Registry:** [`config/modes.json`](../../config/modes.json) (`standard_modes`: the 13 mounted active modes of sections 1 to 4; `global_modes`: the 16 Global Modes of section 5)  
+> **Registry:** [`config/modes.json`](../../config/modes.json) (`standard_modes`: the 18 mounted active modes of sections 1 to 4; `global_modes`: the 20 Global Modes of section 5)  
 > **Source Directory:** [`modes/`](../../modes/)  
 > **Sector Contract:** [`docs/contracts/mode_contract.md`](../contracts/mode_contract.md)
 
-This catalog provides the canonical visual description, orientation support, lead/secondary choreographic drivers (Law 7), behavioral characteristics, and live-tunable parameter schemas for all 13 active mounted modes in Vialactée (the modes drawn segment by segment). The 16 Global Modes, which draw on the whole chandelier at once, are listed in section 5; their rules are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md).
+This catalog provides the canonical visual description, orientation support, lead/secondary choreographic drivers (Law 7), behavioral characteristics, and live-tunable parameter schemas for all 18 active mounted modes in Vialactée (the modes drawn segment by segment). The 20 Global Modes, which draw on the whole chandelier at once, are listed in section 5; their rules are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md).
 
 ---
 
@@ -26,6 +26,15 @@ This catalog provides the canonical visual description, orientation support, lea
 | 11 | **Impact Shockwave** | [`Impact_shockwave_mode`](../../modes/Impact_shockwave_mode.py) | Horizontal / Both | `beat` | `level` | Center-outward expanding ripple waves whose speed scales to BPM. Spawns kinetic shockwaves on beat phase wraps and drop hits; suppresses flashes on ghost beats. |
 | 12 | **Power Bar** | [`Power_bar_mode`](../../modes/Power_bar_mode.py) | Vertical | `level` | `beat` | Classic audio VU peak meter. Solid colored column rises vertically with instantaneous power. Persistent peak-hold white dot floats at maximum crest and descends under gravity. |
 | 13 | **Extending Waves** | [`Extending_waves_mode`](../../modes/Extending_waves_mode.py) | Horizontal | `spectrum` | `transient` | Continuous center-outward scrolling wavelength wave stream: colors match the dominant playing frequency band (`0.00` Red for bass/drums -> `0.82` Violet for treble) balanced by rolling-mean deviation, onset flux boosting, and anti-stagnation fatigue so drum hits regularly inject vivid Red peaks that extend outward at a steady pace. |
+| 14 | **Layer Cake** | [`Layer_cake_mode`](../../modes/Layer_cake_mode.py) | Omnidirectional | `level` | `none` | Four slices stacked on the strip, one per musician (bass, instruments, voice, drums), each as thick as its musician is loud. On a horizontal strip the stack grows from the centre. |
+| 15 | **Rally** | [`Rally_mode`](../../modes/Rally_mode.py) | Omnidirectional | `transient` | `none` | One bright ball with a short tail: a kick throws it to the top, a snare smashes it back. Without drums it floats around the middle with the loudness. |
+| 16 | **Groove Loop** | [`Groove_loop_mode`](../../modes/Groove_loop_mode.py) | Omnidirectional | `beat` | `level` | The strip is one bar of the drums: a cursor walks along it once per bar and stamps what was played (kick, snare, or a faint dot). In a break the pattern fades. |
+| 17 | **The Band** | [`The_band_mode`](../../modes/The_band_mode.py) | field | `level` | `transient` | none |
+| 18 | **The Bounce** | [`The_bounce_mode`](../../modes/The_bounce_mode.py) | field | `transient` | `level` | none |
+| 19 | **Daylight** | [`Daylight_mode`](../../modes/Daylight_mode.py) | field | `spectrum` | `level` | none |
+| 20 | **Change One Thing** | [`Change_one_thing_mode`](../../modes/Change_one_thing_mode.py) | field | `transient` | `beat` | none |
+| 17 | **Chord Road** | [`Chord_road_mode`](../../modes/Chord_road_mode.py) | Omnidirectional | `spectrum` | `none` | The last six chords as wide blocks of colour; a new chord pushes in and the others move along. The root gives the hue, a minor chord is darker. |
+| 18 | **Singer's Lantern** | [`Singers_lantern_mode`](../../modes/Singers_lantern_mode.py) | Omnidirectional | `level` | `none` | An ember at the centre of the strip that the voice opens, as wide as the singer is loud. After 20 s without a voice it follows the instruments. |
 
 
 ### 1.1 The heard kick (added 2026-11-29)
@@ -51,7 +60,7 @@ The table above, and section 5, say what a mode does while `listener.signals.kic
 
 ## 2. Live Web UI Configurable Settings (`get_settings_schema()`)
 
-Seven of these 13 modes override `Mode.get_settings_schema()` to expose live-tunable parameters to the Web UI (`ModeSettings.tsx`) and `tools/mode_studio.py` (persisted under `mode_settings` in `config/app_config.json`):
+Seven of these 18 modes override `Mode.get_settings_schema()` to expose live-tunable parameters to the Web UI (`ModeSettings.tsx`) and `tools/mode_studio.py` (persisted under `mode_settings` in `config/app_config.json`):
 
 | Mode | Schema Key (`key`) | Attribute (`attr`) | `infos` Startup Key | Label | Control | Default | Range / Options |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -82,7 +91,7 @@ Seven of these 13 modes override `Mode.get_settings_schema()` to expose live-tun
 
 ## 3. Mood-Modulated Autonomous Modes (`modes/*_mode.py`)
 
-All remaining modes of the 13 (`Bary_rainbow_mode`, `Middle_bar_mode`, `Proportion_rainbow_mode`, `Coloured_middle_wave_mode`, `Power_bar_mode`, `Extending_waves_mode`) self-tune their internal physics, speeds, and trails via the continuous `Mode` scene modifiers (`self.mood_pace`, `self.mood_sharpness`, `self.mood_trail`, `self.mood_accent`) and mood palette (`self.mood_colors`, `self.palette_lut`, `self.highlight_color`).
+All remaining modes of the 18 (`Layer_cake_mode`, `Rally_mode`, `Groove_loop_mode`, `Chord_road_mode`, `Singers_lantern_mode`, `Bary_rainbow_mode`, `Middle_bar_mode`, `Proportion_rainbow_mode`, `Coloured_middle_wave_mode`, `Power_bar_mode`, `Extending_waves_mode`) self-tune their internal physics, speeds, and trails via the continuous `Mode` scene modifiers (`self.mood_pace`, `self.mood_sharpness`, `self.mood_trail`, `self.mood_accent`) and mood palette (`self.mood_colors`, `self.palette_lut`, `self.highlight_color`).
 
 ---
 
@@ -103,12 +112,19 @@ All remaining modes of the 13 (`Bary_rainbow_mode`, `Middle_bar_mode`, `Proporti
 | **Impact Shockwave** | `(0.90, 0.95, 0.85, 0.60)` | `lead:beat`, `form:wave`, `origin:center`, `color:palette`, `layer:accent` |
 | **Power Bar** | `(0.70, 0.75, 0.60, 0.35)` | `lead:level`, `axis:vertical`, `form:bar`, `origin:bottom`, `color:palette`, `layer:meter` |
 | **Extending Waves** | `(0.60, 0.50, 0.60, 0.50)` | `lead:spectrum`, `axis:horizontal`, `form:wave`, `origin:center`, `color:own-hue`, `layer:meter` |
+| **Layer Cake** | `(0.60, 0.45, 0.45, 0.50)` | `lead:level`, `form:bar`, `origin:bottom`, `color:own-hue`, `layer:meter` |
+| **Rally** | `(0.65, 0.80, 0.85, 0.30)` | `lead:transient`, `form:head`, `origin:sweep`, `color:palette`, `layer:pulse` |
+| **Groove Loop** | `(0.55, 0.60, 0.95, 0.55)` | `lead:beat`, `form:bar`, `origin:sweep`, `color:palette`, `layer:pulse` |
+| **Chord Road** | `(0.40, 0.20, 0.30, 0.45)` | `lead:spectrum`, `form:bar`, `origin:sweep`, `color:own-hue`, `layer:bed` |
+| **Singer's Lantern** | `(0.35, 0.20, 0.15, 0.20)` | `lead:level`, `form:field`, `origin:center`, `color:own-hue`, `layer:bed` |
 
 ---
 
+**Chosen from the lab on 2027-01-01.** Rows 14 to 18 are new and listen to the musicians through [`modes/Kit_mode_base.py`](../../modes/Kit_mode_base.py). Five older modes got one new rule each, with a fallback to what they did before: **Metronome** (the bright tick is the first beat of the bar), **Middle Bar** (the snare lights the caps, now longer), **Hyper Strobe** (one colour for the kick, one for the snare, a flash every 0.4 s at most), **Shining Stars** (as many stars as there are musicians playing), **Bary Rainbow** (the colour at the centre follows how bright the sound is; smoother).
+
 ## 5. Global Modes (`global_modes` in [`config/modes.json`](../../config/modes.json))
 
-The 16 Global Modes (`IS_GLOBAL = True`) draw one picture on the whole chandelier instead of one animation per segment. Their contract, the three families and their laws are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md); their tests are `tests/test_global_modes.py`, `tests/test_cast_modes.py` and `tests/test_ensemble_modes.py`. A class without a `FAMILY` attribute is a field mode.
+The 20 Global Modes (`IS_GLOBAL = True`) draw one picture on the whole chandelier instead of one animation per segment. Their contract, the three families and their laws are in [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md); their tests are `tests/test_global_modes.py`, `tests/test_cast_modes.py` and `tests/test_ensemble_modes.py`. A class without a `FAMILY` attribute is a field mode.
 
 | # | Mode Name | Python Class | Family | Lead | Secondary | Settings (`key`) |
 |:---:|:---|:---|:---:|:---:|:---:|:---|
@@ -128,5 +144,7 @@ The 16 Global Modes (`IS_GLOBAL = True`) draw one picture on the whole chandelie
 | 14 | **Ripple Kick** | [`Ripple_kick_mode`](../../modes/Ripple_kick_mode.py) | field | `transient` | `spectrum` | `ring_speed` |
 | 15 | **Band VU** | [`Band_vu_mode`](../../modes/Band_vu_mode.py) | field | `spectrum` | `transient` | none |
 | 16 | **Avalanche Bands** | [`Avalanche_bands_mode`](../../modes/Avalanche_bands_mode.py) | field | `transient` | `spectrum` | `gravity` |
+
+Rows 17 to 20 were chosen by the owner on 2027-01-01 from the films of the choreography lab; they read `listener.signals` through [`modes/Kit_mode_base.py`](../../modes/Kit_mode_base.py). **The Band**: each part of the chandelier is a musician (inner pillars bass, outer pillars drums, bridges instruments, canopy voice). **The Bounce**: one block of light, slammed to the floor by the kick and thrown to the ceiling by the snare. **Daylight**: a slow sun whose height and colour follow how bright the sound is. **Change One Thing**: a place, a colour and a movement; every four bars one of them changes, and all three when the kick returns after a break.
 
 Rows 13 to 16 were added on 2026-11-27 at the owner's request, before the owner had watched the lab clips. They are Monolithic Beat Blast, Concentric Radial Ripple, Architectural VU Equalizer and Spectral Avalanche adapted to the analyzer's new outputs: they read slots of `listener.signals` (among `kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high`, `drop` and `loudness`; the exact list is at the top of each file), each with a fallback for when the slot is empty (`None`). The originals are unchanged. The lab copies they come from stay in `research/choreography/candidates/`.

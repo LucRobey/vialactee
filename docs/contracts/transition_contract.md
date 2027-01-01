@@ -29,7 +29,7 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 
 ### `MusicSnapshot` Field Table
 
-`core/TransitionBridge.build_music_snapshot(listener)` freezes 21 fields from `Listener` and `listener.context` into `MusicSnapshot`. The trust rating of each source signal is defined by its producer in [`music_analyzer_contract.md`](music_analyzer_contract.md) (this table does not repeat it). Because several of these signals are only moderately or weakly trusted there, `transitions/` enforces internal **beat-quantization timeouts (`1.2 s`)** and **post-transition security cooldowns (`5.0 s`)** so noisy boundary flags cannot machine-gun mode changes:
+`core/TransitionBridge.build_music_snapshot(listener)` freezes 23 fields from `Listener` and `listener.context` into `MusicSnapshot`. The trust rating of each source signal is defined by its producer in [`music_analyzer_contract.md`](music_analyzer_contract.md) (this table does not repeat it). Because several of these signals are only moderately or weakly trusted there, `transitions/` enforces internal **beat-quantization timeouts (`1.2 s`)** and **post-transition security cooldowns (`5.0 s`)** so noisy boundary flags cannot machine-gun mode changes:
 
 | `MusicSnapshot` Field | Source | How `transitions/` Safeguards Consumption |
 | :--- | :--- | :--- |
@@ -54,6 +54,8 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 | `live_is_song_change` | `listener.live_is_song_change` | Starts `lookahead_seconds` countdown timer in `transitions/director.py`, gated by security cooldown. |
 | `live_is_verse_chorus_change` | `listener.live_is_verse_chorus_change` | Starts `lookahead_seconds` structural countdown timer in `transitions/director.py`, gated by security cooldown. |
 | `lookahead_seconds` | `analyzer.lookahead_seconds` | Lookahead horizon (`0.0 s` with live sound, the default; `5.0 s` as an option) used to initialize boundary countdowns. With `0.0 s` a boundary counts as arrived at once. |
+| `bar_position` | `signals.bar_position` | 1 = first beat of the bar, 0 = not known. Times `one_strip_per_bar`; falls back to counting four beats. |
+| `is_kick_away` | `signals.kick_present` is false | Makes `one_strip_per_bar` wait, 12 s at most. |
 
 ---
 
@@ -173,6 +175,7 @@ Engine types available in `transitions/catalog/` (dispatched by `transitions/eng
 - **1D Strip-Intrinsic Sweeps:** `silk_wipe`, `silk_wipe_reverse` (1.8 s, 1D smoothstep wipe along index $u \in [0, 1]$ with specular leading crest), `iris_open`, `iris_close` (1.8 s, symmetric center-out / edges-in aperture along each strip), `zipper_merge` (2.8 s, 3-Act mechanical unzip to black sockets $\to$ interlocking teeth slide $\to$ seam lock flash).
 - **Kinetic & Physics:** `collider` (3.0 s, 3-Act vacuum drain + twin cyan/magenta energy packets accelerating from opposite ends $\to$ trembling white-violet core criticality $\to$ dual shockwave eruption), `prism_sweep` (2.0 s, chromatic RGB phase-split wave), `flash_cut` (0.8 s, instant mode swap masked by an exponential photographic flash).
 - **Rhythmic & DJ Cuts:** `staccato_shutter` (1.2 s, accelerating rhythmic square-wave gate between old and new modes), `transformer_cut` (1.4 s, turntablist chop stutter cut).
+- **Musical walk:** `one_strip_per_bar` (`transitions/walk.py`, 0.4 s a strip): one strip passes to the new look on the first beat of each bar, in a walk around the room (11 bars). Waits up to 12 s while the kick is away; counts four beats when the bar is not known. The timer picks it for one timed change in five, on a groove whose bar is known; a song change, drop, request, HOLD or Storage Place ends it, a new part or the timer does not. Each step is its own one-segment `TransitionOrders`; `is_pending` stays true until the last one.
 
 All selectable names are exported in `transitions.api.AVAILABLE_TRANSITIONS`.
 

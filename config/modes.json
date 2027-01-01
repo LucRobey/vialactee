@@ -98,6 +98,41 @@
       "class": "Extending_waves_mode",
       "dna": { "energy": 0.60, "punch": 0.50, "rhythm": 0.60, "complexity": 0.50 },
       "tags": ["lead:spectrum", "axis:horizontal", "form:wave", "origin:center", "color:own-hue", "layer:meter"]
+    },
+    {
+      "name": "Layer Cake",
+      "module": "Layer_cake_mode",
+      "class": "Layer_cake_mode",
+      "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.45, "complexity": 0.50 },
+      "tags": ["lead:level", "form:bar", "origin:bottom", "color:own-hue", "layer:meter"]
+    },
+    {
+      "name": "Rally",
+      "module": "Rally_mode",
+      "class": "Rally_mode",
+      "dna": { "energy": 0.65, "punch": 0.80, "rhythm": 0.85, "complexity": 0.30 },
+      "tags": ["lead:transient", "form:head", "origin:sweep", "color:palette", "layer:pulse"]
+    },
+    {
+      "name": "Groove Loop",
+      "module": "Groove_loop_mode",
+      "class": "Groove_loop_mode",
+      "dna": { "energy": 0.55, "punch": 0.60, "rhythm": 0.95, "complexity": 0.55 },
+      "tags": ["lead:beat", "form:bar", "origin:sweep", "color:palette", "layer:pulse"]
+    },
+    {
+      "name": "Chord Road",
+      "module": "Chord_road_mode",
+      "class": "Chord_road_mode",
+      "dna": { "energy": 0.40, "punch": 0.20, "rhythm": 0.30, "complexity": 0.45 },
+      "tags": ["lead:spectrum", "form:bar", "origin:sweep", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Singer's Lantern",
+      "module": "Singers_lantern_mode",
+      "class": "Singers_lantern_mode",
+      "dna": { "energy": 0.35, "punch": 0.20, "rhythm": 0.15, "complexity": 0.20 },
+      "tags": ["lead:level", "form:field", "origin:center", "color:own-hue", "layer:bed"]
     }
   ],
   "global_modes": [
@@ -258,6 +293,34 @@
         "color:palette",
         "layer:meter"
       ]
+    },
+    {
+      "name": "The Band",
+      "module": "The_band_mode",
+      "class": "The_band_mode",
+      "dna": { "energy": 0.65, "punch": 0.65, "rhythm": 0.55, "complexity": 0.50 },
+      "tags": ["lead:level", "form:bar", "origin:global", "color:own-hue", "layer:meter"]
+    },
+    {
+      "name": "The Bounce",
+      "module": "The_bounce_mode",
+      "class": "The_bounce_mode",
+      "dna": { "energy": 0.75, "punch": 0.90, "rhythm": 0.90, "complexity": 0.20 },
+      "tags": ["lead:transient", "axis:vertical", "form:bar", "origin:global", "color:palette", "layer:pulse"]
+    },
+    {
+      "name": "Daylight",
+      "module": "Daylight_mode",
+      "class": "Daylight_mode",
+      "dna": { "energy": 0.30, "punch": 0.10, "rhythm": 0.10, "complexity": 0.15 },
+      "tags": ["lead:spectrum", "axis:vertical", "form:field", "origin:global", "color:own-hue", "layer:bed"]
+    },
+    {
+      "name": "Change One Thing",
+      "module": "Change_one_thing_mode",
+      "class": "Change_one_thing_mode",
+      "dna": { "energy": 0.65, "punch": 0.65, "rhythm": 0.80, "complexity": 0.50 },
+      "tags": ["lead:transient", "form:bar", "origin:center", "color:own-hue", "layer:pulse"]
     }
   ]
 }

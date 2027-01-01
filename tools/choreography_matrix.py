@@ -113,6 +113,33 @@ class SyntheticListener:
         self.context: SyntheticContext = SyntheticContext(profile=profile)
 
 
+class SyntheticRecord:
+    """`listener.signals` for the modes led by it (READS_RECORD). An empty slot answers None, as in production."""
+
+    CHORDS: Tuple[str, ...] = ("C:maj", "A:min", "F:maj", "G:maj")
+
+    def __getattr__(self, name: str) -> Any:
+        return None
+
+    def step(self, listener: "SyntheticListener", frame_idx: int) -> None:
+        """Kick on beats 1 and 3, snare on 2 and 4; each musician has its own swell; a new chord every 0.7 s."""
+        t = frame_idx * listener.dt
+        even = listener.beat_count % 2 == 0
+        self.beat = 1.0 if listener.is_beat else 0.0
+        self.bar_position, self.beats_per_bar = listener.beat_count % 4 + 1, 4
+        self.kick = 0.9 if listener.is_beat and even else 0.0
+        self.snare = 0.9 if listener.is_beat and not even else 0.0
+        self.kick_present = self.drums_present = self.other_present = self.vocal_present = True
+        self.no_beat = self.breakdown = False
+        self.loudness = listener.asserved_total_power
+        self.bass_level = 0.5 + 0.35 * math.sin(2.0 * math.pi * 0.55 * t)
+        self.other_level = 0.5 + 0.35 * math.sin(2.0 * math.pi * 0.41 * t + 1.0)
+        self.vocal_level = 0.6 + 0.30 * math.sin(2.0 * math.pi * 0.63 * t + 2.0)
+        self.drums_level = 0.5 + 0.35 * math.sin(2.0 * math.pi * 1.17 * t + 3.0)
+        self.brightness = listener.context.vertical_center
+        self.chord = self.CHORDS[int(t / 0.7) % 4]
+
+
 def step_synthetic_music(listener: SyntheticListener, frame_idx: int, live_modifiers: np.ndarray) -> None:
     """
     Advance the deterministic synthetic music clip by one 60 Hz frame.
@@ -181,6 +208,9 @@ def step_synthetic_music(listener: SyntheticListener, frame_idx: int, live_modif
     live_modifiers[1] = 1.0 + 0.15 * math.cos(2.0 * math.pi * 0.25 * t)  # mood_sharpness
     live_modifiers[2] = 1.0 - 0.10 * math.sin(2.0 * math.pi * 0.25 * t)  # mood_trail
     live_modifiers[3] = 0.12 + 0.10 * math.sin(2.0 * math.pi * 0.35 * t)  # mood_accent
+    record = getattr(listener, "signals", None)
+    if isinstance(record, SyntheticRecord):
+        record.step(listener, frame_idx)
 
 
 def run_mode_under_mutes(
@@ -204,6 +234,8 @@ def run_mode_under_mutes(
     np.random.seed(42)
 
     listener = SyntheticListener(nb_bands=nb_bands, profile=profile)
+    if getattr(mode_cls, "READS_RECORD", False):
+        listener.signals = SyntheticRecord()
     proxy = DriverMuteProxy(listener)
     live_modifiers = np.array([1.0, 1.0, 1.0, 0.0], dtype=np.float32)
 

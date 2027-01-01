@@ -224,7 +224,7 @@ Maps human-readable visual mode names to Python module/class names in `/modes/`,
 }
 ```
 
-* **Two Lists:** `standard_modes` holds the 13 modes drawn segment by segment; `global_modes` holds the 16 Global Modes (`IS_GLOBAL = True`, see [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md)) drawn on the whole chandelier at once, with the same entry format. Every segment loads both lists; the transition sector casts from `standard_modes`, or from `global_modes` when the global scope is selected.
+* **Two Lists:** `standard_modes` holds the 18 modes drawn segment by segment; `global_modes` holds the 20 Global Modes (`IS_GLOBAL = True`, see [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md)) drawn on the whole chandelier at once, with the same entry format. Every segment loads both lists; the transition sector casts from `standard_modes`, or from `global_modes` when the global scope is selected.
 * **Dynamic Discovery:** `Mode_master` reads `modes.json` at startup, dynamically imports `modes.<module>.<class>`, and passes `ModeProfile(name, dna, tags)` into `TransitionService` via `TransitionBridge.build_mode_profiles()`.
 * **Vocabulary Enforcement:** `tests/test_mode_helpers.py` verifies that every mode in `standard_modes` defines valid `dna` floats in `[0.0, 1.0]`, carries valid `namespace:value` tags matching `vocabulary`, and has `lead:<X>` matching its Python `LEAD` constant.
 

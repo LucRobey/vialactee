@@ -185,7 +185,7 @@ The base class [`modes/Mode.py`](../../modes/Mode.py) provides pre-gated helpers
 
 | Helper on `self` | Signature / Type | Range | What It Computes |
 | :--- | :--- | :--- | :--- |
-| `self.dt` | `float` | `> 0.0` | Elapsed seconds since previous frame (falls back to `1/60`). |
+| `self.dt` | `float` | `> 0.0` | Elapsed seconds since previous frame (falls back to `1/60`; see `FRAME_DT` in `mode_contract.md`). |
 | `self.fps_ratio` | `float` | `~1.0..2.0` | Normalized time multiplier `self.dt * 60.0` (`1.0` at 60 Hz, `2.0` at 30 FPS). |
 | `self.alpha(rate_hz)` | `float` | `[0.0, 1.0]` | Frame-rate independent exponential smoothing factor $1 - e^{-\text{dt} \cdot \text{rate\_hz}}$. |
 | `self.rhythm_lock` | `float` | `[0.0, 1.0]` | Authoritative confidence blend: $\text{beat\_trust} \cdot (0.4 + 0.6 \cdot \text{rhythm\_salience})$. |
