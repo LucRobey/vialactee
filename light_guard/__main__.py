@@ -245,9 +245,9 @@ def use_saved_patch(chosen, settings, strips):
     try:
         patch = lamp_patch.saved_patch(file, strips)
     except lamp_patch.WrongPatch as error:
-        # Start anyway: the Device Manager page, where it is repaired, is served by this program.
+        # Start anyway: the Sound and lamps page, where it is repaired, is served by this program.
         print(f"THE PATCH IS NOT USED. {file}: {error}\n"
-              "Choose the LEDs and the controller again in the Device Manager of the app.", flush=True)
+              "Choose the LEDs and the controller again on the page 'Sound and lamps' of the app.", flush=True)
         patch = None
     return patch, (lamp_patch.with_patch(settings, patch) if patch
                    else lamp_patch.fit_settings(settings, strips))

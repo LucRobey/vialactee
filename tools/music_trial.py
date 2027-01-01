@@ -1,4 +1,4 @@
-"""Plays the agreed test of the Music Analyser page, in a real browser, without lamps and without sound (about 3 minutes).
+"""Plays the agreed test of the page What it hears, in a real browser, without lamps and without sound (about 3 minutes).
 
     python tools/music_trial.py
 

@@ -32,7 +32,7 @@ HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "Content-Security-Policy": "default-src 'none'; style-src 'self' 'unsafe-inline'; "
                                "script-src 'self' 'unsafe-inline'; connect-src 'self'; "
-                               "img-src data:; font-src 'self'; frame-ancestors 'none'",
+                               "img-src 'self' data:; font-src 'self'; frame-ancestors 'none'",
 }
 
 
@@ -126,7 +126,7 @@ def page_server(desk, pin, port, address="", patch_desk=None, full_app=None):
             private = {"/state": desk.state}
             if patch_desk:
                 private |= {"/patch/state": patch_desk.state, "/patch/lists": patch_desk.lists}
-            if self.path == "/patch":       # its place before the Device Manager
+            if self.path == "/patch":       # its place before the page Sound and lamps
                 self._send(302, b"", "text/plain", {"Location": "/app/#devices"})
             elif full_app and self.path.startswith("/app"):
                 self._get_app(self.path)

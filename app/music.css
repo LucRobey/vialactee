@@ -1,4 +1,4 @@
-/* The Music Analyser page. Its layout comes from look.css (the music page). */
+/* The page What it hears. Its layout comes from look.css (the music page). */
 .mus .problem{color:var(--warn)}
 .mus .f{grid-template-columns:120px minmax(0,1fr) auto}
 .mus .bar i{display:block;height:100%;transition:width .12s linear}

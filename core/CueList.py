@@ -33,7 +33,7 @@ OF_THE_APP = "place:"   # id of a scene that comes with the app: this, then its 
 def scene_name(mode_master: Any, scene: str) -> Optional[str]:
     """The name under which `_storage_places` holds this scene, or None when it is gone."""
     places = mode_master._storage_places
-    if hasattr(places, "find"):         # the SceneBook of the Scene Builder: also the scenes made by a person
+    if hasattr(places, "find"):         # the SceneBook of Create: also the scenes made by a person
         place = places.find(scene)
         return place.name if place else None
     name = scene.removeprefix(OF_THE_APP)

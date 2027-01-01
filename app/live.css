@@ -1,4 +1,4 @@
-/* The Live page. */
+/* The page By hand. */
 .livepage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
 .livepage .pv{--ph:min(52vh,460px)}.livepage canvas{cursor:pointer}
 .livepage>.pn:first-child{position:sticky;top:0}

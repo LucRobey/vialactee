@@ -1,0 +1,23 @@
+/* When it comes up: the map of Create (pages/when_map.js), and what the Scene List says of it. */
+.wpage{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.wmap{flex:999 1 640px;min-width:0}.wone{flex:1 1 300px;min-width:0}.wmap>.r{gap:8px 10px}
+.wsides,.wtry{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.wtry{background:var(--k);border-radius:8px;padding:10px 12px;margin-top:12px}
+.wscroll{overflow-x:auto;margin-top:12px}
+.wgrid{display:grid;grid-template-columns:56px repeat(5,minmax(132px,1fr));gap:6px;min-width:760px}
+.wcol,.wrow{font-size:13px;font-weight:500}.wcol{text-align:center;padding:2px 0 4px}.wrow{align-self:center}
+.wcell{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;min-height:96px;background:var(--k);border:1px solid transparent;border-radius:8px;padding:4px}
+.wcell.over{border-color:var(--live);background:color-mix(in srgb,var(--live) 12%,var(--k))}.wcell:has(>.dim){align-content:center;justify-content:center}.wcell>.dim{padding:0 6px;text-align:center}
+.builder .wth{width:calc(50% - 2px);min-height:0;padding:3px 0 5px;border:1px solid var(--line);border-radius:7px;background:#070809;color:#f1f1ee;font-size:12px;line-height:1.15;white-space:normal;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none}
+.wth:hover{border-color:var(--bl)}.wth.sel{border-color:#f1f1ee;box-shadow:0 0 0 1px #f1f1ee}:root.light .wth.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.wth canvas{display:block;width:100%;height:44px;margin-bottom:3px;pointer-events:none}.wpc{display:block;color:#b4e61e}.wpc:empty{display:none}
+.wghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:var(--live);color:var(--livei);border-radius:6px;padding:6px 12px;font-weight:600}
+.wfilm{--ph:170px}.wone .nm{white-space:normal}.wone .r.wrap{gap:4px 10px}
+.wwhen{display:flex;flex-direction:column;gap:8px;background:var(--k);border-radius:8px;padding:14px;margin-top:12px}.wwhen h3{margin:0}.wwhen p{font-weight:600;font-size:15px;margin:4px 0 0}
+.wends{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:-6px}.wmom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wdeep{margin-top:12px}.wdeep>.f:first-child{grid-template-columns:1fr}.wdeep>.f:first-child select{grid-column:auto}.wdeep .pv{--ph:150px}.wreads{margin:0}.wreads dt{font-weight:600;display:flex;flex-wrap:wrap;gap:0 8px;justify-content:space-between;margin-top:10px}.wreads dt .dim{font-weight:400}.wreads dd{margin:0;color:var(--dim);font-size:13px}
+/* the Scene List: what it hears, and why each effect plays */
+.hears{margin:8px 0 0;font-size:14px}
+.fxl>.why{display:flex;align-items:center;gap:10px}.why>div{flex:1;min-width:0}.why button{flex:none}
+.asks{display:flex;flex-wrap:wrap;gap:6px}
+.done{display:flex;align-items:center;gap:10px;background:var(--occ);border-radius:8px;padding:8px 12px;font-size:14px}.done span{flex:1}
+@media(max-width:900px){.builder .wgrid .wth{min-height:44px;font-size:12px}.wone{flex-basis:100%}.fxl button{min-height:44px}}

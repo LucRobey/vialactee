@@ -1,4 +1,4 @@
-"""Plays the agreed test of the Scene Builder on the real programs, without lamps and without sound (about 2 minutes).
+"""Plays the agreed test of the page Scenes on the real programs, without lamps and without sound (about 2 minutes).
 
     python tools/scene_trial.py
 

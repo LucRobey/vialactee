@@ -1,5 +1,6 @@
 /* Deck A, Deck B, and the crossfader between them. Used by the Scene List. */
 import {act} from '../link.js';
+import {adjustments, reason, same} from '../when.js';
 import {lastValue, make, parts} from '../make.js';
 import {preview, deckLight} from '../preview.js';
 import {sceneButtons} from './scene_buttons.js';
@@ -26,7 +27,8 @@ export function openDeck(box, name) {
   const at = parts(box), stop = preview(at.light, deckLight(name));
   const show = sceneButtons(at.list, scene => act('deck_load', {deck: name, scene}));
   at.look.onclick = () => act('deck_new_look', {deck: name});
-  let playing = '', id = '';
+  let id = '';
+  const showPlaying = playingList(at.playing);
   at.edit.onclick = () => { location.hash = `builder/${id}` };
 
   function update({engine}) {
@@ -42,13 +44,55 @@ export function openDeck(box, name) {
     id = engine.scenes.find(scene => scene.name === deck.scene)?.id ?? '';
     at.edit.hidden = !id.startsWith('s-');       // the scenes of the app cannot be changed
     show(engine.places, deck.scene, desk.decks[name === 'A' ? 'B' : 'A'].scene);
-    if (playing !== JSON.stringify(deck.playing)) {
-      playing = JSON.stringify(deck.playing);
-      at.playing.replaceChildren(...deck.playing.map(({effect, strips}) => make('div', {}, make('b', {textContent: effect}),
-        make('span', {className: 'dim', textContent: deck.playing.length === 1 ? 'on every strip' : `on ${strips} ${strips === 1 ? 'strip' : 'strips'}`}))));
-    }
+    showPlaying(deck.playing, live, engine.hears);
   }
   return {update, close: stop};
+}
+
+/* What plays on a deck. On the one on stage, also why each effect was likely, and Adjust to correct that:
+   it moves the effect on the map of the page Effects, for all the scenes. */
+function playingList(box) {
+  const NOTE_MS = 20000;
+  let shown = '', asking = '', note = null, last = [[], false, null], timer;
+  const again = () => { shown = ''; show(...last) };
+  function tell(text, undo = null) {
+    note = {text, undo};
+    asking = '';
+    clearTimeout(timer);
+    timer = setTimeout(() => { note = null; again() }, NOTE_MS);
+    again();
+  }
+  async function move(effect, before, place, text) {
+    if (same(before, place)) return tell(`${effect} is already as far as it goes.`);
+    const answer = await act('when_set', {kind: 'effects', name: effect, place});
+    if (answer.applied) tell(`${effect}: ${text}.`, async () => {
+      if ((await act('when_set', {kind: 'effects', name: effect, place: answer.before})).applied) tell(`${effect} is as it was before.`);
+    });
+  }
+  const press = (text, onclick, more = {}) => make('button', {textContent: text, onclick, ...more});
+  function one({effect, strips, when, fixed}, alone, live, hears) {
+    const where = alone ? 'on every strip' : `on ${strips} ${strips === 1 ? 'strip' : 'strips'}`;
+    const why = !live || !when ? '' : fixed ? ' · this scene always plays it' : ` · ${reason(when)}`;
+    const line = make('div', {className: 'why'}, make('div', {}, make('b', {textContent: effect}), make('span', {className: 'dim', textContent: where + why})));
+    if (!why || fixed) return [line];
+    const open = asking === effect, choices = adjustments(when, hears);
+    line.append(press('Adjust', () => { asking = open ? '' : effect; note = null; again() }, {className: open ? 'on' : '', ariaExpanded: open, ariaLabel: `Adjust when ${effect} comes up`}));
+    return !open ? [line] : [line, make('div', {className: 'asks'},
+      ...choices.map(([text, after, place]) => press(text, () => move(effect, when, place, after))),
+      press('Only skip it now', async () => { if ((await act('effect_skip', {effect})).applied) tell('Another look comes on the next beat.') }),
+      ...(choices.length ? [] : [press('See it on the map', () => { location.hash = `builder/effects/${encodeURIComponent(effect)}` })]))];
+  }
+  function show(playing, live, hears) {
+    last = [playing, live, hears];
+    const now = JSON.stringify([playing, live, asking && hears, note?.text]);
+    if (now === shown) return;
+    shown = now;
+    const label = box.contains(document.activeElement) ? document.activeElement.textContent : null;
+    box.replaceChildren(...playing.flatMap(item => one(item, playing.length === 1, live, hears)),
+      ...(live && note ? [make('div', {className: 'done', role: 'status'}, make('span', {textContent: note.text}), ...(note.undo ? [press('Undo', note.undo)] : []))] : []));
+    if (label) [...box.querySelectorAll('button')].find(button => button.textContent === label)?.focus({preventScroll: true});
+  }
+  return show;
 }
 
 const FADER = `

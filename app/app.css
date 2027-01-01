@@ -33,7 +33,9 @@
   .r button{min-height:48px}
 }
 @media(max-width:760px){
-  .secs{flex-wrap:nowrap;overflow-x:auto}.sec{flex:none}
+  .secs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}#bar{gap:22px}
+  #ask{grid-area:1/2}body #tabs{grid-area:2/1/3/3;overflow-x:auto;flex-wrap:nowrap;margin-inline:-12px;padding-inline:12px}#tabs button{flex:none;min-height:44px;font-size:15px}
+  #guide{padding-inline:12px}
   footer{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
   #msg:empty{display:none}
   body #show .nowp,body.dark #show .nowp{display:block;flex:1 0 100%;max-width:none}
@@ -49,5 +51,14 @@
   #show .psd{flex:none}.mst{flex:1}.mst input{width:100%}
 }
 
-@media(min-width:901px){#bar{margin-inline:12px}}
-@media(max-width:1440px){.sec span{display:none}}      /* the names of all the pages on one line */
+/* the three places, their pages beside them, and the guide */
+#room{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.secs nav{display:flex;padding:0;margin:0}
+#bar{gap:26px}#tabs{gap:6px;padding:4px 0 8px;flex:1;min-width:0}
+#bar button{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0;padding:8px 0 10px;min-height:48px;font-size:18px;font-weight:600;color:var(--dim)!important}
+#bar button:hover,#bar .on{color:var(--ink)!important}#bar .on{border-bottom-color:var(--ink)!important}
+#tabs button{background:none;min-height:38px;font-size:14px;color:var(--dim)}#tabs button:hover{color:var(--ink);background:var(--bh)}
+#ask{width:44px;min-height:44px;padding:0;border-radius:22px;font-size:18px;margin-bottom:6px}
+#guide{position:absolute;inset:0;background:var(--bg);padding:12px 20px 20px;z-index:20}
+#guide .gi{top:60px}#guide .gs{scroll-margin-top:64px}
+#guide .gt{position:sticky;top:-12px;z-index:2;display:flex;justify-content:flex-end;background:var(--bg);padding:12px 0;margin-top:-12px}

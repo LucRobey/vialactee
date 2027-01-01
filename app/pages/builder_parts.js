@@ -1,4 +1,4 @@
-/* What the pages of the Scene Builder share: the book they show, the drafts, and the small pieces of a page.
+/* What the pages of Create share: the book they show, the drafts, and the small pieces of a page.
    Every text goes through textContent, because names are written by a person. */
 import {act, read} from '../link.js';
 

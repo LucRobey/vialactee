@@ -1,4 +1,4 @@
-"""What the LED output of the Device Manager page can see and do.
+"""What the LED output of the Sound and lamps page can see and do.
 
 A patch is first tried on the lamps, and only written on the disk when the person keeps
 it. Until then, Cancel, a lost phone or a restart bring the old one back. Several screens can
@@ -144,10 +144,10 @@ class PatchDesk:
         """Light one strip alone for a few seconds. Returns why not, or ""."""
         with self._lock:
             if self._trying:
-                return "The Device Manager is checking the lamps. Finish there first."
+                return "The page 'Sound and lamps' is checking the lamps. Finish there first."
             lamps = min(lamps, self._saved.lamps[output - 1] - first)
             if lamps < 1:
-                return "These LEDs are not connected. Look at the Device Manager."
+                return "These LEDs are not connected. Look at the page 'Sound and lamps'."
             try:
                 self._use(self._saved, patch_check.strip(output - 1, first, lamps))
             except WrongPatch as error:

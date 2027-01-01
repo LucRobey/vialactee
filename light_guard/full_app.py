@@ -13,7 +13,7 @@ from config.chandeliers import load_layout, strips_of
 FOLDER = Path(__file__).resolve().parents[1] / "app"
 KINDS = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
          ".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2",
-         ".svg": "image/svg+xml"}
+         ".svg": "image/svg+xml", ".png": "image/png"}
 ENGINE_ADDRESS = ("127.0.0.1", 9012)
 ENGINE_WITHIN_S = 2.0
 BIGGEST_REQUEST = 2_000_000     # a whole setup, with room to spare
@@ -52,7 +52,7 @@ class FullApp:
         self._strips = strips
 
     def limits(self):
-        """What the controller of the Device Manager page takes."""
+        """What the controller of the Sound and lamps page takes."""
         return self._patch_desk.limits()
 
     def show(self, wish):

@@ -1,4 +1,4 @@
-"""Plays the agreed test of the Device Manager page, in a real browser, without lamps and without sound (about 5 minutes).
+"""Plays the agreed test of the Sound and lamps page, in a real browser, without lamps and without sound (about 5 minutes).
 
     python tools/devices_trial.py
 

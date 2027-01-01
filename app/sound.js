@@ -1,4 +1,4 @@
-/* What the Device Manager and the Music Analyser both say about the sound input. */
+/* What the pages Sound and lamps and What it hears both say about the sound input. */
 export const INPUTS = {computer: 'What this computer plays', aux: 'Aux input', usb: 'USB sound input'};
 export const inputName = input => INPUTS[input.input] || input.start;
 

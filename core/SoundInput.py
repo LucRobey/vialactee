@@ -1,5 +1,5 @@
 """
-core/SoundInput.py - Which sound the show listens to, chosen on the Device Manager page.
+core/SoundInput.py - Which sound the show listens to, chosen on the Sound and lamps page.
 
 - The choice is kept in config/sound_input.json, on this computer only (not in git): it is about the computer and
   not about the chandelier, so it is not in the saved setup.

@@ -4,7 +4,7 @@
     python tools/try_app.py --live usb      (another input: computer, aux or usb)
 
 It starts Light Guard with the engine, then opens the app in the browser. The light goes to the controller chosen
-on the Device Manager page. Until one is chosen there, no lamp is reached: a simulated MADRIX NEBULA answers on
+on the Sound and lamps page. Until one is chosen there, no lamp is reached: a simulated MADRIX NEBULA answers on
 127.0.0.2, on this computer. The scenes, cues and chandeliers made here are kept in this folder for the next time.
 Ctrl+C stops everything.
 """
@@ -50,8 +50,8 @@ def main():
     chosen = parser.parse_args()
     settings = json.loads((ROOT / "config" / "light_guard.json").read_text(encoding="utf-8"))
     address = controller_in_use(ROOT / "config")
-    print("The light goes to simulated lamps. Choose a controller on the Device Manager page." if address == SIMULATED_IP
-          else f"THE LIGHT GOES TO THE REAL CONTROLLER {address}, chosen on the Device Manager page.", flush=True)
+    print("The light goes to simulated lamps. Choose a controller on the Sound and lamps page." if address == SIMULATED_IP
+          else f"THE LIGHT GOES TO THE REAL CONTROLLER {address}, chosen on the Sound and lamps page.", flush=True)
     with socket.socket() as line:
         if line.connect_ex(("127.0.0.1", settings["page_port"])) == 0:
             sys.exit("Light Guard is already running on this computer. Close it first, then start this again.")

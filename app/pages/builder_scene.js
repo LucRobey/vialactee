@@ -8,9 +8,9 @@ import {newLook, newRules} from './builder_combinations.js';
 
 export const hasDepth = true;
 const CHANCE = [['rarely', 'Rarely'], ['normal', 'Normal'], ['often', 'Often']];
-const CALM = .45, PARTY = .8;
+/* by their place on the map of the page Effects; one that fits any energy is for a party when it is strong by itself */
 const START = {
-  Everything: () => true, Calm: e => e.energy <= CALM && !e.flashes, Party: e => e.energy >= .7, Nothing: () => false,
+  Everything: () => true, Calm: e => e.when.moment < 0 && !e.flashes, Party: e => e.when.moment > 0 || (!e.when.moment && e.energy >= .7), Nothing: () => false,
 };
 const STOPS = [5, 10, 15, 20, 30, 40, 60, 80, 100, 120, 180, 240, 300, 450, 600];
 const CUTS = ['All together', 'Left and right', 'Inside and outside', 'Each strip alone'];
@@ -181,12 +181,14 @@ export function open(box, {where, redraw, reload}) {
     fades() {
       at.fades.hidden = !deep.on;
       if (!deep.on) return;
-      const all = book.transitions, may = f => (!s.fades.length || s.fades.includes(f.name)) && !(s.no_flash && f.sharp);
-      const set = names => { s.fades = names.length === all.length ? [] : names; changed('fades') };
+      /* no list: those of the page Transitions, which come up by themselves */
+      const all = book.transitions, usual = all.filter(f => f.when).map(f => f.name), now = s.fades.length ? s.fades : usual;
+      const may = f => now.includes(f.name) && !(s.no_flash && f.sharp);
+      const set = names => { s.fades = same([...names].sort(), [...usual].sort()) ? [] : names; changed('fades') };
       fill(at.fades, panel('Transitions it may use', `${all.filter(may).length} of ${all.length}${s.no_flash ? ', No flash is on' : ''}`),
-        row(button('All', () => set(all.map(f => f.name)), {}, '.mini'), button('Only soft ones', () => set(all.filter(f => !f.sharp).map(f => f.name)), {}, '.mini')),
+        row(button('The usual ones', () => set(usual), {}, '.mini'), button('All', () => set(all.map(f => f.name)), {}, '.mini'), button('Only soft ones', () => set(all.filter(f => !f.sharp).map(f => f.name)), {}, '.mini')),
         el('div.chips', {}, all.map(f => button(fadeName(f.name), () => {
-          const names = s.fades.length ? s.fades : all.map(x => x.name), next = names.includes(f.name) ? names.filter(n => n !== f.name) : [...names, f.name];
+          const next = now.includes(f.name) ? now.filter(n => n !== f.name) : [...now, f.name];
           if (next.length) set(next); else say('One transition must stay.');
         }, {'aria-pressed': may(f), disabled: s.no_flash && f.sharp}, may(f) ? '.mini.pick' : '.mini'))));
     },
@@ -198,7 +200,7 @@ export function open(box, {where, redraw, reload}) {
         return slider(text, {min, max, step: whole ? 1 : .05, value: s[key], show, title, moving: v => { s[key] = v; changed() }});
       };
       fill(at.fine, panel('How it draws', ''),
-        one('lead', 'Weight of the music', 'High: strong effects with strong music, soft ones with soft music. 0: the music does not count.'),
+        one('lead', 'Weight of the music', 'High: each effect plays mostly with the style and the energy that suit it, as on the page Effects. 0: the music does not count.'),
         one('repeat', 'Avoid what just played', 'High: an effect that just played seldom comes back.'),
         one('memory', 'Looks it remembers', 'A look comes back after at least this many others, when there are enough.'),
         one('free', 'Draws that ignore Rarely and Often in rules', 'Never and Always are always obeyed.', v => `${v} %`),
@@ -212,13 +214,13 @@ export function open(box, {where, redraw, reload}) {
       if (!names.includes(shown)) shown = names[0];
       if (!shown) return fill(at.values, panel('Effect settings in this scene', ''), el('p.dim', {}, 'No effect of this scene has settings.'));
       const own = s.settings[shown];
-      fill(at.values, panel('Effect settings in this scene', own ? 'its own values' : 'as on the Effects page'),
+      fill(at.values, panel('Effect settings in this scene', own ? 'its own values' : 'as on the page Effects'),
         select(names.map(n => [n, (s.settings[n] ? '✓ ' : '') + n]), shown, n => { shown = n; DRAW.values() }, {key: 'ownof', 'aria-label': 'Effect'}),
         settingsForm(shown, {...effect(shown).values, ...own}, (key, value) => {
           s.settings[shown] = {...s.settings[shown], [key]: value};
           if (!own) { changed('values') } else changed();
         }),
-        own ? button('Use the values of the Effects page', () => { delete s.settings[shown]; changed('values') }) : null);
+        own ? button('Use the values of the page Effects', () => { delete s.settings[shown]; changed('values') }) : null);
     },
   };
   let shown = null;

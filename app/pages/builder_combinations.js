@@ -124,7 +124,7 @@ function editor_(box, {where, reload, redraw}) {
       el('label.f', {}, el('span', {}, 'The same effect on two zones'), select([['yes', 'as it comes'], ['rarely', 'rarely'], ['never', 'never']], c.twice,
         v => { c.twice = v; changed() }, {key: 'twice'})),
       el('label.f', {}, el('span', {}, 'Every look has at least one'), select([['', 'no matter what'], ...what], c.must, v => { c.must = v; changed() }, {key: 'must'})),
-      el('p.dim', {}, 'A party effect has an energy of 80 % or more, a calm one 45 % or less.'));
+      el('p.dim', {}, 'A party effect is one for strong moments, a calm effect one for calm moments, as you set them on the page Effects.'));
   }
 
   const scenes = isNew ? [] : usedBy(where);

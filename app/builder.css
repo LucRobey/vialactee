@@ -1,4 +1,4 @@
-/* The Scene Builder: what it adds to the sheets of the fake app. */
+/* The place Create: what it adds to the sheets of the fake app. */
 .builder .edh{margin-bottom:12px}.builder .edh input{width:260px;font-size:16px;font-weight:600}.builder .tabline{margin:0 0 12px;flex-wrap:wrap}
 .builder .bx{height:auto}.builder .edm,.builder .ed{align-items:start}.builder .stack2{grid-template-columns:minmax(0,1fr)}
 .builder output{white-space:nowrap}.builder h3 .dim{font-weight:400}.builder .list{max-height:70vh}.builder .fl+.fl{margin-left:4px}

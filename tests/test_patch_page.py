@@ -1,4 +1,4 @@
-"""The LED output of the Device Manager: which patches are good, where they are kept, and changing them live.
+"""The LED output of the page Sound and lamps: which patches are good, where they are kept, and changing them live.
 
 The same with real programs, and all 30 colour orders, is in tools/patch_trial.py.
 """

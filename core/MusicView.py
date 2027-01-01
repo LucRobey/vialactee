@@ -1,5 +1,5 @@
 """
-core/MusicView.py - What the engine hears, kept for the Music Analyser page.
+core/MusicView.py - What the engine hears, kept for the page What it hears.
 
 One line per picture, of the very values that the effects read for that picture (`listener.signals`). The page
 asks for what is new a few times a second and misses nothing: a beat or a kick lasts one picture only.
