@@ -4,7 +4,7 @@
 > **Session ID:** lab agent  
 > **Agent / Model:** Claude  
 > **Primary Goal:** Give techno a fair chance in the style of music, and score the four styles on songs whose style is known.  
-> **Status:** WAITS FOR THE OWNER (Genesis and Nobody Rules the Streets: techno or electro?)  
+> **Status:** DONE, goes on in `2027-01-01_style_live.md`  
 > **Commits:** branch `claude/project-thread-ab4f9n`  
 > **Skills Used:** `dataviz`  
 > **Skill Friction:** none
@@ -36,5 +36,5 @@ Follows `2026-12-30_style_first_look.md` (M55). The owner approved the download 
 - Pop: 8 of the 20 pop songs are called rock, 12 other. Jamendo pop is mostly soft songs, unlike chart pop. A pop rule learned the same way is 88% right inside Jamendo's set half but calls 30 of the owner's 38 rock songs pop (Sultans Of Swing, Hotel California), so it is dropped.
 
 ## 6. Next
-- [ ] The owner says whether Genesis and Nobody Rules the Streets are techno or electro.
-- [ ] Then a live version as a new signal, with an answer after about 30 s. Needs the owner's yes.
+- [x] Genesis and Nobody Rules the Streets, the owner: more electro but kind of techno too, it does not really matter.
+- [x] Then a live version as a new signal, with an answer after about 30 s. Needs the owner's yes.
