@@ -13,8 +13,8 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 | # | Door | Dir | Shape (in `api.py`) | Notes |
 | :-: | :--- | :-: | :--- | :--- |
 | 1 | Music | in | `MusicSnapshot` | Read-only, speaker-time + lookahead triggers. Fields have defaults; the trust of each `music/` signal is stated only in [`music_analyzer_contract.md`](music_analyzer_contract.md). |
-| 2 | Installation | in | `InstallationSnapshot`, `SegmentDescriptor`, `ModeProfile` | Segments (`id`, `orientation`, `tags`, `available_modes`, `active_mode`, `is_blocked`), `ModeProfile` (`name`, `dna`, `tags`, `style`, `style_exceptions`), and `room_bounds`. |
-| 3 | Requests | in | `configure`, `allocate_initial`, `request_next`, `request_drop`, `set_locked`, `set_style_choice`, `settle`, `set_auto_interval` | Policy configuration (`configure(policy)`), startup allocation (`allocate_initial(music)`), UI, and manual input. |
+| 2 | Installation | in | `InstallationSnapshot`, `SegmentDescriptor`, `ModeProfile` | Segments (`id`, `orientation`, `tags`, `available_modes`, `active_mode`, `is_blocked`), `ModeProfile` (`name`, `dna`, `tags`), and `room_bounds`. |
+| 3 | Requests | in | `configure`, `allocate_initial`, `request_next`, `request_drop`, `set_locked`, `set_style_choice`, `set_when`, `settle`, `set_auto_interval` | Policy configuration (`configure(policy)`), startup allocation (`allocate_initial(music)`), UI, and manual input. |
 | 3b | Layers | in | `set_layers(layers, start)` with `LayerSpec` | The Storage Place being played: each segment belongs to one layer, with a named effect or AUTO and its allowed list. `()` removes the limits. A place that cannot play raises `PolicyError` and changes nothing. |
 | 3c | Scene | in | `set_scene(source, start)` with `SceneSource`, `DrawnLook` | A scene made by a person ([`core/ScenePlay.py`](../../core/ScenePlay.py)) draws the looks in place of the policy. The room keeps the timing, the beat and the fades, inside the scene's limits: time between changes, which moments of the music count, allowed transitions. `set_layers` ends it. |
 | 4 | Orders | out | `TransitionOrders` containing one `SegmentOrder` per segment | Each entry has its own mode, technique, duration, direction, `start_offset`, and `mode_handshake`. |
@@ -57,7 +57,8 @@ Sibling of [`music_analyzer_contract.md`](music_analyzer_contract.md) and [`mood
 | `live_is_verse_chorus_change` | `listener.live_is_verse_chorus_change` | Starts `lookahead_seconds` structural countdown timer in `transitions/director.py`, gated by security cooldown. |
 | `lookahead_seconds` | `analyzer.lookahead_seconds` | Lookahead horizon (`0.0 s` with live sound, the default; `5.0 s` as an option) used to initialize boundary countdowns. With `0.0 s` a boundary counts as arrived at once. |
 | `bar_position` | `signals.bar_position` | 1 = first beat of the bar, 0 = not known. Times `one_strip_per_bar`; falls back to counting four beats. |
-| `style` | `signals.style` | Multiplies the chance of each mode by 4 at most, or by 1/4 ([`transitions/style.py`](../../transitions/style.py)), at every change, also at a new song. Never starts a change. Pop, other and unknown change nothing. |
+| `style` | `signals.style` | Changes the chance of each mode and of each transition, by their place on the map ([`transitions/when.py`](../../transitions/when.py)), at every change, also at a new song. Never starts a change, never forbids one. Pop, other and unknown change nothing. |
+| `moment` | `Mode_master.moment` ([`core/Moment.py`](../../core/Moment.py)) | -1 calm, 0 normal, 1 strong: the last 8 s against the last 3 min. Used in the same way as `style`, with it. |
 | `is_kick_away` | `signals.kick_present` is false | Makes `one_strip_per_bar` wait, 12 s at most. |
 
 ---
@@ -71,7 +72,7 @@ Source files (first twelve inside the room, remaining outside):
 [`transitions/policy.py`](../../transitions/policy.py) (coherence policy compiler, static satisfiability & 200-cast feasibility probe) ·
 [`transitions/casting.py`](../../transitions/casting.py) (joint transition caster & Gibbs refinement) ·
 [`transitions/layers.py`](../../transitions/layers.py) (narrows the compiled policy to the layers of a Storage Place) ·
-[`transitions/style.py`](../../transitions/style.py) (the style of the music in the draw) ·
+[`transitions/when.py`](../../transitions/when.py) (when each mode and transition comes up: style and energy of the music in the draw) ·
 [`transitions/memory.py`](../../transitions/memory.py) (ring buffer & exponential variety decay) ·
 [`transitions/manager.py`](../../transitions/manager.py) (decision & parameter rolling) ·
 [`transitions/director.py`](../../transitions/director.py) (clock + trigger) ·
@@ -133,11 +134,12 @@ Timing rules in `LocalTransitionManager.update(dt, music)`:
 | Decision | Variables read | How |
 | :--- | :--- | :--- |
 | **Target DNA** (what the music wants) | `energy`, `salience`, `beat_trust`, `novelty`, `tension`, `is_drop_impact`, `is_syncopated` | `energy = energy`; `punch = 1.0 if drop else 0.6·salience + 0.4·energy`; `rhythm = 0.7·beat_trust + 0.3·salience`; `complexity = 0.4·novelty + 0.3·tension + (0.3 if syncopated else 0.1)`. |
+| **When it comes up** (modes and transitions) | `style`, `moment`, `set_when(effects, transitions)` | Each mode and each transition has a `When` (`style` -2 rock to 2 electronic, `moment` -1 calm to 1 strong, `techno` for techno alone). Its chance is multiplied by `exp(0.7 · (±style + moment_heard · moment))`. One alone never takes more than 18 % of what the music shares out, or 2.5 equal shares among few. Nothing is forbidden. `chances()` and `transition_shares()` give these numbers to the app. |
 | **Zone Groupings & Rules** | `configure(policy)` (`settings`, `zones`, `rules`) | Compiled and validated by `transitions/policy.py` against `SegmentDescriptor` and `ModeProfile`. |
 | **Technique** | `is_drop_impact`, `energy`, `is_rhythmic`, `salience` | See §3.3. |
 | **Beat alignment** | `beat_phase`, `beat_trust`, `is_beat` | See §1. |
 | **Musical triggers & lookahead** | `live_is_song_change`, `live_is_verse_chorus_change`, `is_song_change`, `is_verse_chorus_change`, `lookahead_seconds`, `drop_countdown`, `is_drop_imminent`, `scene`, `is_drop_impact` | Tracked by `director.update(dt, music)`, see §4. |
-| **Mode Profiles** | `ModeProfile` (`name`, `dna`, `tags`, `style`, `style_exceptions`) from `config/modes.json` | 4-float DNA tuple `(energy, punch, rhythm, complexity)` + vocabulary tags (`lead`, `axis`, `form`, `origin`, `color`, `layer`). |
+| **Mode Profiles** | `ModeProfile` (`name`, `dna`, `tags`) from `config/modes.json` | 4-float DNA tuple `(energy, punch, rhythm, complexity)` + vocabulary tags (`lead`, `axis`, `form`, `origin`, `color`, `layer`). |
 | **Geometry & Tags** | `SegmentDescriptor` (`name`, `id`, `orientation`, `tags`, `available_modes`, `active_mode`, `is_blocked`) | Segment tags (`tier:*`, `half:*`, `pos:*`, `size:*`, plus implicit `orientation:*`) drive both policy rules and stagger ordering. |
 
 **[GAP]** Analyzer gradients (`salience_gradient`, `power_gradient`, `is_structural_cut`) and `is_silent` are not consumed by the transition sector yet.
@@ -170,7 +172,7 @@ Deterministic baseline classifier (`select_transition_technique`), evaluated top
 | `is_rhythmic` (GROOVE/DROP_IMPACT) or `salience ≥ 0.50` | `directional_wipe` | `vertical_wipe` | 2.0 s |
 | otherwise | `smooth_cosine_crossfade` | `fade_in_out` | 2.0 s |
 
-When scheduling automatic transitions (`roll_auto_transition_technique`), `LocalTransitionManager` draws with anti-repeat memory from context-weighted showcase pools (`_HIGH_IMPACT_POOL`, `_RHYTHMIC_SHOWCASE_POOL`, `_STAGGERABLE_SHOWCASE_POOL`, `_ATMOSPHERIC_POOL`).
+When scheduling automatic transitions (`roll_auto_transition_technique`), `LocalTransitionManager` draws, never the same twice in a row, from the transitions that have a place on the map (`when=` in their file of `transitions/catalog/`), or from those the scene allows. The style and the energy of the music make some more likely ([`transitions/when.py`](../../transitions/when.py)). A change of some strips only leaves out the sharp ones and those drawn over the whole room. A transition without `when` plays only when a scene or a person names it.
 
 Engine types available in `transitions/catalog/` (dispatched by `transitions/engine.py`):
 - **3-Act Theatrical Showstoppers (`transitions/catalog/`):** `explosion` (2.4 s, inward implosion rings $\to$ blackout $\to$ radial shockwave), `supernova` (3.4 s, Doppler violet event horizon $\to$ strobing core singularity $\to$ dual-wave cyan + gold plasma detonation), `spiral` (3.2 s, multi-arm logarithmic vortex spin-up $\to$ eye of the storm $\to$ spiral shockwave unwind), `shatter_ice` (3.2 s, flash-freeze crystal $\to$ fault-line cracks $\to$ gravity shard collapse), `tesla_arc` (2.8 s, yellow spark drain $\to$ downward yellow-gold lightning strikes charging floor capacitor $\to$ vertical plasma surge), `liquid_geyser` (3.4 s, top-to-bottom meniscus drain $\to$ hydraulic splash bounce $\to$ rising tide fill), `pendulum_sweep` (3.2 s, stage dim $\to$ fiery eraser swing $\to$ prismatic painter return swing), `fuse_detonate` (3.0 s, dark silhouette $\to$ burning gunpowder fuse $\to$ backfire detonation).

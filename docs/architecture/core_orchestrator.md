@@ -20,6 +20,8 @@ The `core/` directory is the central runtime orchestrator of Vialactée. It coor
 | [`core/CommandRouter.py`](../../core/CommandRouter.py) | Modular instruction router. Dispatches WebSocket actions across `live_deck`, `topology`, `mode_settings`, and `system` using a decorator-based dispatch table (`@router.register(page, action)`). |
 | [`core/AppCommands.py`](../../core/AppCommands.py) | The actions of the full app (page `app` of the router). See [`docs/contracts/app_contract.md`](../contracts/app_contract.md). |
 | [`core/Decks.py`](../../core/Decks.py) | Deck A and Deck B (`Mode_master.decks`): each has its segments, transitions and mood, and draws in its own buffers. Mixes them into the picture of the lamps with the crossfader. |
+| [`core/Moment.py`](../../core/Moment.py) | Is the music calm, normal or strong now: the last 8 s against the last 3 min (`Mode_master.moment`). |
+| [`core/WhenBook.py`](../../core/WhenBook.py), [`core/WhenCommands.py`](../../core/WhenCommands.py) | When each effect and each transition comes up: first places from `config/modes.json` and `transitions/catalog/`, and those a person moved (`Mode_master.when`). Used by [`transitions/when.py`](../../transitions/when.py) and [`core/SceneDraw.py`](../../core/SceneDraw.py). |
 | [`core/CueList.py`](../../core/CueList.py) | The Cue Lists (`Mode_master.cues`): Run, Pause, Resume, Go, Back, and the time of each cue. |
 | [`core/DeskCommands.py`](../../core/DeskCommands.py) | The actions of the decks and the Cue Lists, for the full app. |
 | [`core/SetupStore.py`](../../core/SetupStore.py) | The saved setup of one chandelier (`Mode_master.setup`), one file for each chandelier, not in git. |
@@ -165,7 +167,7 @@ graph TD
 
 `TransitionBridge` is a stateless adapter module containing the only four functions outside `transitions/` that translate between project objects and `transitions.api` (see [`docs/contracts/transition_contract.md`](../contracts/transition_contract.md)):
 
-1. **`build_music_snapshot(listener) -> MusicSnapshot`:** Reads speaker-aligned rhythm/energy properties and `listener.context` (plus `live_is_song_change`, `live_is_verse_chorus_change`, and `lookahead_seconds`) into a frozen `MusicSnapshot`.
+1. **`build_music_snapshot(listener, moment=0) -> MusicSnapshot`:** `moment` is calm, normal or strong, from `core/Moment.py`. Reads speaker-aligned rhythm/energy properties and `listener.context` (plus `live_is_song_change`, `live_is_verse_chorus_change`, and `lookahead_seconds`) into a frozen `MusicSnapshot`.
 2. **`build_installation_snapshot(segments, room_bounds) -> InstallationSnapshot`:** Describes each `Segment` as a `SegmentDescriptor(name, orientation, available_modes, active_mode, is_blocked)` along with `room_bounds`.
 3. **`apply_orders(mode_master, orders) -> OrderAck`:**
    - For each `SegmentOrder` in `orders.orders`, looks up the segment via `mode_master._find_segment_by_name(order.segment)`.

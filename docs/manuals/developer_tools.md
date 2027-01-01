@@ -9,6 +9,9 @@ This manual covers the offline graphical workbenches, interactive studios, and s
 ### The style network (optional)
 `python tools/get_style_network.py` puts the 18 MB network of [`music/StyleSignal.py`](../../music/StyleSignal.py) in `~/.vialactee`, once per computer (CC BY-NC-SA 4.0, not in Git). Without it `listener.signals.style` stays `None` and nothing else changes.
 
+### The pictures of the effects (`tools/make_films.py`)
+`python tools/make_films.py` plays each effect and each transition for a moment and writes the small pictures of the page Create in `app/films/`. Run it again after adding or changing one.
+
 ### Development & Benchmark Dependencies (`requirements-dev.txt`)
 Core runtime dependencies live in [`requirements.txt`](../../requirements.txt). Offline real-audio resampling (`48 kHz -> 44.1 kHz` in `tools/choreography_probe.py`) and academic MIR benchmark suites (`research/benchmarks/`) use `scipy` and `mir_eval`, declared in [`requirements-dev.txt`](../../requirements-dev.txt):
 ```bash

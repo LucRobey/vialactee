@@ -156,7 +156,7 @@ Every inbound command receives a synchronous JSON acknowledgment on the same Web
 | `live_deck` | `select_transition` | `{ ... }` | **Retired** (still accepted; always replies `{"applied": false, "reason": "transition_selection_retired"}`). |
 | `live_deck` | `go_to_next_configuration` | `{}` | Calls `mm.transitions.request_next()` to trigger the next DNA transition. |
 | `live_deck` | `manual_drop` | `{}` | Calls `mm.transitions.request_drop()` to trigger an immediate drop transition. |
-| `live_deck` | `set_style_choice` | `{ "enabled": <bool> }` | Whether the style of the music counts when modes are drawn; persisted as `style_choice`. |
+| `live_deck` | `set_style_choice` | `{ "enabled": <bool> }` | Whether the style and the energy of the music count when modes and transitions are drawn; persisted as `style_choice`. |
 | `live_deck` | `lock_current_configuration` | `{ "locked": <bool> }` | Calls `mm.transitions.set_locked(bool(locked))` to freeze or unfreeze automatic transitions. |
 | `live_deck` | `tap_beat` | `{}` or `{ "at": <seconds, time.time()> }` | One press of the Tap key, at that time if given: calls `mm.listener.tap_beat(at)` and returns `{ "applied": true, "taps": n, "active": <bool>, "bpm": <float or null> }`; the tapped beat is used from the fourth press. Live sound only, else `{ "applied": false, "reason": "sound_not_live" }`. |
 | `live_deck` | `auto_beat` | `{}` | Leaves the tapped beat for the guessed one (`mm.listener.auto_beat()`). |

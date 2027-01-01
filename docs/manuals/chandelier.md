@@ -4,7 +4,7 @@
 > **Source files:** [`app/pages/chandelier.js`](../../app/pages/chandelier.js), [`app/pages/chandelier_map.js`](../../app/pages/chandelier_map.js), [`core/ChandelierCommands.py`](../../core/ChandelierCommands.py), [`config/chandeliers.py`](../../config/chandeliers.py), [`light_guard/chandelier.py`](../../light_guard/chandelier.py)
 > **Shape of the saved drawing:** [app contract, section 6](../contracts/app_contract.md)
 
-Open the app, then **Chandelier**. The page describes the strips as they hang, seen from the front, so that every effect lights the right place. Any number of strips, in any direction, wired from either side.
+Open the app, then **Setup**, **Chandelier**. The page describes the strips as they hang, seen from the front, so that every effect lights the right place. Any number of strips, in any direction, wired from either side.
 
 ## 1. Fixtures
 
@@ -18,7 +18,7 @@ Open the app, then **Chandelier**. The page describes the strips as they hang, s
 
 Nothing changes on the lamps before Save. The drawing you are changing stays if you go to another page.
 
-The page says when the controller of the Device Manager page cannot take all the LEDs. The others stay dark.
+The page says when the controller of the page Sound and lamps cannot take all the LEDs. The others stay dark.
 
 ## 2. Zones
 
