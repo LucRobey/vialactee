@@ -8,8 +8,8 @@ order are a secret, new each time: the check of the Device Manager page must fin
 Light Guard, and open its Device Manager page.
 
 The messages go to the fake controller, unchanged. This program only does what a NEBULA with
-its first settings and two strips do with the bytes: universes 1 to 4 on output 1, and 5 to 8
-on output 2.
+its first settings and two strips do with the bytes: Art-Net universes 0 to 3 on output 1, and
+4 to 7 on output 2. Its own page calls them 1 to 4 and 5 to 8.
 """
 import argparse
 import base64
@@ -25,7 +25,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FIRST_UNIVERSES = (1, 5)
+FIRST_UNIVERSES = (0, 4)
 UNIVERSES_PER_OUTPUT = 4
 PAGE_PORT = 8018
 
@@ -56,7 +56,7 @@ class Strip:
 class FakeController:
     """The fake controller, as another program, and what it received."""
 
-    def __init__(self, channels, universes="1-8"):
+    def __init__(self, channels, universes="0-7"):
         self.program = subprocess.Popen(
             [sys.executable, str(ROOT / "tools" / "fake_controller"), "--no-browser",
              "--universes", universes, "--channels", str(channels)],

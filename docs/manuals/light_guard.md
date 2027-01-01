@@ -172,6 +172,9 @@ still dims the picture before Light Guard, but it cannot pass the limit.
 2. On the page of the controller: Art-Net, the type of the strip, the number of lamps on
    each output, and **no** colour or brightness correction. Give output 1 the first
    universe. Each output needs one universe per 170 lamps (128 lamps with white).
+   A MADRIX NEBULA writes universe 1 on its page for Art-Net 0, so the app starts it at 0. Look at
+   both ports there: Port 1 has 1 to 4 and Port 2 must have 5 to 8. With 1 to 4 on both, Port 2
+   repeats Port 1.
 3. Use the Device Manager page, or fill in the settings above. Keep `brightness_limit` at 30 or less.
 4. To look again later, press `T`:
 

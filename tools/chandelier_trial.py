@@ -46,7 +46,7 @@ class Strips(rehearsal.Nebula):
 
     def __init__(self, brightest):
         self.seen = collections.deque(maxlen=200)
-        rehearsal.UNIVERSES = tuple(range(1, 13))       # 6 on each output
+        rehearsal.UNIVERSES = tuple(range(13))          # 6 on each output, counted from 0 or from 1
         super().__init__(brightest)
         rehearsal.UNIVERSES = (10,)                     # the last message of each picture
 
@@ -179,7 +179,7 @@ class Trial:
     def run(self):
         done = json.loads(self.page.ask("/patch/do", {"action": "keep", "patch": {
             "controller": "nebula", "controller_ip": "127.0.0.2", "led": "ws2812b", "lamps": [785, 519],
-            "colour_order": "RGB", "numbering": 1, "universes": None}})[1])
+            "colour_order": "RGB", "numbering": 0, "universes": None}})[1])
         before = self.strips(), self.patch()["table"]
         self.play.nebula.connect(before[1])
         self.check(not done["why_not"], "The living room is connected", before[1])
