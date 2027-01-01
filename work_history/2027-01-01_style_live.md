@@ -4,7 +4,7 @@
 > **Session ID:** lab agent  
 > **Agent / Model:** Claude  
 > **Primary Goal:** The style answer of `2027-01-01_style_techno.md`, heard moment by moment like the live analyzer, steady, and light enough.  
-> **Status:** WAITS FOR THE OWNER (goes in the main analyzer, or not)  
+> **Status:** DONE, goes on in `2027-01-01_style_in_a_row.md`  
 > **Commits:** branch `claude/project-thread-ab4f9n`  
 > **Skills Used:** `dataviz`  
 > **Skill Friction:** none
@@ -35,4 +35,4 @@ The check half was already seen once for the rule of `style_techno.py`; only the
 - the 5 ms run on a side thread, outside the 60 Hz tick (AXIOM-01, AXIOM-02).
 
 ## 7. Next
-- [ ] The owner says yes or no.
+- [x] The owner asked for a steadier answer and a test on songs in a row first.

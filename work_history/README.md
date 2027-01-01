@@ -33,7 +33,8 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **2027-01-01** | [`2027-01-01_style_live.md`](2027-01-01_style_live.md) | Claude | Music lab (M55): the style of music, live: same answers as the lab, steady, follows a new song in about 16 s; rock and electronic music clear, techno 62%, pop never | WAITS FOR THE OWNER |
+| **2027-01-01** | [`2027-01-01_style_in_a_row.md`](2027-01-01_style_in_a_row.md) | Claude | Music lab (M55): a steadier style, tested on the owner's 69 songs in a row: half as many changes of mind, a new style noticed after 8 s instead of 15 | WAITS FOR THE OWNER |
+| **2027-01-01** | [`2027-01-01_style_live.md`](2027-01-01_style_live.md) | Claude | Music lab (M55): the style of music, live: same answers as the lab, steady, follows a new song in about 16 s; rock and electronic music clear, techno 62%, pop never | DONE |
 | **2027-01-01** | [`2027-01-01_style_techno.md`](2027-01-01_style_techno.md) | Claude | Music lab (M55): techno or electro? A rule learned on 80 known songs, scored on 80 others: techno 0 to 16 of 20, electro 20 to 17; pop is not recognised | DONE |
 | **2026-12-31** | [`2026-12-31_live_sound_by_default.md`](2026-12-31_live_sound_by_default.md) | Claude Opus 5.6 | Live sound, with no look-ahead, is the default of the program, the tools and the documents; the 5 s look-ahead stays as an option | COMPLETED |
 | **2026-12-30** | [`2026-12-30_style_first_look.md`](2026-12-30_style_first_look.md) | Claude | Music lab (M55): can we tell rock, pop, electro and techno? A ready-made network on 69 songs: rock and electro clear, the owner finds the groups good; techno needs songs of known style | DONE |
