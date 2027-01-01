@@ -11,6 +11,7 @@ import math
 from typing import Any, Callable, Dict, FrozenSet, Optional, Tuple
 import numpy as np
 
+from transitions.api import When
 
 class TransitionFamily(str, Enum):
     """Abstract transition contract traits. A transition may belong to multiple families."""
@@ -34,6 +35,7 @@ class TransitionSpec:
     handler: Callable[..., None]
     aliases: Tuple[str, ...] = ()
     self_typed_aliases: Tuple[str, ...] = ()
+    when: Optional[When] = None     # its first place on the map; None = it never comes up by itself
 
 
 ROOM_MAX_X: float = 430.0

@@ -13,7 +13,7 @@
       "module": "Rainbow_mode",
       "class": "Rainbow_mode",
       "dna": { "energy": 0.35, "punch": 0.10, "rhythm": 0.20, "complexity": 0.30 },
-      "style": 0,
+      "when": { "style": 0, "moment": -1 },
       "tags": ["lead:spectrum", "form:field", "origin:global", "color:own-hue", "layer:bed"]
     },
     {
@@ -21,7 +21,7 @@
       "module": "Bary_rainbow_mode",
       "class": "Bary_rainbow_mode",
       "dna": { "energy": 0.40, "punch": 0.15, "rhythm": 0.30, "complexity": 0.35 },
-      "style": -0.5,
+      "when": { "style": -1, "moment": -1 },
       "tags": ["lead:spectrum", "form:field", "origin:center", "color:own-hue", "layer:bed"]
     },
     {
@@ -29,7 +29,7 @@
       "module": "Middle_bar_mode",
       "class": "Middle_bar_mode",
       "dna": { "energy": 0.55, "punch": 0.60, "rhythm": 0.50, "complexity": 0.30 },
-      "style": -0.5,
+      "when": { "style": -1, "moment": 0 },
       "tags": ["lead:beat", "axis:horizontal", "form:bar", "origin:center", "color:palette", "layer:pulse"]
     },
     {
@@ -37,7 +37,7 @@
       "module": "Shining_stars_mode",
       "class": "Shining_stars_mode",
       "dna": { "energy": 0.30, "punch": 0.20, "rhythm": 0.25, "complexity": 0.40 },
-      "style": -0.5,
+      "when": { "style": -1, "moment": -1 },
       "tags": ["lead:transient", "form:sparkle", "origin:scatter", "color:palette", "layer:accent"]
     },
     {
@@ -45,7 +45,7 @@
       "module": "Proportion_rainbow_mode",
       "class": "Proportion_rainbow_mode",
       "dna": { "energy": 0.45, "punch": 0.25, "rhythm": 0.35, "complexity": 0.40 },
-      "style": 0,
+      "when": { "style": 0, "moment": -1 },
       "tags": ["lead:spectrum", "form:field", "origin:global", "color:own-hue", "layer:bed"]
     },
     {
@@ -53,7 +53,7 @@
       "module": "Opposite_sides_mode",
       "class": "Opposite_sides_mode",
       "dna": { "energy": 0.65, "punch": 0.55, "rhythm": 0.65, "complexity": 0.45 },
-      "style": 0.5,
+      "when": { "style": 1, "moment": 0 },
       "tags": ["lead:spectrum", "axis:horizontal", "form:bar", "origin:center", "color:palette", "layer:meter"]
     },
     {
@@ -61,7 +61,7 @@
       "module": "Hyper_strobe_mode",
       "class": "Hyper_strobe_mode",
       "dna": { "energy": 0.95, "punch": 0.95, "rhythm": 0.85, "complexity": 0.40 },
-      "style": 1.5,
+      "when": { "style": 2, "moment": 1 },
       "tags": ["lead:transient", "form:flash", "origin:global", "color:palette", "layer:accent"]
     },
     {
@@ -69,7 +69,7 @@
       "module": "Chromatic_chaser_mode",
       "class": "Chromatic_chaser_mode",
       "dna": { "energy": 0.70, "punch": 0.60, "rhythm": 0.80, "complexity": 0.50 },
-      "style": 1.5,
+      "when": { "style": 2, "moment": 0 },
       "tags": ["lead:beat", "form:head", "origin:sweep", "color:palette", "layer:pulse"]
     },
     {
@@ -77,7 +77,7 @@
       "module": "Metronome_mode",
       "class": "Metronome_mode",
       "dna": { "energy": 0.65, "punch": 0.85, "rhythm": 0.95, "complexity": 0.30 },
-      "style": 1.5,
+      "when": { "style": 2, "moment": 0 },
       "tags": ["lead:beat", "form:flash", "origin:global", "color:palette", "layer:pulse"]
     },
     {
@@ -85,7 +85,7 @@
       "module": "Coloured_middle_wave_mode",
       "class": "Coloured_middle_wave_mode",
       "dna": { "energy": 0.60, "punch": 0.55, "rhythm": 0.60, "complexity": 0.50 },
-      "style": 0.5, "style_exceptions": { "techno": -0.5 },
+      "when": { "style": 1, "moment": 0, "techno": -1 },
       "tags": ["lead:spectrum", "axis:horizontal", "form:wave", "origin:center", "color:palette", "layer:meter"]
     },
     {
@@ -93,7 +93,7 @@
       "module": "Impact_shockwave_mode",
       "class": "Impact_shockwave_mode",
       "dna": { "energy": 0.90, "punch": 0.95, "rhythm": 0.85, "complexity": 0.60 },
-      "style": 0,
+      "when": { "style": 0, "moment": 1 },
       "tags": ["lead:beat", "form:wave", "origin:center", "color:palette", "layer:accent"]
     },
     {
@@ -101,7 +101,7 @@
       "module": "Power_bar_mode",
       "class": "Power_bar_mode",
       "dna": { "energy": 0.70, "punch": 0.75, "rhythm": 0.60, "complexity": 0.35 },
-      "style": -0.5,
+      "when": { "style": -1, "moment": 0 },
       "tags": ["lead:level", "axis:vertical", "form:bar", "origin:bottom", "color:palette", "layer:meter"]
     },
     {
@@ -109,7 +109,7 @@
       "module": "Extending_waves_mode",
       "class": "Extending_waves_mode",
       "dna": { "energy": 0.60, "punch": 0.50, "rhythm": 0.60, "complexity": 0.50 },
-      "style": 0.5,
+      "when": { "style": 1, "moment": 0 },
       "tags": ["lead:spectrum", "axis:horizontal", "form:wave", "origin:center", "color:own-hue", "layer:meter"]
     },
     {
@@ -117,7 +117,7 @@
       "module": "Layer_cake_mode",
       "class": "Layer_cake_mode",
       "dna": { "energy": 0.60, "punch": 0.45, "rhythm": 0.45, "complexity": 0.50 },
-      "style": -2,
+      "when": { "style": -2, "moment": 0 },
       "tags": ["lead:level", "form:bar", "origin:bottom", "color:own-hue", "layer:meter"]
     },
     {
@@ -125,7 +125,7 @@
       "module": "Rally_mode",
       "class": "Rally_mode",
       "dna": { "energy": 0.65, "punch": 0.80, "rhythm": 0.85, "complexity": 0.30 },
-      "style": -1.5,
+      "when": { "style": -2, "moment": 0 },
       "tags": ["lead:transient", "form:head", "origin:sweep", "color:palette", "layer:pulse"]
     },
     {
@@ -133,7 +133,7 @@
       "module": "Groove_loop_mode",
       "class": "Groove_loop_mode",
       "dna": { "energy": 0.55, "punch": 0.60, "rhythm": 0.95, "complexity": 0.55 },
-      "style": 0.5,
+      "when": { "style": 1, "moment": 0 },
       "tags": ["lead:beat", "form:bar", "origin:sweep", "color:palette", "layer:pulse"]
     },
     {
@@ -141,7 +141,7 @@
       "module": "Chord_road_mode",
       "class": "Chord_road_mode",
       "dna": { "energy": 0.40, "punch": 0.20, "rhythm": 0.30, "complexity": 0.45 },
-      "style": -1.5,
+      "when": { "style": -2, "moment": -1 },
       "tags": ["lead:spectrum", "form:bar", "origin:sweep", "color:own-hue", "layer:bed"]
     },
     {
@@ -149,7 +149,7 @@
       "module": "Singers_lantern_mode",
       "class": "Singers_lantern_mode",
       "dna": { "energy": 0.35, "punch": 0.20, "rhythm": 0.15, "complexity": 0.20 },
-      "style": -1.5,
+      "when": { "style": -2, "moment": -1 },
       "tags": ["lead:level", "form:field", "origin:center", "color:own-hue", "layer:bed"]
     }
   ],
@@ -159,6 +159,7 @@
       "module": "Monolithic_beat_blast_mode",
       "class": "Monolithic_beat_blast_mode",
       "dna": { "energy": 0.90, "punch": 0.95, "rhythm": 0.95, "complexity": 0.25 },
+      "when": { "style": 2, "moment": 1 },
       "tags": ["lead:beat", "form:wave", "origin:center", "color:palette", "layer:pulse"]
     },
     {
@@ -166,6 +167,7 @@
       "module": "Architectural_vu_equalizer_mode",
       "class": "Architectural_vu_equalizer_mode",
       "dna": { "energy": 0.75, "punch": 0.80, "rhythm": 0.65, "complexity": 0.20 },
+      "when": { "style": -1, "moment": 1 },
       "tags": ["lead:level", "axis:vertical", "form:bar", "origin:bottom", "color:own-hue", "layer:meter"]
     },
     {
@@ -173,6 +175,7 @@
       "module": "Concentric_radial_ripple_mode",
       "class": "Concentric_radial_ripple_mode",
       "dna": { "energy": 0.80, "punch": 0.85, "rhythm": 0.90, "complexity": 0.30 },
+      "when": { "style": 1, "moment": 1 },
       "tags": ["lead:beat", "form:wave", "origin:center", "color:own-hue", "layer:pulse"]
     },
     {
@@ -180,6 +183,7 @@
       "module": "Horizon_scanning_blade_mode",
       "class": "Horizon_scanning_blade_mode",
       "dna": { "energy": 0.85, "punch": 0.80, "rhythm": 0.90, "complexity": 0.25 },
+      "when": { "style": 2, "moment": 1 },
       "tags": ["lead:beat", "form:head", "origin:sweep", "color:own-hue", "layer:pulse"]
     },
     {
@@ -187,6 +191,7 @@
       "module": "Spectral_avalanche_mode",
       "class": "Spectral_avalanche_mode",
       "dna": { "energy": 0.80, "punch": 0.75, "rhythm": 0.70, "complexity": 0.35 },
+      "when": { "style": 1, "moment": 1 },
       "tags": ["lead:spectrum", "axis:vertical", "form:wave", "origin:global", "color:palette", "layer:meter"]
     },
     {
@@ -194,6 +199,7 @@
       "module": "Tableaux_mode",
       "class": "Tableaux_mode",
       "dna": { "energy": 0.55, "punch": 0.60, "rhythm": 0.70, "complexity": 0.20 },
+      "when": { "style": -2, "moment": 0 },
       "tags": ["lead:beat", "form:flash", "origin:global", "color:palette", "layer:pulse"]
     },
     {
@@ -201,6 +207,7 @@
       "module": "Bar_clock_mode",
       "class": "Bar_clock_mode",
       "dna": { "energy": 0.60, "punch": 0.70, "rhythm": 0.95, "complexity": 0.30 },
+      "when": { "style": 2, "moment": 0 },
       "tags": ["lead:beat", "form:bar", "origin:sweep", "color:palette", "layer:pulse"]
     },
     {
@@ -208,6 +215,7 @@
       "module": "Construction_mode",
       "class": "Construction_mode",
       "dna": { "energy": 0.65, "punch": 0.65, "rhythm": 0.85, "complexity": 0.25 },
+      "when": { "style": 2, "moment": 0 },
       "tags": ["lead:beat", "form:bar", "origin:center", "color:palette", "layer:meter"]
     },
     {
@@ -215,6 +223,7 @@
       "module": "Flip_flop_mode",
       "class": "Flip_flop_mode",
       "dna": { "energy": 0.75, "punch": 0.85, "rhythm": 0.95, "complexity": 0.20 },
+      "when": { "style": 2, "moment": 1 },
       "tags": ["lead:beat", "form:flash", "origin:global", "color:palette", "layer:pulse"]
     },
     {
@@ -222,6 +231,7 @@
       "module": "Negative_space_mode",
       "class": "Negative_space_mode",
       "dna": { "energy": 0.85, "punch": 0.90, "rhythm": 0.75, "complexity": 0.25 },
+      "when": { "style": 2, "moment": 1 },
       "tags": ["lead:transient", "form:flash", "origin:global", "color:palette", "layer:accent"]
     },
     {
@@ -229,6 +239,7 @@
       "module": "Mosaic_mode",
       "class": "Mosaic_mode",
       "dna": { "energy": 0.30, "punch": 0.25, "rhythm": 0.85, "complexity": 0.10 },
+      "when": { "style": -1, "moment": -1 },
       "tags": ["lead:beat", "form:field", "origin:scatter", "color:palette", "layer:bed"]
     },
     {
@@ -236,6 +247,7 @@
       "module": "Stalagmites_mode",
       "class": "Stalagmites_mode",
       "dna": { "energy": 0.75, "punch": 0.90, "rhythm": 0.80, "complexity": 0.45 },
+      "when": { "style": -2, "moment": 1 },
       "tags": ["lead:transient", "axis:vertical", "form:bar", "origin:global", "color:own-hue", "layer:pulse"]
     },
     {
@@ -248,6 +260,7 @@
         "rhythm": 0.90,
         "complexity": 0.30
       },
+      "when": { "style": 2, "moment": 1 },
       "tags": [
         "lead:transient",
         "form:wave",
@@ -266,6 +279,7 @@
         "rhythm": 0.90,
         "complexity": 0.30
       },
+      "when": { "style": 2, "moment": 1 },
       "tags": [
         "lead:transient",
         "form:wave",
@@ -284,6 +298,7 @@
         "rhythm": 0.70,
         "complexity": 0.35
       },
+      "when": { "style": -2, "moment": 0 },
       "tags": [
         "lead:spectrum",
         "axis:vertical",
@@ -303,6 +318,7 @@
         "rhythm": 0.70,
         "complexity": 0.35
       },
+      "when": { "style": 1, "moment": 0 },
       "tags": [
         "lead:transient",
         "axis:vertical",
@@ -317,6 +333,7 @@
       "module": "The_band_mode",
       "class": "The_band_mode",
       "dna": { "energy": 0.65, "punch": 0.65, "rhythm": 0.55, "complexity": 0.50 },
+      "when": { "style": -2, "moment": 0 },
       "tags": ["lead:level", "form:bar", "origin:global", "color:own-hue", "layer:meter"]
     },
     {
@@ -324,6 +341,7 @@
       "module": "The_bounce_mode",
       "class": "The_bounce_mode",
       "dna": { "energy": 0.75, "punch": 0.90, "rhythm": 0.90, "complexity": 0.20 },
+      "when": { "style": -2, "moment": 1 },
       "tags": ["lead:transient", "axis:vertical", "form:bar", "origin:global", "color:palette", "layer:pulse"]
     },
     {
@@ -331,6 +349,7 @@
       "module": "Daylight_mode",
       "class": "Daylight_mode",
       "dna": { "energy": 0.30, "punch": 0.10, "rhythm": 0.10, "complexity": 0.15 },
+      "when": { "style": -1, "moment": -1 },
       "tags": ["lead:spectrum", "axis:vertical", "form:field", "origin:global", "color:own-hue", "layer:bed"]
     },
     {
@@ -338,6 +357,7 @@
       "module": "Change_one_thing_mode",
       "class": "Change_one_thing_mode",
       "dna": { "energy": 0.65, "punch": 0.65, "rhythm": 0.80, "complexity": 0.50 },
+      "when": { "style": 1, "moment": 0 },
       "tags": ["lead:transient", "form:bar", "origin:center", "color:own-hue", "layer:pulse"]
     }
   ]

@@ -5,6 +5,7 @@ transitions/catalog/collider.py - 3-Act Hadron Particle Accelerator Transition.
 import math
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ACTIVE_PARAMS, TransitionFamily as F, TransitionSpec, get_u
 
 
@@ -65,6 +66,7 @@ def apply_collider(rgb_old: np.ndarray, rgb_new: np.ndarray, progress: float) ->
 
 SPEC = TransitionSpec(
     name="collider",
+    when=When(style=2, moment=1),
     families=frozenset({F.STRIP_FOCAL_1D, F.STAGGERABLE}),
     duration=3.0,
     kind="strip_1d",

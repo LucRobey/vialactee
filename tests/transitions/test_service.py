@@ -13,6 +13,7 @@ from transitions.api import (
     MusicSnapshot,
     OrderAck,
     SegmentDescriptor,
+    When,
     create_transition_service,
 )
 
@@ -184,6 +185,7 @@ class TestFrontDoorBehavior(unittest.TestCase):
             self.assertAlmostEqual(o.duration, 0.4)
 
     def test_chill_timer_transition_ripples_center_out(self):
+        self.svc.set_when({}, {"vertical_wipe": When()})
         self.svc.set_auto_interval(0.1)
         chill_music = MusicSnapshot(scene="CHILL", energy=0.2, salience=0.1, beat_phase=0.0, is_beat=True)
         # The scene-level technique choice is still a soft fade...
@@ -207,6 +209,7 @@ class TestFrontDoorBehavior(unittest.TestCase):
     # --- staggering policy: automatic = staggered, manual / drop = instant -------
 
     def test_auto_timer_transition_is_staggered(self):
+        self.svc.set_when({}, {"vertical_wipe": When()})
         self.svc.set_auto_interval(0.1)
         orders = None
         for _ in range(10):

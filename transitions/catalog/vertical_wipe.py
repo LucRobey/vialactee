@@ -4,6 +4,7 @@ transitions/catalog/vertical_wipe.py - 2D Vertical Room Plane Wipe.
 
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ROOM_MAX_Y, TransitionFamily as F, TransitionSpec, apply_field_wipe
 
 
@@ -28,6 +29,7 @@ def apply_vertical_wipe(
 
 SPEC = TransitionSpec(
     name="vertical_wipe",
+    when=When(style=1),
     families=frozenset({F.ROOM_SWEEP_2D, F.STAGGERABLE, F.MODE_COOPERATIVE}),
     duration=2.0,
     kind="spatial_wipe",

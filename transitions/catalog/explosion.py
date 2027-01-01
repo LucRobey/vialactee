@@ -5,6 +5,7 @@ transitions/catalog/explosion.py - 3-Act Radial Shockwave Explosion.
 import math
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ROOM_MAX_X, ROOM_MAX_Y, TransitionFamily as F, TransitionSpec, central_epicenter
 
 
@@ -79,6 +80,7 @@ def apply_explosion(rgb_list_old: np.ndarray, rgb_list_new: np.ndarray, coords: 
 
 SPEC = TransitionSpec(
     name="explosion",
+    when=When(moment=1),
     families=frozenset({F.ROOM_EPI_2D, F.RHYTHMIC_CHOP}),
     duration=2.4,
     kind="spatial_room",

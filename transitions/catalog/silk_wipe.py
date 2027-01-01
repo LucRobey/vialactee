@@ -4,6 +4,7 @@ transitions/catalog/silk_wipe.py - Soft-Feathered 1D Strip Wipes (Forward & Reve
 
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import (
     ACTIVE_PARAMS,
     TransitionFamily as F,
@@ -48,6 +49,7 @@ def apply_silk_wipe_reverse(rgb_old: np.ndarray, rgb_new: np.ndarray, progress: 
 SPECS = (
     TransitionSpec(
         name="silk_wipe",
+        when=When(),
         families=frozenset({F.STRIP_SWEEP_1D, F.STAGGERABLE, F.MODE_COOPERATIVE}),
         duration=1.8,
         kind="strip_1d",

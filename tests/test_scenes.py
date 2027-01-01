@@ -24,6 +24,7 @@ from core.ScenePlay import ScenePlayer, drawer, permitted_fades
 from core.SceneShape import NUMBERS, check_combination, check_scene
 from core.SetupStore import SetupError, SetupStore
 from core.ShowKeeper import ShowKeeper
+from core.WhenBook import WhenBook
 from tests.test_storage_places import FPS, frame, make_mode_master, on_stage, settle, show
 from transitions.api import SHARP_TRANSITIONS
 
@@ -36,6 +37,7 @@ OTHERS = {"h10", "h11", "h31", "h32"}
 def with_book(mm, folder):
     mm.setup = SetupStore("full", folder)
     mm._storage_places = SceneBook(mm.setup, StoragePlaces.load_places())
+    mm.when = WhenBook(mm.setup)
     return mm
 
 
@@ -120,11 +122,11 @@ def test_after_a_restart_the_scene_is_identical_and_plays_again(mm, tmp_path):
 
 # ---- the draw --------------------------------------------------------------------------
 
-def draws(mm, scene, count=300, energy=0.6, seed=0):
+def draws(mm, scene, count=300, style="", moment=0, seed=0):
     draw, before, seen = drawer(mm, check_scene({"name": "x", **scene}), mm._storage_places, random.Random(seed)), None, []
     looks = []
     for _ in range(count):
-        before = draw.draw(energy, before, seen)
+        before = draw.draw(style, moment, before, seen)
         if before is None:
             break
         seen = [before.signature, *seen][:20]

@@ -146,7 +146,7 @@ def _scope_global(mode_master: Any, command: Dict[str, Any]) -> bool:
 def _scope_local(mode_master: Any) -> bool:
     sync_mode_scope(mode_master, False)
     transitions = mode_master.transitions
-    music = TransitionBridge.build_music_snapshot(mode_master.listener)
+    music = mode_master.music_now()
     alloc = transitions.allocate_initial(music) if hasattr(transitions, "allocate_initial") else {}
     for seg in mode_master.segments_list:
         local_modes = sorted(k for k in mode_master.broken_effects.healthy(seg.modes) if not _is_global(seg.modes[k]))

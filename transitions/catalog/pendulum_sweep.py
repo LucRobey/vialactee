@@ -6,6 +6,7 @@ import math
 from typing import Optional
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ACTIVE_PARAMS, TransitionFamily as F, TransitionSpec, norm_coords
 
 
@@ -73,6 +74,7 @@ def apply_pendulum_sweep(
 
 SPEC = TransitionSpec(
     name="pendulum_sweep",
+    when=When(style=-1),
     families=frozenset({F.ROOM_EPI_2D, F.ROOM_SWEEP_2D}),
     duration=3.2,
     kind="spatial_spectacle",

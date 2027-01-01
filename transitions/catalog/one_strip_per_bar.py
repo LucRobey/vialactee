@@ -5,11 +5,13 @@ The handler is the short crossfade of one strip; `transitions/walk.py` decides w
 on 2027-01-01 from the films of the choreography lab.
 """
 
+from transitions.api import When
 from transitions.catalog._common import TransitionFamily as F, TransitionSpec
 from transitions.catalog.dual_fade import apply_dual_fade
 
 SPEC = TransitionSpec(
     name="one_strip_per_bar",
+    when=When(style=1),
     families=frozenset({F.STAGGERABLE}),
     duration=0.4,
     kind="strip_1d",

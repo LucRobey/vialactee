@@ -4,6 +4,7 @@ transitions/catalog/iris.py - Symmetrical 1D Curtain Wipes (iris_open & iris_clo
 
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import (
     ACTIVE_PARAMS,
     TransitionFamily as F,
@@ -55,6 +56,7 @@ def apply_iris_close(rgb_old: np.ndarray, rgb_new: np.ndarray, progress: float) 
 SPECS = (
     TransitionSpec(
         name="iris_open",
+        when=When(),
         families=frozenset({F.STRIP_FOCAL_1D, F.STAGGERABLE, F.MODE_COOPERATIVE}),
         duration=1.8,
         kind="strip_1d",

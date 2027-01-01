@@ -152,7 +152,7 @@ def cast_transition(
 ) -> CastResult:
     """Run the 6-step Mode Coherence casting algorithm (with optional partial re-roll & wildcard).
 
-    `lean` is added to the log weight of each mode (transitions/style.py); a wildcard draw leaves it out.
+    `lean` is added to the log weight of each mode (transitions/when.py); a wildcard draw leaves it out.
     """
     t0 = time.perf_counter()
     rand = rng if rng is not None else random

@@ -4,6 +4,7 @@ transitions/catalog/fuse_detonate.py - 3-Act Gunpowder Fuse & Backfire Detonatio
 
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ACTIVE_PARAMS, TransitionFamily as F, TransitionSpec, get_hash, get_u
 
 
@@ -68,6 +69,7 @@ def apply_fuse_detonate(
 
 SPEC = TransitionSpec(
     name="fuse_detonate",
+    when=When(style=-1),
     families=frozenset({F.STRIP_SWEEP_1D, F.STRIP_FOCAL_1D, F.STAGGERABLE, F.STOCHASTIC_ORGANIC}),
     duration=3.0,
     kind="strip_1d",

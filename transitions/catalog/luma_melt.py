@@ -4,6 +4,7 @@ transitions/catalog/luma_melt.py - Content-Aware Luminance-Keyed Dissolve.
 
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ACTIVE_PARAMS, TransitionFamily as F, TransitionSpec, blend_with_crest
 
 
@@ -32,6 +33,7 @@ def apply_luma_melt(rgb_old: np.ndarray, rgb_new: np.ndarray, progress: float) -
 
 SPEC = TransitionSpec(
     name="luma_melt",
+    when=When(style=-2, moment=-1),
     families=frozenset({F.STOCHASTIC_ORGANIC, F.STAGGERABLE, F.MODE_COOPERATIVE}),
     duration=2.0,
     kind="strip_1d",

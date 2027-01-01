@@ -8,7 +8,9 @@ from typing import Any, Dict
 
 from core.CommandRouter import router
 from core.Decks import DESK, FADES, LONGEST_FADE_S
+from core.ScenePlay import fixed_effects
 from core.SetupStore import SetupError
+from core.WhenBook import as_page
 
 
 def _answer(problem: str = "", **more: Any) -> Dict[str, Any]:
@@ -27,11 +29,16 @@ def desk_state(mode_master: Any) -> Dict[str, Any]:
 
 
 def _effects(deck: Any) -> Any:
+    """What the deck plays. `when`: its place on the map, when the music counted in its choice. `fixed`: the scene names it."""
     strips: Dict[str, int] = {}
     for segment in deck.segments_list:
         effect = segment.target_mode_name if segment.is_in_transition else segment.activ_mode
         strips[effect] = strips.get(effect, 0) + 1
-    return [{"effect": effect, "strips": count} for effect, count in strips.items()]
+    if deck.by_hand is not None or not deck._storage_place:
+        return [{"effect": effect, "strips": count} for effect, count in strips.items()]
+    fixed, places = fixed_effects(deck), deck.when.effects
+    return [{"effect": effect, "strips": count, "fixed": effect in fixed,
+             "when": as_page(places[effect]) if effect in places else None} for effect, count in strips.items()]
 
 
 @router.register("app", "deck_play")

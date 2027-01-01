@@ -6,6 +6,7 @@ import math
 from typing import Optional
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import (
     TransitionFamily as F,
     TransitionSpec,
@@ -95,6 +96,7 @@ def apply_supernova(
 
 SPEC = TransitionSpec(
     name="supernova",
+    when=When(style=1, moment=1),
     families=frozenset({F.ROOM_EPI_2D, F.RHYTHMIC_CHOP}),
     duration=3.4,
     kind="spatial_spectacle",

@@ -2,8 +2,9 @@
 core/SceneDraw.py - Draws a look from a scene: one effect on each strip.
 
 A look is a free mix of strip effects over the zones, one room effect on everything, or one saved look.
-The drawer makes a few looks at random, following the chances, then picks one of them: the rules, the
-looks already seen and the energy of the music make some of them more likely than others. A lock, a
+The drawer makes a few looks at random, following the chances, then picks one of them. The style and the energy of
+the music change the chance of each effect (`When`, transitions/api.py), as much as the scene lets them (`lead`). The
+rules and the looks already seen make some looks more likely than others. A lock, a
 refusal and a rule "never" or "always" are never broken. "No flash" keeps out the effects that flash, and a
 colour list those that paint their own colours: also from a lock and from a saved look.
 
@@ -14,7 +15,8 @@ import random
 from dataclasses import dataclass
 from typing import Any, Collection, Dict, List, Optional, Sequence, Tuple
 
-from core.SceneShape import OFF
+from core.SceneShape import NUMBERS, OFF
+from transitions.api import When, chances
 
 CHANCE = {"rarely": 0.25, "normal": 1.0, "often": 4.0}
 RULE = {"rarely": 0.15, "often": 4.0}
@@ -30,6 +32,7 @@ class Effect:
     room: bool = False
     energy: float = 0.5
     tags: Tuple[str, ...] = ()
+    when: When = When()
 
     @property
     def flashes(self) -> bool:
@@ -91,6 +94,8 @@ class SceneDraw:
         self._room = {n: CHANCE[c] for n, c in scene["room_effects"].items() if playable(n, room=True)}
         self._saved = [(name, parts) for name, parts in saved_looks
                        if any(p.effect != OFF for p in parts) and all(p.effect == OFF or playable(p.effect) for p in parts)]
+        self._now: Dict[str, float] = {**self._strip, **self._room}     # the chances with the music of this draw
+        self._without = ""
         self._allowed = {zone["group"]: {n: c for n, c in self._strip.items()
                                          if zone["group"] not in scene["refused"].get(n, ())} for zone, _ in zones}
         self._rules = [r for combination in rules for r in combination["rules"]]
@@ -128,13 +133,18 @@ class SceneDraw:
                 return False
             if not all(p.effect == zone["lock"] if zone["lock"] else p.effect in self._allowed[zone["group"]] for p in parts):
                 return False
-        return self._weight(look, None, 0.5, False) is not None
+        return self._weight(look, None, False) is not None
 
     # --- one draw ----------------------------------------------------------------
 
-    def draw(self, energy: float, before: Optional[Look] = None, seen: Sequence[Any] = (),
-             whole: bool = False) -> Optional[Look]:
-        """The next look, or None when none can obey the scene. `seen`: signatures of the last looks, newest first."""
+    def draw(self, style: str = "", moment: int = 0, before: Optional[Look] = None, seen: Sequence[Any] = (),
+             whole: bool = False, without: str = "") -> Optional[Look]:
+        """
+        The next look for this music (MusicSnapshot.style and .moment), or None when none can obey the scene.
+        `seen`: signatures of the last looks, newest first. `without`: an effect left out of this look, unless it is locked.
+        """
+        self._listen(style, moment, without)
+        whole = whole or bool(without)
         kinds = dict(self.kinds)
         wild = self._random.random() * 100 < self._scene["free"]
         while kinds:
@@ -142,21 +152,29 @@ class SceneDraw:
             if kind == MIX and not whole and before is not None and before.kind == MIX:
                 free = [zone["group"] for zone, _ in self._zones if not zone["lock"]]
                 if len(free) > 1 and self._random.random() * 100 < self._scene["one_zone"]:
-                    look = self._best(MIX, TRIES, energy, before, seen, wild, only=self._random.choice(free))
+                    look = self._best(MIX, TRIES, before, seen, wild, only=self._random.choice(free))
                     if look is not None and look.signature != before.signature:
                         return look
-            look = (self._best(kind, TRIES, energy, before, seen, wild)
-                    or self._best(kind, MORE_TRIES, energy, before, seen, wild))
+            look = (self._best(kind, TRIES, before, seen, wild)
+                    or self._best(kind, MORE_TRIES, before, seen, wild))
             if look is not None:
                 return look
             del kinds[kind]
         return None
 
-    def _best(self, kind: str, tries: int, energy: float, before: Optional[Look], seen: Sequence[Any],
+    def _listen(self, style: str, moment: int, without: str) -> None:
+        """Strip effects and room effects never take each other's place, so each kind is counted alone."""
+        self._without = without
+        count = self._scene["lead"] / NUMBERS["lead"][2]
+        for pool in (self._strip, self._room):
+            suits = chances({name: self._effects[name].when for name in pool}, style, moment)
+            self._now.update({name: chance * suits[name] ** count for name, chance in pool.items()})
+
+    def _best(self, kind: str, tries: int, before: Optional[Look], seen: Sequence[Any],
               wild: bool, only: str = "") -> Optional[Look]:
         make = {MIX: self._mix, ROOM: self._one_room, SAVED: self._one_saved}[kind]
         looks = [look for look in (make(before, only) for _ in range(tries)) if look is not None]
-        weighed = [(self._weight(look, before, energy, wild), look) for look in looks]
+        weighed = [(self._weight(look, before, wild), look) for look in looks]
         weighed = [(weight, look) for weight, look in weighed if weight is not None]
         if not weighed:
             return None
@@ -174,9 +192,12 @@ class SceneDraw:
 
     # --- the three kinds -----------------------------------------------------------
 
-    def _one_room(self, before: Optional[Look], only: str) -> Look:
+    def _one_room(self, before: Optional[Look], only: str) -> Optional[Look]:
+        choice = {name: self._now[name] for name in self._room if name != self._without}
+        if not choice:
+            return None
         strips = tuple(strip for _, zone_strips in self._zones for strip in zone_strips)
-        return Look(ROOM, (Part("", strips, self._pick(self._room)),))
+        return Look(ROOM, (Part("", strips, self._pick(choice)),))
 
     def _one_saved(self, before: Optional[Look], only: str) -> Look:
         name, parts = self._random.choice(self._saved)
@@ -203,11 +224,11 @@ class SceneDraw:
         if len(chosen) > most:
             return None
         apart = self._twice == 2 or (self._twice == 1 and self._random.random() < 0.85)
-        wanted = self._random.randint(1, most)
+        wanted = min(self._random.randint(1, most), max(1, len(chosen) + len(pieces)))
         if apart:       # as many effects as zones, when the limit allows it
             wanted = max(wanted, min(most, len(self._zones)))
         while len(chosen) < wanted:
-            left = {n: c for n, c in self._strip.items() if n not in chosen}
+            left = {n: self._now[n] for n in self._strip if n not in chosen and n != self._without}
             if not left:
                 break
             chosen.add(self._pick(left))
@@ -237,8 +258,10 @@ class SceneDraw:
 
     # --- what a look is worth --------------------------------------------------------
 
-    def _weight(self, look: Look, before: Optional[Look], energy: float, wild: bool) -> Optional[float]:
+    def _weight(self, look: Look, before: Optional[Look], wild: bool) -> Optional[float]:
         """The higher, the more likely. None: forbidden."""
+        if self._without and any(p.effect == self._without and not p.locked for p in look.parts):
+            return None
         weight = 0.0
         for rule in self._rules:
             factor = self._judge(rule, look.parts, before.parts if before is not None else ())
@@ -247,9 +270,6 @@ class SceneDraw:
             weight += 0.0 if wild else math.log(factor)
         if not all(any(self._is(subject, p) for p in look.parts) for subject in self._must):
             return None
-        if not wild:
-            energies = [self._effects[p.effect].energy for p in look.parts if p.effect in self._effects]
-            weight -= self._scene["lead"] * sum(abs(e - energy) for e in energies) / max(1, len(energies))
         return weight
 
     def _judge(self, rule: Dict[str, Any], parts: Sequence[Part], before: Sequence[Part]) -> float:
@@ -278,9 +298,9 @@ class SceneDraw:
         if effect is None:
             return False
         if subject == "party":
-            return effect.energy >= 0.80
+            return effect.when.moment > 0
         if subject == "calm":
-            return effect.energy <= 0.45
+            return effect.when.moment < 0
         return subject in effect.tags
 
     def _in(self, part: Part, group: str) -> bool:

@@ -4,8 +4,7 @@ transitions/service.py - Default implementation of the front door (TransitionSer
 Wires the sector's internals (director clock, manager decisions, engine blending)
 directly behind the doors defined in transitions/api.py.
 """
-import random
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, Mapping, Optional, Tuple
 
 import numpy as np
 
@@ -20,12 +19,11 @@ from transitions.api import (
     TransitionOrders,
     TransitionService,
     TransitionStatus,
+    When,
 )
 from transitions.director import Transition_Director
 from transitions.manager import LocalTransitionManager, TRANSITION_TECHNIQUES
-from transitions.walk import TECHNIQUE as WALK
 
-WALK_SHARE: float = 0.2         # of the timed changes
 DROP_TECHNIQUE: Dict[str, Any] = {"type": "explosion", "duration": 0.4}
 
 # Automatic (director-fired) triggers that ripple across the installation per segment.
@@ -50,7 +48,7 @@ class DefaultTransitionService(TransitionService):
             service_infos["min_time_between_transitions"] = 5.0
         self._director = Transition_Director(service_infos)
         self._manager = LocalTransitionManager(self._director)
-        self._manager.style.enabled = bool(service_infos.get("style_choice", True))
+        self._manager.when.enabled = bool(service_infos.get("style_choice", True))
         self._reason = ""
         self._drop_requested = False
         self._last_orders: Dict[str, str] = {}
@@ -108,7 +106,7 @@ class DefaultTransitionService(TransitionService):
 
     def update(self, dt: float, music: MusicSnapshot) -> Optional[TransitionOrders]:
         self._manager.music = music
-        self._manager.style.heard = music.style
+        self._manager.when.listen(music)
         director_fired = self._director.update(dt, music)
         if self._drop_requested:
             self._drop_requested = False
@@ -122,13 +120,15 @@ class DefaultTransitionService(TransitionService):
             self._director.is_pending = False          # the strips are on their way: a new part or the timer does not stop them
         elif director_fired:
             self._reason = self._director.last_trigger_reason or "timer"
+            self._manager.may_walk = self._may_walk(music)
             self._manager.schedule_transition(
-                transition_config=self._walk_now(music) or self._director.pending_transition_config,
+                transition_config=self._director.pending_transition_config,
                 quantize_downbeat=self._director.pending_quantize_downbeat,
                 staggered=self._reason in STAGGERED_AUTO_REASONS,
                 max_reroll_groups=PART_REROLL_GROUPS if self._reason == "structural_change" else None,
                 allow_partial=self._reason not in FULL_REROLL_REASONS,
             )
+            self._manager.may_walk = False
         self._manager.update(dt, music)
         return self._drain()
 
@@ -149,6 +149,7 @@ class DefaultTransitionService(TransitionService):
         staggered: bool = False,
         stagger_pattern: Optional[Any] = None,
         duration: Optional[float] = None,
+        without: str = "",
     ) -> None:
         self._drop_requested = False
         self._reason = "request_next"
@@ -159,6 +160,8 @@ class DefaultTransitionService(TransitionService):
             quantize_downbeat=True,
             staggered=staggered,
             stagger_pattern=stagger_pattern,
+            allow_partial=not without,
+            without=without,
         )
 
     def request_drop(self) -> None:
@@ -185,7 +188,10 @@ class DefaultTransitionService(TransitionService):
             self._manager.walk.cancel()
 
     def set_style_choice(self, enabled: bool) -> None:
-        self._manager.style.enabled = bool(enabled)
+        self._manager.when.enabled = bool(enabled)
+
+    def set_when(self, effects: Mapping[str, When], transitions: Mapping[str, When]) -> None:
+        self._manager.when.effects, self._manager.when.transitions = dict(effects), dict(transitions)
 
     def settle(self, seconds: float) -> None:
         self._director.settle_remaining = float(seconds)
@@ -211,7 +217,7 @@ class DefaultTransitionService(TransitionService):
         engine.apply_transition(dest_buffer, incoming_buffer, progress, technique, coords)
 
     def get_status(self) -> TransitionStatus:
-        d, style = self._director, self._manager.style
+        d, style = self._director, self._manager.when
         return TransitionStatus(
             state=d.state,
             progress=float(d.transition_progress),
@@ -230,11 +236,10 @@ class DefaultTransitionService(TransitionService):
 
     # --- internals -----------------------------------------------------------
 
-    def _walk_now(self, music: MusicSnapshot) -> Optional[Dict[str, Any]]:
-        """Now and then the timer changes the room one strip per bar. Only on a steady groove whose bar is known; a new
-        song, a new part or a request must be seen at once."""
-        groove = self._reason == "timer" and music.is_rhythmic and music.bar_position > 0 and not music.is_kick_away
-        return dict(TRANSITION_TECHNIQUES[WALK]) if groove and random.random() < WALK_SHARE else None
+    def _may_walk(self, music: MusicSnapshot) -> bool:
+        """The timer alone may change the room one strip per bar, on a steady groove whose bar is known; a new song, a new
+        part or a request must be seen at once."""
+        return self._reason == "timer" and music.is_rhythmic and music.bar_position > 0 and not music.is_kick_away
 
     def _resolve(
         self,
@@ -244,7 +249,7 @@ class DefaultTransitionService(TransitionService):
         if technique in (None, "", "AUTO"):
             if duration is None:
                 return None
-            cfg = dict(self._manager.roll_auto_transition_technique(staggered=False))
+            cfg = dict(self._manager.roll_auto_transition_technique())
             cfg["duration"] = max(0.1, float(duration))
             return cfg
         if technique in TRANSITION_TECHNIQUES:

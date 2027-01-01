@@ -5,6 +5,7 @@ transitions/catalog/breath_dip.py - Two-Stage Theatrical Exhale/Inhale Reset.
 import math
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import TransitionFamily as F, TransitionSpec, get_u
 
 
@@ -43,6 +44,7 @@ def apply_breath_dip(rgb_old: np.ndarray, rgb_new: np.ndarray, progress: float) 
 
 SPEC = TransitionSpec(
     name="breath_dip",
+    when=When(style=-2, moment=-1),
     families=frozenset({F.STAGGERABLE, F.MODE_COOPERATIVE}),
     duration=2.4,
     kind="strip_1d",

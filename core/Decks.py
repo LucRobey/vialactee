@@ -27,6 +27,7 @@ import core.StoragePlaces as StoragePlaces
 import core.TransitionBridge as TransitionBridge
 from config.coherence_loader import load_coherence_config
 from core.EffectGuard import BrokenEffects, StepGuard
+from core.ScenePlay import ScenePlayer
 from modes.Mode import Mode
 from mood.api import create_mood_service
 from transitions.api import AVAILABLE_TRANSITIONS, create_transition_service
@@ -90,6 +91,7 @@ class Deck:
         self._make_segments(outputs)
         self.pictures = [strip.data for strip in self.strips]
         self.transitions = create_transition_service(self.infos)
+        self.follow_when()
         self.mood = create_mood_service(auto_scene=True)        # auto_scene is a code default (off) in mood.api
         self._quiet_draw = StepGuard(f"transitions of Deck {name}")
 
@@ -105,6 +107,14 @@ class Deck:
     @_state_dirty.setter
     def _state_dirty(self, value: bool) -> None:
         self._mode_master._state_dirty = value
+
+    @property
+    def when(self) -> Any:
+        return self._mode_master.when
+
+    def follow_when(self) -> None:
+        """An effect or a transition has another place on the map: the next draw counts with it."""
+        self.transitions.set_when(self.when.effects, self.when.transitions)
 
     def _get_effective_mode_settings(self, overrides: Optional[Dict[str, Any]] = None) -> Dict[str, Dict[str, Any]]:
         return self._mode_master._get_effective_mode_settings(overrides)
@@ -136,7 +146,7 @@ class Deck:
             logger.warning("(DK) Could not load coherence policy, using default: %s", exc)
             self.transitions.configure(None)  # type: ignore[arg-type]
             self._push_installation()
-        first_look = self.transitions.allocate_initial(TransitionBridge.build_music_snapshot(self.listener))
+        first_look = self.transitions.allocate_initial(self._mode_master.music_now())
         self.use_its_colours()
         for segment in self.segments_list:
             effects = self.broken_effects.healthy(segment.modes)
@@ -159,7 +169,7 @@ class Deck:
     def draw_look(self) -> None:
         """Another look of its scene, at once and without a fade: for a deck that nobody sees."""
         self.use_its_colours()
-        look = self.transitions.allocate_initial(TransitionBridge.build_music_snapshot(self.listener))
+        look = self.transitions.allocate_initial(self._mode_master.music_now())
         for segment in self.segments_list:
             effect = look.get(segment.name) or look.get(segment.id)
             if effect:
@@ -382,7 +392,8 @@ class Decks:
             return f"This scene is already on Deck {self.live.name}."
         return deck.load(scene)
 
-    def new_look(self, deck: Deck) -> str:
+    def new_look(self, deck: Deck, without: str = "") -> str:
+        """`without`: this effect does not come back in this one look."""
         if deck.by_hand is not None:
             return "This light is played by hand. Go back to the show, or choose a scene."
         if deck is not self.live:
@@ -392,8 +403,10 @@ class Decks:
             return ""
         if deck.transitions.get_status().is_locked:
             return "The look is on HOLD."
-        deck.transitions.request_next()
-        return ""
+        problem = ScenePlayer.of(deck).leave_out(without) if without else ""
+        if not problem:
+            deck.transitions.request_next(without=without)
+        return problem
 
     def start_on(self, name: str) -> None:
         """This deck alone on stage, at once: after a restart."""
