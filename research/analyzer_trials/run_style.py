@@ -6,7 +6,7 @@ CC BY-NC-SA 4.0: not for sale) on songs, turned into the four answers the owner 
 
 The network is not in Git: https://essentia.upf.edu/models/feature-extractors/discogs-effnet/ (discogs-effnet-bsdynamic-1.onnx and .json, 18 MB)
 into output/discogs_effnet/. Writes output/style/<name>.npz (p: windows x 400, t: end of each window in seconds).
-    PY research/analyzer_trials/run_style.py [folder]        (the 20 songs of the truth without a folder)"""
+    PY research/analyzer_trials/run_style.py [folder [where to write]]        (the 20 songs of the truth without a folder)"""
 import json, sys, time
 from pathlib import Path
 import numpy as np
@@ -73,13 +73,14 @@ if __name__ == "__main__":
     from research.scoreboard.scoreboard import REPO, TRACKS
     files = {t["id"] + " " + Path(t["file"]).stem: REPO / TRACKS["audio_dir"] / t["file"] for t in TRACKS["tracks"]} if len(sys.argv) < 2 else \
         {p.stem: p for p in sorted(Path(sys.argv[1]).rglob("*")) if p.suffix.lower() in (".mp3", ".wav", ".flac", ".ogg")}
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else OUT
+    out.mkdir(parents=True, exist_ok=True)
     ses, names = session(), [c.replace("---", ": ") for c in classes()]
     for name, path in files.items():
         y = np.asarray(load_audio(str(path), sr=SR, mono=True)[0]).reshape(-1)
         t0 = time.perf_counter()
         p, t = answers(y, ses)
         ms = 1000 * (time.perf_counter() - t0) / len(p)
-        np.savez(OUT / f"{name}.npz", p=p, t=t)
+        np.savez(out / f"{name}.npz", p=p, t=t)
         s, top = shares(p).mean(0), np.argsort(-p.mean(0))[:4]
         print(f"{name[:38]:38s} {FAMILIES[int(s.argmax())]:13s} " + " ".join(f"{v:4.0%}" for v in s) + f"  {ms:.0f} ms | " + ", ".join(f"{names[i]} {p.mean(0)[i]:.2f}" for i in top))
