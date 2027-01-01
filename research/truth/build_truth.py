@@ -40,6 +40,7 @@ TRIALS = REPO / "research" / "analyzer_trials"
 OUT = TRIALS / "output"
 TRACKS_DIR = HERE / "tracks"
 LABELS_DIR = HERE / "labels"
+STYLES = json.loads((HERE / "styles.json").read_text(encoding="utf-8"))
 DROP_MIN_JUMP_DB = 3.0   # a kick return with at least this jump in loudness is proposed as a drop
 FORMAT = 1
 PIPELINE = "auto-draft 0.1"
@@ -253,6 +254,7 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
             "beats_per_bar": bar_len, "beat_this_says": m_bt, "beatnet_says": m_bn,
             "conflict": bool(m_bt and m_bn and m_bt != m_bn),
         },
+        "style": STYLES[tid],
         "beats": beats,
         "regions": {
             "no_beat": nb_regs,

@@ -139,6 +139,10 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
     elif ref == "meter.beats_per_bar":
         score = grade.equal_score(est, np.full(n, truth["meter"]["beats_per_bar"], dtype=float))
         out.update(checked=NAN if truth["meter"]["conflict"] else score, all=score)
+    elif ref == "style.name":
+        from music.StyleSignal import STYLES
+        right = np.isin(est, [STYLES.index(s) for s in (truth["style"]["name"], *truth["style"].get("also", []))])[np.isfinite(est)].mean()
+        out.update(checked=float(right) if truth["style"]["level"] in grade.MAY_GRADE else NAN, all=float(right))
     elif ref.startswith("drums.pieces.") or ref in EVENT_TOL:
         if ref.startswith("drums.pieces."):
             rows = truth["drums"]["pieces"].get(ref.rsplit(".", 1)[1], [])
@@ -262,7 +266,7 @@ def run(models: List[str], only: List[str], workers: int, reuse: bool) -> dict:
                 rec = {k: z[k] for k in z.files}
             fps = float(rec["fps"])
             frame_ms = float(rec["frame_ms"]) if "frame_ms" in rec else NAN
-            signals = {s["name"]: grade_signal(s, rec[s["name"]] if s["name"] != "chord" else np.zeros(1), truth, curves, fps,
+            signals = {s["name"]: grade_signal(s, rec.get(s["name"], np.full(1, NAN)) if s["name"] != "chord" else np.zeros(1), truth, curves, fps,
                                                chord=rec["chord"]) for s in SPEC["signals"]}
             per_track[t["id"]] = {"signals": signals, "candidates": grade_candidates(rec, truth, curves, fps), "frame_ms": frame_ms}
         result["models"][model] = per_track

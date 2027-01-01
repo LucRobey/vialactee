@@ -19,6 +19,8 @@ from typing import Any, Dict, List, Optional
 
 import numpy as np
 
+from music.api import STYLES
+
 FPS: float = 60.0
 REPO = Path(__file__).resolve().parents[2]
 TRUTH_DIR = REPO / "research" / "truth" / "tracks"
@@ -68,7 +70,7 @@ class Feed:
             if v != v:                       # NaN: this feed leaves the slot alone
                 continue
             kind = TYPES[name]
-            setattr(signals, name, bool(v) if kind == "bool" else int(v) if kind == "int" else float(v))
+            setattr(signals, name, bool(v) if kind == "bool" else int(v) if kind == "int" else STYLES[int(v)] if name == "style" else float(v))
         if self.chords is not None:
             signals.chord = str(self.chords[i])
 
@@ -124,6 +126,7 @@ def truth_feed(track_id: str, truth_dir: Path = TRUTH_DIR) -> Feed:
         "bar_position": _held(bt, np.array([b["bar_pos"] for b in beats], dtype=np.float32), n),
         "beats_per_bar": np.full(n, truth["meter"]["beats_per_bar"], dtype=np.float32),
         "beat_strength": _held(bt, np.array([b["strength"] or 0.0 for b in beats], dtype=np.float32), n),
+        "style": np.full(n, STYLES.index(truth["style"]["name"]), dtype=np.float32),          # its place in STYLES, as record.py keeps it
         "drop": _events([d["t"] for d in truth.get("drops", [])], [1.0] * len(truth.get("drops", [])), n),
         "section_change": _events([s["t"] for s in truth["sections"]["items"]], [1.0] * len(truth["sections"]["items"]), n),
         "layers": np.repeat(curves["layers"], 3)[:n],

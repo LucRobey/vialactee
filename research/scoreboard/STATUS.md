@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-30 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2027-01-01 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -42,6 +42,7 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `brightness` | produced | 95 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
 | `fullness` | produced | 90 | checked | 2 | 88 (`2026-11-30_fullness_bands`) |
 | `chord` | produced | 87 | checked | 2 | 100 (`2026-12-27_chord_net`) |
+| `style` | produced | 94 | checked | - | - |
 
 ## Runs
 

@@ -22,6 +22,7 @@ class AudioIngestion:
         self.sample_rate = 44100
         self.buffer_size = 4096
         self.hanning_window = np.hanning(self.buffer_size)
+        self.latest_audio: Optional[np.ndarray] = None      # the samples of this tick, taken by music/StyleSignal.py
         # Energy from 20 to 60 Hz of the latest window, 1.0 = full scale. The lowest Mel band is too wide to tell it.
         freqs = np.fft.rfftfreq(self.buffer_size, 1.0 / self.sample_rate)
         self._sub_lo, self._sub_hi = (int(i) for i in np.searchsorted(freqs, (20.0, 60.0)))
@@ -203,6 +204,7 @@ class AudioIngestion:
         self.multiband_fft_values = np.where(self.multiband_fft_values <= 0, 20, self.multiband_fft_values)
         
     def process_raw_audio(self, audio_data: np.ndarray) -> None:
+        self.latest_audio = audio_data
         windowed_data = audio_data * self.hanning_window
         fft_result = np.abs(np.fft.rfft(windowed_data))
         scale = 150.0 / (self.buffer_size / 1024.0)
