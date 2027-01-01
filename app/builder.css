@@ -1,0 +1,37 @@
+/* The Scene Builder: what it adds to the sheets of the fake app. */
+.builder .edh{margin-bottom:12px}.builder .edh input{width:260px;font-size:16px;font-weight:600}.builder .tabline{margin:0 0 12px;flex-wrap:wrap}
+.builder .bx{height:auto}.builder .edm,.builder .ed{align-items:start}.builder .stack2{grid-template-columns:minmax(0,1fr)}
+.builder output{white-space:nowrap}.builder h3 .dim{font-weight:400}.builder .list{max-height:70vh}.builder .fl+.fl{margin-left:4px}
+.builder .eds h3{margin-top:18px}
+.builder .wt{color:var(--warn);font-size:13px}.builder .live_{color:var(--live);font-weight:600;font-size:13px}
+.builder .chs{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.builder .ch{display:flex;flex-direction:column}
+.builder .ch>button{flex:1;height:auto;justify-content:flex-start}.builder .ch>button .dim{white-space:normal;font-weight:400}.builder .ch>.r{margin-top:4px;gap:6px}
+.builder .ch.pick{border-color:var(--live)!important;box-shadow:none}
+.builder .ch.own{padding:12px;gap:10px}.builder .ch.own .r{padding:0;margin:0}.builder .ch.own .sw{margin:0}.builder .ch.own input[type=color]{width:0;height:38px}
+.sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}.builder .sw{height:12px;margin:3px 0}.builder .own .sw{height:34px}
+.builder .zone{display:grid;grid-template-columns:52px minmax(0,1fr) 58px minmax(0,1.5fr) 32px 32px;gap:8px;align-items:center;margin:6px 0}
+.builder .zone select{width:100%}.builder .zone .mini{padding:0}
+.where{width:52px;height:34px}.where line{stroke:var(--bl);stroke-linecap:round}.where .in{stroke:var(--ink)}
+.builder .zone .out{grid-column:2/-1;margin:0;font-size:13px}
+.cuts{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px}.cuts label{display:flex;gap:6px;align-items:center}.builder .cuts select{width:auto;min-height:28px;padding:2px 6px}
+.builder .fx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;min-height:32px}.fx.off .ck{color:var(--dim)}
+.fx select{min-height:28px;padding:2px 6px;font-size:13px;background:none}.fx select:hover{background:var(--b)}.offs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;padding:0 0 6px 22px}
+.builder .pals button{height:auto;padding:6px 10px;overflow:hidden;text-overflow:ellipsis}.builder .pals .sw{display:flex}
+.builder .cb>button:first-child .dim{font-weight:400}.builder .eds{top:50px;max-height:calc(100vh - 220px)}
+.builder .lk>div{grid-template-columns:70px minmax(0,1fr)}.builder .often{max-height:none}.look{font-size:13px;margin:6px 0}
+.rul_{border-bottom:1px solid var(--line);padding:4px 0 12px}.rul_ p{font-weight:600}.ruls{display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1fr 1.4fr 1fr 32px;gap:6px}.ruls .mini{padding:0}.ruls select{width:100%}
+.builder .bx>.f{max-width:620px}.builder .stack2 .bx>.f{max-width:none}
+.builder .pe .pv{--ph:200px}.builder .reads td{padding:8px 6px}.builder .tru{grid-template-columns:70px 26px auto}.builder .pe .f{max-width:560px}
+.builder .deep{flex:none}
+@media(max-width:1250px){.builder .edm>.w2{grid-column:1/-1}}
+@media(max-width:900px){
+  .builder .edh input{flex:1 1 100%;order:-1}.builder .edm>*{grid-column:1/-1}.builder .eds{order:0;top:auto;max-height:none}
+  .builder .zone{grid-template-columns:44px minmax(0,1fr) 44px 44px}.builder .zone>.where{width:44px}.builder .zone>.dim{grid-column:3/-1}
+  .builder .zone>select:nth-of-type(2),.builder .zone>b~select{grid-column:2/3}
+  .ruls{grid-template-columns:1fr 1fr}.ruls>:first-child{grid-column:1/-1}.ruls .mini{grid-column:2;justify-self:end;width:44px}
+  .builder :is(button,select,input:not([type=checkbox],[type=range])){min-height:44px;font-size:16px}.builder .ck{min-height:44px}
+  .builder .chips .mini,.builder .offs .mini{min-height:40px;padding:2px 12px}
+  .builder .list{max-height:220px}
+}
+.builder .edh{position:sticky;top:0;z-index:5;background:var(--p);padding:6px 0}
+@media(max-width:900px){.builder .cbh .dim,.builder .tru>:last-child:not(b){display:none}.builder .cbh h3{flex:1}.builder .reads .bar{display:none}.builder .tru{display:block}}

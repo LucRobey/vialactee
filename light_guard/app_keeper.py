@@ -42,7 +42,13 @@ class AppKeeper(threading.Thread):
 
     def restart(self):
         """The restart key: start the app now, and forget how often it stopped."""
+        self.gave_up = False
         self._restart_asked.set()
+
+    def wait_for_new_app(self):
+        """The chandelier changed: the app starts itself again. Until then, no picture is no fault."""
+        self._playing = False
+        self._alive_at = time.perf_counter()
 
     def stop(self):
         self._stop_asked.set()

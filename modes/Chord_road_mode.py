@@ -67,7 +67,7 @@ class Chord_road_mode(KitMode):
         self._push = min(1.0, self._push + dt / PUSH_S)
         slide = self._push * self._push * (3.0 - 2.0 * self._push) - 1.0        # -1 outside, 0 in place
         width = 1.0 / BLOCKS
-        gap = max(0.06 * width, 0.8 * self.led)
+        gap = min(max(0.06 * width, 0.8 * self.led), 0.25 * width)              # a very short strip keeps its light
         for i in range(BLOCKS + 1):                                             # seven blocks: not a loop over LEDs
             lo = (i + slide) * width
             gain = 0.95 * self._dim if i == 0 else 0.62 - 0.06 * i

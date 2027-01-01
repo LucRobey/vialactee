@@ -10,7 +10,7 @@ from dataclasses import replace
 import random
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from transitions.api import LayerSpec, ModeProfile, MusicSnapshot, SegmentDescriptor, SegmentOrder
+from transitions.api import DrawnLook, LayerSpec, ModeProfile, MusicSnapshot, SceneSource, SegmentDescriptor, SegmentOrder
 from transitions.casting import CastResult, cast_transition
 from transitions.catalog import TECHNIQUE_CONFIGS, set_transition_params
 from transitions.director import Transition_Director
@@ -87,9 +87,12 @@ class LocalTransitionManager:
         self._orders: List[SegmentOrder] = []
         self.walk: StripWalk = StripWalk()
         self._last_auto_technique: str = ""
-        self.style: StyleLean = StyleLean()
+        self.style = StyleLean()
         self._drawn: Tuple[str, Dict[str, float]] = ("", {})   # the style that counted in the last draw, and how
         self.last_pick: Tuple[str, Tuple[Tuple[str, float], ...]] = ("", ())
+        self.scene: Optional[SceneSource] = None    # draws the looks in place of the policy
+        self._look: Optional[DrawnLook] = None      # its last draw
+        self.palette: str = ""                      # goes out with the orders
         if segments:
             self.set_installation(segments, modes)
 
@@ -152,6 +155,11 @@ class LocalTransitionManager:
         if not self.segments:
             return {}
         ctx = music if music is not None else self.music
+        look = self.scene.draw(ctx, True) if self.scene is not None else None
+        if look is not None:
+            for name, mode in look.modes.items():
+                self.set_active_mode(name, mode)
+            return dict(look.modes)
         target_dna = self.evaluate_target_dna(ctx)
         cp = self.compiled_policy
         res = cast_transition(cp, target_dna, self.segments, self.memory, allow_partial=False, wildcard=False)
@@ -194,11 +202,7 @@ class LocalTransitionManager:
             is_beat_trustworthy = _safe_float(getattr(self.music, "beat_trust", 0.0)) >= 0.20
             if ((phase < 0.05 and is_beat_trustworthy) or is_beat) or self._pending_transition["elapsed"] >= self._downbeat_timeout:
                 pending, self._pending_transition = self._pending_transition, None
-                self._execute_transition(
-                    pending["allocation"],
-                    pending["config"],
-                    pending.get("cast_result"),
-                )
+                self._execute_transition(pending["allocation"], pending["config"], pending.get("cast_result"), pending.get("palette", ""))
 
         elif self.walk.active:
             strip = self.walk.step(dt, self.music)
@@ -239,6 +243,11 @@ class LocalTransitionManager:
         """Delegates installation mode allocation to the Mode Coherence casting engine."""
         if not self.segments:
             return {}
+        if self.scene is not None:
+            self.last_cast_result = None
+            self._look = self.scene.draw(self.music, not allow_partial)
+            return dict(self._look.modes) if self._look is not None else {}
+        self._look = None
         target = target_dna if isinstance(target_dna, dict) else self.evaluate_target_dna()
         cp = self.compiled_policy
         lean = self.style.log_weights()
@@ -320,6 +329,17 @@ class LocalTransitionManager:
             segments=self.segments,
         )
 
+    def _permitted(self, config: Any) -> Any:
+        """The transition asked for, or another one when the scene leaves it out."""
+        allowed = self.scene.techniques if self.scene is not None else ()
+        if not allowed or not isinstance(config, dict):
+            return config
+        if "type" in config:
+            kept = config["type"] in allowed
+            return config if kept else dict(TRANSITION_TECHNIQUES.get(random.choice(allowed), TRANSITION_TECHNIQUES["fade_in_out"]))
+        spare = next((t for t in allowed if t != WALK), "fade_in_out")     # a walk has no order of its own for each strip
+        return {name: cfg if cfg["type"] in allowed else {**cfg, "type": spare} for name, cfg in config.items()}
+
     def schedule_transition(
         self,
         allocation: Optional[Dict[str, str]] = None,
@@ -335,14 +355,15 @@ class LocalTransitionManager:
         self.walk.cancel()
         if allocation is not None:
             target_alloc = allocation
-            cast_res = None
+            cast_res = self._look = None
         else:
             target_alloc = self.allocate_all_segments(
                 max_reroll_groups=max_reroll_groups, wildcard=wildcard, allow_partial=allow_partial,
             )
             cast_res = self.last_cast_result
 
-        is_partial = bool(cast_res is not None and cast_res.is_partial_reroll)
+        is_partial = self._look.is_partial if self._look else bool(cast_res is not None and cast_res.is_partial_reroll)
+        palette = self._look.palette if self._look else ""
         if staggered:
             base_cfg = transition_config if (isinstance(transition_config, dict) and "type" in transition_config) else None
             if base_cfg is None:
@@ -351,6 +372,7 @@ class LocalTransitionManager:
                     if is_partial
                     else self.roll_auto_transition_technique(staggered=True)
                 )
+            base_cfg = self._permitted(base_cfg)
             if base_cfg["type"] == WALK:
                 target_cfg = base_cfg
             else:
@@ -361,16 +383,18 @@ class LocalTransitionManager:
             target_cfg = dict(TRANSITION_TECHNIQUES["smooth_cosine_crossfade"])
         else:
             target_cfg = self.roll_auto_transition_technique(staggered=False)
+        target_cfg = self._permitted(target_cfg)
 
         if not quantize_downbeat:
             self._pending_transition = None
-            self._execute_transition(target_alloc, target_cfg, cast_res)
+            self._execute_transition(target_alloc, target_cfg, cast_res, palette)
             return
 
         self._pending_transition = {
             "allocation": target_alloc,
             "config": target_cfg,
             "cast_result": cast_res,
+            "palette": palette,
             "elapsed": 0.0,
         }
 
@@ -379,8 +403,10 @@ class LocalTransitionManager:
         allocation: Dict[str, str],
         transition_config: Any,
         cast_result: Optional[CastResult] = None,
+        palette: str = "",
     ) -> None:
         """Builds SegmentOrders for non-blocked segments, records history, and starts Transition_Director."""
+        self.palette = palette
         self._orders.clear()
         if not allocation:
             if self.director is not None:
@@ -465,7 +491,6 @@ class LocalTransitionManager:
             self.memory.record(manual_cast)
 
     def _discover_segment_cohorts(self) -> Tuple[List[str], List[List[str]]]:
-        """Discovers vertical pillars and horizontal rings from installation segments."""
         return discover_segment_cohorts(self.segments)
 
 

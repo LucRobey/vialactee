@@ -3,7 +3,7 @@ mood/service.py - Default implementation of the front door (MoodService).
 
 Wires the crossfade engine and the scene governor behind mood/api.py.
 """
-from typing import Optional, Tuple
+from typing import Dict, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -52,8 +52,15 @@ class DefaultMoodService(MoodService):
         if mod_due is not None:
             self._engine.start_modifiers(mod_due, MODIFIER_FADE_DURATION)
 
+    def define_palette(self, name: str, colors: Sequence[Sequence[int]]) -> bool:
+        values = np.array(colors, dtype=np.float32)
+        if name in PALETTES or values.shape != (4, 3) or values.min() < 0 or values.max() > 255:
+            return False
+        self._engine.define(name, values)
+        return True
+
     def _apply(self, name: str, duration: Optional[float] = None) -> bool:
-        if name not in PALETTES:
+        if not self._engine.knows(name):
             return False
         if name == self._engine.target:
             return True
@@ -62,7 +69,7 @@ class DefaultMoodService(MoodService):
 
     def request_palette(self, name: str, duration: Optional[float] = None,
                         hold: Optional[float] = None) -> bool:
-        if name not in PALETTES:
+        if not self._engine.knows(name):
             return False
         self._governor.notify_manual()
         if hold is not None:
@@ -79,9 +86,14 @@ class DefaultMoodService(MoodService):
         return target
 
     def set_auto_scene(self, enabled: bool) -> None:
+        if enabled and not self._auto_scene:
+            self._governor.start_again()
         self._auto_scene = bool(enabled)
         if self._auto_scene:
             self._hold_timer = 0.0
+
+    def curated_palettes(self) -> Dict[str, Tuple[Tuple[int, ...], ...]]:
+        return dict(PALETTES)
 
     def colors(self) -> np.ndarray:
         return self._view

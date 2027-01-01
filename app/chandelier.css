@@ -1,0 +1,21 @@
+/* The Chandelier page (pages/chandelier.js). The rest of its look is the one of the fake app, in style.css and look.css. */
+.chandelier .edh .r{margin-bottom:12px}.chandelier .edh input{width:200px}
+.chandelier .map{display:block;height:calc(100vh - 290px);min-height:260px;max-height:none;touch-action:pan-y}
+.chandelier .fix{touch-action:none}
+.chandelier .map text{fill:var(--dim);user-select:none;-webkit-user-select:none;pointer-events:none}
+.chandelier .map text.on{fill:var(--ink);font-weight:600}
+.map .grab,.map .hal{stroke:transparent;fill:none}
+.fix.on .hal,.fix:focus-visible .hal{stroke:var(--ink);stroke-width:revert-layer;opacity:.28}
+.fix:focus-visible .hal{opacity:.5}
+.map .first{fill:var(--k);stroke:var(--ink);pointer-events:none}
+.map .wire{stroke:var(--dim);opacity:.55}
+.ch .thin{stroke:var(--dim);stroke-width:4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.chandelier .err{border-left:3px solid var(--warn);background:var(--k);color:var(--ink);border-radius:6px;padding:8px 12px;max-width:none}
+.chandelier .ch>button{height:auto}.chandelier .ch .r{margin-top:0}
+.chandelier .f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.chandelier .r.wrap input{width:220px}
+@media(max-width:900px){
+  .chandelier .map{height:46vh}
+  .chandelier .edh input{flex:1 1 180px}
+  .chandelier .bx input,.chandelier .bx .li{min-height:44px;font-size:16px}
+}

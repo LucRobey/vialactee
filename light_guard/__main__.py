@@ -6,7 +6,6 @@ What follows `--app` goes to the app, such as `--app --song Palladium.mp3`. With
 start the app yourself with `python Main.py --light-guard`.
 """
 import argparse
-import json
 import queue
 import select
 import signal
@@ -19,7 +18,9 @@ from pathlib import Path
 from light_guard import lamp_patch, show_memory
 from light_guard.app_keeper import AppKeeper
 from light_guard.app_link import AppLink
+from light_guard.chandelier import Chandelier
 from light_guard.connection import Changer, Connection
+from light_guard.full_app import FullApp
 from light_guard.keyboard import keyboard
 from light_guard.keys_memory import KeysMemory
 from light_guard.light import HOLD_S, Light
@@ -27,7 +28,7 @@ from light_guard.page import Desk, open_page
 from light_guard.patch_desk import PatchDesk
 from light_guard.pictures import BIGGEST_MESSAGE, GUARD_ADDRESS, PictureReader
 from light_guard.pin import Pin
-from light_guard.settings import FILE, WrongSettings, read_settings, strip_sizes
+from light_guard.settings import FILE, WrongSettings, read_settings
 
 PICTURES_PER_SECOND = 40        # the most that a common controller accepts
 BRIGHTNESS_STEP = 5
@@ -47,6 +48,7 @@ class LightGuard(threading.Thread):
         super().__init__(daemon=True)
         self.failure = None
         self.sent = b""          # the last light, for the page
+        self._sent_with = None   # the same, with the wiring it was made for
         self._inbox = inbox
         self._reader = reader
         self._connection = connection
@@ -74,13 +76,15 @@ class LightGuard(threading.Thread):
     def sender(self):
         return self._connection.sender
 
-    def change(self, settings, check=None):
+    def change(self, settings, check=None, strips=None):
         """Use these settings, and show this check, from the next picture on.
+
+        `strips` is given when the chandelier changes: the lamps of the app on each output.
 
         Waits until it is done. Returns why not, or "": then the old ones still play.
         """
         answer = queue.SimpleQueue()
-        self._wishes.put((settings, check, time.perf_counter() + CHANGE_WAIT_S, answer))
+        self._wishes.put((settings, check, strips, time.perf_counter() + CHANGE_WAIT_S, answer))
         try:
             return answer.get(timeout=CHANGE_WAIT_S + 1)
         except queue.Empty:
@@ -93,22 +97,33 @@ class LightGuard(threading.Thread):
                 self._wish = self._wishes.get_nowait()
             except queue.Empty:
                 return
-        settings, check, too_late, answer = self._wish
+        settings, check, strips, too_late, answer = self._wish
         if now > too_late:          # nobody waits for it any more
             self._wish = None
             return
-        if self._changer.must_wait(self._connection, settings, now):
+        if self._changer.must_wait(self._connection, settings, now, strips):
             return
         self._wish = None
         try:
-            self._connection = self._changer.do(self._connection, settings, self._light, check)
+            self._connection = self._changer.do(self._connection, settings, self._light, check, strips)
+            if strips is not None:
+                self._reader.change_lamps(sum(strips))
             answer.put("")
         except (OSError, ValueError) as error:
             answer.put(f"Cannot send to {settings.controller_ip}: {error}.")
 
     def _send(self, now):
         self.sent = self._light.at(now)
-        self.sender.send(self._connection.wiring.to_controller(self.sent))
+        wiring = self._connection.wiring
+        self._sent_with = (wiring, self.sent)
+        self.sender.send(wiring.to_controller(self.sent))
+
+    def whole_picture(self):
+        """The last light for every lamp of the chandelier, connected or not."""
+        if self._sent_with is None:
+            return b""
+        wiring, light = self._sent_with     # read once: the other thread may change it
+        return wiring.whole(light)
 
     def _receive_until(self, moment):
         while True:
@@ -147,7 +162,7 @@ class LightGuard(threading.Thread):
             lines.append("The controller does not answer: look at its cable and its power.")
         if self._reader.wrong_size:
             lines.append(f"The app has {self._reader.wrong_size} lamps and Light Guard "
-                         f"{self._reader.lamps}: start both with the same --profile.")
+                         f"{self._reader.lamps}: they do not have the same chandelier.")
         if time.perf_counter() - self._reader.second_app_time < SECOND_APP_NOTE_S:
             lines.append("A second app was refused: only one can play.")
         return "\n".join(lines)
@@ -162,22 +177,14 @@ def options():
     parser = argparse.ArgumentParser(description="Light Guard: sends the light to the lamps")
     parser.add_argument("--settings", type=Path, default=FILE)
     parser.add_argument("--profile", choices=("full", "small"),
-                        help="the chandelier; the one of config/app_config.json if not given")
+                        help="the chandelier; the one opened last in the app if not given")
     parser.add_argument("--memory", type=Path, default=show_memory.FOLDER,
                         help="the folder that keeps the show for a restart")
     parser.add_argument("--app", nargs=argparse.REMAINDER,
                         help="start the app too, with the options that follow")
     parser.add_argument("--no-patch", action="store_true",
-                        help="ignore what the Patch page saved; for the trials")
+                        help="ignore the controller and the LEDs chosen in the app; for the trials")
     return parser.parse_args()
-
-
-def chosen_profile():
-    try:
-        app = json.loads(FILE.with_name("app_config.json").read_text(encoding="utf-8"))
-        return app.get("hardware_profile", "full")
-    except (OSError, ValueError):       # the light must start without the app
-        return "full"
 
 
 def open_inbox():
@@ -194,7 +201,7 @@ def press(key, light):
     if key in "bB":
         light.blackout = not light.blackout
     elif key in "pP":
-        light.plain_pressed = not light.plain_pressed
+        light.press_plain(light.blackout or not light.plain_pressed)
     elif key in "tT":
         light.testing = not light.testing
     elif key in "+=":
@@ -216,7 +223,7 @@ def read_keys(next_key, light, keeper, stop_asked):
             press(key, light)
 
 
-def watch(guard, keeper, keys_memory, patch_desk, stop_asked):
+def watch(guard, keeper, keys_memory, patch_desk, follow, stop_asked):
     """Print the status each time it changes, until something ends."""
     shown = None
     while guard.is_alive() and not stop_asked.wait(0.1):
@@ -226,21 +233,24 @@ def watch(guard, keeper, keys_memory, patch_desk, stop_asked):
             shown = status
         keys_memory.save(time.perf_counter())
         patch_desk.forget_lost_phone()
+        if news := follow():
+            print(news, flush=True)
 
 
 def use_saved_patch(chosen, settings, strips):
     """(the saved patch or None, the settings to use)."""
     if chosen.no_patch:
-        return None, settings
+        return None, lamp_patch.fit_settings(settings, strips)
     file = chosen.settings.with_name(lamp_patch.FILE_NAME)
     try:
         patch = lamp_patch.saved_patch(file, strips)
     except lamp_patch.WrongPatch as error:
-        # Start anyway: the Patch page, where it is repaired, is served by this program.
+        # Start anyway: the Device Manager page, where it is repaired, is served by this program.
         print(f"THE PATCH IS NOT USED. {file}: {error}\n"
-              "Choose the LEDs and the controller again on the Patch page.", flush=True)
-        return None, settings
-    return patch, lamp_patch.with_patch(settings, patch) if patch else settings
+              "Choose the LEDs and the controller again in the Device Manager of the app.", flush=True)
+        patch = None
+    return patch, (lamp_patch.with_patch(settings, patch) if patch
+                   else lamp_patch.fit_settings(settings, strips))
 
 
 def main():
@@ -251,7 +261,8 @@ def main():
         stop_for_a_person(f"Light Guard is already running on this computer ({error}).")
     try:
         settings = read_settings(chosen.settings)
-        strips = strip_sizes(chosen.profile or chosen_profile())
+        chandelier = Chandelier(chosen.profile)
+        strips = chandelier.sizes
         patch, in_use = use_saved_patch(chosen, settings, strips)
         connection = Connection(in_use, strips)
     except (WrongSettings, ValueError) as error:
@@ -273,24 +284,26 @@ def main():
     guard.start()
     keeper = None
     if chosen.app is not None:
-        profile = ["--profile", chosen.profile] if chosen.profile else []
+        same_profile = ["--profile", chosen.profile] if chosen.profile else []
         keeper = AppKeeper([sys.executable, "Main.py", "--light-guard", "--show-memory",
-                            str(memory), *profile, *chosen.app],
+                            str(memory), *same_profile, *chosen.app],
                            PROJECT, memory, light.last_picture, reader.app_is_gone)
         keeper.start()
-    app = AppLink()
+    app = AppLink(held=lambda: light.blackout or light.plain_pressed)
     app.start()
     patch_desk = PatchDesk(guard, light, settings, strips,
                            chosen.settings.with_name(lamp_patch.FILE_NAME), patch)
-    print(open_page(Desk(guard, light, app), Pin(), settings.page_port, patch_desk),
-          flush=True)
+    full_app = FullApp(guard, chandelier.places, patch_desk)
+    print(open_page(Desk(guard, light, app, lambda: patch_desk.simulated, keeper), Pin(), settings.page_port,
+                    patch_desk, full_app), flush=True)
     stop_asked = threading.Event()
     signal.signal(signal.SIGTERM, signal.default_int_handler)
     try:
         with keyboard() as next_key:
             threading.Thread(target=read_keys, args=(next_key, light, keeper, stop_asked),
                              daemon=True).start()
-            watch(guard, keeper, keys_memory, patch_desk, stop_asked)
+            watch(guard, keeper, keys_memory, patch_desk,
+                  lambda: chandelier.follow(patch_desk, full_app, keeper), stop_asked)
     except KeyboardInterrupt:
         pass
     if guard.failure:       # no black here: the controller does what it is set to do
@@ -300,7 +313,7 @@ def main():
     guard.stop()
     if keeper:
         keeper.stop()
-    show_memory.forget(memory)      # stopped on purpose: the next start is a new evening
+    show_memory.new_evening(memory)     # stopped on purpose
 
 
 if __name__ == "__main__":

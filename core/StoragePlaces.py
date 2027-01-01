@@ -81,7 +81,8 @@ def load_places(path: str = PLACES_PATH) -> Dict[str, StoragePlace]:
         return {FREE.name: FREE}
 
 
-def _members(group: str, segments: Sequence[Any], zones: Dict[str, Any]) -> Tuple[str, ...]:
+def strips_of(group: str, segments: Sequence[Any], zones: Dict[str, Any]) -> Tuple[str, ...]:
+    """The strips of a group: "all", a zone of the segments file, a tag or one strip."""
     ids = tuple(s.id for s in segments)
     if group == "all":
         return ids
@@ -102,9 +103,9 @@ def resolve(place: StoragePlace, segments: Sequence[Any], zones: Dict[str, Any])
     modes = {name: bool(getattr(mode, "IS_GLOBAL", False)) for s in segments for name, mode in s.modes.items()}
     specs, kinds, room_names = [], set(), []
     for layer in place.layers:
-        members = _members(layer.group, segments, zones)
-        if not members:
-            raise PlaceError(f"No segment in the group '{layer.group}'")
+        members = strips_of(layer.group, segments, zones)
+        if not members:         # this chandelier has no such strip
+            continue
         names = layer.allowed if layer.effect == AUTO else (layer.effect,)
         for name in names:
             if name not in modes:
@@ -115,6 +116,8 @@ def resolve(place: StoragePlace, segments: Sequence[Any], zones: Dict[str, Any])
         if not names:
             kinds.add(False)  # "every effect" means every effect the draw uses today
         specs.append(LayerSpec(members, "" if layer.effect == AUTO else layer.effect, layer.allowed))
+    if not specs:
+        raise PlaceError(f"No segment in the group '{place.layers[0].group}'")
     if room_names and (len(kinds) > 1 or len(specs) > 1):
         raise PlaceError(f"'{room_names[0]}' fills the whole room: it needs one layer on 'all', with only room effects")
     return tuple(specs), bool(room_names)

@@ -1,76 +1,26 @@
-import json
-import os
-
-
-def resolve_segments_file_path(infos=None):
-    profile = "full"
-    if isinstance(infos, dict):
-        profile = infos.get("hardware_profile", "full")
-    else:
-        try:
-            app_cfg_path = os.path.join(os.path.dirname(__file__), "app_config.json")
-            if os.path.exists(app_cfg_path):
-                with open(app_cfg_path, "r", encoding="utf-8") as f:
-                    cfg = json.load(f)
-                    profile = cfg.get("hardware_profile", "full")
-        except Exception:
-            profile = "full"
-
-    if profile == "small":
-        small_path = os.path.join(os.path.dirname(__file__), "segments_small.json")
-        if os.path.exists(small_path):
-            return small_path
-
-    return os.path.join(os.path.dirname(__file__), "segments_full.json")
+from config import chandeliers
 
 
 class Configurations_manager:
-    # Parsed segment coordinates shared by every manager: {(abs_path, mtime_ns): {name: coords}}
+    """The place of each LED, by segment name. One reading of the layout is shared by all the segments."""
+
+    # {name: coords} of the last layout read, with the dates of its files
     _COORDS_CACHE = {}
 
     def __init__(self, infos=None):
         self.infos = infos
         self._segment_coords_by_name = None
 
-    def _build_line_coordinates(self, length, start_x, start_y, step_x, step_y):
-        return [[start_x + (i * step_x), start_y + (i * step_y)] for i in range(length)]
-
-    def _iter_segment_definitions(self, payload):
-        if isinstance(payload.get("segments"), list):
-            return payload["segments"]
-
-        segment_definitions = []
-        for key, value in payload.items():
-            if key.startswith("segs_") and isinstance(value, list):
-                segment_definitions.extend(value)
-        return segment_definitions
-
     def _load_segments_locations(self):
-        config_path = resolve_segments_file_path(self.infos)
-        cache_key = (os.path.abspath(config_path), os.stat(config_path).st_mtime_ns)
+        infos = self.infos if isinstance(self.infos, dict) else None
+        cache_key = chandeliers.stamp(infos)
         cached = Configurations_manager._COORDS_CACHE.get(cache_key)
-        if cached is not None:
-            return cached
-
-        with open(config_path, "r", encoding="utf-8") as file:
-            payload = json.load(file)
-
-        segments = self._iter_segment_definitions(payload)
-        coords_by_name = {}
-        for segment in segments:
-            if not isinstance(segment, dict) or "start" not in segment or "step" not in segment:
-                continue
-            name = segment["name"]
-            length = int(segment.get("length", segment.get("size", 0)))
-            start_x = int(segment["start"]["x"])
-            start_y = int(segment["start"]["y"])
-            step_x = int(segment["step"]["x"])
-            step_y = int(segment["step"]["y"])
-            coords_by_name[name] = self._build_line_coordinates(length, start_x, start_y, step_x, step_y)
-
-        Configurations_manager._COORDS_CACHE.clear()  # keep only the latest layout
-        Configurations_manager._COORDS_CACHE[cache_key] = coords_by_name
-        return coords_by_name
+        if cached is None:
+            layout = chandeliers.load_layout(infos)
+            cached = {strip["name"]: chandeliers.path_of(strip) for _, strip in chandeliers.strips_of(layout)}
+            Configurations_manager._COORDS_CACHE.clear()  # keep only the latest layout
+            Configurations_manager._COORDS_CACHE[cache_key] = cached
+        return cached
 
     def get_segment_coordinates(self, segment_name):
         if self._segment_coords_by_name is None:

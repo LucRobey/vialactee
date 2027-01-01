@@ -300,7 +300,8 @@ def copy_project(folder, orders):
         if source.is_dir():
             shutil.copytree(source, folder / name,
                             ignore=shutil.ignore_patterns("__pycache__", "node_modules",
-                                                          "patch.json", "page_pin.json"))
+                                                          "patch.json", "page_pin.json", "sound_input.json",
+                                                          "setups"))
         else:
             shutil.copy(source, folder / name)
     shutil.copy(ROOT / "start_show.bat", folder)

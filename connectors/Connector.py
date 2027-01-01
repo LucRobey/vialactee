@@ -6,7 +6,7 @@ import time
 from typing import Optional
 from aiohttp import web
 from core.Webapp_instruction_logger import WebappInstructionLogger
-from config.Configuration_manager import resolve_segments_file_path
+from config.chandeliers import load_layout
 
 logger = logging.getLogger(__name__)
 
@@ -67,15 +67,9 @@ class Connector:
                 return web.FileResponse(index_path)
         return web.Response(text="Web interface not found. Please build wabb-interface (npm run build).", status=404)
 
-    def segments_file_path(self):
-        infos = getattr(self.mode_master, "infos", None)
-        return resolve_segments_file_path(infos)
-
     async def handle_get_topology(self, request):
-        file_path = self.segments_file_path()
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+            data = load_layout(getattr(self.mode_master, "infos", None))
         except Exception as exc:
             logger.error("(C) Could not read segments configuration: %s", exc)
             return web.json_response({"error": "could_not_read_segments"}, status=500)

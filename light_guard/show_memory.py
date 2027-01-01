@@ -2,7 +2,7 @@
 
 A folder on this computer, written by the app and by Light Guard:
 
-- `show.json`: what plays (from the app), and the effects to leave out (from Light Guard).
+- `show.json`: what plays and the last scene of each chandelier (from the app), and the effects to leave out (from Light Guard).
 - `running_effect`: the effect that is drawing right now. The app writes it in shared
   memory, so it can still be read after the app was stuck and killed.
 - `guard.json`: the keys pressed in Light Guard. Written again all the time, so its age
@@ -67,6 +67,18 @@ def forget(folder):
             (Path(folder) / name).unlink(missing_ok=True)
         except OSError:
             pass
+
+
+def new_evening(folder):
+    """The last scene of each chandelier and the Master stay. Everything else is forgotten: Blackout, Plain
+    light, the light by hand, the place in the Cue List, the effects that were left out. A Master at 0 too,
+    or the next evening would start in the dark."""
+    show, keys = read(show_file(folder)), read(Path(folder) / "guard.json")
+    forget(folder)
+    if isinstance(show.get("scenes"), dict):
+        write(show_file(folder), {"scenes": show["scenes"]})
+    if keys.get("brightness"):
+        write(Path(folder) / "guard.json", {"brightness": keys["brightness"]})
 
 
 def age(path):

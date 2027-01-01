@@ -2,12 +2,14 @@
 config/coherence_loader.py - Declarative Coherence Policy & Metadata Loader.
 
 Reads coherence_<profile>.json outside the sealed transitions/ room.
-Resolves paths by hardware profile ('full' vs 'small') like resolve_segments_file_path.
+Resolves paths by hardware profile ('full' vs 'small'). The zones are made to fit any other chandelier.
 """
 
 import json
 import os
 from typing import Any, Dict, Optional, Union
+
+from config.chandeliers import fit_coherence
 
 CONFIG_DIR = os.path.abspath(os.path.dirname(__file__))
 APP_CONFIG_PATH = os.path.join(CONFIG_DIR, "app_config.json")
@@ -148,5 +150,6 @@ def load_coherence_config(infos: Optional[Union[Dict[str, Any], str]] = None) ->
             data = json.load(f)
         except json.JSONDecodeError as exc:
             raise ValueError(f"Failed to parse coherence policy JSON at '{file_path}': {exc}") from exc
+    data = fit_coherence(data, infos)
     validate_coherence_dict(data)
     return data

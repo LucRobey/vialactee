@@ -112,7 +112,8 @@ async def _handle_set_auto_transition_time(mm: Any, payload: Dict[str, Any]) -> 
     value = payload.get("value")
     if isinstance(value, (int, float)):
         persisted_value = int(round(max(1.0, float(value))))
-        mm.transitions.set_auto_interval(persisted_value)
+        for deck in mm.decks:
+            deck.transitions.set_auto_interval(persisted_value)
         mm._persist_app_config_value("auto_transition_time", persisted_value)
         return {"applied": True}
     return {"applied": False, "reason": "invalid_value"}
@@ -161,7 +162,7 @@ async def _handle_set_style_choice(mm: Any, payload: Dict[str, Any]) -> Dict[str
 
 @router.register("live_deck", "start_storage_place")
 async def _handle_start_storage_place(mm: Any, payload: Dict[str, Any]) -> Dict[str, Any]:
-    reason = PanelCommands.start_storage_place(mm, payload.get("name"))
+    reason = mm.cues.play_by_hand(payload.get("name"))      # fades in with the free deck
     if reason:
         return {"applied": False, "reason": "storage_place_refused", "message": reason}
     return {"applied": True}

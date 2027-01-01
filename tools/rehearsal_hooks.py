@@ -40,12 +40,15 @@ def _look_for_orders():
 # ---- the music ------------------------------------------------------------------------
 
 class Music(threading.Thread):
-    """The songs one after the other, by the clock: they go on while the app is away."""
+    """The songs one after the other, by the clock: they go on while the app is away.
+
+    No daemon threads: Python crashes when it closes while a song is being read, and Light Guard counts that as a stop
+    of the app. So Python waits for them, and they end when the program does."""
 
     active = True
 
     def __init__(self, callback):
-        super().__init__(daemon=True)
+        super().__init__(daemon=False)
         self._callback = callback
         self._songs = json.loads((FOLDER / "songs.json").read_text(encoding="utf-8"))
         self._stop_asked = False
@@ -68,19 +71,24 @@ class Music(threading.Thread):
         def load(path):
             sounds[path] = soundfile.read(path, dtype="float32", always_2d=True)[0]
 
+        def loading(path):
+            thread = threading.Thread(target=load, args=(path,), daemon=False)
+            thread.start()
+            return thread
+
         playing, sound, sounds = None, None, {}
         paths = [song["path"] for song in self._songs["songs"]]
         times = types.SimpleNamespace(currentTime=0.0, inputBufferAdcTime=-BLOCK / RATE)
-        while not self._stop_asked:
+        while not self._ended():
             path, at = self._place(time.time())
             if path != playing:
                 if path not in sounds:
-                    load(path)
+                    loading(path).join()
                 playing, sound = path, sounds.pop(path)
                 sounds.clear()
                 # The next one is read during this one, so that there is no silence between them.
                 following = paths[(paths.index(path) + 1) % len(paths)]
-                threading.Thread(target=load, args=(following,), daemon=True).start()
+                loading(following)
                 _note("song", name=Path(path).stem)
                 continue
             begin = time.perf_counter()
@@ -89,11 +97,14 @@ class Music(threading.Thread):
                 if _asked.get("unplugged"):
                     self.active = False
                     return
-                if self._stop_asked:
+                if self._ended():
                     return
                 if not _asked.get("paused"):
                     self._callback(sound[start:start + BLOCK, :2], BLOCK, times, None)
             time.sleep(BLOCK / RATE)
+
+    def _ended(self):
+        return self._stop_asked or not threading.main_thread().is_alive()
 
     def close(self):
         self._stop_asked = True

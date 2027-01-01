@@ -15,6 +15,7 @@ import pytest
 
 import connectors.Light_Guard_Link as Light_Guard_Link
 from light_guard import answers, app_link
+from light_guard.__main__ import press
 from light_guard.answers import ControllerAnswers
 from light_guard.app_link import AppLink
 from light_guard.light import Light
@@ -45,7 +46,8 @@ def page(tmp_path):
     guard = SimpleNamespace(sent=bytes(12), lamps_answer=lambda now: True)
     app = App()
     pin = Pin(tmp_path / "pin.json")
-    server = page_server(Desk(guard, light, app), pin, 0, "127.0.0.1")
+    desk = Desk(guard, light, app)
+    server = page_server(desk, pin, 0, "127.0.0.1")
     threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
 
     def call(path, body=None, cookie=None, kind="application/json"):
@@ -65,7 +67,7 @@ def page(tmp_path):
         answer, _ = call("/pin", {"pin": pin.pin})
         return answer.getheader("Set-Cookie").split(";")[0]
 
-    yield SimpleNamespace(light=light, app=app, pin=pin, call=call, enter=enter)
+    yield SimpleNamespace(light=light, app=app, desk=desk, pin=pin, call=call, enter=enter)
     server.shutdown()
     server.server_close()
 
@@ -139,6 +141,25 @@ def test_blackout_plain_and_master_need_no_app(page):
     assert do(page, {"master": 100})["state"]["master"] == 30      # its limit
     assert do(page, {"master": -5})["state"]["master"] == 0
     assert do(page, {"place": "Free"})["why_not"] == "The app does not answer."
+
+
+def test_plain_light_ends_blackout(page):
+    do(page, {"blackout": True})
+    state = do(page, {"plain": True})["state"]
+    assert (state["plain"], state["blackout"]) == (True, False) and any(page.light.at(0))
+    do(page, {"blackout": True})
+    assert do(page, {"plain": False})["state"]["blackout"] is True
+    page.light.plain_pressed = True
+    press("p", page.light)              # the key of the window: from Blackout, always plain light
+    assert (page.light.plain_pressed, page.light.blackout) == (True, False)
+
+
+def test_an_app_that_stopped_too_often_is_started_again_from_the_page(page):
+    asked = []
+    page.desk._keeper = keeper = SimpleNamespace(gave_up=False, restart=lambda: asked.append(1))
+    assert do(page, {"restart": True})["state"]["gave_up"] is False and not asked       # it runs: leave it alone
+    keeper.gave_up = True
+    assert do(page, {"restart": True})["state"]["gave_up"] is True and asked == [1]
 
 
 def test_choosing_a_place_ends_plain_light_but_not_blackout(page):
@@ -249,6 +270,27 @@ def test_question_and_answer_between_the_two_programs():
         {"page": "live_deck", "action": "start_storage_place", "payload": {"name": "Four Effects"}})
     with patch.object(app_link.time, "perf_counter", return_value=time.perf_counter() + 4):
         assert app.state() is None      # old news is not shown as true
+
+
+def test_the_engine_knows_when_the_show_is_hidden():
+    """The clock of a Cue List waits during Blackout and Plain light."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+        probe.bind(("127.0.0.1", 0))
+        address = probe.getsockname()
+    link, hidden = make_link(), [False]
+    app = AppLink(address, held=lambda: hidden[0])
+
+    async def play():
+        with patch.object(Light_Guard_Link, "ADDRESS", address):
+            task = asyncio.create_task(link.run())
+            await asyncio.sleep(0.05)
+            for hidden[0] in (False, True, False):
+                await asyncio.to_thread(app.ask)
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+
+    asyncio.run(play())
+    assert [call.args for call in link.mode_master.cues.hold.call_args_list] == [(False,), (True,), (False,)]
 
 
 def test_an_old_question_is_never_done():

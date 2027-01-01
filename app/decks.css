@@ -1,0 +1,33 @@
+/* The two decks, the crossfader and the Cue Lists. */
+.scenes{grid-template-columns:minmax(0,1fr) minmax(0,.86fr) minmax(0,1fr)}
+.scenes .deck .pv{--ph:min(30vh,260px)}.scenes .mid .pv{--ph:min(30vh,260px)}
+.scenes .touch{display:none}
+.deck h3{margin:16px 0 8px}
+.deck .st.sim{max-height:min(38vh,360px);height:auto}
+/* on the deck that is not on stage, the chosen scene is only picked: nothing is lit in lime there */
+.scenes .deck:not(.live) .st.sim button[aria-pressed=true]{background:var(--pick);color:var(--ink);border-color:var(--ink)}
+.st.sim button.other{outline:1px dashed var(--dim);outline-offset:-1px}
+.off .tag i.live{background:var(--pick);color:var(--ink)}
+.scenes input[type=number]{width:62px}
+.scenes [data-id=done]{transition:width .5s linear}
+.scenes .mid p{min-height:1.4em}
+#cues{display:contents}#show #cues button{white-space:nowrap}.psd{color:var(--warn);font-size:13px}
+.split .f.g{display:flex;gap:10px;align-items:center}.split .f.g input{flex:1}
+.split td input:not([type]){max-width:110px}.split td input[type=number]{width:70px}
+.tools{display:flex;gap:4px}.tools .mini{min-width:32px;min-height:32px}
+.split .ck{white-space:nowrap}.split .r{flex-wrap:wrap}
+@media(max-width:900px){
+  .scenes{grid-template-columns:minmax(0,1fr)}
+  .scenes .touch{display:block;order:-1}.scenes .mid>:first-child{order:-2}
+  .deck .st.sim,.deck h3,.deck .fxl{display:none}
+  .split{grid-template-columns:minmax(0,1fr)}.tools .mini{min-width:44px;min-height:44px}
+  .psd{flex:1 0 100%}
+  /* one card for each cue */
+  .split .f.g{flex:1 0 100%!important}.split .sc{overflow:visible}.split thead{display:none}.split table,.split tbody{display:block}
+  .split tr{display:grid;grid-template-columns:24px 1.2fr 1.3fr .8fr;gap:8px;padding:12px 0;border-top:1px solid var(--line);align-items:end}
+  .split td{display:block;padding:0;border:0;min-width:0}.split td:nth-child(1){grid-row:1/4;align-self:start}
+  .split td:nth-child(2),.split td:nth-child(6){grid-column:2/5}
+  .split td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;color:var(--dim);font-size:13px}
+  .split td :is(select,input,input:not([type])){width:100%;max-width:none;min-height:44px;font-size:16px}
+  .split tr.cur td{background:none}.split tr.cur{box-shadow:inset 3px 0 0 var(--live);padding-left:8px}
+}

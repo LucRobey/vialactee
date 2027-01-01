@@ -16,7 +16,7 @@ without it (core/ShowKeeper.py).
 """
 import logging
 import time
-from typing import Any, Dict, Iterable, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 
@@ -26,6 +26,8 @@ from transitions.api import LayerSpec
 logger = logging.getLogger("EffectGuard")
 
 SAFE_LIGHT = "Safe Light"
+OFF = "Off"             # a zone that a scene keeps dark
+HIDDEN = (SAFE_LIGHT, OFF)      # never offered, never drawn at random
 SAFE_LEVEL = 0.35       # share of the mood colour's full light
 SAFE_GLIDE = 0.10       # share of the way covered each frame: about one second at 30 FPS
 REPEAT_LOG_S = 10.0     # a failure that comes back every frame is written this often
@@ -51,6 +53,7 @@ class BrokenEffects:
         self._pinned: Dict[str, Tuple[str, ...]] = {}   # {segment id: broken effects its layer still names}
         self._offer_all: bool = False
         self.running: Any = _NobodyAsks()               # told the effect that is working, "" when it is done
+        self._decks: List["BrokenEffects"] = [self]
 
     def __contains__(self, name: Any) -> bool:
         return name in self.reasons
@@ -59,17 +62,30 @@ class BrokenEffects:
         if name in self.reasons:
             return
         self.reasons[name] = reason
-        self.changed = True
+        for deck in self._decks:
+            deck.changed = True
         logger.error("Effect '%s' broke on %s and is left out until restart. %s", name, segment_name, reason)
 
+    def for_another_deck(self) -> "BrokenEffects":
+        """The same effects are left out there, but its transition sector is told on its own."""
+        other = BrokenEffects()
+        other.reasons, other._decks = self.reasons, self._decks
+        self._decks.append(other)
+        return other
+
+    def tell_running(self, listener: Any) -> None:
+        """On every deck, tell this one which effect is working."""
+        for deck in self._decks:
+            deck.running = listener
+
     def healthy(self, names: Iterable[str]) -> Tuple[str, ...]:
-        return tuple(n for n in names if n != SAFE_LIGHT and n not in self.reasons)
+        return tuple(n for n in names if n not in HIDDEN and n not in self.reasons)
 
     def offered(self, segment_id: str, names: Iterable[str]) -> Tuple[str, ...]:
         """What the transition sector may name on a segment. A pinned effect that broke stays: it shows as Safe Light."""
         pinned = self._pinned.get(segment_id, ())
         return tuple(n for n in names
-                     if n != SAFE_LIGHT and (self._offer_all or n not in self.reasons or n in pinned))
+                     if n not in HIDDEN and (self._offer_all or n not in self.reasons or n in pinned))
 
     def offer_all(self) -> None:
         """Last resort, when the draw cannot work without the broken effects: they show as Safe Light."""
@@ -118,6 +134,16 @@ class SafeLight(Mode):
         np.multiply(self._step, SAFE_GLIDE, out=self._step)
         np.add(self._level, self._step, out=self._level)
         np.copyto(self.rgb_list, self._level, casting="unsafe")
+
+
+class Off(Mode):
+    """No light."""
+
+    def __init__(self, *args: Any) -> None:
+        super().__init__(OFF, *args)
+
+    def run(self) -> None:
+        self.rgb_list.fill(0)
 
 
 class GuardedDrawing:

@@ -15,6 +15,7 @@ This directory is the **single source of truth** for the sealed sector contracts
 | **Core Orchestrator** | [`core/`](../../core/) | `Mode_master`, `Segment`, `TransitionBridge`, `CommandRouter`, `AppConfigStore` | [`docs/architecture/core_orchestrator.md`](../architecture/core_orchestrator.md) | [`tests/governance/test_axiom_07_code_governance.py`](../../tests/governance/test_axiom_07_code_governance.py) |
 | **Hardware & Simulators** | [`hardware/`](../../hardware/) | `HardwareFactory.create_hardware(infos)` | [`docs/reference/coordinates_matrix.md`](../reference/coordinates_matrix.md) & [`docs/manuals/raspberry_pi_deployment.md`](../manuals/raspberry_pi_deployment.md) | [`tests/governance/test_axiom_03_geometry.py`](../../tests/governance/test_axiom_03_geometry.py) |
 | **Async Connectors & Web UI** | [`connectors/`](../../connectors/) | `Connector`, `Local_Microphone`, `Local_AudioFile` | [`docs/architecture/api_and_wire_protocol.md`](../architecture/api_and_wire_protocol.md) | [`tests/governance/test_axiom_04_network_limits.py`](../../tests/governance/test_axiom_04_network_limits.py) |
+| **Full App** | [`app/`](../../app/) | [`connectors/App_Door.py`](../../connectors/App_Door.py), [`light_guard/full_app.py`](../../light_guard/full_app.py) | [`app_contract.md`](app_contract.md) | [`tests/test_full_app.py`](../../tests/test_full_app.py) |
 
 ---
 

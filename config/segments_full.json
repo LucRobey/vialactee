@@ -1,4 +1,6 @@
 {
+  "name": "Big chandelier",
+  "middle": [0.62, 0.45],
   "vocabulary": {
     "tier": { "single": true, "values": ["canopy", "mid", "low"], "optional": true },
     "half": { "single": true, "values": ["left", "right"] },
@@ -20,6 +22,7 @@
       "order": 0,
       "orientation": "vertical",
       "tags": ["half:right", "pos:outer"],
+      "column": 3,
       "start": { "x": 431, "y": 204 },
       "step": { "x": 0, "y": -1 },
       "ui": { "col": 43, "row": 1, "w": 2, "h": 18, "color": "#3264ff" }
@@ -31,6 +34,7 @@
       "order": 1,
       "orientation": "horizontal",
       "tags": ["tier:mid", "half:right", "size:short"],
+      "column": 3,
       "start": { "x": 383, "y": 85 },
       "step": { "x": 1, "y": 0 },
       "ui": { "col": 38, "row": -3, "w": 6, "h": 2, "color": "#ff3232" }
@@ -42,6 +46,7 @@
       "order": 2,
       "orientation": "horizontal",
       "tags": ["tier:low", "half:right", "size:short"],
+      "column": 2,
       "start": { "x": 383, "y": 171 },
       "step": { "x": 1, "y": 0 },
       "ui": { "col": 38, "row": 7, "w": 6, "h": 2, "color": "#ff00ff" }
@@ -53,6 +58,7 @@
       "order": 3,
       "orientation": "horizontal",
       "tags": ["tier:canopy", "half:right", "size:short"],
+      "column": 3,
       "start": { "x": 383, "y": 1 },
       "step": { "x": 1, "y": 0 },
       "ui": { "col": 38, "row": 16, "w": 6, "h": 2, "color": "#969696" }
@@ -64,6 +70,7 @@
       "order": 4,
       "orientation": "vertical",
       "tags": ["half:right", "pos:inner"],
+      "column": 2,
       "start": { "x": 383, "y": 245 },
       "step": { "x": 0, "y": -1 },
       "ui": { "col": 38, "row": -1, "w": 2, "h": 18, "color": "#00ffff" }
@@ -75,6 +82,7 @@
       "order": 5,
       "orientation": "horizontal",
       "tags": ["tier:canopy", "half:right", "size:medium"],
+      "column": 2,
       "start": { "x": 292, "y": 16 },
       "step": { "x": 1, "y": 0 },
       "ui": { "col": 29, "row": 4, "w": 10, "h": 2, "color": "#96ff96" }
@@ -86,6 +94,7 @@
       "order": 6,
       "orientation": "horizontal",
       "tags": ["tier:canopy", "half:left", "size:long"],
+      "column": 0,
       "start": { "x": 0, "y": 16 },
       "step": { "x": 1, "y": 0 },
       "ui": { "col": 0, "row": -1, "w": 22, "h": 2, "color": "#0000ff" }
@@ -99,6 +108,7 @@
       "order": 7,
       "orientation": "vertical",
       "tags": ["half:left", "pos:inner"],
+      "column": 1,
       "start": { "x": 292, "y": 245 },
       "step": { "x": 0, "y": -1 },
       "ui": { "col": 29, "row": 4, "w": 2, "h": 18, "color": "#00ff00" }
@@ -110,6 +120,7 @@
       "order": 8,
       "orientation": "horizontal",
       "tags": ["tier:mid", "half:left", "size:medium"],
+      "column": 1,
       "start": { "x": 205, "y": 73 },
       "step": { "x": 1, "y": 0 },
       "ui": { "col": 21, "row": 2, "w": 9, "h": 2, "color": "#ff9664" }
@@ -121,6 +132,7 @@
       "order": 9,
       "orientation": "horizontal",
       "tags": ["tier:low", "half:left", "size:medium"],
+      "column": 0,
       "start": { "x": 205, "y": 189 },
       "step": { "x": 1, "y": 0 },
       "ui": { "col": 21, "row": 16, "w": 9, "h": 2, "color": "#9632c8" }
@@ -132,6 +144,7 @@
       "order": 10,
       "orientation": "vertical",
       "tags": ["half:left", "pos:outer"],
+      "column": 0,
       "start": { "x": 205, "y": 188 },
       "step": { "x": 0, "y": -1 },
       "ui": { "col": 21, "row": -1, "w": 2, "h": 18, "color": "#ffff00" }

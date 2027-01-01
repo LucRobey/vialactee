@@ -1,0 +1,65 @@
+/* The music that each effect follows, for the Effects page.
+   Measured on the engine on 23 December 2026 by docs/ideas/fake_app/effect_reads.py: an effect follows a
+   variable when changing that variable changes its light. To measure again after an effect changes. */
+
+/* variable: [its name, what it says, its score] The score is out of 100, on the 20 songs of
+   research/scoreboard/STATUS.md (column Production). null: not measured. */
+export const HEARS = {
+  beat: ["beat", "a beat falls now, and the sound confirms it", null],
+  phase: ["place in the beat", "how far the music is between two beats", null],
+  count: ["beat count", "how many beats have passed, to take turns", null],
+  bpm: ["bpm", "the tempo", 84],
+  trust: ["beat trust", "how sure the app is of the beat. When unsure, the effect goes softer or follows the sound", null],
+  rhythm: ["rhythm", "how rhythmic the music is", null],
+  nobeat: ["no beat", "there is no beat to follow now", 91],
+  sync: ["off-beat rhythm", "strong rhythm, but not on a steady beat", null],
+  kick: ["kick", "a kick drum hits now, and how hard", 84],
+  kickp: ["kick present", "the kick keeps coming, or it has left", 92],
+  hits: ["hits in the spectrum", "sudden rises in each of the 16 bands", null],
+  tag: ["kind of hit", "whether the beat sounds like a kick, a snare or a hi-hat", null],
+  energy: ["energy", "how strong the music is: its level and its rhythm together", null],
+  loud: ["loudness", "how loud the whole music is", 95],
+  spec: ["spectrum", "level of each of the 16 bands, from low to high", null],
+  share: ["share of each band", "which bands take the most room", null],
+  bass: ["bass", "level from 60 to 250 Hz", 83],
+  mid: ["mid", "level from 250 Hz to 4 kHz", 89],
+  high: ["high", "level above 4 kHz", 93],
+  tilt: ["bass or treble", "which of the two is stronger", null],
+  centre: ["centre of the sound", "where the middle of the spectrum sits, low or high", null],
+  tension: ["tension", "the music is building up to something", null],
+  drop: ["drop", "the music comes back at full power", 5],
+  silence: ["silence", "nothing is playing. The light fades out", 98],
+};
+
+/* effect: the variables it follows */
+export const FOLLOWS = {
+  "Rainbow": 'spec silence',
+  "Bary Rainbow": 'phase trust energy spec centre tension silence',
+  "Middle Bar": 'phase trust rhythm nobeat kick kickp energy spec centre tension silence',
+  "Shining Stars": 'sync hits energy spec silence',
+  "Proportion Rainbow": 'spec share silence',
+  "Opposite Sides": 'beat phase trust rhythm hits spec tilt tension drop silence',
+  "Hyper Strobe": 'trust rhythm nobeat kick kickp hits tag energy tension drop silence',
+  "Chromatic Chaser": 'phase trust nobeat kick kickp energy centre tension silence',
+  "Metronome": 'phase count trust rhythm nobeat kick kickp energy silence',
+  "Coloured Middle Wave": 'phase trust energy spec tilt tension silence',
+  "Impact Shockwave": 'bpm trust rhythm kick kickp hits energy tension drop silence',
+  "Power Bar": 'phase trust rhythm nobeat kick kickp energy tilt tension drop silence',
+  "Extending Waves": 'beat phase bpm trust rhythm kick hits energy spec share tension drop silence',
+  "Monolithic Beat Blast": 'beat phase trust rhythm energy tension drop silence',
+  "Architectural VU Equalizer": 'energy tilt silence',
+  "Concentric Radial Ripple": 'phase trust rhythm energy tension drop silence',
+  "Horizon Scanning Blade": 'phase trust rhythm nobeat kick kickp energy tension drop silence',
+  "Spectral Avalanche": 'phase trust energy spec tension silence',
+  "Tableaux": 'count bpm trust rhythm nobeat hits energy drop silence',
+  "Bar Clock": 'count bpm trust rhythm nobeat hits energy drop silence',
+  "Construction": 'count bpm trust rhythm nobeat hits energy drop silence',
+  "Flip-Flop": 'count bpm trust rhythm nobeat hits energy drop silence',
+  "Negative Space": 'beat bpm hits tag energy drop silence',
+  "Mosaic": 'count bpm trust rhythm nobeat hits energy silence',
+  "Stalagmites": 'hits spec drop silence',
+  "Beat Blast Kick": 'phase trust rhythm nobeat kick kickp loud bass mid high drop silence',
+  "Ripple Kick": 'nobeat kick kickp loud bass high drop silence',
+  "Band VU": 'nobeat kick kickp bass mid high silence',
+  "Avalanche Bands": 'nobeat kick kickp loud bass mid high silence',
+};

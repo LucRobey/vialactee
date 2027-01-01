@@ -1,0 +1,14 @@
+/* The Music Analyser page. Its layout comes from look.css (the music page). */
+.mus .problem{color:var(--warn)}
+.mus .f{grid-template-columns:120px minmax(0,1fr) auto}
+.mus .bar i{display:block;height:100%;transition:width .12s linear}
+.mus .deep{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mus .deep[hidden]{display:none}
+.mus .wide{overflow-x:auto}
+.mus table{width:100%;border-collapse:collapse}
+.mus th,.mus td{text-align:left}
+.mus td.num{min-width:76px;white-space:nowrap}
+.mus .tap{touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:900px){.mus .deep{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.mus select{min-height:44px;font-size:16px}}
+.mus .f[hidden]{display:none}

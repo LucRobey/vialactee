@@ -1,99 +1,35 @@
 """
-utils/cast.py - Shared building blocks for "cast" Global Modes (segment-as-fixture family).
+utils/cast.py - Shared building blocks for "cast" Global Modes (strip-as-fixture family).
 
-A cast mode treats each of the 11 chandelier segments as one light fixture with an architectural
-identity (group, mirror partner, build order) instead of sampling a continuous 2D field. This module
-provides, with zero per-frame heap allocation:
+A cast mode treats each part of the chandelier as one light fixture with an architectural identity
+(group, mirror partner, build order) instead of sampling a continuous 2D field. Who plays what is worked
+out from positions, for any chandelier, in utils/room.py. This module provides, with zero per-frame heap
+allocation:
 
-* ``CAST_TOPOLOGY`` and group tuples: the identity of every canonical full-profile segment.
-* ``build_fixtures``: resolves the fixtures a single segment instance renders (1 for a real segment,
-  one per group member for small-profile / tag-only strips, a miniature 11-fixture chandelier for
-  composite studio/test strips).
-* ``TABLEAUX_POSES``: hand-designed held poses grouped by density.
+* ``build_fixtures``: the fixtures a single segment instance renders (1 for a whole strip, one per part
+  for a strip that is cut).
 * ``CastClock``: quantized musical step counter (beat-locked, with onset/timer fallback).
 * ``render_fixture``: the shared fixture looks (snap, neon, rise, flash, steady).
 
-Every decision is a pure function of (segment id, clock counters) so the 11 independent segment
-instances agree without sharing state (Cast Law C5 in docs/contracts/global_mode_contract.md).
+Every decision is a pure function of (part, clock counters) so the independent segment instances agree
+without sharing state (Cast Law C5 in docs/contracts/global_mode_contract.md).
 """
 
 import math
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Sequence, Tuple
 
 import numpy as np
 
+from utils.room import CANOPY, PILLAR, RUNG, Part
+
 # Colour slots into Mode.mood_colors (Law 9 complementary segregation by structure).
-SLOT_PILLAR: int = 0
-SLOT_RUNG: int = 1
-SLOT_CANOPY: int = 2
+SLOT_PILLAR: int = PILLAR
+SLOT_RUNG: int = RUNG
+SLOT_CANOPY: int = CANOPY
 OFF: int = -1
-
-# seg_id -> (group, colour slot, mirror partner, build order)
-CAST_TOPOLOGY: Dict[str, Tuple[str, int, str, int]] = {
-    "v2":  ("core_pillar",  SLOT_PILLAR, "v3",  0),
-    "v3":  ("core_pillar",  SLOT_PILLAR, "v2",  1),
-    "h10": ("low_rung",     SLOT_RUNG,   "h31", 2),
-    "h31": ("low_rung",     SLOT_RUNG,   "h10", 3),
-    "v1":  ("outer_pillar", SLOT_PILLAR, "v4",  4),
-    "v4":  ("outer_pillar", SLOT_PILLAR, "v1",  5),
-    "h11": ("mid_rung",     SLOT_RUNG,   "h32", 6),
-    "h32": ("mid_rung",     SLOT_RUNG,   "h11", 7),
-    "h00": ("wing",         SLOT_CANOPY, "h30", 8),
-    "h30": ("wing",         SLOT_CANOPY, "h00", 9),
-    "h20": ("crown",        SLOT_CANOPY, "",    10),
-}
-
-PILLARS: Tuple[str, ...] = ("v1", "v2", "v3", "v4")
-RUNGS: Tuple[str, ...] = ("h10", "h11", "h31", "h32")
-CANOPY: Tuple[str, ...] = ("h00", "h20", "h30")
-ALL_SEGMENTS: Tuple[str, ...] = PILLARS + RUNGS + CANOPY
-BUILD_ORDER: Tuple[str, ...] = tuple(sorted(CAST_TOPOLOGY, key=lambda s: CAST_TOPOLOGY[s][3]))
-MIRROR_PAIRS: Tuple[Tuple[str, str], ...] = (
-    ("v1", "v4"), ("v2", "v3"), ("h10", "h31"), ("h11", "h32"), ("h00", "h30"),
-)
-
-# Small profile (3 strips) and tag-only strips stand in for a whole architectural group.
-_ZONE_MEMBERS: Dict[str, Tuple[str, ...]] = {
-    "s1": CANOPY, "s2": PILLARS, "s3": RUNGS,
-    "pillar": PILLARS, "bridge": RUNGS, "canopy": CANOPY,
-}
 
 AXIS_FLOOR_UP: str = "floor_up"   # fill from LED 0 (physical floor on pillars, Law 10)
 AXIS_CENTER: str = "center_out"   # fill from the strip centre outward
-
-# Held poses for Tableaux, grouped by density (sparse / medium / full).
-_ALL = frozenset(ALL_SEGMENTS)
-TABLEAUX_POSES: Tuple[Tuple[frozenset, ...], ...] = (
-    (
-        frozenset(("v2", "v3", "h20")),          # the gate
-        frozenset(("v2", "v3")),                 # the core
-        frozenset(CANOPY),                       # canopy alone
-        frozenset(("v1", "v4")),                 # outer pillars
-        frozenset(("h10", "h31")),               # low floor
-        frozenset(("h11", "h32", "h20")),        # upper floors
-    ),
-    (
-        frozenset(PILLARS),                      # the four pillars
-        frozenset(("v1", "v2", "h10", "h11")),   # left ladder
-        frozenset(("v3", "v4", "h31", "h32")),   # right ladder
-        frozenset(RUNGS),                        # all rungs
-        frozenset(("v1", "v4", "h00", "h30", "h20")),  # outer frame
-        frozenset(("v2", "v3", "h20", "h10", "h31")),  # gate + low floor
-    ),
-    (
-        _ALL,                                    # everything
-        frozenset(PILLARS + RUNGS),              # both ladders
-        frozenset(PILLARS + CANOPY),             # pillars + canopy
-        _ALL - frozenset(("v2", "v3")),          # everything but the core
-    ),
-)
-
-
-def topology_slot(seg_id: str) -> int:
-    """Colour slot of a canonical segment (pillars 0, rungs 1, canopy 2)."""
-    entry = CAST_TOPOLOGY.get(seg_id)
-    return entry[1] if entry is not None else SLOT_PILLAR
-
 
 def mix_index(a: int, b: int, modulo: int) -> int:
     """Deterministic integer hash of (a, b) in [0, modulo): identical on every segment instance."""
@@ -104,19 +40,20 @@ def mix_index(a: int, b: int, modulo: int) -> int:
 
 
 class Fixture:
-    """One renderable fixture: an LED slice standing for exactly one architectural segment."""
+    """One renderable fixture: an LED slice standing for exactly one part of the cast."""
 
-    __slots__ = ("start", "stop", "seg", "pattern", "on", "age", "off_age", "slot")
+    __slots__ = ("start", "stop", "seg", "part", "pattern", "on", "age", "off_age", "slot")
 
-    def __init__(self, start: int, stop: int, seg: str, pattern: int) -> None:
+    def __init__(self, start: int, stop: int, part: Part, pattern: int) -> None:
         self.start = start
         self.stop = stop
-        self.seg = seg
+        self.seg = part.key
+        self.part = part
         self.pattern = pattern
         self.on = False
         self.age = 0.0
         self.off_age = 99.0
-        self.slot = topology_slot(seg)
+        self.slot = part.family
 
     def reset(self) -> None:
         self.on = False
@@ -133,42 +70,16 @@ def _fill_coords(coord: np.ndarray, start: int, stop: int, axis: str) -> None:
     coord[start:stop] = local if axis == AXIS_FLOOR_UP else np.abs(local * 2.0 - 1.0)
 
 
-def build_fixtures(
-    seg_id: str, role: str, nb_of_leds: int, split_1: int, split_2: int,
-    coord: np.ndarray, phase_offset: float,
-) -> List[Fixture]:
-    """
-    Resolve the fixtures one segment instance renders and fill ``coord`` (bind time only).
-
-    * Canonical full-profile segment -> 1 fixture (itself).
-    * Small-profile / tag-only strip -> its architectural group, split into one sub-fixture per member.
-    * Composite studio/test strip -> a miniature chandelier: pillars (bottom third), rungs, canopy (top),
-      each split into one sub-fixture per member (11 fixtures in total).
-    """
-    n = max(0, int(nb_of_leds))
-    zones: List[Tuple[int, int, Tuple[str, ...]]] = []
-    if seg_id in CAST_TOPOLOGY:
-        zones.append((0, n, (seg_id,)))
-    elif seg_id in _ZONE_MEMBERS or role in _ZONE_MEMBERS:
-        zones.append((0, n, _ZONE_MEMBERS.get(seg_id) or _ZONE_MEMBERS[role]))
-    else:
-        a, b = max(0, min(split_1, n)), max(0, min(split_2, n))
-        zones.extend(((0, a, PILLARS), (a, b, RUNGS), (b, n, CANOPY)))
+def build_fixtures(parts: Sequence[Part], nb_of_leds: int, coord: np.ndarray, phase_offset: float) -> List[Fixture]:
+    """The fixtures of one segment instance, from its parts in the cast. Fills ``coord`` (bind time only)."""
     seed = int(phase_offset * 1000.0)
     fixtures: List[Fixture] = []
-    for z_start, z_stop, members in zones:
-        span = z_stop - z_start
-        if span <= 0:
+    for part in parts:
+        start, stop = part.slice(max(0, int(nb_of_leds)))
+        if stop <= start:
             continue
-        k = len(members)
-        for i, seg in enumerate(members):
-            start = z_start + (span * i) // k
-            stop = z_start + (span * (i + 1)) // k
-            if stop <= start:
-                continue
-            _fill_coords(coord, start, stop, AXIS_FLOOR_UP if seg in PILLARS else AXIS_CENTER)
-            pattern = (seed + 3 * CAST_TOPOLOGY[seg][3]) % len(NEON_STRIKES)
-            fixtures.append(Fixture(start, stop, seg, pattern))
+        _fill_coords(coord, start, stop, AXIS_FLOOR_UP if part.family == PILLAR else AXIS_CENTER)
+        fixtures.append(Fixture(start, stop, part, (seed + 3 * part.order) % len(NEON_STRIKES)))
     return fixtures
 
 

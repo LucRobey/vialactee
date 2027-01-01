@@ -8,6 +8,7 @@ import numpy as np
 from light_guard import artnet
 
 RGB = "RGB"
+MOST_LAMPS = 10_000_000       # on one output: more than anybody can connect
 
 
 def is_colour_order(text):
@@ -35,18 +36,27 @@ class Wiring:
         starts = np.cumsum([0, *strips])
         self._kept = np.concatenate([np.arange(start, start + real)
                                      for start, real in zip(starts, connected)])
+        self._all_lamps = sum(strips)
+        # The same lamp of the same output, whatever the chandelier.
+        self._names = np.concatenate([output * MOST_LAMPS + np.arange(real)
+                                      for output, real in enumerate(connected)])
         self._has_white = "W" in colour_order
         self._order = ["RGBW".index(colour) for colour in colour_order]
 
     def places_in(self, before):
         """For each lamp, its place among the lamps of another wiring, or -1."""
-        places = np.full(max(self._kept.max(), before._kept.max()) + 1, -1)
-        places[before._kept] = np.arange(before.lamps)
-        return places[self._kept]
+        places = np.searchsorted(before._names, self._names).clip(max=before.lamps - 1)
+        return np.where(before._names[places] == self._names, places, -1)
 
     def connected(self, picture):
         """The colours of the connected lamps, from a whole picture of the app."""
         return np.frombuffer(picture, np.uint8).reshape(-1, 3)[self._kept].reshape(-1)
+
+    def whole(self, light):
+        """The opposite of `connected`: a lamp that is not connected is black."""
+        picture = np.zeros((self._all_lamps, 3), np.uint8)
+        picture[self._kept] = np.frombuffer(light, np.uint8).reshape(-1, 3)
+        return picture.tobytes()
 
     def to_controller(self, light):
         """`light` is R, G, B for each connected lamp."""

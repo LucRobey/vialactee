@@ -48,7 +48,7 @@ python -m pytest tests/governance/
 Vialactée is strictly governed by **The 9 Untouchable Golden Axioms (Tier 0)**:
 1. **[AXIOM-01: Real-Time Frame Budget](./docs/axioms/AXIOM-01_FRAME_BUDGET.md)**: 30.0 FPS target, $\le 20.0\text{ ms}$ total compute budget on Pi 4B, 60 Hz audio ODF sampling.
 2. **[AXIOM-02: Zero Dynamic Heap Allocations](./docs/axioms/AXIOM-02_ZERO_ALLOCATION.md)**: 0 heap allocations inside the render hot loop; decoupled WebSocket telemetry.
-3. **[AXIOM-03: Physical Chandelier Geometry](./docs/axioms/AXIOM-03_HARDWARE_GEOMETRY.md)**: Unified JSON single truth; vertical strips physically wired bottom-up (`step.y = -1`).
+3. **[AXIOM-03: Physical Chandelier Geometry](./docs/axioms/AXIOM-03_HARDWARE_GEOMETRY.md)**: any chandelier described in its file, wired either way; LED 0 is the lowest or the leftmost one.
 4. **[AXIOM-04: Network Transport Protocols](./docs/axioms/AXIOM-04_NETWORK_PROTOCOLS.md)**: UDP datagrams $\le 1,202\text{ B}$ (safe from MTU fragmentation); $\le 10\text{ Hz}$ telemetry.
 5. **[AXIOM-05: Predictive Lookahead Sync](./docs/axioms/AXIOM-05_LOOKAHEAD_SYNC.md)**: $< 50\text{ ms}$ perceptual sync. Live sound is the default: no delay, beats predicted ahead; the 5 s look-ahead ($T_{\text{speaker}}$ back-projection) is an option.
 6. **[AXIOM-06: Perceptual Invariance & Real-Beat Gating](./docs/axioms/AXIOM-06_PERCEPTUAL_RHYTHM.md)**: Graceful volume decay on low confidence; strobes gated by `is_real_beat`.

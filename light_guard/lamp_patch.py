@@ -1,6 +1,6 @@
 """The patch: which controller, which LEDs, and how many on each output.
 
-Chosen on the Patch page and kept in config/patch.json, on this computer only. It wins
+Chosen on the Device Manager page of the app and kept in config/patch.json, on this computer only. It wins
 over the same settings of config/light_guard.json.
 """
 import ipaddress
@@ -8,10 +8,11 @@ import json
 from dataclasses import asdict, dataclass, replace
 
 from light_guard import artnet
-from light_guard.patch_lists import CONTROLLERS, LEDS
+from light_guard.patch_lists import CONTROLLERS, LEDS, SIMULATED, SIMULATED_IP
 from light_guard.wiring import is_colour_order
 
 FILE_NAME = "patch.json"        # beside light_guard.json
+ANY_NUMBER = 1_000_000
 
 
 class WrongPatch(Exception):
@@ -34,6 +35,7 @@ class Patch:
 
 def usual_patch(settings, strips):
     """The patch that says the same as config/light_guard.json."""
+    settings = fit_settings(settings, strips)
     lamps = strips if settings.connected_lamps == "all" else settings.connected_lamps
     lamps = tuple(lamps) + (0,) * (len(strips) - len(lamps))
     first = settings.first_universe
@@ -43,7 +45,8 @@ def usual_patch(settings, strips):
         universes = None
     else:
         universes = tuple(start for start, _ in _follow(lamps, first, settings.colour_order))
-    return Patch("other", settings.controller_ip,
+    controller = SIMULATED if settings.controller_ip == SIMULATED_IP else "other"
+    return Patch(controller, settings.controller_ip,
                  "rgbw" if "W" in settings.colour_order else "rgb",
                  lamps, settings.colour_order, 0 if first == 0 else 1, universes)
 
@@ -69,7 +72,10 @@ def _check(patch, strips):
           "Choose a controller.")
     check(isinstance(patch.led, str) and patch.led in LEDS, "Choose the type of the LEDs.")
     check(_is_controller_address(patch.controller_ip),
-          "The address of the controller looks like 192.168.1.20.")
+          "Press Search, or type the address of the controller in Deep settings. "
+          "It looks like 192.168.1.20.")
+    check(patch.controller != SIMULATED or patch.controller_ip == SIMULATED_IP,
+          f"The address of the simulated lamps is {SIMULATED_IP}.")
     check(is_colour_order(patch.colour_order)
           and len(patch.colour_order) == len(LEDS[patch.led][1]),
           "The colour order does not fit these LEDs.")
@@ -87,7 +93,7 @@ def _check(patch, strips):
               f"put 0 LEDs on output {output}.")
         check(_universes(lamps, patch.colour_order) <= controller.most_per_output,
               f"{controller.name} takes at most "
-              f"{controller.most_per_output * _per_universe(patch.colour_order)} of these "
+              f"{controller.most_per_output * per_universe(patch.colour_order)} of these "
               f"LEDs on one output.")
     check(sum(_universes(lamps, patch.colour_order) for lamps in patch.lamps)
           <= controller.most, f"Too many LEDs for {controller.name}.")
@@ -113,12 +119,12 @@ def _count(number, word):
     return f"{number} {word}{'s' * (number != 1)}"
 
 
-def _per_universe(colour_order):
+def per_universe(colour_order):
     return artnet.CHANNELS_PER_UNIVERSE // len(colour_order)
 
 
 def _universes(lamps, colour_order):
-    return -(-lamps // _per_universe(colour_order))
+    return -(-lamps // per_universe(colour_order))
 
 
 def _follow(lamps, first, colour_order):
@@ -139,6 +145,13 @@ def first_universes(patch):
     if max(_universes(lamps, patch.colour_order) for lamps in patch.lamps) > usual:
         usual = controller.most_per_output
     return [patch.numbering + usual * output for output in range(len(patch.lamps))]
+
+
+def limits(patch):
+    """What this controller takes, with these LEDs."""
+    controller = CONTROLLERS[patch.controller]
+    return {"controller": controller.name, "outputs": controller.outputs,
+            "lamps": controller.most_per_output * per_universe(patch.colour_order)}
 
 
 def table(patch):
@@ -166,7 +179,48 @@ def saved_patch(file, strips):
         raise WrongPatch(f"It cannot be read ({error}).") from None
     if not isinstance(values, dict):
         raise WrongPatch("Not understood.")
+    lamps = values.get("lamps")
+    if isinstance(lamps, list) and len(lamps) != len(strips):   # it was kept for another chandelier
+        return fit(read_patch(values, [ANY_NUMBER] * len(lamps)), strips)
     return read_patch(values, strips)
+
+
+# ---- another chandelier ----------------------------------------------------------
+
+def fit_settings(settings, strips):
+    """The settings of config/light_guard.json, when their lists are for other outputs."""
+    first, connected = settings.first_universe, settings.connected_lamps
+    if isinstance(first, list) and len(first) < len(strips):
+        first = first[0] if first else 1
+    if connected != "all" and (len(connected) > len(strips)
+                               or any(lamps > most for lamps, most in zip(connected, strips))):
+        connected = "all"
+    return replace(settings, first_universe=first, connected_lamps=connected)
+
+
+def fit(patch, strips, before=None):
+    """The same controller with the lamps of another chandelier. Raises WrongPatch.
+
+    An output whose strips did not change keeps its number of LEDs. The others get all of
+    theirs, up to what the controller takes.
+    """
+    controller, before = CONTROLLERS[patch.controller], before or ()
+    left, lamps = controller.most, []
+    each = per_universe(patch.colour_order)
+    for output, most in enumerate(strips):
+        same = output < len(patch.lamps) and output < len(before) and before[output] == most
+        universes = min(left, controller.most_per_output) if output < controller.outputs else 0
+        lamps.append(min(patch.lamps[output] if same else most, universes * each))
+        left -= _universes(lamps[-1], patch.colour_order)
+    if not any(lamps):
+        raise WrongPatch(f"{controller.name} has no LED: the strips are on outputs that it does not have.")
+    fitted = replace(patch, lamps=tuple(lamps))
+    try:
+        _check(fitted, strips)
+    except WrongPatch:          # its list of universes is too short, or two outputs share one
+        fitted = replace(fitted, universes=None)
+        _check(fitted, strips)
+    return fitted
 
 
 # ---- the check, with the eyes of a person ----------------------------------------

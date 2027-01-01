@@ -88,17 +88,19 @@ def test_show_comes_back_softly():
     assert lamp(guard, 4.1) == (255, 0, 0)
 
 
-def test_blackout_wins_over_everything():
+def test_blackout_wins_over_everything_until_plain_light_is_asked():
     guard = light()
     play(guard, 0, 2)
+    press("p", guard)
     press("b", guard)
     assert not any(guard.at(2))
-    press("p", guard)
+    press("t", guard)
     assert not any(guard.at(3))
+    press("t", guard)
     play(guard, 3, 9, picture=None)
     assert not any(guard.at(9))
-    press("B", guard)
-    assert lamp(guard, 9.1) == tuple(PLAIN)
+    press("p", guard)
+    assert lamp(guard, 9.1) == tuple(PLAIN) and not guard.blackout
 
 
 def test_plain_light_key_and_back():
@@ -205,8 +207,7 @@ def test_app_strips_share_one_picture():
     infos = {"hardware_profile": "full", "luminosity": 30}
     HardwareFactory.use_light_guard(infos)
     assert infos["luminosity"] == 100       # one dimmer only
-    with patch.dict(os.environ, {"SDL_VIDEODRIVER": "dummy"}):
-        first, second = HardwareFactory.create_hardware(infos)
+    first, second = HardwareFactory.create_hardware(infos)
     for strip in (first, second):
         strip.sock.close()
         strip.sock = MagicMock()
@@ -220,6 +221,19 @@ def test_app_strips_share_one_picture():
     [picture] = read(PictureReader(1304, 2), [call.args[0] for call in calls])
     assert picture[:3] == bytes([1, 2, 3])
     assert picture[784 * 3:786 * 3] == bytes([4, 5, 6, 7, 8, 9])
+
+
+def test_no_other_window_opens_with_the_app():
+    """The full app and the phone page replace the old control panel."""
+    import hardware.HardwareFactory as HardwareFactory
+    infos = {"hardware_profile": "full"}
+    HardwareFactory.use_light_guard(infos)
+    with patch.dict(os.environ, {"DISPLAY": ":0"}), patch.object(HardwareFactory.subprocess, "Popen") as program:
+        os.environ.pop("SDL_VIDEODRIVER", None)     # a computer with a screen
+        strips = HardwareFactory.create_hardware(infos)
+    for strip in strips:
+        strip.sock.close()
+    program.assert_not_called()
 
 
 # ---- from Light Guard to the controller --------------------------------------------
@@ -337,7 +351,7 @@ def test_wrong_settings_are_refused(tmp_path, change):
 
 
 def test_light_guard_never_imports_the_app():
-    allowed = {"light_guard", "config.Configuration_manager", "numpy"}
+    allowed = {"light_guard", "config", "config.chandeliers", "numpy"}
     for file in (ROOT / "light_guard").glob("*.py"):
         for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
             names = ([a.name for a in node.names] if isinstance(node, ast.Import)

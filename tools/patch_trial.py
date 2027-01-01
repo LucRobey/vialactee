@@ -1,4 +1,4 @@
-"""Tests the Patch page's side of Light Guard on simulated strips, and writes a result page.
+"""Tests the LED output of the Device Manager page, on the side of Light Guard, on simulated strips, and writes a result page.
 
     python tools/patch_trial.py         (about 1 minute, silent)
 
@@ -107,7 +107,7 @@ class App(threading.Thread):
 def nebula(lamps, order="GRB", **changes):
     return {"controller": "nebula", "controller_ip": "127.0.0.2",
             "led": "sk6812w" if len(order) == 4 else "ws2812b", "lamps": list(lamps),
-            "colour_order": order, "numbering": 1, "universes": None, **changes}
+            "colour_order": order, "numbering": 0, "universes": None, **changes}
 
 
 def look(controller, strips):
@@ -194,7 +194,7 @@ def lengths(guard, controller):
         shown = wait_for(controller, strips, is_show)
         # Longer strips on the same outputs: what comes after the last lamp must be dark.
         longer = [Strip(first, 680 if most <= 4 else 1020, "GRB", 6)
-                  for first in (FIRST_UNIVERSES if most <= 4 else (1, 7))]
+                  for first in (FIRST_UNIVERSES if most <= 4 else (0, 6))]
         rest = wait_for(controller, longer, lambda seen: not any(
             strip[count:].any() for strip, count in zip(seen, lamps)))
         checks.append(Check(
@@ -327,13 +327,13 @@ def write_page(path, checks):
         f"<td>{html.escape(c.limit)}</td></tr>" for c in checks)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f"""<!DOCTYPE html><html lang=en><meta charset=utf-8>
-<meta name=viewport content="width=device-width"><title>Patch page: result</title><style>
+<meta name=viewport content="width=device-width"><title>LED output: result</title><style>
 body{{font:16px/1.5 system-ui,sans-serif;max-width:1000px;margin:32px auto;padding:0 16px;
 background:#fff;color:#1a1a1a}}
 .ok{{color:#0a6b2d;font-weight:600;white-space:nowrap}}.bad{{color:#b3261e;font-weight:700;white-space:nowrap}}
 table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:7px 10px;border-bottom:1px solid #ddd}}
 </style>
-<h1 class={'ok' if passed else 'bad'}>Patch page: {'every check passes' if passed else 'NOT GREEN'}</h1>
+<h1 class={'ok' if passed else 'bad'}>LED output: {'every check passes' if passed else 'NOT GREEN'}</h1>
 <p>{time.strftime('%d %B %Y, %H:%M')}, on {platform.system()} {platform.release()}, with simulated
 strips. <b>No real lamp or NEBULA was used.</b></p>
 <table><tr><th>Result<th>Check<th>Measured<th>Limit</tr>{rows}</table></html>""",
@@ -351,7 +351,7 @@ def main():
     app.start()
     for letters in ("RGBW", "RGB"):
         # More universes than a NEBULA at first: the settings before the patch use 1 to 9.
-        controller = FakeController(len(letters), "1-12")
+        controller = FakeController(len(letters), "0-12")
         guard = None
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
             try:

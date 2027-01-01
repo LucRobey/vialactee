@@ -22,7 +22,7 @@ class Light:
         self.blackout = False
         self.plain_pressed = False
         self.testing = False
-        self.check = None       # what the Patch page wants to show, or None
+        self.check = None       # what the Device Manager page wants to show, or None
         self._test_start = None
         self._plain_light = np.array(plain_light, np.float32)
         self._plain = np.tile(self._plain_light, lamps)
@@ -44,6 +44,12 @@ class Light:
     def set_brightness(self, percent):
         """The only brightness of the installation, never above its limit."""
         self.brightness = max(0, min(self.brightness_limit, percent))
+
+    def press_plain(self, on):
+        """Asking for plain light is asking to see it: it ends Blackout."""
+        self.plain_pressed = on
+        if on:
+            self.blackout = False
 
     def new_picture(self, colours, now):
         self._picture[:] = np.frombuffer(colours, np.uint8)
@@ -87,7 +93,7 @@ class Light:
         if self.blackout:
             return "BLACKOUT"
         if self.check is not None:
-            return "LAMP CHECK (Patch page)"
+            return "LAMP CHECK"
         if self.testing:
             return "LAMP TEST: " + lamp_test.describe(
                 len(self._plain) // 3, now - (self._test_start or now))

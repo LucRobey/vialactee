@@ -1,4 +1,4 @@
-"""The Patch page: which patches are good, where they are kept, and changing them live.
+"""The LED output of the Device Manager: which patches are good, where they are kept, and changing them live.
 
 The same with real programs, and all 30 colour orders, is in tools/patch_trial.py.
 """
@@ -31,18 +31,18 @@ STRIPS = [785, 519]
 
 def nebula(**changes):
     return {"controller": "nebula", "controller_ip": "10.77.64.86", "led": "ws2812b",
-            "lamps": [300, 200], "colour_order": "GRB", "numbering": 1, "universes": None,
+            "lamps": [300, 200], "colour_order": "GRB", "numbering": 0, "universes": None,
             **changes}
 
 
 # ---- which patches are good --------------------------------------------------------
 
 @pytest.mark.parametrize("change, firsts", [
-    ({}, [1, 5]), ({"numbering": 0}, [0, 4]),
-    ({"lamps": [681, 5]}, [1, 7]),          # more than 4 universes: 6 for each port
-    ({"led": "sk6812w", "colour_order": "GRBW", "lamps": [512, 5]}, [1, 5]),
+    ({}, [0, 4]), ({"numbering": 1}, [1, 5]),
+    ({"lamps": [681, 5]}, [0, 6]),          # more than 4 universes: 6 for each port
+    ({"led": "sk6812w", "colour_order": "GRBW", "lamps": [512, 5]}, [0, 4]),
     ({"universes": [3, 9]}, [3, 9]),
-    ({"controller": "other"}, [1, 3]),
+    ({"controller": "other", "numbering": 1}, [1, 3]),
 ])
 def test_first_universe_of_each_output(change, firsts):
     assert first_universes(read_patch(nebula(**change), STRIPS)) == firsts
@@ -50,7 +50,7 @@ def test_first_universe_of_each_output(change, firsts):
 
 def test_what_to_write_on_the_controllers_page():
     assert table(read_patch(nebula(lamps=[171, 0]), STRIPS)) == [
-        {"output": 1, "lamps": 171, "first": 1, "last": 2}]
+        {"output": 1, "lamps": 171, "first": 0, "last": 1}]
 
 
 @pytest.mark.parametrize("change", [
@@ -64,6 +64,18 @@ def test_what_to_write_on_the_controllers_page():
 def test_wrong_patches_are_refused(change):
     with pytest.raises(WrongPatch):
         read_patch(nebula(**change), STRIPS)
+
+
+def test_the_first_universe_when_a_controller_is_chosen():
+    assert {key: c.numbering for key, c in CONTROLLERS.items()} == {
+        "nebula": 0, "pixlite": 1, "eurolite": 1, "other": 1, "simulated": 1}
+
+
+def test_a_saved_choice_keeps_its_first_universe(tmp_path):
+    for numbering in (0, 1):
+        file = tmp_path / "patch.json"
+        file.write_text(json.dumps(nebula(numbering=numbering)), encoding="utf-8")
+        assert first_universes(saved_patch(file, STRIPS)) == [numbering, numbering + 4]
 
 
 def test_lists_are_good():
@@ -126,7 +138,7 @@ def test_lamps_that_are_left_go_dark():
         sent.reset_mock()
         new.sender.send(bytes([7]) * 300)
         got = {c.args[0][14]: c.args[0][18:] for c in sent.call_args_list}
-        assert got == {1: bytes([7]) * 300 + bytes(212), 2: bytes(512), 5: bytes(512)}
+        assert got == {0: bytes([7]) * 300 + bytes(212), 1: bytes(512), 4: bytes(512)}
         assert sent.call_args_list[0].args[0][12] == 2     # the numbers go on
         elsewhere = replace(settings, controller_ip="10.0.0.9")
         sent.reset_mock()
@@ -171,7 +183,7 @@ class Guard:
         self.asked = []
         self.why_not = ""
 
-    def change(self, settings, check=None):
+    def change(self, settings, check=None, strips=None):
         if not self.why_not:
             self.asked.append(settings)
             self.light.check = check and check(tuple(settings.connected_lamps))
@@ -213,6 +225,34 @@ def test_cancel_and_a_lost_phone_bring_the_old_patch_back(desk):
         assert desk.guard.asked[-1].connected_lamps == [300, 200]
 
 
+def test_only_the_screen_that_checks_keeps_the_check_alive(desk):
+    desk.do({"action": "try", "patch": nebula(), "show": "R"})
+    later = time.perf_counter() + PHONE_LOST_S + 1
+    with replaced("light_guard.patch_desk.time.perf_counter", return_value=later):
+        desk.do({"action": "here"})
+        desk.desk.forget_lost_phone()
+        assert desk.light.check is not None
+    with replaced("light_guard.patch_desk.time.perf_counter", return_value=later + PHONE_LOST_S + 1):
+        desk.desk.state()                               # another screen that only looks
+        desk.do({"action": "look", "patch": nebula()})
+        desk.desk.forget_lost_phone()
+    assert desk.light.check is None
+
+
+def test_the_saved_patch_is_told_during_a_check(desk):
+    desk.do({"action": "keep", "patch": nebula()})
+    state = desk.do({"action": "try", "patch": nebula(lamps=[9, 0]), "show": 0})["state"]
+    assert (state["patch"]["lamps"], state["kept"]["lamps"]) == ((9, 0), (300, 200))
+
+
+def test_simulated_lamps_never_reach_the_network(desk):
+    simulated = nebula(controller="simulated", controller_ip="127.0.0.2")
+    assert "simulated" in desk.do({"action": "keep", "patch": {**simulated, "controller_ip": "10.0.0.20"}})["why_not"]
+    assert desk.do({"action": "keep", "patch": simulated})["why_not"] == "" and desk.desk.simulated
+    desk.do({"action": "keep", "patch": nebula()})
+    assert not desk.desk.simulated
+
+
 def test_a_patch_that_cannot_be_saved_is_not_used(desk):
     with replaced("light_guard.patch_desk.show_memory.write", return_value=False):
         answer = desk.do({"action": "keep", "patch": nebula()})
@@ -245,7 +285,7 @@ def test_the_page_needs_the_pin(desk, tmp_path):
             answer.read()
             phone.close()
             return answer.status
-        assert [call("GET", path) for path in ("/patch", "/shared.css", "/shared.js")] == [200] * 3
+        assert [call("GET", path) for path in ("/patch", "/shared.css", "/shared.js")] == [302, 200, 200]
         assert [call("GET", path) for path in ("/patch/state", "/patch/lists")] == [401] * 2
         assert call("POST", "/patch/do", json.dumps({"action": "keep", "patch": nebula()})) == 401
         assert call("GET", "/../config/page_pin.json") == 404

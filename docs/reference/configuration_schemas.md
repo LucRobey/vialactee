@@ -32,7 +32,7 @@ graph TD
 
 ### Invariant Rules
 1. **Never Hardcode File Paths:** Never import static strings like `"config/segments_full.json"`. Always use:
-   * `Configuration_manager.resolve_segments_file_path(infos)`
+   * `config.chandeliers.load_layout(infos)`: the drawing of the open chandelier (AXIOM-03)
 2. **Synchronized `infos` Dictionary:** In `Main.py`, `app_config.json` is loaded into a dictionary (`infos`), passed to `Configuration_manager.resolve_audio_config(infos)`, and then passed into subsystems (`Listener`, `Local_Microphone`, `Mode_master`, `HardwareFactory`).
 3. **Live Persistence:** Changes made to `luminosity`, `sensibility`, `auto_transition_time` or the per-mode `mode_settings` via the Web UI are persisted back to `config/app_config.json` by `Mode_master` (debounced atomic write through `AppConfigStore`).
 
@@ -135,6 +135,8 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **Pulled out:** the calm look plays, and the input is opened again by itself when it is back (`docs/architecture/audio_pipeline.md` §1.1).
 * **Test:** `python -m research.scoreboard.live_input` plays known songs into the input and compares with the same songs read from files.
 
+* **From the app:** the Music Analyser page chooses the input, its device and its delay. `sound_input.json` (folder `config`) keeps them and wins over the command line and this file, until the program is started with other options (`core/SoundInput.py`).
+
 #### 6. `"custom"` (Manual Hardware Control)
 * **Goal:** Explicit manual device routing.
 * **Behavior:** `resolve_audio_config` will not touch your config. It strictly uses whatever `input_device_id`, `output_device_id`, and `fakeDelay` you write in `app_config.json`.
@@ -161,7 +163,7 @@ The `HARDWARE_MODE` setting in `app_config.json` dictates how frames generated b
 | `"simulation"` | Spawns `Fake_ESP32` subprocess listening on `127.0.0.1:9001/9002` + Pygame GUI. | Same as Windows (launches X11 Pygame GUI). | Forced local visualizer. |
 | `"esp32"` | Sends UDP packets over network to `esp32_ip` ports 9001/9002 and spawns the compact `Fake_ESP32 --hud-only` control panel (Segment Modes with per-segment `<` `>` mode pickers + Transition Tester + Show Control HOLD / LIVE switch, hotkey `H`). | Sends UDP packets over network to `esp32_ip` ports 9001/9002 (skips GUI when headless). | Production network streaming to microcontroller. |
 | `"rpi"` | Falls back to simulation with warning. | Uses direct GPIO DMA NeoPixels (`board.D21`, `board.D18`) via `rpi_ws281x`. | Legacy direct GPIO connection on Raspberry Pi. |
-| `"light_guard"` | Hands pictures to Light Guard, a separate program (`python -m light_guard`), and opens the same control panel as `"esp32"`. The engine starts at 100% brightness. | Same (not tested). | Art-Net controllers. Also `Main.py --light-guard`. Settings in `config/light_guard.json`: see [`docs/manuals/light_guard.md`](../manuals/light_guard.md). |
+| `"light_guard"` | Hands pictures to Light Guard, a separate program (`python -m light_guard`). No control panel opens: the full app (`app/`) and the phone page do that work. The engine starts at 100% brightness. | Same (not tested). | Art-Net controllers. Also `Main.py --light-guard`. Settings in `config/light_guard.json`: see [`docs/manuals/light_guard.md`](../manuals/light_guard.md). |
 
 ### Channel Specification Overrides
 When using multiple LED channels, `HardwareFactory` defaults to:
@@ -235,7 +237,7 @@ Maps human-readable visual mode names to Python module/class names in `/modes/`,
 
 ## 7. Physical Geometry, Tags & UI Topology: `segments_full.json` & `segments_small.json`
 
-These files represent the **single source of truth** uniting physical LED mapping, geometry tags, and the Wabb Topology Web UI.
+The two chandeliers that come with the app. A drawing made on the Chandelier page has the same content once read, but is saved on that computer only ([shape](../contracts/app_contract.md)). `config/chandeliers.py` is the only reader. `middle`, `room` and `column` are optional: worked out from the positions when they are missing.
 
 ### Segment Definition Schema
 
@@ -266,7 +268,7 @@ These files represent the **single source of truth** uniting physical LED mappin
 
 * **Physical Geometry & Tags (for spatial transitions, coherence rules & visualizer):**
   * `size` (or `length`): Number of physical LEDs on this strip.
-  * `orientation`: `"horizontal"`, `"vertical"`, `"vertical_up"`. (Vertical strips strictly follow the Vertical Invariant: AXIOM-03). Also exposed implicitly as `orientation:vertical` / `orientation:horizontal` to coherence rules.
+  * `orientation`: `"horizontal"`, `"vertical"`, `"vertical_up"`. (LED 0 is the lowest one, whatever the wire: AXIOM-03). Also exposed implicitly as `orientation:vertical` / `orientation:horizontal` to coherence rules.
   * `tags`: Controlled geometry tags (`tier:canopy|mid|low`, `half:left|right`, `pos:outer|inner`, `size:long|medium|short`) used by `transitions/policy.py` and `transitions/stagger.py`.
   * `start` & `step`: 2D spatial coordinate vectors used by `Configuration_manager.get_segment_coordinates()` to compute spatial wave effects across strips.
   * `channel`: Hardware output channel (1 or 2).

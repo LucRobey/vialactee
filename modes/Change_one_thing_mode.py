@@ -26,14 +26,15 @@ from modes.Chromatic_chaser_mode import Chromatic_chaser_mode
 from modes.Kit_mode_base import KitMode
 from modes.Middle_bar_mode import Middle_bar_mode
 from modes.Rally_mode import Rally_mode
+from utils.room import cast_of
 
 CHANGE_BEATS: int = 16          # four bars
 BREAK_S: float = 5.0            # a kick away for longer than this changes everything when it returns
 CHANGE_S: float = 0.5           # a change is a short crossfade
 COLOUR, MOVEMENT, PLACE = 1, 2, 0
-PLACES = (frozenset(("v1", "v2", "v3", "v4")), frozenset(("h00", "h20", "h30", "v2", "v3")),
-          frozenset(("h10", "h11", "h31", "h32", "v1", "v4")))
-ROLES = (("pillar",), ("canopy", "pillar"), ("bridge", "pillar"))               # the same on another installation
+# The groups of strips of utils/room.py, so that each place exists on any chandelier.
+PLACES = (frozenset(("core_pillar", "outer_pillar")), frozenset(("wing", "crown", "core_pillar")),
+          frozenset(("low_rung", "mid_rung", "outer_pillar")))
 COLOURS = np.array((((0.0, 230.0, 255.0), (90.0, 0.0, 255.0)),                  # at the centre of a strip, at its ends
                     ((255.0, 120.0, 0.0), (255.0, 0.0, 60.0)),
                     ((60.0, 255.0, 60.0), (0.0, 120.0, 200.0))))
@@ -107,9 +108,8 @@ class Change_one_thing_mode(KitMode):
         self._room()
 
     def _room(self) -> None:
-        known = self.seg in frozenset().union(*PLACES)
-        self._here = [1.0 if self.role == "composite" or (self.seg in place if known else self.role in roles) else 0.0
-                      for place, roles in zip(PLACES, ROLES)]
+        groups = {part.group for part in cast_of(self.seg).by_strip.get(self.seg, ())}
+        self._here = [1.0 if not groups or groups & place else 0.0 for place in PLACES]     # a strip without a room plays all
 
     def bind_segment_geometry(self, seg_id: Optional[str] = None, orientation: Optional[str] = None,
                               tags: Sequence[str] = (), coords_array: Optional[np.ndarray] = None) -> None:

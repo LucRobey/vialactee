@@ -24,7 +24,7 @@ The keys work only in the Light Guard window, after a click in it:
 | Key | What it does |
 |---|---|
 | `B` | Blackout: every lamp off at once. Again to come back |
-| `P` | Plain light instead of the show. Again to come back |
+| `P` | Plain light instead of the show. Again to come back. During Blackout: ends it, with plain light |
 | `T` | Lamp test: red, green, blue, then one light that walks along all the lamps. Again to stop |
 | `+` `-` | Brightness, by steps of 5%, never above the limit |
 | `R` | Start the app again now, also after it stopped too often |
@@ -42,6 +42,7 @@ The first time, Windows asks if Python may use the network: say yes for private 
 | Storage Places | Starts one, from the next beat. It also ends Plain light, but not Blackout |
 | Master | The brightness, never above the limit |
 | Tap | Press in time with the music, 4 times or more. `Auto` goes back to the beat that the app finds. Only there with live sound (`python Main.py --light-guard --mic`) |
+| Start the show again | Only there after the app stopped too often |
 | Plain light, Blackout | As the keys. They work, with Master, even when the app is stuck |
 | Sound heard | The app receives sound, and not only silence |
 | Lamps answering | The controller answers on the network. If not, the page says so in less than 10 s. **It cannot see a strip that is unplugged from the controller**: Art-Net does not tell |
@@ -53,28 +54,39 @@ then enter the new one. The page is not encrypted: do not put it on the Wi-Fi of
 The PIN protects this page only: do not turn on `startServer` in `config/app_config.json` in
 public, because the old web app has no PIN.
 
-## The Patch page: choose the controller and the LEDs
+## The full app
 
-Open **Patch** at the bottom of the phone page. Do it once, when the lamps are installed.
+The Light Guard window also shows the address of the full app: the same one, followed by `/app/`. It has
+the same PIN and works on a computer or a phone. It shows the real light in Preview Output, and has the
+Storage Places, `New look` (other effects from the next beat), Tap, Master and Blackout. If the engine
+stops, the page says so and comes back by itself. The Chandelier page has [its own manual](chandelier.md). The pages for making
+scenes and seeing the music are not built yet. The simple page above stays, for the phone.
+
+## The Device Manager page: choose the controller and the LEDs
+
+Open **Device Manager** in the full app, or at the bottom of the phone page. Its left side chooses the sound
+input. The right side is about the lamps. Do it once, when they are installed. The old address `/patch` opens it too.
 
 1. **Controller:** press Search, or choose it in the list. Search only finds controllers whose
-   address is in the same network as the computer. Otherwise, type the address in Advanced.
-2. **LEDs:** their type, and how many are on each output. All outputs have the same type.
-3. **On the controller's own page:** the page shows what to choose there. Art-Net cannot do it.
+   address is in the same network as the computer. Otherwise, type the address in Deep settings.
+   **Simulated lamps** sends the light to this computer only.
+2. **LEDs:** their type, the same on all outputs. Their number is in Deep settings.
+3. **On the controller's own page:** Deep settings shows what to choose there. Art-Net cannot do it.
 4. **Check the lamps:** the lamps show one colour, and you say which one you see. The page finds the
    colour order from your answers, whatever the controller corrects itself. Then the first LED
    is green and the last one red, to check the number of LEDs.
 
 During the check the show stops. Blackout, the brightness limit and the flash limit still work.
-Nothing is saved before the end: "Stop the check", a restart, or a phone that is gone for 3
+Nothing is saved before the end: "Stop the check", another page, a restart, or a phone that is gone for 3
 minutes bring the old patch back.
 
 The choice is kept in the file `patch.json` of the `config` folder, on this computer only, and wins over the same
 settings of `config/light_guard.json`. Delete it to go back to them. The brightness limit
 is not on this page: it is only in the file.
 
-An output takes at most the lamps that the show has on it: 785 on output 1 and 519 on output 2
-for the example chandelier. A shorter strip plays the first lamps.
+An output takes at most the lamps that the chandelier has on it. When the chandelier changes on
+[its page](chandelier.md), the patch follows: each output gets all its lamps, up to what the
+controller takes. A shorter number plays the first lamps.
 
 To try it without lamps, two windows:
 
@@ -96,7 +108,7 @@ in another window. A full chandelier needs 9 universes:
 | A second app starts | No change: it is refused while the first one plays |
 | A second Light Guard starts | No change: it stops with a message |
 | An effect is stuck | As above: hold, then plain light, then the show without this effect |
-| The app stops 3 times in 5 minutes | Plain light until you press `R` |
+| The app stops 3 times in 5 minutes | Plain light until you press `R`, or **Start the show again** on the page |
 | Light Guard itself dies | What the controller is set to do. Light Guard cannot decide it |
 
 ## Automatic restart
@@ -109,7 +121,8 @@ Only when Light Guard started the app (`start_show.bat` or `--app`):
   The effects stay for 10 seconds, then the show goes on as usual.
 - An effect that was stuck is left out until you stop Light Guard with `Ctrl+C`.
 - `start_show.bat` starts Light Guard again if it stops by itself. Blackout, plain light and
-  the brightness are remembered. After more than 5 minutes, it is a new evening.
+  the brightness are remembered. After more than 5 minutes, or after `Ctrl+C`, it is a new evening:
+  only the last scene and the brightness come back. A brightness of 0 does not.
 - What the app printed is in `show_memory/app_output.txt`, and its log in `vialactee.log`.
 
 To start everything with Windows, put a shortcut to `start_show.bat` in the folder that
@@ -144,8 +157,9 @@ In `config/light_guard.json`, read when Light Guard starts:
 | `page_port` | the last part of the page's address |
 | `plain_light` | red, green and blue of the plain light, before brightness |
 
-The number of lamps comes from the description of the chandelier
-(`hardware_profile`, or `--profile small`).
+The number of lamps comes from [the drawing of the chandelier](chandelier.md): the one opened last
+in the app, or the one of `--profile`. Light Guard follows a new drawing without stopping. If the lists
+of `first_universe` and `connected_lamps` do not fit it, they are not used.
 
 Light Guard is the only one that dims: with `--light-guard` the app starts at 100% and
 its own `luminosity` setting is not used. Moving the brightness on the app's web page
@@ -158,7 +172,10 @@ still dims the picture before Light Guard, but it cannot pass the limit.
 2. On the page of the controller: Art-Net, the type of the strip, the number of lamps on
    each output, and **no** colour or brightness correction. Give output 1 the first
    universe. Each output needs one universe per 170 lamps (128 lamps with white).
-3. Use the Patch page, or fill in the settings above. Keep `brightness_limit` at 30 or less.
+   A MADRIX NEBULA writes universe 1 on its page for Art-Net 0, so the app starts it at 0. Look at
+   both ports there: Port 1 has 1 to 4 and Port 2 must have 5 to 8. With 1 to 4 on both, Port 2
+   repeats Port 1.
+3. Use the Device Manager page, or fill in the settings above. Keep `brightness_limit` at 30 or less.
 4. To look again later, press `T`:
 
 | What you see | What to change |
@@ -195,8 +212,29 @@ anything (`--songs 2 --seconds 20` for a short one).
 
     python tools/patch_trial.py
 
-It plays a person who uses the Patch page on simulated strips: all 30 colour orders, several
+It plays a person who checks the lamps on simulated strips: all 30 colour orders, several
 lengths, wrong values, and the limits during the check (about 1 minute).
+
+    python tools/devices_trial.py
+
+It uses the Device Manager page in a real browser, with the real engine, on two chandeliers (about 5 minutes,
+silent, needs `playwright`).
+
+    python tools/app_trial.py
+
+It starts every Storage Place from the full app on a simulated NEBULA, compares Preview Output with the
+light the controller received, and stops the engine by force twice (about 1 minute, silent).
+`--only-keep` tests nothing: it leaves everything open, to try the app by hand.
+
+    python tools/desk_trial.py
+
+It prepares Deck B while Deck A plays, runs five cues, clicks a scene, resumes, and stops the engine by
+force twice, on the same simulated NEBULA (about 2 minutes, silent).
+
+    python tools/scene_trial.py
+
+It builds a scene as the Scene Builder does, watches it for one minute on the simulated NEBULA, changes it,
+and stops the engine by force (about 2 minutes, silent). It has `--only-keep` too.
 
     python tools/rehearsal.py
 
@@ -218,7 +256,8 @@ minutes, and keeps Windows awake.
 - The app: `app_link.py` asks `connectors/Light_Guard_Link.py` by UDP on `127.0.0.1:9011`, twice per
   second and at each press. The actions go through `core/CommandRouter.py`. A stuck app does not
   answer, and a question older than 1 s is thrown away, never done late.
-- The Patch page: `patch.html`, `patch_desk.py` (what it can do), `lamp_patch.py` (what is a good
+- The full app: [`docs/contracts/app_contract.md`](../contracts/app_contract.md).
+- The Device Manager page: `app/pages/devices*.js`, `patch_desk.py` (what it can do), `lamp_patch.py` (what is a good
   patch), `patch_lists.py` (controllers and LEDs: add one there), `search.py`.
 - A new patch is used between two pictures, by the thread that sends (`connection.py`). If the
   network refuses it, the old one goes on. Lamps that are left are sent to dark once, because a
