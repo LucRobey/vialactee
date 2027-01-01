@@ -14,7 +14,7 @@ graph TD
     %% External Inputs
     subgraph Inputs [External Audio & UI]
         Wabb["Wabb-Interface (React + Vite Web App)"]
-        RoomAudio["Live Audio (Microphone / Spotify Loopback)"]
+        RoomAudio["Live Audio (Microphone / Line Input / Computer Sound)"]
     end
 
     %% Network & Audio Ingestion Layer
@@ -29,7 +29,7 @@ graph TD
 
     %% Music Analysis Sector (Sealed Room)
     subgraph Music [Music Analysis Sector - music.api]
-        ListenerFacade["Listener (Facade & 5.0s Lookahead Queue)"]
+        ListenerFacade["Listener (Facade & Optional 5.0s Lookahead Queue)"]
         AudioIngest["AudioIngestion (Dual-Res Mel: 16 & 32 Bands)"]
         AudioAnalyz["MultiBandOnsetAudioAnalyzer (32-Band Onset Engine)"]
         ContextEng["MusicalContextEngine (3-Tier Musical Context)"]
@@ -100,7 +100,7 @@ graph TD
    - The analyzer is stepped by the audio connector, one step per 735 samples of audio (`connectors/Local_AudioFile.py` for a file, `connectors/Local_Microphone.py` for live sound), not by the visual loop. `Mode_master.update()` steps it only when no audio connector does, and calls `listener.begin_display_frame()` once per frame so that a signal lasting one step (a beat, a drop landing) is seen for exactly one frame (see [`docs/architecture/audio_pipeline.md`](./audio_pipeline.md) §1.1).
    - Once per step the same analyzer writes twenty-nine slots of `listener.signals` at speaker time: `kick`, `kick_present`, `no_beat`, `band_bass`, `band_mid`, `band_high` through `music/BandKickSignals.py`, `brightness` through `music/BrightnessSignal.py`, `loudness` through `music/LoudnessSignal.py`, `fullness` through `music/FullnessSignal.py`, `kick_level` through `music/KickLevelSignal.py`, `beat_strength` through `music/BeatStrengthSignal.py`, `band_sub` through `music/SubLevelSignal.py`, `drums_level` through `music/DrumsLevelSignal.py`, `breakdown` through `music/BreakdownSignal.py`, `bass_level` through `music/BassLevelSignal.py`, `other_level` through `music/OtherLevelSignal.py`, `vocal_present` through `music/VocalPresentSignal.py`, `drums_present` through `music/DrumsPresentSignal.py`, `snare` through `music/SnareSignal.py`, `hat` through `music/HatSignal.py`, `bass_present` through `music/BassPresentSignal.py`, `chord` through `music/ChordSignal.py`, `vocal_level` through `music/VocalLevelSignal.py`, `other_present` and `layers` through `music/LayersSignal.py`, `riser` through `music/RiserSignal.py`, `beats_per_bar` through `music/BeatsPerBarSignal.py`, `section_change` through `music/SectionChangeSignal.py`, and `bar_position` through `music/BarPositionSignal.py` (see [`docs/contracts/music_analyzer_contract.md`](../contracts/music_analyzer_contract.md) §6).
    - The tempo it reports (`effective_bpm`, copied to `listener.bpm`) is the lowest plausible one: `music/TempoOctaveJudge.py` halves a fast tempo when half of it fits the music nearly as well. Since 2026-12-09 the main analyzer's planned beats follow it (`music/BeatPlanner.py`): where the judge has said "half" over most of the last 15 s and the beats run at 140 BPM or more, every other beat is played, the half with the most hats, snares and kick together.
-   - Lookahead buffer maintains a continuous 5.0-second delay queue, back-projecting beat phase to speaker time $T_{\text{speaker}}$ (AXIOM-05). With live sound (`mic` preset) there is no delay: `music/LiveBeatPlanner.py` predicts each beat ahead.
+   - Live sound is the default: there is no delay, and `music/LiveBeatPlanner.py` predicts each beat ahead (AXIOM-05). As an option (`spotify`, `spotify_aux`, `aux` presets), a 5.0-second delay queue gives a look-ahead, with the beat phase back-projected to speaker time $T_{\text{speaker}}$.
 3. **Decoupled Telemetry:**
    - `Connector.on_frame_tick()` executes in 0.0 ms when no clients are connected.
    - When clients are active, updates broadcast on state mutations (`mode_master._state_dirty`), transition edges, or a 1.0 Hz background heartbeat (AXIOM-04).

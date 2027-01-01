@@ -26,7 +26,7 @@ def benchmark_listener(num_frames: int = 300) -> None:
     infos = {
         "hardware_profile": "full",
         "useMicrophone": False,
-        "fakeDelay": 5.0,
+        "fakeDelay": 0.0,
         "printCpuFpsInfo": False,
     }
     listener = Listener(infos)
@@ -70,7 +70,7 @@ def benchmark_segment_leds(num_segments: int = 11, leds_per_seg: int = 120, num_
     infos = {
         "hardware_profile": "full",
         "useMicrophone": False,
-        "fakeDelay": 5.0,
+        "fakeDelay": 0.0,
         "printCpuFpsInfo": False,
     }
     listener = Listener(infos)

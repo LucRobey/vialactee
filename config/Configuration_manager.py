@@ -78,20 +78,29 @@ class Configurations_manager:
         return self._segment_coords_by_name.get(segment_name)
 
 
-def resolve_audio_config(infos: dict) -> dict:
+DEFAULT_AUDIO_PRESET = "mic"     # live sound, no delay; "spotify", "spotify_aux" and "aux" delay the music by 5 s
+
+
+def resolve_audio_config(infos: dict, plays_file: bool = False) -> dict:
     """
     Intelligently resolves audio devices (input, output) and fakeDelay
     based on infos['audio_preset'].
-    Supported presets: 'spotify', 'spotify_aux', 'aux', 'mic', 'custom',
-    and for live sound with no delay 'live_computer', 'live_aux', 'live_usb'.
+    Live sound, no delay: 'mic' (the default), 'live_computer', 'live_aux', 'live_usb'.
+    The music delayed by 5 s, so the lights know what is coming: 'spotify', 'spotify_aux', 'aux'.
+    'custom' keeps the values of the file.
+    `plays_file`: the program plays a song itself, so it is heard from this computer's output, with that output's delay.
     """
     if not isinstance(infos, dict):
         return infos
 
-    preset = str(infos.get("audio_preset", "spotify")).lower().strip()
+    preset = str(infos.get("audio_preset", DEFAULT_AUDIO_PRESET)).lower().strip()
+    if plays_file and preset in ("mic", "live_aux", "live_usb"):
+        preset = "live_computer"
     infos["live_input"] = preset[5:] if preset.startswith("live_") else None     # computer, aux, usb
     if preset == "custom":
         return infos
+    if preset in ("spotify", "spotify_aux", "aux"):
+        infos["fakeDelay"] = 5.0        # kept even when the sound devices cannot be listed below
 
     import logging
     logger = logging.getLogger("AudioConfig")

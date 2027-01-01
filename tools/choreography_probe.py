@@ -83,10 +83,15 @@ def make_listener(
     nb_bands: int = PRODUCTION_VISUAL_FFT_BANDS,
     analyzer_class: Any = None,      # None: the main analyzer (music.api DEFAULT_ANALYZER_MODEL)
 ) -> Listener:
-    """Create a production Listener with zero artificial ADC buffer delay."""
+    """Create a production Listener. Live sound: the centre of its window is half a window old."""
     listener = Listener(build_listener_infos(nb_bands), analyzer_class=analyzer_class)
-    listener.dynamic_audio_latency = 0.0
+    listener.dynamic_audio_latency = window_lag(listener) / 44100.0
     return listener
+
+
+def window_lag(listener: Listener) -> int:
+    """Samples to take off the centre of the window so that, live, it ends at the sound heard now."""
+    return 0 if listener.analyzer.lookahead_seconds > 0 else WINDOW // 2
 
 
 def step_listener(listener: Listener, mono: np.ndarray, center_sample: int, clock: OfflineClock) -> None:
@@ -164,7 +169,7 @@ def capture_telemetry(
         listener = make_listener(nb_bands=nb_bands)
         total_frames = warmup_frames + eval_frames
         for i in range(total_frames):
-            center_sample = pos0 + (i - warmup_frames) * HOP
+            center_sample = pos0 + (i - warmup_frames) * HOP - window_lag(listener)
             step_listener(listener, mono, center_sample, clock)
             if i >= warmup_frames:
                 idx = i - warmup_frames
@@ -217,7 +222,7 @@ def run_mode_on_audio(
                 if i == warmup_frames:
                     for ch in muted_channels:
                         proxy.set_muted(ch, True)
-                center_sample = pos0 + (i - warmup_frames) * HOP
+                center_sample = pos0 + (i - warmup_frames) * HOP - window_lag(listener)
                 step_listener(listener, mono, center_sample, clock)
                 ctx = getattr(listener, "context", None)
                 raw_scene = getattr(ctx, "scene", None) if ctx is not None else None
@@ -284,7 +289,7 @@ def _run_modes_batch_on_audio(
                     for _, cond, proxy, _, _, _ in runners:
                         for ch in cond:
                             proxy.set_muted(ch, True)
-                center_sample = pos0 + (i - warmup_frames) * HOP
+                center_sample = pos0 + (i - warmup_frames) * HOP - window_lag(listener)
                 step_listener(listener, mono, center_sample, clock)
                 ctx = getattr(listener, "context", None)
                 raw_scene = getattr(ctx, "scene", None) if ctx is not None else None

@@ -229,7 +229,7 @@ class AudioAnalyzer(BaseAudioAnalyzer):
         super().__init__(ingestion, infos, config=self.config)
 
         self.decay_base = float(infos.get("decay_base", 0.98))
-        self.lookahead_seconds = float(infos.get("fakeDelay", 5.0))
+        self.lookahead_seconds = float(infos.get("fakeDelay", 0.0))
         self.odf_fps = 60.0
         self.btrack_fps = self.odf_fps  # backwards compatibility alias
 

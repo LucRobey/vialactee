@@ -17,9 +17,9 @@ Sibling of [`mood_contract.md`](mood_contract.md) and [`transition_contract.md`]
 
 | # | Door | Dir | Trust | Shape (in `music/api.py`) | Notes |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Construction | in | ⚙️ CONFIG | `Listener(infos, analyzer_class=None)` | Reads `useMicrophone`, `fakeDelay` (`5.0 s`), `analyzer_model`, `luminosity`, `sensibility`, `led_latency`, `audio_output_latency`, and `musical_context`. |
+| 1 | Construction | in | ⚙️ CONFIG | `Listener(infos, analyzer_class=None)` | Reads `useMicrophone`, `fakeDelay` (`0.0 s`, live sound; `5.0 s` as an option), `analyzer_model`, `luminosity`, `sensibility`, `led_latency`, `audio_output_latency`, and `musical_context`. |
 | 2 | PCM Audio Stream | in | 🟢 Physical | `listener.process_raw_audio(audio_data)` | Accepts a 4096-sample `float64`/`float32` PCM chunk (`44.1 kHz`) and updates 16-band Mel, 32-band Mel, and 12-bin chroma arrays in place. |
-| 3 | Driving Clock & Reset | in | ⚙️ Lifecycle | `listener.update(fixed_dt=None)`, `listener.reset()`, `listener.begin_display_frame()` | `update` ticks ingestion envelopes, rhythm analyzer, 5.0 s ring buffer, and `listener.context`; it is called by the audio connector, 60 times per second of music. `begin_display_frame` is called by the display loop once per frame (§1.1). |
+| 3 | Driving Clock & Reset | in | ⚙️ Lifecycle | `listener.update(fixed_dt=None)`, `listener.reset()`, `listener.begin_display_frame()` | `update` ticks ingestion envelopes, rhythm analyzer, delay ring buffer, and `listener.context`; it is called by the audio connector, 60 times per second of music. `begin_display_frame` is called by the display loop once per frame (§1.1). |
 | 4 | Runtime Gain & Latency | in/out | ⚙️ CONFIG / 🟢 HIGH | `listener.luminosite`, `listener.sensi`, `listener.dynamic_audio_latency` | Live UI brightness/sensitivity sliders and PortAudio latency calibration setter. |
 | 5 | `Listener` Signals | out | 🟢 / 🟡 / 🟠 / ⚙️ | `ListenerProtocol` (43 `@property` attributes) | Speaker-aligned ($T_{\text{speaker}}$) and lookahead ($T_{\text{lookahead}}$) signals (§2). |
 | 6 | `MusicalContextEngine` | out | 🟢 / 🟡 / 🟠 | `listener.context` (`MusicalContextProtocol`, 31 `@property` attributes) | Unified 3-tier kinetics, macro scenes, and micro badges (§3). |
@@ -42,7 +42,9 @@ Sibling of [`mood_contract.md`](mood_contract.md) and [`transition_contract.md`]
 
 ## 1. Dual Time-Horizon Invariant: $T_{\text{speaker}}$ vs $T_{\text{lookahead}}$
 
-Because the Anticipation Flywheel ("Oracle") inspects a 5.0-second lookahead window (`fakeDelay = 5.0 s`) to lock onto tempo and phase without causal lag, `Listener` maintains **two distinct time horizons**:
+**The default is live sound (`fakeDelay = 0.0`, presets `mic` and `live_*`): there is no look-ahead and both horizons are the same instant.** Beats are guessed ahead (`music/LiveBeatPlanner.py`, [`rhythm_engine.md`](../architecture/rhythm_engine.md) §2.D3), and `Listener.tap_beat(at=None)` / `Listener.auto_beat()` let someone tap the beat or go back to the guessed one. `BUILDUP`, `DROP_IMPACT`, `drop_countdown` and the slots `drop` and `buildup` need the look-ahead and stay silent; the gradients stay at 0. Every new signal, mode and transition must work this way.
+
+As an option (`fakeDelay = 5.0 s`, presets `spotify`, `spotify_aux`, `aux`) the analyzer hears 5.0 seconds ahead of the speakers, and `Listener` maintains **two distinct time horizons**:
 
 ```
 Audio Stream (T_lookahead = t) ──► AudioIngestion + Rhythm Analyzer (live_*)
@@ -59,8 +61,6 @@ Speaker Output (T_speaker = t - 5.0s) ──► Listener delayed properties + Mu
 2. **Lookahead Properties ($T_{\text{lookahead}}$, `live_*` prefix & gradients):**
    * Reflect the audio stream 5.0 seconds *ahead* of the speakers (`live_asserved_total_power`, `live_rhythm_salience`, `live_beat_trust`, `live_asserved_novelty`, `live_combined_novelty`, `live_is_song_change`, `live_is_verse_chorus_change`, plus `salience_gradient` $\Delta R$ and `power_gradient` $\Delta P$).
    * Consumed internally by `MusicalContextEngine` (to compute `BUILDUP` ramps and `drop_countdown`) and by `transitions/` (to pre-schedule transitions before a song boundary or drop reaches the speakers).
-
-With live sound (`fakeDelay = 0.0`, preset `mic`) there is no look-ahead: both horizons are the same instant, beats are guessed ahead (`music/LiveBeatPlanner.py`, [`rhythm_engine.md`](../architecture/rhythm_engine.md) §2.D3), and `Listener.tap_beat(at=None)` / `Listener.auto_beat()` let someone tap the beat or go back to the guessed one.
 
 ### 1.1 One-Frame Signals and the Display Loop
 
@@ -128,8 +128,8 @@ Structural boundary heuristics, lookahead-minus-speaker gradients, and uncalibra
 | `smoothed_chroma_values` | `np.ndarray (12,) float64` | $\ge 0.0$ | $T_{\text{speaker}}$ | ADSR-smoothed 12-pitch-class chromagram magnitudes; uncalibrated against broadband percussion/harmonics. |
 | `is_song_change` | `bool` | `True` / `False` | $T_{\text{speaker}}$ | Speaker-delayed song change boundary flag. |
 | `is_verse_chorus_change` | `bool` | `True` / `False` | $T_{\text{speaker}}$ | Speaker-delayed structural section boundary flag. |
-| `live_is_song_change` | `bool` | `True` / `False` | $T_{\text{lookahead}}$ | Lookahead song change boundary flag (5.0 s ahead of speakers). |
-| `live_is_verse_chorus_change` | `bool` | `True` / `False` | $T_{\text{lookahead}}$ | Lookahead structural section boundary flag (5.0 s ahead of speakers). |
+| `live_is_song_change` | `bool` | `True` / `False` | $T_{\text{lookahead}}$ | Lookahead song change boundary flag (5.0 s ahead of speakers with the look-ahead, at once with live sound). |
+| `live_is_verse_chorus_change` | `bool` | `True` / `False` | $T_{\text{lookahead}}$ | Lookahead structural section boundary flag (5.0 s ahead of speakers with the look-ahead, at once with live sound). |
 | `asserved_novelty` | `float` | $[0.0, 1.0]$ | $T_{\text{speaker}}$ | Speaker-delayed ADSR-normalized structural novelty score. |
 | `combined_novelty` | `float` | $\ge 0.0$ | $T_{\text{speaker}}$ | Speaker-delayed raw STM-vs-LTM Euclidean novelty score. |
 | `live_asserved_novelty` | `float` | $[0.0, 1.0]$ | $T_{\text{lookahead}}$ | Lookahead ADSR-normalized structural novelty score. |

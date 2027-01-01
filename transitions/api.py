@@ -56,7 +56,7 @@ class MusicSnapshot:
     is_verse_chorus_change: bool = False
     live_is_song_change: bool = False
     live_is_verse_chorus_change: bool = False
-    lookahead_seconds: float = 5.0
+    lookahead_seconds: float = 0.0      # live sound; 5.0 with the presets that delay the music
     drop_countdown: float = 0.0
     is_drop_imminent: bool = False
 

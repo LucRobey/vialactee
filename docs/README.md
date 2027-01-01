@@ -41,7 +41,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
   2. **[`AXIOM-02_ZERO_ALLOCATION.md`](./axioms/AXIOM-02_ZERO_ALLOCATION.md)** — Zero Dynamic Heap Allocations in Hot Path & Decoupled Telemetry
   3. **[`AXIOM-03_HARDWARE_GEOMETRY.md`](./axioms/AXIOM-03_HARDWARE_GEOMETRY.md)** — Physical Chandelier Geometry & Vertical Bottom-Up Invariant
   4. **[`AXIOM-04_NETWORK_PROTOCOLS.md`](./axioms/AXIOM-04_NETWORK_PROTOCOLS.md)** — UDP Packet MTU Safety ($\le 1,202\text{ B}$) & WebSocket Throttling ($\le 10\text{ Hz}$)
-  5. **[`AXIOM-05_LOOKAHEAD_SYNC.md`](./axioms/AXIOM-05_LOOKAHEAD_SYNC.md)** — 5.0s Lookahead Buffer & Speaker Cone Back-Projection, or beats predicted ahead with live sound ($< 50\text{ ms}$)
+  5. **[`AXIOM-05_LOOKAHEAD_SYNC.md`](./axioms/AXIOM-05_LOOKAHEAD_SYNC.md)** — Live sound by default, beats predicted ahead ($< 50\text{ ms}$); 5.0s look-ahead with speaker back-projection as an option
   6. **[`AXIOM-06_PERCEPTUAL_RHYTHM.md`](./axioms/AXIOM-06_PERCEPTUAL_RHYTHM.md)** — Perceptual Invariance, Graceful Confidence Decay & `is_real_beat` Strobe Gating
   7. **[`AXIOM-07_CODE_GOVERNANCE.md`](./axioms/AXIOM-07_CODE_GOVERNANCE.md)** — 500-Line Module Cap, Monotonic Ratchet & Automated Test Enforcement
   8. **[`AXIOM-08_RESEARCH_REGRESSION.md`](./axioms/AXIOM-08_RESEARCH_REGRESSION.md)** — Research Integrity: truth, scoreboard, per-signal gate, the owner's decision
@@ -67,7 +67,7 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 ### System Architecture (`docs/architecture/`)
 - **[`system_overview.md`](./architecture/system_overview.md)** — High-Level Dataflow, Dual-Loop Concurrency Model & Module Map
 - **[`core_orchestrator.md`](./architecture/core_orchestrator.md)** — `Mode_master`, `Segment` Dual-Buffer Lifecycle, `TransitionBridge`, `CommandRouter` & `AppConfigStore`
-- **[`audio_pipeline.md`](./architecture/audio_pipeline.md)** — Audio Ingestion, Dual-Resolution Mel Filterbanks (16 & 32 Bands), 12-Tone Chromagram & 5.0s Delay Queue
+- **[`audio_pipeline.md`](./architecture/audio_pipeline.md)** — Audio Ingestion, Dual-Resolution Mel Filterbanks (16 & 32 Bands), 12-Tone Chromagram & Optional 5.0s Delay Queue
 - **[`rhythm_engine.md`](./architecture/rhythm_engine.md)** — Multi-Band Onset Engine, Dyadic Metrical Hierarchy, Anticipation Flywheel ("Oracle") & Structural Novelty
 - **[`structural_novelty.md`](./architecture/structural_novelty.md)** — Short-Term vs Long-Term Memory (STM/LTM) Novelty, Verse/Chorus Boundaries & Song-Cut Detection
 - **[`musical_context_engine.md`](./architecture/musical_context_engine.md)** — 3-Tier Visual Conductor (`MusicalContextEngine`): Continuous Kinetics, 4 Macro Scenes & Micro Badges
