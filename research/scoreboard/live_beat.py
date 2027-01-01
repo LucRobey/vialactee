@@ -48,9 +48,11 @@ MIX_SONG_S, MIX_FADE_S = 60.0, 8.0
 FOUND_BEATS = 8                                 # a song is found from the first of 8 beats in a row lit, none in between
 
 
-def replay(mono: np.ndarray, kicks: Optional[List[Tuple[float, float, bool]]] = None) -> np.ndarray:
+def replay(mono: np.ndarray, kicks: Optional[List[Tuple[float, float, bool]]] = None,
+           watch: Optional[Tuple[Tuple[str, ...], List[tuple]]] = None) -> np.ndarray:
     """Play a song into the microphone. Returns the times the lamps light for a beat. `kicks` receives, for each picture,
-    when the lamps show it, its `kick` and its `kick_present`."""
+    when the lamps show it, its `kick` and its `kick_present`; `watch`: names of slots, and a list that
+    receives for each picture when the lamps show it, then these slots (0 when empty)."""
     from connectors.Local_Microphone import Local_Microphone
     from music.api import Listener
     from tools.listener_config import build_listener_infos
@@ -79,6 +81,8 @@ def replay(mono: np.ndarray, kicks: Optional[List[Tuple[float, float, bool]]] = 
                     lit.append(now + 1.0 / DISPLAY_FPS + LAMP_S)
                 if kicks is not None:
                     kicks.append((now + 1.0 / DISPLAY_FPS + LAMP_S, listener.signals.kick or 0.0, bool(listener.signals.kick_present)))
+                if watch is not None:
+                    watch[1].append((now + 1.0 / DISPLAY_FPS + LAMP_S, *(float(getattr(listener.signals, s) or 0.0) for s in watch[0])))
     return np.array(lit)
 
 

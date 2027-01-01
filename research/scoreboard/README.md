@@ -23,6 +23,7 @@ main analyzer. `--out FOLDER` writes the two files to another folder (one per re
 | `live_beat.py` | does the light land on the beat with live sound and no delay: 20 known songs, 10 new ones, a DJ mix, a rough room, through the real microphone connector; writes `runs/live_beat/scores.json` |
 | `live_input.py` | does the live beat score as well through a real input (the computer's own sound, aux, USB) as from the files: plays the known songs in real time on an output; writes `runs/live_input/<input>.json` |
 | `live_kick.py` | is the kick lit in time with live sound: `kick` and `kick_present` at the lamps on the open and the check songs; writes `runs/live_kick/scores.json` |
+| `live_signals.py` | `snare`, `bar_position` and `breakdown` with live sound, at the lamps, on the open and the check songs; writes `runs/live_signals/scores.json` |
 | `compare.py` | before and after of two models of one run: the gate, the new signals on open and check tracks, the cost per tick |
 
 ## A research run

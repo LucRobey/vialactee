@@ -33,6 +33,7 @@ Whenever an agent performs work on this repository:
 
 | Date | Session File | Agent / Author | Topic / Goal | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| **2027-01-01** | [`2027-01-01_live_snare_bar_breakdown.md`](2027-01-01_live_snare_bar_breakdown.md) | Claude | Live sound: the snare is guessed ahead and lit on time, the first beat of the bar is counted right with the lamps' delay, the end of a break is heard after 0.1 s | COMPLETED |
 | **2026-12-31** | [`2026-12-31_live_sound_by_default.md`](2026-12-31_live_sound_by_default.md) | Claude Opus 5.6 | Live sound, with no look-ahead, is the default of the program, the tools and the documents; the 5 s look-ahead stays as an option | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_strict_present.md`](2026-12-29_music_lab_cycle_strict_present.md) | Claude | Music lab, `vocal_present` (M53): the strict network votes too; false voices 4.7 to 4.0%, missed singing 33 to 30%; approved, in the main analyser | COMPLETED |
 | **2026-12-29** | [`2026-12-29_music_lab_cycle_new_part.md`](2026-12-29_music_lab_cycle_new_part.md) | Claude | Music lab, `section_change` (M54): the owner's ear in the reference of three songs; a new rule goes from 31 to 39 on the check songs, five of them get worse; in a blind listening 20 of its 21 marks are right (today 15 of 20), 1.5 s late; approved, in the main analyzer | DONE |
