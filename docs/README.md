@@ -27,7 +27,8 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 | **Spatial Transitions (`transitions/`)** | [`docs/contracts/transition_contract.md`](./contracts/transition_contract.md)<br/>[`docs/architecture/core_orchestrator.md`](./architecture/core_orchestrator.md) | [`docs/architecture/system_overview.md`](./architecture/system_overview.md) |
 | **Mood Palettes & Scene Crossfades (`mood/`)** | [`docs/contracts/mood_contract.md`](./contracts/mood_contract.md) | [`docs/architecture/musical_context_engine.md`](./architecture/musical_context_engine.md) |
 | **Core Orchestrator & Segment Loop (`core/`)** | [`docs/architecture/core_orchestrator.md`](./architecture/core_orchestrator.md)<br/>[`docs/architecture/system_overview.md`](./architecture/system_overview.md) | [`docs/reference/configuration_schemas.md`](./reference/configuration_schemas.md) |
-| **Web Remote Interface (`wabb-interface/` & `connectors/`)** | [`docs/architecture/api_and_wire_protocol.md`](./architecture/api_and_wire_protocol.md) | [`docs/manuals/web_interface_manual.md`](./manuals/web_interface_manual.md)<br/>[`docs/manuals/web_ui_design_system.md`](./manuals/web_ui_design_system.md) |
+| **The App (`app/`, `core/*Commands.py`, `light_guard/`), opened by `try_the_app.bat`** | [`docs/contracts/app_contract.md`](./contracts/app_contract.md)<br/>[`docs/architecture/core_orchestrator.md`](./architecture/core_orchestrator.md) | [`docs/manuals/light_guard.md`](./manuals/light_guard.md)<br/>[`docs/manuals/chandelier.md`](./manuals/chandelier.md) |
+| **Old Web Page (`wabb-interface/`), off by default, replaced by the app** | [`docs/architecture/api_and_wire_protocol.md`](./architecture/api_and_wire_protocol.md) | [`docs/manuals/web_interface_manual.md`](./manuals/web_interface_manual.md)<br/>[`docs/manuals/web_ui_design_system.md`](./manuals/web_ui_design_system.md) |
 | **Hardware, ESP32 UDP & Raspberry Pi (`hardware/`)** | [`docs/architecture/hardware_abstraction.md`](./architecture/hardware_abstraction.md)<br/>[`docs/reference/coordinates_matrix.md`](./reference/coordinates_matrix.md) | [`docs/manuals/raspberry_pi_deployment.md`](./manuals/raspberry_pi_deployment.md) |
 | **Research Labs (`research/`): the music lab (`research/scoreboard/`) and the choreography lab (`research/choreography/`)** | [`research/README.md`](../research/README.md)<br/>[`research/scoreboard/README.md`](../research/scoreboard/README.md)<br/>[`research/choreography/README.md`](../research/choreography/README.md)<br/>[`research/truth/README.md`](../research/truth/README.md)<br/>[`docs/axioms/AXIOM-08_RESEARCH_REGRESSION.md`](./axioms/AXIOM-08_RESEARCH_REGRESSION.md) | [`.agents/skills/vialactee-researcher/SKILL.md`](../.agents/skills/vialactee-researcher/SKILL.md)<br/>[`.agents/skills/vialactee-choreographer/SKILL.md`](../.agents/skills/vialactee-choreographer/SKILL.md)<br/>[`.agents/skills/vialactee-research-manager/SKILL.md`](../.agents/skills/vialactee-research-manager/SKILL.md) |
 
@@ -55,8 +56,9 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 - **[`docs/contracts/README.md`](./contracts/README.md)** — Overview of the 4 Sealed Sectors (`music/`, `mood/`, `transitions/`, `modes/`)
 - **[`music_analyzer_contract.md`](./contracts/music_analyzer_contract.md)** — `music.api` Front Door, Listener Signals, `MusicalContext` & Signal Trust Ratings
 - **[`mood_contract.md`](./contracts/mood_contract.md)** — `mood.api` Front Door, Curated Palettes, `2.5s` Cosine Crossfade & `MoodModifiers`
-- **[`transition_contract.md`](./contracts/transition_contract.md)** — `transitions.api` Front Door, 23 Transition Techniques & Cooperative Mode Handshake
+- **[`transition_contract.md`](./contracts/transition_contract.md)** — `transitions.api` Front Door, 30 Transitions & Cooperative Mode Handshake
 - **[`mode_contract.md`](./contracts/mode_contract.md)** — `modes/` Sector Contract, Input/Output Doors, Signal Trust Handling & Perceptual Laws
+- **[`app_contract.md`](./contracts/app_contract.md)** — The App: Its Three Places (Tonight, Create, Setup), Scenes, Decks, Cue Lists, the Map of When Each Effect Comes Up & the Saved Setup
 - **[`global_mode_contract.md`](./contracts/global_mode_contract.md)** — `modes/` (`IS_GLOBAL = True`) Global Installation Contract, 5 Doors, `SegmentSpatialProfile`, 10 Perceptual/Architectural Laws & the three families (field, cast, ensemble)
 
 ---
@@ -91,8 +93,8 @@ All documentation in this repository is governed by a strict **5-Tier Documentat
 - **[`light_guard.md`](./manuals/light_guard.md)** — Light Guard, the Program That Sends the Light by Art-Net & Keeps It When the App Stops
 - **[`chandelier.md`](./manuals/chandelier.md)** — The Chandelier Page: Draw the Strips, Make the Zones, Go From One Chandelier to Another
 - **[`midi.md`](./manuals/midi.md)** — MIDI: a Note on Each Beat, and the Clock, for a Lighting Console
-- **[`web_interface_manual.md`](./manuals/web_interface_manual.md)** — Operating & Connecting to the React `wabb-interface` (Live Deck, Topology, Mode Settings, System)
-- **[`web_ui_design_system.md`](./manuals/web_ui_design_system.md)** — Tactile Lego Design System, `LEGO_MATH` 30px Stud Grid, `<FitBoard>` & Component Architecture
+- **[`web_interface_manual.md`](./manuals/web_interface_manual.md)** — The Old Web Page `wabb-interface` (Live Deck, Topology, Mode Settings, System), Off by Default, Replaced by the App
+- **[`web_ui_design_system.md`](./manuals/web_ui_design_system.md)** — The Look of the Old Web Page: Tactile Lego Design System, `LEGO_MATH` 30px Stud Grid, `<FitBoard>` & Component Architecture
 
 ---
 

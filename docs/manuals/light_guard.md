@@ -56,6 +56,10 @@ public, because the old web app has no PIN.
 
 ## The full app
 
+Double-click `try_the_app.bat` to open it: it starts Light Guard and the app with the sound of this computer, and opens the
+browser. Until a controller is chosen in Sound and lamps, the light goes to simulated lamps. `try_the_app.bat --live aux` or
+`--live usb` takes another input.
+
 The Light Guard window also shows the address of the full app: the same one, followed by `/app/`. It has
 the same PIN and works on a computer or a phone. It shows the real light in Preview Output, and has the
 Storage Places, `New look` (other effects from the next beat), Tap, Master and Blackout. If the engine

@@ -1,12 +1,14 @@
 # Web Interface Operator Manual (Wabb-Interface)
 
+> **This is the old web page.** It is off by default (`startServer` is `false`) and has no PIN: do not turn it on in public. The app replaces it: double-click `try_the_app.bat` ([app contract](../contracts/app_contract.md), [Light Guard](./light_guard.md)).
+
 > **Location:** `docs/manuals/web_interface_manual.md` (Tier 2 Operational Manual)  
 > **Source Directory:** [`wabb-interface/`](../../wabb-interface/)  
 > **Backend Connector:** [`connectors/Connector.py`](../../connectors/Connector.py)  
 > **Wire Protocol:** [`docs/architecture/api_and_wire_protocol.md`](../architecture/api_and_wire_protocol.md)  
 > **UI Design System:** [`docs/manuals/web_ui_design_system.md`](./web_ui_design_system.md)
 
-The **Wabb-Interface** is the real-time web remote controller for the Vialactée chandelier, built with React 18, TypeScript, Vite, and Tailwind CSS. It communicates with the Python backend via `GET /api/topology` and a full-duplex WebSocket (`ws://<ip>:8080/ws`).
+The **Wabb-Interface** is the old real-time web remote controller for the Vialactée chandelier, built with React 18, TypeScript, Vite, and Tailwind CSS. It communicates with the Python backend via `GET /api/topology` and a full-duplex WebSocket (`ws://<ip>:8080/ws`).
 
 ---
 
