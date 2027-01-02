@@ -92,7 +92,7 @@ class TestDataShapes(unittest.TestCase):
     def test_music_snapshot_constructible_with_no_arguments(self):
         m = MusicSnapshot()
         self.assertEqual(m.scene, "CHILL")
-        self.assertEqual(m.lookahead_seconds, 5.0)
+        self.assertEqual(m.lookahead_seconds, 0.0)
 
     def test_installation_snapshot_dimensions_are_optional(self):
         self.assertIsNone(InstallationSnapshot().room_bounds)
@@ -120,7 +120,7 @@ class TestFrontDoor(unittest.TestCase):
     def test_front_door_exposes_every_door(self):
         expected = {
             "set_installation", "set_installation_snapshot", "update", "acknowledge",
-            "request_next", "request_drop", "set_locked", "settle", "set_auto_interval",
+            "request_next", "request_drop", "set_locked", "set_style_choice", "set_when", "settle", "set_auto_interval",
             "blend", "get_status", "configure", "allocate_initial",
             "set_layers", "set_scene", "restart_interval",
         }

@@ -2,7 +2,7 @@
 music/VocalPresentSignal.py and the `note_bands` of music/AudioIngestion.py: the `vocal_present` slot (contract section 6).
 
 The slot waits for the speakers and answers True or False, silence and a still chord are not a voice, the
-score is the mean of the two networks written out from the formulas, the volume does not matter, a bad frame leaves no trace, reset
+score is the mean of the two networks written out from the formulas, the ears vote with two limits, the volume does not matter, a bad frame leaves no trace, reset
 forgets everything, and a tick allocates nothing (AXIOM-02).
 """
 import tracemalloc
@@ -12,8 +12,9 @@ import unittest
 import numpy as np
 
 from music.AudioIngestion import AudioIngestion
+from music.FamilyEar import STRICT, FamilyEar
 from music.MusicSignals import MusicSignals
-from music.VocalPresentSignal import NET, NOTES_NET, THRESHOLD, VocalPresentSignal
+from music.VocalPresentSignal import NET, NOTES_NET, OFF, ON, THRESHOLD, VocalPresentSignal
 
 FPS = 60
 LOOKAHEAD = 1.0
@@ -76,6 +77,28 @@ class TestVocalPresentSignal(unittest.TestCase):
     def test_the_answer_is_the_score_above_the_threshold(self):
         seen, scores, _, _ = _run(lambda k: NOISE[k % 600], 600)
         self.assertEqual(seen, [bool(s > THRESHOLD) for s in scores])
+
+    def test_the_ears_vote_with_two_limits(self):
+        front = types.SimpleNamespace(multiband_fft_values=np.zeros(32), note_bands=np.zeros(120), bass_powers=np.zeros(11))
+        ears = [types.SimpleNamespace(available=True, voice_level=0.0, out=np.zeros(5)) for _ in range(2)]
+        signal, record, rng, held = VocalPresentSignal(front, 0.0, tuple(ears)), MusicSignals(), np.random.default_rng(2), 0
+        record.loudness = 0.5
+        for k in range(1200):
+            if k % 3 == 0:
+                ears[0].voice_level, ears[1].voice_level, ears[1].out[1] = rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0, 14)
+            front.multiband_fft_values[:], front.note_bands[:] = NOISE[k % 600], HEARD[k % 600]
+            before = signal.on
+            signal.update(k / FPS, 1.0 / FPS, record)
+            if signal.stepped:
+                vote = (2 * signal.score + ears[1].out[1] + 10 * ((ears[0].voice_level + ears[1].voice_level) / 2 - 0.3)) / 3
+                self.assertEqual(signal.on, bool(vote > (OFF if before else ON)))
+                held += before and OFF < vote <= ON
+            self.assertIs(record.vocal_present, bool(signal.on))
+        self.assertGreater(held, 0)                                             # the lower limit has been used
+
+    def test_ears_that_cannot_hear_do_not_vote(self):
+        front = _front()                                                        # no `bass_powers`
+        self.assertIsNone(VocalPresentSignal(front, 0.0, (FamilyEar(front), FamilyEar(front, STRICT)))._ears)
 
     def test_the_networks_are_the_ones_that_were_graded(self):
         """The plain formulas of the head of the file, written out, give the same score."""

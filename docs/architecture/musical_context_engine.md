@@ -44,7 +44,7 @@ The **Unified 3-Tier Musical Context Engine** replaces fragmented, ad-hoc DSP th
                                 │
                                 ▼
                  ┌──────────────────────────────┐
-                 │    MultiBandOnsetAnalyzer    │ ◄── Lookahead T_lookahead = T_spk + 5.0s
+                 │    MultiBandOnsetAnalyzer    │ ◄── T_spk with live sound (T_spk + 5.0s with the look-ahead)
                  │   • live_rhythm_salience     │
                  │   • live_power / novelty     │
                  └──────────────┬───────────────┘
@@ -122,6 +122,7 @@ SALIENCE (S)     │                      │                      │
    - **Signature:** Beat-driven section, steady rhythmic lock ($S \ge 0.45$ or $T \ge 0.50 \land P \ge 0.35$).
    - **Visual Direction:** Snappy rhythmic animations, locked geometric traveling waves, high-contrast pulses.
 3. **`MusicalScene.BUILDUP`** (`"BUILDUP"`):
+   - **Only with the look-ahead.** With live sound, the default, `BUILDUP` is never entered, and neither is `DROP_IMPACT`, which only follows it: the scenes are `CHILL` and `GROOVE`.
    - **Signature:** Pre-drop tension ramp armed by predictive lookahead ($\Delta R \ge 0.40 \lor \Delta P \ge 0.35 \lor \text{silence cut}$).
    - **Visual Direction:** Spatial contraction towards center, rising strobe speed, warm saturation shift, dramatic blackout on imminent landing.
 4. **`MusicalScene.DROP_IMPACT`** (`"DROP_IMPACT"`):

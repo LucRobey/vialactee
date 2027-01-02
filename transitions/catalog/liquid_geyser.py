@@ -6,6 +6,7 @@ import math
 from typing import Optional
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import TransitionFamily as F, TransitionSpec, norm_coords
 
 
@@ -69,6 +70,7 @@ def apply_liquid_geyser(
 
 SPEC = TransitionSpec(
     name="liquid_geyser",
+    when=When(style=-2),
     families=frozenset({F.ROOM_SWEEP_2D}),
     duration=3.4,
     kind="spatial_spectacle",

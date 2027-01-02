@@ -179,7 +179,7 @@ class TestTap(unittest.TestCase):
 
 class TestTapFromOutside(unittest.TestCase):
     def test_listener_taps_only_when_the_sound_is_live(self):
-        infos = build_listener_infos()
+        infos = build_listener_infos(lookahead_seconds=5.0)
         self.assertIsNone(Listener(infos).tap_beat())
         self.assertFalse(Listener(infos).auto_beat())
         live = Listener({**infos, "fakeDelay": 0.0})

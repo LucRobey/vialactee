@@ -16,7 +16,7 @@ fall within NEAR_S of it, so a stray hit in a calm passage does not count. With 
 
 - it cannot know that the kick will come back: the end of a song after the last kick reads as a breakdown;
 - a sound taken for a kick in a calm passage hides the breakdown (Pumped Up Kicks);
-- it uses the look-ahead. Without it, it would turn on GAP_S after the last kick.
+- it uses the look-ahead. With live sound music/LiveBreakdown.py takes its place.
 
 Real-time (AXIOM-02): fixed-size arrays created in __init__, no array created in update().
 """

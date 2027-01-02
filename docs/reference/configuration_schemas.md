@@ -46,11 +46,11 @@ The root configuration file governing server launch, audio ingestion, hardware d
 
 | Key | Type | Default | Accepted Values | Subsystem | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `audio_preset` | string | `"spotify"` | `"spotify"`, `"spotify_aux"`, `"aux"`, `"mic"`, `"live_computer"`, `"live_aux"`, `"live_usb"`, `"custom"` | `Configuration_manager`, `Local_Microphone`, `AudioAnalyzer` | High-level audio routing preset. Automatically sets device IDs, channels, and delay. |
+| `audio_preset` | string | `"mic"` | `"mic"`, `"live_computer"`, `"live_aux"`, `"live_usb"`, `"spotify"`, `"spotify_aux"`, `"aux"`, `"custom"` | `Configuration_manager`, `Local_Microphone`, `AudioAnalyzer` | High-level audio routing preset. Automatically sets device IDs, channels, and delay. |
 | `useMicrophone` | boolean | `true` | `true`, `false` | `Local_Microphone`, `AudioIngestion` | Master switch for audio capture. If `false`, audio ingestion is disabled entirely. |
 | `input_device_id` | int / string / null | `null` | Device index or partial name | `Local_Microphone` | Explicit input audio device override. Ignored unless preset is `"custom"` or device not found. |
 | `output_device_id` | int / string / null | `null` | Device index or partial name | `Local_Microphone` | Explicit output audio device override for delayed lookahead playback. |
-| `fakeDelay` | float | `5.0` | $\ge 0.0$ (typically `0.0` or `5.0`) | `AudioAnalyzer`, `Listener`, `Local_Microphone` | Lookahead anticipation duration in seconds. When $> 0$, audio is delayed before speaker output. |
+| `fakeDelay` | float | `0.0` | $\ge 0.0$ (typically `0.0` or `5.0`) | `AudioAnalyzer`, `Listener`, `Local_Microphone` | Lookahead anticipation duration in seconds: `0.0` is live sound, the default; `"spotify"`, `"spotify_aux"` and `"aux"` set `5.0`. When $> 0$, audio is delayed before speaker output. |
 | `live_input_name` | string / null | `null` | Part of a device name | `Configuration_manager`, `Local_Microphone` | With a `live_*` preset: which input (or, for `live_computer`, which output) to listen to, when the right one is not found alone. Also `--live-name`. |
 | `live_input_latency` | object | `{}` | `{"computer": s, "aux": s, "usb": s}` | `Local_Microphone` | Seconds between the music being heard and its sound reaching the program, beyond what the sound card reports, for each `live_*` input. To be measured once per computer (slow-motion video): on Windows the reported times are not reliable. Without it the lights come that much late. |
 | `hardware_profile` | string | `"full"` | `"full"`, `"small"` | `Configuration_manager`, `HardwareFactory`, `Mode_master` | Physical chandelier profile. `"full"` (1,304 LEDs, 11 segs, 2 channels) or `"small"` (249 LEDs, 3 segs, 1 channel). |
@@ -61,6 +61,7 @@ The root configuration file governing server launch, audio ingestion, hardware d
 | `show_music_analyser_panel` | boolean | `true` | `true`, `false` | `Main.py`, `Fake_leds` | In simulation, overlays the real-time DSP HUD (FFT bands, flux, BPM, beat triggers) on Pygame. |
 | `luminosity` | int | `50` | `0` to `100` | `AudioIngestion`, `Mode_master` | Master brightness percentage. Persisted across sessions when altered via Web UI. |
 | `sensibility` | int | `50` | `1` to `100` | `AudioIngestion`, `Mode_master` | Audio sensitivity gain percentage. Lower = less reactive, higher = triggers on quiet sounds. |
+| `style_choice` | bool | `true` | `true`, `false` | `transitions` (style) | Whether the style and the energy of the music count when modes and transitions are drawn. Changed live from the Live Deck or the desktop panel (hotkey `S`) and persisted. Absent from the file until it is changed. |
 | `auto_transition_time` | int | `80` | $\ge 10$ (seconds) | `Mode_master`, `transitions` (director) | Interval between automatic timer-driven transitions. Changed live from the Live Deck and persisted. |
 | `startup_grace_period` | float | `3.0` | $\ge 0.0$ (seconds) | `transitions` (director) | Initial stabilization grace period upon boot where automatic and musical transitions are suppressed. |
 | `analyzer_model` | string | `"MultiBandOnsetAudioAnalyzer"` | `"DyadicMetricalAudioAnalyzer"`, `"MultiBandOnsetAudioAnalyzer"`, `"AudioAnalyzer"` | `Listener`, `Mode_master`, `mode_studio`, `music_studio` | Active rhythm tracking model instantiated by `Listener`. `"MultiBandOnsetAudioAnalyzer"` (default, the main analyzer since 2026-11-27) provides 32-band onset derivatives and anti-phase disambiguation, plays beats planned on the onsets (`music/BeatPlanner.py`, since 2026-12-04), and writes the twelve signals `no_beat`, `bar_position`, `beat_strength`, `kick`, `kick_present`, `kick_level`, `band_bass`, `band_mid`, `band_high`, `brightness`, `loudness`, `fullness` of `listener.signals`; `"DyadicMetricalAudioAnalyzer"` (the default until 2026-11-27) is the same model plus a metrical sub-pulse arbiter that inserts half-beats and can double the reported tempo; `"AudioAnalyzer"` provides the single-ODF baseline and does not write the twelve signals; unknown names log a warning and use the default. |
@@ -83,15 +84,17 @@ The root configuration file governing server launch, audio ingestion, hardware d
 
 The `"audio_preset"` setting automates audio input and output device selection and sets the appropriate delay mode without requiring manual device IDs.
 
+**Live sound is the default** (`"mic"`, and the `live_*` presets): no look-ahead, only the sound heard so far. Presets 1 to 3 are the option with 5 s of look-ahead, for places where the program plays the music itself, such as a bar. A song file (`--song`) always goes to the output Windows is set to use, or the one the preset picks, with that output's `output_latency_by_device`; it is analyzed live unless the preset is one of the three.
+
 ```json
 {
-    "audio_preset": "spotify"
+    "audio_preset": "mic"
 }
 ```
 
 ### Supported Presets Detailed
 
-#### 1. `"spotify"` (Default — Spotify In, Windows Output with 5s Prediction)
+#### 1. `"spotify"` (Option — Spotify In, Windows Output with 5s Prediction)
 * **Goal:** Play Spotify on your computer, analyze 5s ahead for predictive lights, and play out with 5s delay through **the output Windows is set to use** (built-in speakers, or a Bluetooth speaker once you select it in Windows).
 * **Input Device:** Virtual Audio Cable (`"Line 1 (Virtual Audio Cable)"` / `"CABLE Output"`).
 * **Output Device:** The Windows default output, unless it is the virtual cable; then the first device named `"speakers"` / `"haut-parleur"`.
@@ -114,7 +117,7 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **`fakeDelay`:** `5.0s`.
 * **Audio Flow:** Audio enters through the 3.5mm jack, is analyzed 5s in advance, and plays out of the speakers 5 seconds later in sync with the chandelier.
 
-#### 4. `"mic"` (Ambient Room Microphone — Real-Time)
+#### 4. `"mic"` (Default — Ambient Room Microphone, Real-Time)
 * **Goal:** Chandelier reacts to live music or voices in the room via the laptop/PC microphone.
 * **Input Device:** Default system microphone.
 * **Output Device:** `None` (read-only `sd.InputStream`, output muted to prevent room acoustic feedback).
@@ -132,7 +135,7 @@ The `"audio_preset"` setting automates audio input and output device selection a
 * **Pulled out:** the calm look plays, and the input is opened again by itself when it is back (`docs/architecture/audio_pipeline.md` §1.1).
 * **Test:** `python -m research.scoreboard.live_input` plays known songs into the input and compares with the same songs read from files.
 
-* **From the app:** the Music Analyser page chooses the input, its device and its delay. `sound_input.json` (folder `config`) keeps them and wins over the command line and this file, until the program is started with other options (`core/SoundInput.py`).
+* **From the app:** the page Sound and lamps chooses the input, its device and its delay. `sound_input.json` (folder `config`) keeps them and wins over the command line and this file, until the program is started with other options (`core/SoundInput.py`).
 
 #### 6. `"custom"` (Manual Hardware Control)
 * **Goal:** Explicit manual device routing.
@@ -218,14 +221,16 @@ Maps human-readable visual mode names to Python module/class names in `/modes/`,
       "module": "Rainbow_mode",
       "class": "Rainbow_mode",
       "dna": { "energy": 0.35, "punch": 0.10, "rhythm": 0.20, "complexity": 0.30 },
+      "when": { "style": 0, "moment": 0 },
       "tags": ["lead:spectrum", "form:field", "origin:global", "color:own-hue", "layer:bed"]
     }
   ]
 }
 ```
 
-* **Two Lists:** `standard_modes` holds the 13 modes drawn segment by segment; `global_modes` holds the 16 Global Modes (`IS_GLOBAL = True`, see [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md)) drawn on the whole chandelier at once, with the same entry format. Every segment loads both lists; the transition sector casts from `standard_modes`, or from `global_modes` when the global scope is selected.
+* **Two Lists:** `standard_modes` holds the 18 modes drawn segment by segment; `global_modes` holds the 20 Global Modes (`IS_GLOBAL = True`, see [`docs/contracts/global_mode_contract.md`](../contracts/global_mode_contract.md)) drawn on the whole chandelier at once, with the same entry format. Every segment loads both lists; the transition sector casts from `standard_modes`, or from `global_modes` when the global scope is selected.
 * **Dynamic Discovery:** `Mode_master` reads `modes.json` at startup, dynamically imports `modes.<module>.<class>`, and passes `ModeProfile(name, dna, tags)` into `TransitionService` via `TransitionBridge.build_mode_profiles()`.
+* **When it comes up (`when`):** the music that suits an effect. `style` from `-2` (rock) through `0` (everything) to `2` (electronic); `moment` from `-1` (calm) through `0` (any) to `1` (strong); `techno` (optional) replaces `style` for techno alone. It only makes the effect more or less likely, never impossible: [`transitions/when.py`](../../transitions/when.py). These are the first places, guessed and not checked by the owner. The ones moved in the app (page Create) are kept in the saved setup and win ([app contract, section 4](../contracts/app_contract.md)). The transitions have theirs in `transitions/catalog/`.
 * **Vocabulary Enforcement:** `tests/test_mode_helpers.py` verifies that every mode in `standard_modes` defines valid `dna` floats in `[0.0, 1.0]`, carries valid `namespace:value` tags matching `vocabulary`, and has `lead:<X>` matching its Python `LEAD` constant.
 
 ---
@@ -316,12 +321,12 @@ A Storage Place says what may play, and where. The file is read at startup by [`
 
 ## 9. Quick Configuration Recipes
 
-### Recipe A: Studio Desktop Testing (Spotify on PC, Pygame Simulation)
+### Recipe A: Studio Desktop Testing (Spotify on PC Heard Live, Pygame Simulation)
 ```json
 {
     "startServer": false,
     "useMicrophone": true,
-    "audio_preset": "spotify",
+    "audio_preset": "live_computer",
     "HARDWARE_MODE": "simulation",
     "hardware_profile": "small",
     "show_music_analyser_panel": true,
@@ -329,7 +334,7 @@ A Storage Place says what may play, and where. The file is read at startup by [`
 }
 ```
 
-### Recipe B: Live Party with External Sound System (Spotify 5s Lookahead to AUX)
+### Recipe B: Bar with External Sound System (Option: Spotify with 5s Lookahead to AUX)
 ```json
 {
     "startServer": true,
@@ -345,11 +350,11 @@ A Storage Place says what may play, and where. The file is read at startup by [`
 }
 ```
 
-### Recipe C: Guest DJ via AUX Cable
+### Recipe C: Live Band or Guest DJ via AUX Cable
 ```json
 {
     "useMicrophone": true,
-    "audio_preset": "aux",
+    "audio_preset": "live_aux",
     "HARDWARE_MODE": "esp32",
     "hardware_profile": "full",
     "luminosity": 100,

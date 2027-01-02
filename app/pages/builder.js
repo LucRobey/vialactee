@@ -1,32 +1,33 @@
-/* Scene Builder: the scenes, the combinations, the effects and the colors.
+/* Create: the scenes with their combinations, the effects, the transitions and the colors.
    #builder is the list of scenes. #builder/new and #builder/<id> open the editor of a scene or a combination. */
 import {act, now} from '../link.js';
 import * as combinations from './builder_combinations.js';
 import * as colors from './builder_colors.js';
 import * as effects from './builder_effects.js';
+import * as transitions from './builder_transitions.js';
 import * as editor from './builder_scene.js';
 import {book, button, count, deep, dim, draftOf, dropDraft, el, fill, freeName, go, isChanged, loadBook, row, scene as inWords,
   setDraft, swatch, twice, colorLists} from './builder_parts.js';
 
-const TABS = {'': 'Scenes', combinations: 'Combinations', effects: 'Effects', colors: 'Colors'};
+const LISTS = {'': 'Scenes', combinations: 'Combinations'};       // the two lists of the page Scenes
 
 function tabPage(where) {
   if (where === 'new' || where.startsWith('s-')) return editor;
   if (where.startsWith('c-')) return combinations.editor;
-  return {combinations, effects, colors}[where] ?? {open: list};
+  return {combinations, effects, transitions, colors}[where] ?? {open: list};
 }
 
 export function open(box) {
   const [, where = '', ...rest] = location.hash.slice(1).split('/').map(decodeURIComponent);
-  const page = tabPage(where), tab = where.startsWith('c-') ? 'combinations' : where in TABS ? where : '';
+  const page = tabPage(where);
   let inside = null, closed = false, loading = false;
   const body = el('div');
   const depth = button('Deep settings', () => { deep.on = !deep.on; draw() }, {}, '.deep');
+  const lists = where in LISTS ? Object.entries(LISTS).map(([key, title]) =>
+    button(title, () => go(key), {'aria-current': key === where ? 'page' : null}, key === where ? '.on' : '')) : [];
   box.className = 'builder';
-  box.append(el('section.pn', {'aria-label': 'Scene Builder'},
-    el('div.r.tabline', {}, ...Object.entries(TABS).map(([key, title]) =>
-      button(title, () => go(key), {'aria-current': key === tab ? 'page' : null}, key === tab ? '.on' : '')),
-    el('span.g'), depth), body));
+  box.append(el(page.openMap ? 'section' : 'section.pn', {'aria-label': 'Create'},
+    lists.length || page.hasDepth ? el('div.r.tabline', {}, ...lists, el('span.g'), depth) : null, body));
 
   function draw() {
     if (closed) return;

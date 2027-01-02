@@ -120,14 +120,15 @@ class ContextMuteProxy:
 class SignalsMuteProxy:
     """Wraps listener.signals (`MusicSignals`) so each signal of the contract is muted with its driver.
 
-    transient: the hits (kick, snare, hat, tom, cymbal, beat, drop, section_change) and beat_strength read as no hit.
-    spectrum:  the band levels and the brightness read as their mid value (0.5).
+    transient: the hits (kick, snare, hat, tom, cymbal, drop, section_change) and beat_strength read as no hit.
+    beat:      `beat` reads as no beat and `bar_position` as 0 (not known).
+    spectrum:  the band levels and the brightness read as their mid value (0.5), the chord as no chord.
     level:     loudness and the instrument levels read as their mid value (0.5).
     States (kick_present, no_beat, silence...) and bpm pass through. A listener without `signals` gives None
     for every slot, so a mode falls back as it does on an empty slot.
     """
 
-    _TRANSIENT = frozenset(("kick", "snare", "hat", "tom", "cymbal", "beat", "drop", "section_change", "beat_strength"))
+    _TRANSIENT = frozenset(("kick", "snare", "hat", "tom", "cymbal", "drop", "section_change", "beat_strength"))
     _SPECTRUM = frozenset(("band_sub", "band_bass", "band_mid", "band_high", "brightness", "fullness"))
     _LEVEL = frozenset(("loudness", "kick_level", "bass_level", "drums_level", "vocal_level", "other_level"))
 
@@ -141,6 +142,10 @@ class SignalsMuteProxy:
         muted = self._parent._muted
         if "transient" in muted and name in self._TRANSIENT:
             return False if isinstance(real, bool) else 0.0
+        if "beat" in muted and name in ("beat", "bar_position"):
+            return False if isinstance(real, bool) else 0
+        if "spectrum" in muted and name == "chord":
+            return "N"
         if "spectrum" in muted and name in self._SPECTRUM:
             return 0.5
         if "level" in muted and name in self._LEVEL:
@@ -280,6 +285,14 @@ class DriverMuteProxy:
         if getattr(self._listener, "context", None) is None:
             return None
         return self._ctx_proxy
+
+    @property
+    def frame_dt(self) -> Any:
+        return getattr(self._listener, "frame_dt", None)
+
+    @property
+    def analyzer(self) -> Any:
+        return getattr(self._listener, "analyzer", None)
 
     @property
     def signals(self) -> SignalsMuteProxy:

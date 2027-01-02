@@ -1,4 +1,4 @@
-"""Plays the agreed test of the Live page, in a real browser, without lamps and without sound.
+"""Plays the agreed test of the page By hand, in a real browser, without lamps and without sound.
 
     python tools/live_trial.py              (the living room, then an invented chandelier: about 15 minutes)
     python tools/live_trial.py --quick      (5 minutes of music become 20 seconds: about 5 minutes)

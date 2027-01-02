@@ -1,0 +1,41 @@
+{
+ "run": "2026-12-28_cymbal_net",
+ "started": "2026-12-28",
+ "signals": [
+  "cymbal"
+ ],
+ "idea": "M47",
+ "candidate": "CymbalNetAudioAnalyzer",
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [
+  {
+   "date": "2026-12-28",
+   "candidate": "CymbalNetAudioAnalyzer",
+   "open": {
+    "cymbal": 0.4553428571428571
+   },
+   "gate_passed": true
+  }
+ ],
+ "check": {
+  "date": "2026-12-28",
+  "candidate": "CymbalNetAudioAnalyzer",
+  "signals": {
+   "cymbal": {
+    "production": null,
+    "candidate": 0.28823333333333334,
+    "open": 0.4553428571428571
+   }
+  },
+  "gate_passed": true,
+  "target_ok": true
+ },
+ "verdict": {
+  "date": "2026-12-28",
+  "verdict": "archive",
+  "summary": "a second network aimed at cymbals: pooled F1 70 on the open songs, 17 on the check songs, where it takes the hi-hats of electronic songs for cymbals"
+ },
+ "decision": null,
+ "findings": true
+}

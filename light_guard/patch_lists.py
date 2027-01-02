@@ -1,4 +1,4 @@
-"""The controllers and the LEDs that the Device Manager page offers.
+"""The controllers and the LEDs that the Sound and lamps page offers.
 
 To add one, add a line here. The colour order of an LED is only where the check starts:
 the check finds the real one, whoever corrects it.

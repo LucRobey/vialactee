@@ -1,5 +1,5 @@
 """
-core/ByHand.py - The light played by hand: the Live page of the full app.
+core/ByHand.py - The light played by hand: the page By hand of the full app.
 
 A person puts an effect on some strips, or chooses the colours, on the deck on stage. From the first touch,
 nothing changes by itself there (core/Decks.py) and a Cue List that runs is paused. The other strips keep

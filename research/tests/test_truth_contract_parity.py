@@ -41,7 +41,7 @@ def music_values(truth: dict) -> set:
     out |= {f"regions.{k}" for k in truth["regions"]}
     out |= {f"drums.pieces.{k}" for k in truth["drums"]["pieces"]}
     out |= {f"curves.{k}" for k in truth["curves"]["names"]}
-    out |= {"meter.beats_per_bar", "drops", "sections.items", "chords.items"}
+    out |= {"meter.beats_per_bar", "drops", "sections.items", "chords.items", "style.name"}
     return out
 
 
@@ -60,7 +60,7 @@ class TestTruthContractParity(unittest.TestCase):
             with open(path, "r", encoding="utf-8") as f:
                 truth = json.load(f)
             with self.subTest(track=os.path.basename(path)):
-                for key in ("meter", "drops", "sections", "chords"):
+                for key in ("meter", "drops", "sections", "chords", "style"):
                     self.assertIn(key, truth)
                 self.assertIn("items", truth["sections"])
                 self.assertIn("items", truth["chords"])

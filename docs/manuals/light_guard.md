@@ -59,12 +59,13 @@ public, because the old web app has no PIN.
 The Light Guard window also shows the address of the full app: the same one, followed by `/app/`. It has
 the same PIN and works on a computer or a phone. It shows the real light in Preview Output, and has the
 Storage Places, `New look` (other effects from the next beat), Tap, Master and Blackout. If the engine
-stops, the page says so and comes back by itself. The Chandelier page has [its own manual](chandelier.md). The pages for making
-scenes and seeing the music are not built yet. The simple page above stays, for the phone.
+stops, the page says so and comes back by itself. It has three places: **Tonight** (Scene
+List, By hand), **Create** (Scenes, Effects, Transitions, Colors) and **Setup** (Sound and lamps, [Chandelier](chandelier.md),
+What it hears). The "?" at the top explains each page. The simple page above stays, for the phone.
 
-## The Device Manager page: choose the controller and the LEDs
+## Sound and lamps: choose the controller and the LEDs
 
-Open **Device Manager** in the full app, or at the bottom of the phone page. Its left side chooses the sound
+Open **Setup**, then **Sound and lamps** in the full app, or at the bottom of the phone page. Its left side chooses the sound
 input. The right side is about the lamps. Do it once, when they are installed. The old address `/patch` opens it too.
 
 1. **Controller:** press Search, or choose it in the list. Search only finds controllers whose
@@ -175,7 +176,7 @@ still dims the picture before Light Guard, but it cannot pass the limit.
    A MADRIX NEBULA writes universe 1 on its page for Art-Net 0, so the app starts it at 0. Look at
    both ports there: Port 1 has 1 to 4 and Port 2 must have 5 to 8. With 1 to 4 on both, Port 2
    repeats Port 1.
-3. Use the Device Manager page, or fill in the settings above. Keep `brightness_limit` at 30 or less.
+3. Use the page Sound and lamps, or fill in the settings above. Keep `brightness_limit` at 30 or less.
 4. To look again later, press `T`:
 
 | What you see | What to change |
@@ -217,7 +218,7 @@ lengths, wrong values, and the limits during the check (about 1 minute).
 
     python tools/devices_trial.py
 
-It uses the Device Manager page in a real browser, with the real engine, on two chandeliers (about 5 minutes,
+It uses the page Sound and lamps in a real browser, with the real engine, on two chandeliers (about 5 minutes,
 silent, needs `playwright`).
 
     python tools/app_trial.py
@@ -233,7 +234,7 @@ force twice, on the same simulated NEBULA (about 2 minutes, silent).
 
     python tools/scene_trial.py
 
-It builds a scene as the Scene Builder does, watches it for one minute on the simulated NEBULA, changes it,
+It builds a scene as the page Create does, watches it for one minute on the simulated NEBULA, changes it,
 and stops the engine by force (about 2 minutes, silent). It has `--only-keep` too.
 
     python tools/rehearsal.py
@@ -257,7 +258,7 @@ minutes, and keeps Windows awake.
   second and at each press. The actions go through `core/CommandRouter.py`. A stuck app does not
   answer, and a question older than 1 s is thrown away, never done late.
 - The full app: [`docs/contracts/app_contract.md`](../contracts/app_contract.md).
-- The Device Manager page: `app/pages/devices*.js`, `patch_desk.py` (what it can do), `lamp_patch.py` (what is a good
+- The page Sound and lamps: `app/pages/devices*.js`, `patch_desk.py` (what it can do), `lamp_patch.py` (what is a good
   patch), `patch_lists.py` (controllers and LEDs: add one there), `search.py`.
 - A new patch is used between two pictures, by the thread that sends (`connection.py`). If the
   network refuses it, the old one goes on. Lamps that are left are sent to dark once, because a

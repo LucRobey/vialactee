@@ -23,6 +23,7 @@ import core.ChandelierCommands  # noqa: F401
 import core.DeskCommands as DeskCommands
 import core.LiveCommands  # noqa: F401
 import core.ByHand as ByHand
+import core.WhenCommands as WhenCommands
 from core.SceneCommands import scene_state
 from connectors.Light_Guard_Link import LightGuardLink
 
@@ -41,6 +42,7 @@ def app_state(mode_master: Any, link: LightGuardLink) -> Dict[str, Any]:
         "bpm": round(float(mode_master.listener.bpm or 0.0), 1),
         "locked": bool(status.is_locked),
         "broken": dict(mode_master.broken_effects.reasons),
+        "hears": WhenCommands.hears(mode_master),
         **scene_state(mode_master),
         "revision": mode_master.setup.revision,
         "chandelier": mode_master.hardware_profile,

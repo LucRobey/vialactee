@@ -1,5 +1,5 @@
 """
-core/MusicCommands.py - What the Music Analyser page asks (app/pages/music.js), on the page "app" of
+core/MusicCommands.py - What the page What it hears asks (app/pages/music.js), on the page "app" of
 core/CommandRouter.py: what the engine hears, and which sound it listens to.
 """
 import asyncio

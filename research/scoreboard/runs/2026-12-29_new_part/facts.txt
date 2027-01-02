@@ -1,0 +1,14 @@
+today     open               f1 27.1  found 17/74  marks 50 (1.09 a minute)  right 0.37  late 1247 ms
+today     check              f1 31.3  found 24/84  marks 59 (1.22 a minute)  right 0.40  late 202 ms
+today     ear songs          f1 41.9  found 7/20  marks 17 (1.38 a minute)  right 0.50  late 3 ms
+today     open, not by ear   f1 20.7  found 10/54  marks 33 (0.98 a minute)  right 0.31  late 1399 ms
+candidate open               f1 44.4  found 38/74  marks 93 (2.02 a minute)  right 0.45  late 1063 ms
+candidate check              f1 39.1  found 32/84  marks 74 (1.53 a minute)  right 0.42  late 69 ms
+candidate ear songs          f1 48.7  found 10/20  marks 25 (2.03 a minute)  right 0.48  late 883 ms
+candidate open, not by ear   f1 42.5  found 28/54  marks 68 (2.02 a minute)  right 0.43  late 1373 ms
+today 05 [(104.7, 'unsure'), (125.2, 'yes'), (174.4, 'unsure'), (195.3, 'yes'), (215.5, 'no'), (270.1, 'no')]
+today 13 [(84.5, 'yes'), (104.5, 'no'), (132.9, 'no'), (172.2, 'no'), (195.5, 'no')]
+today 17 [(103.7, 'yes'), (136.3, 'yes'), (168.6, 'yes'), (188.6, 'yes'), (208.6, 'no'), (234.0, 'not heard')]
+candidate 05 [(51.4, 'unsure'), (63.1, 'not heard'), (105.6, 'unsure'), (126.7, 'yes'), (177.0, 'not heard'), (211.1, 'yes'), (274.1, 'no'), (288.4, 'not heard')]
+candidate 13 [(9.8, 'not heard'), (21.0, 'yes'), (41.0, 'not heard'), (58.8, 'not heard'), (84.8, 'yes'), (102.1, 'yes'), (150.0, 'yes'), (176.9, 'yes'), (211.3, 'not heard')]
+candidate 17 [(36.4, 'not heard'), (69.8, 'not heard'), (119.7, 'no'), (134.7, 'yes'), (168.8, 'yes'), (187.1, 'yes'), (200.5, 'not heard'), (233.6, 'not heard')]

@@ -280,7 +280,8 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
         handlers=[file_handler, console_handler]
     )
     
-    if cli_args.use_microphone and str(infos.get("audio_preset", "spotify")).lower().strip() != "custom":
+    preset = str(infos.get("audio_preset", Configuration_manager.DEFAULT_AUDIO_PRESET)).lower().strip()
+    if cli_args.use_microphone and preset != "custom":
         infos["audio_preset"] = "mic"       # the presets for Spotify record the PC's own sound and add 5 s of delay
     if cli_args.live:
         infos["audio_preset"] = f"live_{cli_args.live}"
@@ -290,7 +291,6 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
     started_with = json.dumps([infos.get("audio_preset"), infos.get("live_input_name"), target_song, infos.get("song"), infos.get("audio_file")])
     plays_a_song = not (cli_args.use_microphone or cli_args.live) and bool(target_song is not None or infos.get("song") or infos.get("audio_file"))
     sound_input = SoundInput.SoundInput(started_with, plays_a_song, infos)
-    infos = Configuration_manager.resolve_audio_config(infos)
 
     # Determine audio source (Local_AudioFile vs Local_Microphone)
     use_audio_file = False
@@ -305,7 +305,9 @@ async def main(cli_args: Optional[argparse.Namespace] = None) -> Optional[str]:
     elif infos.get("song") or infos.get("audio_file"):
         use_audio_file = True
         song_path = infos.get("song") or infos.get("audio_file")
-    
+
+    infos = Configuration_manager.resolve_audio_config(infos, plays_file=use_audio_file)
+
     listener = Listener.Listener(infos)
     
     hardware_leds = HardwareFactory.create_hardware(infos)

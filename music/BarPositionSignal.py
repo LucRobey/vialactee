@@ -8,7 +8,7 @@ tick after the beat flywheel; nothing the analyzer already computes is changed. 
 
     bar_position    1 to 4: position in the bar of the latest beat, 1 being the first beat of the bar. 0 once the
                     music plays but before the first beat; None until the first audio has reached the speakers.
-                    Assumes four beats to the bar (`beats_per_bar` stays empty). Production's own beats (`is_beat`)
+                    Assumes four beats to the bar (also when music/BeatsPerBarSignal.py says 3). Production's own beats (`is_beat`)
                     are counted; where they run at double speed, each position is held over two of them.
 
 How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
@@ -26,6 +26,12 @@ How (the mathematics, with a worked moment, is in the run's FINDINGS.md):
   chord: beat 1, not beat 3), L = 0.3 z_low (the kick: beat 1). e = (-B + C + L, B, -B - C, B), each clipped to +-3.
 - A four-state tracker (log scores S): at each beat, the position moves on by one (by none when the beat came after
   under 0.7 of the usual interval, by two after over 1.6), with a 1% chance of jumping anywhere; then S += e.
+- Waiting beats (run 2026-12-29_bar_position_live, work list M49, owner approved 2026-12-29): a beat is measured once the NOTE_BEATS
+  intervals after it have been heard, and its evidence goes to position p + the positions counted since. With the 5 s look-ahead no
+  beat waits. Before, with live sound (no look-ahead) no beat was ever measured and the answer stayed on 1.
+- Live beats are sent early (2027-01-01, the owner: "let's fix them"): LiveBeatPlanner lights a beat before its sound is heard, by the age
+  of the sound plus the delay of the lamps. The beat is measured that much later, where its drum is. Before, with the lamps' delay set
+  (0.08 s), the sound just before the drum was measured and the count was often one beat off.
 - Looking ahead: the beats the flywheel predicts within the look-ahead already heard add half their evidence, each
   shifted by its distance in beats. Position = the best of S + look-ahead + W_HABIT * H.
 - The habit H (run 2026-12-22_bar_downbeat_memory, work list M30, owner approved 2026-12-22): the mean evidence of each
@@ -44,7 +50,7 @@ Scores (run 2026-12-04_bar_position): the right number on 49.8% of the checked t
 2026-12-04_bar_on_planned_beats): 65.3% open, 71.5% check (57.7% and 62.0% without it). With the
 change of notes (run 2026-12-09_bar_profile, work list M28, owner approved 2026-12-09): 67.6% -> 71.1% open, 72.4% ->
 81.7% check; the drums look the same on beats 1 and 3, the chords do not. With the habit: 72.8% open, 82.4% check.
-With the low hit taken off the snare: 74.8% open, 85.3% check. Raspberry Pi cost not measured.
+With the low hit taken off the snare: 74.8% open, 85.3% check. With live sound, since the waiting beats: 74.1% open, 78.2% check (25% before). Raspberry Pi cost not measured.
 
 Real-time (AXIOM-02): fixed-size rings and vectors created in __init__, updated in place; scalar maths per tick, a few
 small vector operations per beat.
@@ -75,6 +81,7 @@ W_HABIT: float = 8.0        # its weight: a habit of 1 counts as much as 8 of ev
 EARLY_TICKS: int = 3        # switch to the new position this many ticks before the beat
 NEAR: int = 3               # onset levels: largest within this many ticks either side
 N_GAPS: int = 8             # the usual beat interval: median of the last 8 gaps
+WAITING: int = 6            # beats that may wait to be measured; an older one is given up
 RESET_S: float = 2.5        # no beat for this long: the count starts again
 HALF_LO, HALF_HI = 0.4, 0.6  # reported tempo (effective_bpm) / rate of the beats played in this band: beats doubled
 
@@ -154,6 +161,8 @@ class BarPositionSignal:
         self._notes = -1.0          # change of notes of the beat measured last, -1 when not known
         for z in self._z:
             z.clear()
+        self.counted, self.beat_entry, self.interval = 0, -1, 30      # read by music/BeatsPerBarSignal.py
+        self.early_s = 0.0          # live sound: a beat is sent this long before its sound is heard
         self._new_count()
 
     def _new_count(self) -> None:
@@ -165,6 +174,8 @@ class BarPositionSignal:
         self._last = None           # speaker time of the latest beat counted
         self._pos = 0
         self._pre = False           # the coming beat was already counted, EARLY_TICKS ahead
+        self._turn = 0              # positions moved on since the count started
+        self._waiting: list = []    # beats not measured yet: (entry, interval, turn)
 
     # ------------------------------------------------------------------ arrival time
 
@@ -221,6 +232,11 @@ class BarPositionSignal:
             self._notes = math.sqrt(float(np.dot(x1, x1)))
         return True
 
+    def accents(self, entry: int) -> Optional[tuple]:
+        """The five accents of the beat at `entry`: low, mid, high onset, change of the spectrum, change of the notes (negative when
+        unknown). None when the sound around it is not all in memory."""
+        return (self._feat[0], self._feat[1], self._feat[2], self._feat[3], self._notes) if self._features(entry, self.interval) else None
+
     def _evidence(self) -> None:
         """Evidence for positions 1..4 of the features in self._feat, into self._e."""
         z, f, e = self._z, self._feat, self._e
@@ -248,8 +264,34 @@ class BarPositionSignal:
             i += 1
         return i
 
-    def _usual_gap(self) -> float:
-        """The usual beat interval, in ticks."""
+    def _measure(self, entry: int, h: int, turn: int) -> None:
+        """Add the evidence of the beat at `entry`, counted when the turn was `turn`."""
+        if not self._features(entry, h):
+            return
+        for i in range(4):
+            self._z[i].push(float(self._feat[i]))
+        if self._notes >= 0.0:
+            self._nz.push(self._notes)
+        self._evidence()
+        S, S8, moved = self._S, self._S8, self._turn - turn
+        for p in range(4):
+            e, q, q8 = float(self._e[p]), (p + moved) % 4, (2 * p + moved) % 8      # eights: evidence on the true beats only
+            S[q] += e
+            S8[q8] += e
+            self._H[q] += e / HABIT_BEATS
+            self._H8[q8] += e / HABIT_BEATS
+        np.maximum(S, S.max() - CAP_S, out=S)
+        np.maximum(S8, S8.max() - CAP_S, out=S8)
+
+    def _beat(self, now: float, ahead_s: float) -> None:
+        """Count the beat that reaches the speakers ahead_s from now. Its sound is heard `early_s` after that."""
+        t_beat = now + ahead_s
+        if self._last is not None and t_beat - self._last > RESET_S:
+            self._new_count()
+        gap = None if self._last is None else (t_beat - self._last) * FPS
+        if gap is not None:
+            self._gaps[self._ngaps % N_GAPS] = gap
+            self._ngaps += 1
         m = min(self._ngaps, N_GAPS)
         if m > 0:
             srt = self._sorted[:m]
@@ -258,25 +300,7 @@ class BarPositionSignal:
             ibi = 0.5 * (srt[(m - 1) // 2] + srt[m // 2])
         else:
             ibi = 30.0
-        return min(60.0, max(12.0, ibi))
-
-    def _learn(self) -> None:
-        """The features in self._feat become part of what is usual."""
-        for i in range(4):
-            self._z[i].push(float(self._feat[i]))
-        if self._notes >= 0.0:
-            self._nz.push(self._notes)
-
-    def _beat(self, now: float, ahead_s: float) -> None:
-        """Count the beat that reaches the speakers ahead_s from now."""
-        t_beat = now + ahead_s
-        if self._last is not None and t_beat - self._last > RESET_S:
-            self._new_count()
-        gap = None if self._last is None else (t_beat - self._last) * FPS
-        if gap is not None:
-            self._gaps[self._ngaps % N_GAPS] = gap
-            self._ngaps += 1
-        ibi = self._usual_gap()
+        ibi = min(60.0, max(12.0, ibi))
         h = int(ibi)
         S, S8 = self._S, self._S8
         if gap is not None:
@@ -286,18 +310,14 @@ class BarPositionSignal:
             self._move(S8, self._tmp8, step)
             self._fade(self._H, self._tmp, step)
             self._fade(self._H8, self._tmp8, step)
-        a = self._speaker_entry(now) + int(round(ahead_s * FPS))
-        if self._features(a, h):
-            self._learn()
-            self._evidence()
-            S += self._e
-            np.maximum(S, S.max() - CAP_S, out=S)
-            for p in range(4):
-                S8[2 * p] += self._e[p]                     # odd states: a beat between two true beats, no evidence
-            np.maximum(S8, S8.max() - CAP_S, out=S8)
-            for p in range(4):
-                self._H[p] += self._e[p] / HABIT_BEATS
-                self._H8[2 * p] += self._e[p] / HABIT_BEATS
+            self._turn += step
+        a = self._speaker_entry(now) + int(round((ahead_s + self.early_s) * FPS))
+        self.counted, self.beat_entry, self.interval = self.counted + 1, a, h
+        self._waiting.append((a, h, self._turn))
+        while self._waiting and self._waiting[0][0] + NOTE_BEATS * self._waiting[0][1] <= self._n - 1:
+            self._measure(*self._waiting.pop(0))
+        if len(self._waiting) > WAITING:
+            self._waiting.pop(0)
         # Both counts are updated on every beat; only the one shown reads the beats ahead. In the eight-beat count a
         # beat k steps ahead lands on state (p + k) % 8, which carries evidence only when it is even (a true beat).
         n = 8 if self.half else 4
@@ -371,5 +391,6 @@ class BarPositionSignal:
         phase, bpm = beats.phase_and_bpm(analyzer) if beats is not None else (analyzer.speaker_phase, analyzer.bpm)
         ratio = float(getattr(analyzer, "effective_bpm", bpm)) / max(1.0, float(bpm))
         self.half = HALF_LO < ratio < HALF_HI
+        self.early_s = max(0.0, float(getattr(beats, "_lead", 0.0)))      # only LiveBeatPlanner sends its beats early
         self.update(now, dt, analyzer.dE, analyzer.ingestion.multiband_fft_values, analyzer.is_beat,
                     phase, bpm, analyzer.signals, getattr(analyzer.ingestion, "chroma_values", None))

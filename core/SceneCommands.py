@@ -1,5 +1,5 @@
 """
-core/SceneCommands.py - What the Scene List and the Scene Builder of the full app can ask (page "app").
+core/SceneCommands.py - What the Scene List and the page Create of the full app can ask (page "app").
 
 - scene_book:              everything these pages show: scenes, combinations, colour lists, effects, groups.
 - scene_save, scene_delete, combination_save, combination_delete, color_list_save, color_list_delete.
@@ -22,11 +22,13 @@ from core.SceneGroups import REST, center, groups, zones_of
 from core.ScenePlay import ScenePlayer, drawer, effects_of, why_dark
 from core.SceneShape import CHANCES, CUT, NUMBERS, SHARES, TRANSITIONS, check_scene
 from core.SetupStore import SetupError
+from core.WhenBook import as_page
 from transitions.api import SHARP_TRANSITIONS
 
 Answer = Dict[str, Any]
 TRIED = 200             # looks drawn by scene_try
 SHOWN = 6
+STYLES = ("rock and roll", "", "electro")
 
 
 def _refused(message: str) -> Answer:
@@ -73,12 +75,13 @@ def _as_scene(place: Any, blank: Answer, found: List[Answer], segments: List[Any
 @router.register("app", "scene_book")
 async def _scene_book(mm: Any, payload: Answer) -> Answer:
     book, segments, zones = _book(mm), mm.segments_list, zones_of(mm)
+    come_up = mm.when.transitions        # those that come up by themselves
     settings, named = mm._get_effective_mode_settings(), load_coherence_config(mm.infos)["zones"]
     found = groups(segments, zones)
     effects = [{"name": e.name, "room": e.room, "energy": e.energy, "tags": e.tags, "flashes": e.flashes,
-                "broken": e.name in mm.broken_effects,
+                "broken": e.name in mm.broken_effects, "when": as_page(e.when),
                 "settings": mm.mode_settings_catalog.get(e.name, {}).get("settings", []),
-                "values": settings.get(e.name, {})} for e in effects_of(segments).values()]
+                "values": settings.get(e.name, {})} for e in effects_of(segments, mm.when.effects).values()]
     blank = check_scene({"name": "New scene", "zones": [{"group": g["id"]} for g in found if g["first"]],
                          "strip_effects": {e["name"]: "normal" for e in effects if not e["room"]},
                          "room_effects": {e["name"]: "normal" for e in effects if e["room"]}})
@@ -91,7 +94,8 @@ async def _scene_book(mm: Any, payload: Answer) -> Answer:
             "effects": effects, "groups": found, "blank": blank,
             "strips": [{"id": s.id, "lamps": s.nb_of_leds, "center": center(s)} for s in segments],
             "chances": CHANCES, "numbers": NUMBERS, "usual": {"cut": CUT, "shares": SHARES, "rest": REST},
-            "transitions": [{"name": t, "sharp": t in SHARP_TRANSITIONS} for t in TRANSITIONS]}
+            "transitions": [{"name": t, "sharp": t in SHARP_TRANSITIONS, "when": as_page(come_up[t]) if t in come_up else None}
+                            for t in TRANSITIONS]}
 
 
 @router.register("app", "look_now")
@@ -124,7 +128,7 @@ async def _scene_try(mm: Any, payload: Answer) -> Answer:
     kinds: Dict[str, int] = {}
     drawn = 0
     for turn in range(TRIED):
-        look = draw.draw(0.35 + 0.5 * (turn % 10) / 9, before, seen)        # from a quiet to a strong music
+        look = draw.draw(STYLES[turn // 9 % 3], turn // 3 % 3 - 1, before, seen)       # from calm to strong, rock to electronic
         if look is not None:
             before, drawn = look, drawn + 1
             seen = [look.signature, *seen][:20]

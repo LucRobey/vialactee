@@ -1,0 +1,4 @@
+songs in three, share of the time it says 3 mean 59 | 01 - Chanson engagee 73, 02 - World that you know 64, 04 - Inside 91, 05 - 05 LIrlandaise 0, Chanson pour l'auvergnat 68, Django 80, Five Years - 2012 Remaster 38
+the same with live sound (no look-ahead) mean 35 | 01 - Chanson engagee 77, 02 - World that you know 0, 04 - Inside 77, 05 - 05 LIrlandaise 10, Chanson pour l'auvergnat 14, Django 46, Five Years - 2012 Remaster 20
+songs in four, looked at 107 songs: says 3 1.6% of the time; over 10% of the time in 5: 01 - Sunken Sailor 61, Good Vibrations - Remastered 2001 36, 01 - Atmosphere 32, 04 - Believe 15, 01 - A smile on your face 14, 01 - Cest a toi 9, 01 - Annie 7
+songs in four, CHECK 26 songs: says 3 2.1% of the time; over 10% of the time in 1: Power 54

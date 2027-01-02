@@ -1,4 +1,4 @@
-"""The Music Analyser page of the full app: what the engine hears (core/MusicView.py), the choice of the sound
+"""The page What it hears of the full app: what the engine hears (core/MusicView.py), the choice of the sound
 input (core/SoundInput.py) and the actions of the page (core/MusicCommands.py)."""
 import asyncio
 import json

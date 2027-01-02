@@ -5,6 +5,7 @@ Each handler takes the Mode_master and the command dict, runs synchronously on t
 render loop, and returns True when the command was applied.
 
 - set_locked {locked}:           HOLD / LIVE, freezes or resumes automatic transitions.
+- set_style_choice {enabled}:    whether the style of the music counts in the draw of the modes; kept in app_config.json.
 - set_segment_mode {segment, mode}: puts one segment (or, for a Global Mode, every segment) on a mode.
 - set_global_mode {mode}:        puts every segment on a Global Mode and switches to global scope.
 - set_mode_scope {scope, mode?}: "global" (unison Global Modes) or "local" (per-segment allocation).
@@ -79,6 +80,16 @@ def _set_locked(mode_master: Any, command: Dict[str, Any]) -> bool:
     return True
 
 
+def set_style_choice(mode_master: Any, command: Dict[str, Any]) -> bool:
+    """Shared with the web UI (live_deck/set_style_choice)."""
+    enabled = command.get("enabled")
+    if not isinstance(enabled, bool):
+        return False
+    mode_master.transitions.set_style_choice(enabled)
+    mode_master._persist_app_config_value("style_choice", enabled)
+    return True
+
+
 def select_segment_mode(mode_master: Any, segment_ref: Any, mode_name: Any) -> bool:
     """
     Put one segment (or, for a Global Mode, every segment) on a mode and keep the transition
@@ -135,7 +146,7 @@ def _scope_global(mode_master: Any, command: Dict[str, Any]) -> bool:
 def _scope_local(mode_master: Any) -> bool:
     sync_mode_scope(mode_master, False)
     transitions = mode_master.transitions
-    music = TransitionBridge.build_music_snapshot(mode_master.listener)
+    music = mode_master.music_now()
     alloc = transitions.allocate_initial(music) if hasattr(transitions, "allocate_initial") else {}
     for seg in mode_master.segments_list:
         local_modes = sorted(k for k in mode_master.broken_effects.healthy(seg.modes) if not _is_global(seg.modes[k]))
@@ -242,6 +253,7 @@ def _auto_beat(mode_master: Any, command: Dict[str, Any]) -> bool:
 
 _HANDLERS: Dict[str, Callable[[Any, Dict[str, Any]], bool]] = {
     "set_locked": _set_locked,
+    "set_style_choice": set_style_choice,
     "set_segment_mode": _set_segment_mode,
     "set_global_mode": _set_global_mode,
     "set_mode_scope": _set_mode_scope,

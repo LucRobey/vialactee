@@ -1,4 +1,4 @@
-/* The Device Manager page. */
+/* The Sound and lamps page. */
 .dev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .dev .pn{padding:20px}.dev h2{font-size:15px;font-weight:600;margin:0;color:var(--dim)}
 .dev .now{font-size:26px;line-height:1.2;font-weight:600;margin:6px 0 4px;max-width:none}

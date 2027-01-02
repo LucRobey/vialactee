@@ -5,6 +5,7 @@ transitions/catalog/dual_fade.py - Smooth Cosine Crossfade.
 import math
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import TransitionFamily as F, TransitionSpec
 
 
@@ -24,6 +25,7 @@ def apply_dual_fade(rgb_list_old: np.ndarray, rgb_list_new: np.ndarray, progress
 
 SPEC = TransitionSpec(
     name="fade_in_out",
+    when=When(moment=-1),
     families=frozenset({F.STAGGERABLE, F.MODE_COOPERATIVE}),
     duration=2.0,
     kind="strip_1d",

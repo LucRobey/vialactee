@@ -1,0 +1,10 @@
+{
+ "about": "The style of each song, for the signal `style`. M1: the group of the song in the chart of 2026-12-30 (research/analyzer_trials/style_chart.py), made by the network that `style` uses: it says how steady the live answer is, not whether it is right. The owner, 2027-01-01, on that chart: 'the chart looks good', a general yes, not song by song. A: the owner on this song. `also`: counts as right too.",
+ "01": {"name": "rock and roll", "level": "M1"}, "02": {"name": "rock and roll", "level": "M1"}, "03": {"name": "rock and roll", "level": "M1"},
+ "04": {"name": "rock and roll", "level": "M1"}, "05": {"name": "rock and roll", "level": "M1"}, "06": {"name": "rock and roll", "level": "M1"},
+ "07": {"name": "rock and roll", "level": "M1"}, "08": {"name": "rock and roll", "level": "M1"}, "09": {"name": "other", "level": "M1"},
+ "10": {"name": "electro", "level": "M1"}, "11": {"name": "other", "level": "M1"}, "12": {"name": "rock and roll", "also": ["pop"], "level": "M1"},
+ "13": {"name": "other", "level": "M1"}, "14": {"name": "electro", "level": "M1"}, "15": {"name": "electro", "level": "M1"},
+ "16": {"name": "electro", "level": "M1"}, "17": {"name": "electro", "also": ["techno"], "level": "A"}, "18": {"name": "electro", "level": "M1"},
+ "19": {"name": "electro", "level": "M1"}, "20": {"name": "electro", "also": ["techno"], "level": "A"}
+}

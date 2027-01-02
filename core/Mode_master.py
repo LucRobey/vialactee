@@ -11,7 +11,9 @@ import core.PanelCommands as PanelCommands
 import core.StoragePlaces as StoragePlaces
 from core.MusicView import MusicView
 from core.SceneBook import SceneBook
+from core.Moment import Moment
 from core.SetupStore import SetupStore
+from core.WhenBook import WhenBook
 import core.EffectGuard as EffectGuard
 from core.CalmLook import CalmLook
 from core.CueList import CueList
@@ -48,7 +50,7 @@ class Mode_master:
         self.infos = infos
         self.hardware_profile = infos.get("hardware_profile", "full")
         self.listener = listener
-        self.music_view, self.sound_input = MusicView(listener), None  # Music Analyser page; sound_input: core/SoundInput.py
+        self.music_view, self.sound_input = MusicView(listener), None  # page What it hears; sound_input: core/SoundInput.py
         self.onRaspberry = infos.get("onRaspberry", False)
         self.leds_list = leds
         self._is_rpi_hardware: bool = len(self.leds_list) > 0 and "Rpi_NeoPixels" in type(self.leds_list[0]).__name__
@@ -73,6 +75,7 @@ class Mode_master:
         self.setup = SetupStore(self.hardware_profile)
         self._storage_places = SceneBook(self.setup, StoragePlaces.load_places())
 
+        self.when, self.moment = WhenBook(self.setup), Moment()     # when each effect comes up; is the music calm or strong now
         self.calm = CalmLook(sum(self._room_bounds or (1.0, 1.0)))
         self._survive = {step: EffectGuard.StepGuard(step) for step in ("listener", "music", "cues", "connector")}
 
@@ -279,6 +282,7 @@ class Mode_master:
             "transitionLocked": transition_status.is_locked,
             "transitionState": transition_status.state,
             "transitionProgress": transition_status.progress,
+            "style": transition_status.style_summary(),
             "luminosity": int(round(max(0.0, min(1.0, float(getattr(self.listener, "luminosite", 0.0)))) * 100)),
             "sensibility": int(round(max(0.0, float(getattr(self.listener, "sensi", 0.0))) * 100)),
             "autoTransitionTime": int(round(transition_status.auto_interval)),
@@ -347,7 +351,8 @@ class Mode_master:
         with self.profiler.measure("transitions"):
             music = None
             with self._survive["music"]:
-                music = TransitionBridge.build_music_snapshot(self.listener)
+                music = self.music_now()
+                self.moment.advance(dt, music.energy, music.is_silent or not getattr(self.listener, "sound_heard", True))
             if music is not None:
                 self.decks.change_looks(dt, music)
             with self._survive["cues"]:
@@ -356,6 +361,10 @@ class Mode_master:
             if self.appli_connector is not None:
                 await self.appli_connector.on_frame_tick(self)
         self.profiler.tick()
+
+    def music_now(self) -> Any:
+        """What the draws need to know about the music."""
+        return TransitionBridge.build_music_snapshot(self.listener, self.moment.now)
 
     def initiate_modes(self) -> None:
         """Coherent startup: the rules, then a first look on each deck, without animation."""

@@ -35,12 +35,16 @@ def _note(kind: str, name: str, details: List[dict]) -> str:
         return f"double tempo {_pct(avg('double'))}% of the time, half tempo {_pct(avg('half'))}%"
     if name == "chord":
         return "checked only while two tools hear the same chord; the other column is against one tool"
+    if name == "style":
+        return "the other column compares with the same network on the whole song: how steady it is, not whether it is right"
     if kind == "event":
         if avg("n_est") == 0:
             return "it never fires on these tracks"
         off = avg("offset_ms")
         return (f"finds {_pct(avg('found'))}% of them; {_pct(avg('right'))}% of what it reports is real"
                 + ("" if off != off else f"; typically {abs(off):.0f} ms {'late' if off > 0 else 'early'}"))
+    if avg("heard_after_s") == avg("heard_after_s"):
+        return f"finds {_pct(avg('found'))}% of them; {_pct(avg('right'))}% of what can be judged is real"
     if kind == "state":
         if avg("when_on") != avg("when_on"):
             return f"the truth has none on these tracks; the signal is on {_pct(1 - avg('when_off'))}% of the time"

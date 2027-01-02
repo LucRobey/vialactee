@@ -28,7 +28,7 @@ Three rules follow:
 
 | Address | PIN | Answer |
 |---|---|---|
-| the files | no | Only `.html .css .js .woff2 .svg` inside `app/` |
+| the files | no | Only `.html .css .js .woff2 .svg .png` inside `app/` |
 | `GET strips` | yes | Place of each strip, in the order of the lamps of the picture |
 | `GET picture` | yes | 3 bytes R, G, B for each lamp: the last light sent, after Master, Blackout and the flash limit |
 | `GET engine/state` | yes | `App_Door.app_state()`; 503 when the engine does not answer |
@@ -43,12 +43,39 @@ A question that reaches the engine more than 2 s late is refused (408), never do
 
 ## 3. Add something
 
+The app has three places, and no more (owner, 2027-01-01). A new page goes inside one of them:
+
+| Place | Pages (address) |
+|---|---|
+| **Tonight** | Scene List (`#scenes`), By hand (`#live`) |
+| **Create** | Scenes, with the Combinations inside (`#builder`), Effects, Transitions, Colors |
+| **Setup** | Sound and lamps (`#devices`), Chandelier (`#chandelier`), What it hears (`#music`) |
+
+The guide opens over any page from the "?" at the top (`app/pages/guide.js`). The bottom line is the same everywhere. The names of the places are in `PLACES` of `app/main.js`.
+
 - **A page:** `app/pages/<name>.js` exports `open(box)`. It fills the box and may return `{update(now), close()}`. `update` runs at each answer, so it must not redraw a field in use. Put text typed by a person in the page with `textContent`, never inside HTML.
 - **An action:** a new file `core/<Name>Commands.py` with `@router.register("app", "<action>")`, imported by `connectors/App_Door.py`. It returns `{"applied": True, ...}` or `{"applied": False, "message": "a sentence for a person"}`. The page calls `act('<action>', payload)`, which shows that sentence.
 - **Something to read twice a second:** a key in `app_state()`. Keep it small. For more, make an action that answers it when asked.
 - `core/Mode_master.py` is almost at the limit of AXIOM-07 (500 lines): new logic goes in new files.
 
-### The Music Analyser page
+### When it comes up: the map of Create
+
+[`core/WhenBook.py`](../../core/WhenBook.py), [`core/WhenCommands.py`](../../core/WhenCommands.py), [`core/Moment.py`](../../core/Moment.py), `app/when.js` (the words), `app/pages/when_map.js`, `builder_effects.js`, `builder_transitions.js`.
+What a place does to the draw: [`transitions/when.py`](../../transitions/when.py). Tests: `tests/test_when_book.py`, `tests/test_when_page.py`, `tests/transitions/test_when.py`.
+
+The **effect** says when it comes up, the **scene** says how much (Rarely, Normal, Often). A place is `{"style": -2..2, "moment": -1..1, "techno": null or -2..2}`.
+
+| Action | Payload | Answer |
+|---|---|---|
+| `when_set` | `kind`: `effects` or `transitions`; `name`; `place`, or nothing for the first one | `place`, and `before`: send it back to undo. Counts from the next change, on both decks |
+| `when_chances` | `style`, `moment` (-1, 0, 1) | `effects` and `transitions`: the share of each one with this music, if all may play |
+| `effect_skip` | `effect` | Another look on stage without it, once |
+
+- `engine.hears`, twice a second: `{style, moment, counts}`, or `null` in a silence. `moment` is `null` during the first 20 seconds. `counts` is false when the music was switched off in the draw.
+- `engine.desk.decks.<A or B>.playing` says for each effect its place (`when`) and if it is `fixed`: the scene names it there, so its place did not count and Adjust would change nothing. Neither is there when a person chose the look by hand.
+- The pictures of the cards are in `app/films/`, made by `python tools/make_films.py`. Run it again after adding an effect or a transition.
+
+### The page What it hears
 
 [`core/MusicView.py`](../../core/MusicView.py), [`core/SoundInput.py`](../../core/SoundInput.py), [`core/MusicCommands.py`](../../core/MusicCommands.py), `app/pages/music.js`, `app/river.js`.
 Tests: [`tests/test_music_page.py`](../../tests/test_music_page.py), and `python tools/music_trial.py` in a real browser (about 3 minutes, needs `playwright`).
@@ -56,7 +83,7 @@ Tests: [`tests/test_music_page.py`](../../tests/test_music_page.py), and `python
 | Action | Payload | Answer |
 |---|---|---|
 | `music_heard` | `run`, `number`: those of the last answer | `pictures` since then (time, levels, beat, bar, hits), `signals` (all of `listener.signals`, `null` when not known), `next_beat`, `heard`, `energy`, `input` |
-| `choose_sound_input` (Device Manager page) | `input`: `computer`, `aux`, `usb` or `started`; `name`: part of a device's name, or empty | `restart`: true when the engine starts again for it |
+| `choose_sound_input` (page Sound and lamps) | `input`: `computer`, `aux`, `usb` or `started`; `name`: part of a device's name, or empty | `restart`: true when the engine starts again for it |
 | `set_sound_delay` | `seconds`, 0 to 0.5 | Kept for the live input in use |
 
 - The page asks 8 times a second. The engine keeps one line per picture, only while a page asks, so no beat is missed. The page shows a beat from `next_beat`, at its own moment, and not when the news arrives.
@@ -65,9 +92,9 @@ Tests: [`tests/test_music_page.py`](../../tests/test_music_page.py), and `python
 - `app/signals.js` (meaning and score of each signal) is written by `python -m research.scoreboard.status`. A test fails when it is out of date.
 - `bar_position` is 0, not known, for the first beats of the music. The page then shows no place in the bar.
 
-### The Device Manager page
+### The page Sound and lamps
 
-`app/pages/devices.js` with `devices_input.js` (the sound), `devices_output.js` and `devices_check.js` (the lamps), and `app/sound.js`, shared with the Music Analyser.
+`app/pages/devices.js` with `devices_input.js` (the sound), `devices_output.js` and `devices_check.js` (the lamps), and `app/sound.js`, shared with What it hears.
 Tests: `tests/test_patch_page.py`, `python tools/patch_trial.py`, and `python tools/devices_trial.py` in a real browser (needs `playwright`).
 
 The only page where the sound input, the controller and the LEDs are chosen. The left half talks to the engine (`music_heard`, `choose_sound_input`). The right half talks only to Light Guard, so it works while the engine is stopped:
@@ -92,9 +119,10 @@ The only page where the sound input, the controller and the LEDs are chosen. The
 
 | Section | Owner | Holds |
 |---|---|---|
-| `scenes` | Scene Builder | The scenes made by a person: a list, in the order of the Scene List (section 5) |
-| `combinations` | Scene Builder | Saved looks and rules that scenes pick (section 5) |
-| `color_lists` | Scene Builder | Lists of colours made by a person (section 5) |
+| `scenes` | Create | The scenes made by a person: a list, in the order of the Scene List (section 5) |
+| `combinations` | Create | Saved looks and rules that scenes pick (section 5) |
+| `color_lists` | Create | Lists of colours made by a person (section 5) |
+| `when` | Create | Only the places that a person moved: `{"effects": {"Power Bar": {"style": 1, "moment": 1}}, "transitions": {}}` |
 | `cue_lists` | Cue List | Cues, their fades and durations |
 | `desk` | Decks | What the desk remembers: fade time and type |
 | `chandelier` | Chandelier | Its name, its strips, its zones (section 6) |
@@ -143,7 +171,7 @@ Read and checked by [`core/SceneBook.py`](../../core/SceneBook.py). A **scene** 
 | `fades` | Transitions it may use. Empty: all. `no_flash` leaves out the sharp ones and the effects that flash. An effect kept out by `no_flash` or by `colors` never plays, also from a `lock` (the algorithm then chooses for that zone) or a saved look |
 | `max_effects` | Different effects at once, at most |
 | `one_zone` | Percent of the changes that touch one zone only |
-| `lead`, `memory`, `repeat`, `free` | Fine settings of the draw: weight of the music's energy, looks remembered, penalty of a repeat, percent of draws that ignore Rarely and Often in rules |
+| `lead`, `memory`, `repeat`, `free` | Fine settings of the draw: weight of the style and energy of the music, looks remembered, penalty of a repeat, percent of draws that ignore Rarely and Often in rules |
 | `settings` | Settings of effects for this scene only, over those of the Effects page |
 
 A **combination** is a saved look or a set of rules:
@@ -155,7 +183,7 @@ A **combination** is a saved look or a set of rules:
  "rules": [{"a": "form:wave", "a_on": "", "verdict": "never", "b": "x:Power Bar", "b_on": "tier:canopy", "when": "same"}]}
 ```
 
-`a`, `b` and `must` are an effect (`x:<name>`), a family (`form:<...>`, `lead:<...>`, the tags of `config/modes.json`), or `party` and `calm` (energy of 0.80 or more, 0.45 or less). `a_on` empty means anywhere. `verdict`: `never`, `rarely`, `often`, `always`. `when`: `same` look or `next` look. `twice`, the same effect on two zones: `yes`, `rarely`, `never`.
+`a`, `b` and `must` are an effect (`x:<name>`), a family (`form:<...>`, `lead:<...>`, the tags of `config/modes.json`), or `party` and `calm` (placed on the strong side or the calm side of the map, section 3). `a_on` empty means anywhere. `verdict`: `never`, `rarely`, `often`, `always`. `when`: `same` look or `next` look. `twice`, the same effect on two zones: `yes`, `rarely`, `never`.
 
 A **color list**: `{"id": "l-5be01f3a", "version": 1, "name": "Club", "colors": ["#00f0ff", "#ff0080", "#3c00b4", "#0064ff"]}`, always 4 colours.
 
@@ -201,7 +229,7 @@ One reader: [`config/chandeliers.py`](../../config/chandeliers.py) (AXIOM-03). `
 
 | Address of Light Guard | Answer |
 |---|---|
-| `GET limits` | What the controller of the Device Manager page takes: `{"controller", "outputs", "lamps"}`, the last one for each output |
+| `GET limits` | What the controller of the page Sound and lamps takes: `{"controller", "outputs", "lamps"}`, the last one for each output |
 | `POST show` | `{"strip": "left"}` lights this strip alone for a few seconds, its first LED green and its last one red. Answers `{"why_not"}` |
 
 ## 7. The decks and the Cue Lists
@@ -214,7 +242,7 @@ Each deck has everything a scene needs: its segments with their effects, its tra
 
 | Key | Holds |
 |---|---|
-| `decks.A`, `decks.B` | `{scene, playing: [{effect, strips}]}` |
+| `decks.A`, `decks.B` | `{scene, playing: [{effect, strips, fixed, when}]}` |
 | `live` | `"A"` or `"B"`: the deck on stage. During a fade, the one that comes in |
 | `position` | The crossfader: 0 is Deck A, 1 is Deck B |
 | `fading`, `failed` | A fade goes on; why the scene asked for during a fade did not come |

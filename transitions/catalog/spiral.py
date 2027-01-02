@@ -5,6 +5,7 @@ transitions/catalog/spiral.py - 3-Act Logarithmic Galaxy Vortex.
 import math
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import (
     ACTIVE_PARAMS,
     ROOM_MAX_X,
@@ -71,6 +72,7 @@ def apply_spiral_transition(
 
 SPEC = TransitionSpec(
     name="spiral",
+    when=When(style=1),
     families=frozenset({F.ROOM_EPI_2D}),
     duration=3.2,
     kind="spatial_wipe",

@@ -1,0 +1,20 @@
+{
+ "run": "2026-12-28_tom_net",
+ "started": "2026-12-28",
+ "signals": [
+  "tom"
+ ],
+ "idea": "M48",
+ "candidate": null,
+ "baseline": "MultiBandOnsetAudioAnalyzer",
+ "state": "archived",
+ "grades": [],
+ "check": null,
+ "verdict": {
+  "date": "2026-12-28",
+  "verdict": "archive",
+  "summary": "nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check"
+ },
+ "decision": null,
+ "findings": true
+}

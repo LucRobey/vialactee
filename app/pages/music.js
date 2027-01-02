@@ -1,4 +1,4 @@
-/* Music Analyser: what the engine hears, how to help it, and how far to trust it.
+/* What it hears: what the engine hears, how to help it, and how far to trust it.
    Every value comes from the engine (core/MusicView.py), 8 times a second. Nothing is invented here:
    without the engine, the page says so and shows nothing. */
 import {act, ask, showClock, wish} from '../link.js';
@@ -6,6 +6,7 @@ import {preview} from '../preview.js';
 import {river} from '../river.js';
 import {MEASURED, SIGNALS} from '../signals.js';
 import {COLUMNS, arrival, inputName} from '../sound.js';
+import {inWords} from '../when.js';
 
 const EVERY = 125;          // AXIOM-04: at most 10 questions a second
 const SHOWN = 0.4;          // seconds: how long an instant event stays in the table
@@ -13,7 +14,7 @@ const DEEP = 'vialactee-music-deep';
 const LIVE = {beat: 92, kick: 77, bar: 77};     // research/scoreboard/live_beat.py and live_kick.py, on the same songs
 
 const HTML = `
-<section class="bx w2 feel"><header><div><h2 data-id="mood"></h2><p data-id="words"></p></div>
+<section class="bx w2 feel"><header><div><h2 data-id="mood"></h2><p data-id="words"></p><p>Style and energy: <b data-id="kind"></b></p></div>
   <div class="r"><button data-id="more" aria-expanded="false">Deep settings</button></div></header>
   <div class="pv flow"><canvas data-id="river" role="img" aria-label="Voice, melody, bass and drums flowing from the right, with a line on each beat and a circle that beats with the music"></canvas></div>
   <p class="dim">A question mark means the analyser is often wrong about it today.</p></section>
@@ -208,6 +209,7 @@ export function open(box) {
   at.auto.onclick = () => wish({auto: true});
 
   function update({engine}) {
+    put(at.kind, engine ? inWords(engine.hears) : 'not known');
     put(at.place, engine ? engine.calm ? 'waiting for music' : engine.place || 'Room effect' : '');
     at.taps.hidden = !engine?.tap;
     at.auto.hidden = !engine?.tap?.active;

@@ -26,7 +26,7 @@ flowchart LR
     MIC["Audio Input\n(Mic / AudioFile)"] -->|"PCM chunks"| ING["music/\nAudioIngestion + Analyzer + Context"]
     ING -->|"T_speaker ring buffer\n(music.api.Listener)"| MM["core/\nMode_master + TransitionBridge"]
     MM -->|"update(dt, scene)"| MOOD["mood/\nMoodService (mood.api)"]
-    MOOD -->|"🟢 colors() (4,3) int32\n🟢 modifiers() (4,) float32"| MODE["modes/\nMode base class & 13 modes"]
+    MOOD -->|"🟢 colors() (4,3) int32\n🟢 modifiers() (4,) float32"| MODE["modes/\nMode base class & 18 modes"]
     ING -->|"physical FFT & power\nrhythm gated by rhythm_lock"| MODE
     MM -->|"update(dt, MusicSnapshot)"| TRANS["transitions/\nTransitionService (transitions.api)"]
     TRANS -->|"TransitionOrders +\nin-place blend()"| SEG["core/\nSegment dual buffers"]
@@ -34,7 +34,7 @@ flowchart LR
     SEG -->|"RGB frames"| HW["hardware/\nNeoPixels / UDP / Pygame"]
 ```
 
-1. **Audio Ingestion & Lookahead Alignment (`music/`):** Raw PCM audio enters `Listener.process_raw_audio()`. `Listener.update()` advances the 5-second lookahead rhythm analyzer (`MultiBandOnsetAudioAnalyzer` by default), writes spectral/novelty/rhythm frames into a zero-allocation circular ring buffer, pops speaker-aligned ($T_{\text{speaker}}$) features, and updates `listener.context` (`MusicalContextEngine`). `Listener.update()` is called by the audio connector, 60 times per second of music (audio file and live sound alike), not by the render loop. Once per render frame, `Mode_master.update()` calls `listener.begin_display_frame()` so that every one-frame signal raised since the previous frame is seen for exactly one frame ([`music_analyzer_contract.md`](music_analyzer_contract.md) §1.1).
+1. **Audio Ingestion & Lookahead Alignment (`music/`):** Raw PCM audio enters `Listener.process_raw_audio()`. `Listener.update()` advances the rhythm analyzer (live sound by default, 5-second look-ahead as an option) (`MultiBandOnsetAudioAnalyzer` by default), writes spectral/novelty/rhythm frames into a zero-allocation circular ring buffer, pops speaker-aligned ($T_{\text{speaker}}$) features, and updates `listener.context` (`MusicalContextEngine`). `Listener.update()` is called by the audio connector, 60 times per second of music (audio file and live sound alike), not by the render loop. Once per render frame, `Mode_master.update()` calls `listener.begin_display_frame()` so that every one-frame signal raised since the previous frame is seen for exactly one frame ([`music_analyzer_contract.md`](music_analyzer_contract.md) §1.1).
 2. **Hardware Show (`hardware/`):** `Mode_master.update()` flushes the previous frame's RGB buffers to physical LEDs or the simulator.
 3. **Mode Rendering (`modes/` & `core/Segment.py`):** Each `Segment` renders its active mode (and outgoing mode during `TRANSITION_DUAL`) into pre-allocated buffers and blends them in place via `TransitionService.blend()`.
 4. **Mood Shock Absorber (`mood/`):** `TransitionBridge.build_music_snapshot(listener)` freezes the current frame's music state. `mood.update(dt, music.scene)` debounces (`0.30 s`) and cosine-crossfades (`2.5 s`) the `scene` heuristic into 🟢 `mood.modifiers()` (`[pace, sharpness, trail, accent_mix]`) and (`4.0 s` dwell, `3.0 s` crossfade) `mood.colors()`.

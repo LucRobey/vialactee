@@ -22,7 +22,7 @@ research/scoreboard/live_kick.py. Real-time (AXIOM-02): fixed-size arrays made i
 """
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Optional, Tuple
 
 import numpy as np
 
@@ -52,6 +52,8 @@ def make_band_kick(nb_bands: int, lookahead_seconds: float) -> BandKickSignals:
 class LiveKick(BandKickSignals):
     """BandKickSignals whose `kick` and `kick_present` come from past kicks only."""
 
+    alive_beats: float = ALIVE_BEATS
+
     def __init__(self, nb_bands: int, lookahead_seconds: float) -> None:
         self._beat_t: np.ndarray = np.zeros(BEATS)                      # beats played: time...
         self._beat_x: np.ndarray = np.zeros(BEATS)                      # ...and number
@@ -73,11 +75,12 @@ class LiveKick(BandKickSignals):
         super().update_from(analyzer, now, dt)
         self.guess_from(analyzer, now)
 
-    def guess_from(self, analyzer: Any, now: float) -> None:
-        """Write `kick` and `kick_present` from the kicks confirmed so far and the beats of LiveBeatPlanner."""
-        planner, sig = analyzer._beats, analyzer.signals
-        if sig is None or not hasattr(planner, "_lead"):
-            return
+    def next_hit(self, analyzer: Any, now: float) -> Optional[Tuple[float, float]]:
+        """The instant of the music a light sent now will show, and the strength of the hit to light then (0.0 for none), from
+        the hits confirmed so far and the beats of LiveBeatPlanner. None without that planner. Once per tick."""
+        planner = analyzer._beats
+        if not hasattr(planner, "_lead"):
+            return None
         delay = float(getattr(analyzer.ingestion, "dynamic_audio_latency", 0.0))     # age of the sound heard now
         period = 60.0 / max(30.0, planner.bpm)
         if analyzer.is_beat:
@@ -86,7 +89,16 @@ class LiveKick(BandKickSignals):
             self._place(self.kick_time(self._placed) - delay, period)
         light = now - delay + planner._lead                             # the instant of the music a light sent now will show
         known = self._beats > 0 and planner.next_in is not None
-        sig.kick = self._guess(light, period) if known else 0.0
+        return light, self._guess(light, period) if known else 0.0
+
+    def guess_from(self, analyzer: Any, now: float) -> None:
+        """Write `kick` and `kick_present`."""
+        sig = analyzer.signals
+        hit = self.next_hit(analyzer, now) if sig is not None else None
+        if hit is None:
+            return
+        light, sig.kick = hit
+        delay = float(getattr(analyzer.ingestion, "dynamic_audio_latency", 0.0))
         n = self._k_count
         sig.kick_present = bool(n >= STEADY and light - (self.kick_time(n - 1) - delay) <= KICK_GAP_S
                                 and light - (self.kick_time(n - STEADY) - delay) <= STEADY_S)
@@ -127,7 +139,7 @@ class LiveKick(BandKickSignals):
             return 0.0
         i = (self._beats - 1) % BEATS
         x = self._beat_x[i] + (light - self._beat_t[i]) / period
-        if x - self._x[(n - 1) % KICK_QUEUE] > ALIVE_BEATS or abs(x - self._lit_x) < MIN_GAP_BEATS or light - self._lit_t < MIN_GAP_S:
+        if x - self._x[(n - 1) % KICK_QUEUE] > self.alive_beats or abs(x - self._lit_x) < MIN_GAP_BEATS or light - self._lit_t < MIN_GAP_S:
             return 0.0
         votes, off, strength = 0, 0.0, 0.0
         for i, lag in enumerate(LAGS):

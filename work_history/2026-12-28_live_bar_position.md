@@ -1,5 +1,7 @@
 # [2026-12-28] The number of the beat in the bar, with live sound
 
+> Replaced on 2027-01-01: `music/BarPositionSignal.py` now counts live sound by itself, and `music/LiveBarPosition.py` is gone.
+
 > **Date:** 2026-12-28  
 > **Agent / Model:** Claude Opus 5.6  
 > **Primary Goal:** Repair `bar_position`, which was always 1 with live sound.  

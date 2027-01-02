@@ -6,6 +6,12 @@
 
 This manual covers the offline graphical workbenches, interactive studios, and simulation tools available in Vialactée. Both studios in `tools/` run completely standalone on Windows, macOS, or Linux — no ESP32, no Raspberry Pi, and no web server required.
 
+### The style network (optional)
+`python tools/get_style_network.py` puts the 18 MB network of [`music/StyleSignal.py`](../../music/StyleSignal.py) in `~/.vialactee`, once per computer (CC BY-NC-SA 4.0, not in Git). Without it `listener.signals.style` stays `None` and nothing else changes.
+
+### The pictures of the effects (`tools/make_films.py`)
+`python tools/make_films.py` plays each effect and each transition for a moment and writes the small pictures of the page Create in `app/films/`. Run it again after adding or changing one.
+
 ### Development & Benchmark Dependencies (`requirements-dev.txt`)
 Core runtime dependencies live in [`requirements.txt`](../../requirements.txt). Offline real-audio resampling (`48 kHz -> 44.1 kHz` in `tools/choreography_probe.py`) and academic MIR benchmark suites (`research/benchmarks/`) use `scipy` and `mir_eval`, declared in [`requirements-dev.txt`](../../requirements-dev.txt):
 ```bash
@@ -46,6 +52,7 @@ python tools/mode_studio.py -m "chaser" --leds 120 --bands 8 --model DyadicMetri
 | `--mode`, `-m` | First mode file of `modes/` in alphabetical order | Substring of the mode's module name, underscores included (e.g. `"shockwave"`, `"chaser"`, `"band_vu"`). |
 | `--leds`, `-l` | `80` | Number of simulated LEDs on the virtual strip. |
 | `--bands`, `-b` | `16` (`{8, 16}`) | Visual FFT band count (`listener.nb_of_fft_band`) exposed to modes (`asserved_fft_band` and coarse Mel `band_flux`). Defaults to `16` to match `Main.py` production (`8` is the former count, kept for comparison); the beat tracker always uses its internal 32-band log-Mel filterbank (`[visual FFT 16 · analyzer 32]`). |
+| `--lookahead` | `0` | Seconds the analyzer hears before the speakers: `0` is live sound, as on the installation; `5` is the option of the preset `spotify`. Music Studio has it too. |
 | `--model` | `MultiBandOnsetAudioAnalyzer` | Audio analyzer model, chosen at launch: `MultiBandOnsetAudioAnalyzer` (the main analyzer of the installation since 2026-11-27; `production` and `default` are other names for it), `DyadicMetricalAudioAnalyzer` (the same plus half-beats, the main analyzer until then), `AudioAnalyzer` (also `baseline`), or the class name of a research model in `research/experiments/models/`. |
 
 ### 2.2 HUD Layout (`1480 × 940`)
@@ -66,7 +73,7 @@ python tools/mode_studio.py -m "chaser" --leds 120 --bands 8 --model DyadicMetri
 | :--- | :--- |
 | `[R]` | **Hot-Reload** the current mode's `.py` file from disk (`importlib.reload`) without restarting audio |
 | `[Space]` | Pause / Resume audio playback |
-| `[↑]` / `[↓]` | Cycle through every mode found in `modes/` (the 13 standard modes and the 16 Global Modes) |
+| `[↑]` / `[↓]` | Cycle through every mode found in `modes/` (the 18 standard modes and the 20 Global Modes) |
 | `[←]` / `[→]` | Seek `-5s` / `+5s` in the active song (or click the timeline bar) |
 | `[B]` / `[D]` / `[C]` | Trigger synthetic `BUILDUP` (`4s` ramp -> drop) / immediate `DROP_IMPACT` / reset drop cooldown |
 | `[N]` / `[P]` | Next / Previous song in `assets/musics/mp3_files/` |
@@ -156,7 +163,7 @@ The procedures are the skills [`vialactee-researcher`](../../.agents/skills/vial
 
 ## 5. Choreography Stimulus Matrix & Real-Audio Probe (`tools/choreography_matrix.py`, `tools/choreography_probe.py`)
 
-Evaluates the 13 standard modes (`standard_modes`) of [`config/modes.json`](../../config/modes.json) against either a deterministic synthetic music stimulus (`tools/choreography_matrix.py`) or offline real audio through the production `Listener` and `Mood` service ([`tools/choreography_probe.py`](../../tools/choreography_probe.py)) under selective driver mutes ([`utils/driver_mute.py`](../../utils/driver_mute.py)) to verify **Law 1: Always Alive Without the Flywheel** and **Law 7: One Lead Timescale** ([`docs/contracts/mode_contract.md`](../contracts/mode_contract.md#7-one-lead-timescale-choreographic-clarity)).
+Evaluates the 18 standard modes (`standard_modes`) of [`config/modes.json`](../../config/modes.json) against either a deterministic synthetic music stimulus (`tools/choreography_matrix.py`) or offline real audio through the production `Listener` and `Mood` service ([`tools/choreography_probe.py`](../../tools/choreography_probe.py)) under selective driver mutes ([`utils/driver_mute.py`](../../utils/driver_mute.py)) to verify **Law 1: Always Alive Without the Flywheel** and **Law 7: One Lead Timescale** ([`docs/contracts/mode_contract.md`](../contracts/mode_contract.md#7-one-lead-timescale-choreographic-clarity)).
 
 ### 5.1 Usage & CLI Flags
 
@@ -170,7 +177,7 @@ python -m tools.choreography_matrix --profile groove_lock
 # Run diagnostic evaluation at 8 FFT bands (the former count)
 python -m tools.choreography_matrix --bands 8 --profile high_lock
 
-# Probe all 13 modes offline on a real audio file (45s window starting at 25s)
+# Probe all 18 modes offline on a real audio file (45s window starting at 25s)
 python -m tools.choreography_matrix --track "assets/musics/mp3_files/Another One Bites The Dust - Remastered 2011.mp3" --start 25 --duration 45
 ```
 
@@ -212,7 +219,7 @@ Modes not yet in `CONFORMING_MODES_PHASE_4A` are pre-redesign modes tracked diag
 
 **How to recalibrate:** `CALIBRATED_FOR` in `test_mode_choreography.py` locks `(SYNTHETIC_CLIP_VERSION, DEFAULT_NB_BANDS, PROFILE_NAMES, MATRIX_CONFIG)`. If you intentionally modify the synthetic stimulus clip (`step_synthetic_music`), default band count, profiles, or `MATRIX_CONFIG`:
 1. Increment `SYNTHETIC_CLIP_VERSION` in `tools/choreography_matrix.py`.
-2. Run `python -m tools.choreography_matrix` (with `PYTHONHASHSEED=0`), inspect the `13 x 4` tables across all 3 profiles, and verify `CALIBRATED_LEAD_FRACTION_F` and `CALIBRATED_SEC_RETAINED_G` across all modes in `CONFORMING_MODES_PHASE_4A`.
+2. Run `python -m tools.choreography_matrix` (with `PYTHONHASHSEED=0`), inspect the `18 x 4` tables across all 3 profiles, and verify `CALIBRATED_LEAD_FRACTION_F` and `CALIBRATED_SEC_RETAINED_G` across all modes in `CONFORMING_MODES_PHASE_4A`.
 3. Update `CALIBRATED_FOR` (and `f` / `g` if required) in `tests/governance/test_mode_choreography.py`.
 
 ## 8. Git Locks (`tools/locks.py`)

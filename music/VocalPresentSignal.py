@@ -3,8 +3,10 @@ music/VocalPresentSignal.py - The truth-mirrored signal `vocal_present`: is some
 
 Promoted from the music lab on 2026-12-23 with the owner's approval, twice: the network on the 32 bands
 (research/scoreboard/runs/2026-12-23_vocal_present_more_songs/PROPOSAL.md), then the same averaged with a second one that
-hears finer notes (runs/2026-12-23_vocal_present_fine_notes/PROPOSAL.md). Used by MultiBandOnsetAudioAnalyzer (the main
-analyzer) and by every model built on it, which call `update()` once per tick after LoudnessSignal.
+hears finer notes (runs/2026-12-23_vocal_present_fine_notes/PROPOSAL.md). Since 2026-12-29 the two ears of music/FamilyEar.py
+vote too, also approved (runs/2026-12-29_strict_present/PROPOSAL.md). Used by MultiBandOnsetAudioAnalyzer (the main
+analyzer) and by every model built on it, which call `update()` once per tick after LoudnessSignal
+and after both ears have listened.
 
     vocal_present   True when a voice is heard, False when not, None until the first audio has reached the speakers
 
@@ -20,11 +22,16 @@ tones from 180 to 4070 Hz, wider above). B_b is the front end's value of band b,
            r, z = sigmoid(R u + r1 + R' h + r2), sigmoid(Z u + z1 + Z' h + z2)     what to forget, what to keep
            h = z h + (1 - z) tanh(N u + n1 + r (N' h + n2))   48 values of memory (a gated recurrent unit)
            s = v . h + v0
-    vocal_present = ( (s_wide + s_fine) / 2 > THRESHOLD )     above 0 means "rather yes"; the threshold is high on purpose
+    vote   = ( s_wide + s_fine + e + 10 (L - 0.3) ) / 3   e = "voice" answer of the ear strict about false voices, L = level of the
+                                                          voice, 0 to 1, mean of the two ears; above 0 means "rather yes"
+    vocal_present   becomes yes when vote > ON, no again when vote <= OFF: high on purpose, and two limits so that it flickers less
+
+Without the ears (a front end that lacks what they need): vocal_present = ( (s_wide + s_fine) / 2 > THRESHOLD ).
 
 - the owner's rule: a voice reported where there is none is the worst mistake. On the check songs, in real time, that
-  happens 4.7% of the time nobody sings, and 33% of the singing is missed (Where Is My Mind: 64%);
-- it switches more often than a voice does: a mode that reads it should not flash at each change;
+  happens 4.0% of the time nobody sings (7 to 8% in four songs, Sugar among them), and 30% of the singing is missed (Where Is My
+  Mind: 52%);
+- it switches about 17 times a minute, more often than a voice does: a mode that reads it should not flash at each change;
 - the weights (VocalPresentNet.npz, VocalPresentNotesNet.npz) were learned from 150 songs, among them 91 of the Jamendo
   corpus for singing voice detection (CC BY 4.0, https://zenodo.org/records/2585988): fit_final.py of the two runs;
 - it is late by about half a second. While there is a look-ahead the answer is released LAG_S earlier. Nothing else uses
@@ -36,13 +43,15 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 
 STEP_S: float = 0.05
 LEVEL_KEEP: float = math.exp(-STEP_S / 3.0)
 THRESHOLD: float = 1.5
+ON: float = 2.45
+OFF: float = 1.95
 LAG_S: float = 0.35
 NET = Path(__file__).with_name("VocalPresentNet.npz")
 NOTES_NET = Path(__file__).with_name("VocalPresentNotesNet.npz")
@@ -135,8 +144,10 @@ class _Patterns:
 class VocalPresentSignal:
     """Follows the bands at arrival time; writes the answer to the record at speaker time."""
 
-    def __init__(self, ingestion: Any, lookahead_seconds: float) -> None:
+    def __init__(self, ingestion: Any, lookahead_seconds: float, ears: Optional[Tuple[Any, Any]] = None) -> None:
+        """ears: the ordinary and the strict FamilyEar, which have already listened when `update()` is called."""
         self.ingestion = ingestion
+        self._ears = ears if ears is not None and all(e.available for e in ears) else None
         self.wait: float = max(0.0, float(lookahead_seconds) - LAG_S)
         net, notes = _load(NET), _load(NOTES_NET)
         n, m = len(net["mean"]), len(notes["mean"])
@@ -149,7 +160,7 @@ class VocalPresentSignal:
         self._n_column = self._n_x.reshape(m, 1)
         self._f1 = _Patterns(notes["c1_w"], notes["c1_b"], m, 3)
         self._f2 = _Patterns(notes["c2_w"], notes["c2_b"], m // 3, 4)
-        self.found = np.zeros(self._f2.out.size)                             # read by music/VocalLevelSignal.py
+        self.found = np.zeros(self._f2.out.size)
         self._found_view = self.found.reshape(self._f2.out.shape[::-1])      # pattern by pattern, as it was learned
         self._cap: int = max(16, int(lookahead_seconds * 60 * 1.5) + 2)
         self._time: np.ndarray = np.zeros(self._cap)
@@ -191,6 +202,11 @@ class VocalPresentSignal:
         np.copyto(self._found_view, self._f2.step(self._f1.step(self._n_column)).T)
         return self._n_memory.step(self.found)
 
+    def _vote(self) -> float:
+        ear, strict = self._ears
+        level = 0.5 * (ear.voice_level + strict.voice_level)
+        return (2.0 * self.score + float(strict.out[1]) + 10.0 * (level - 0.3)) / 3.0
+
     def _listen(self, dt: float) -> None:
         bands, notes = self.ingestion.multiband_fft_values, self.ingestion.note_bands
         if math.isfinite(float(bands.sum()) + float(notes.sum())):       # a bad frame is skipped: it would stay in the memory
@@ -204,7 +220,7 @@ class VocalPresentSignal:
         self.stepped = self._age >= STEP_S - 0.004 and self._ticks > 0
         if self.stepped:
             self.score = 0.5 * (self._wide_step() + self._fine_step())
-            self.on = self.score > THRESHOLD
+            self.on = self._vote() > (OFF if self.on else ON) if self._ears is not None else self.score > THRESHOLD
             self._sum_log.fill(0.0)
             self._sum.fill(0.0)
             self._n_sum_log.fill(0.0)

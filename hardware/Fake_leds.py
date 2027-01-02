@@ -441,6 +441,7 @@ class Fake_leds(HardwareInterface):
                     "progress": round(float(st.progress), 3),
                     "technique": st.technique,
                     "is_locked": bool(getattr(st, "is_locked", False)),
+                    "style": st.style_summary(),
                 })
             if self._mood is not None:
                 mst = self._mood.get_status()

@@ -4,6 +4,7 @@ transitions/catalog/zipper_merge.py - 3-Act Mechanical Interlock Zipper Transiti
 
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ACTIVE_PARAMS, TransitionFamily as F, TransitionSpec, get_u
 
 
@@ -60,6 +61,7 @@ def apply_zipper_merge(rgb_old: np.ndarray, rgb_new: np.ndarray, progress: float
 
 SPEC = TransitionSpec(
     name="zipper_merge",
+    when=When(style=2),
     families=frozenset({F.STRIP_SWEEP_1D, F.STAGGERABLE}),
     duration=2.8,
     kind="strip_1d",

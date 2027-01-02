@@ -6,6 +6,7 @@ import math
 from typing import Optional
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import (
     ACTIVE_PARAMS,
     TransitionFamily as F,
@@ -94,6 +95,7 @@ def apply_tesla_arc(
 
 SPEC = TransitionSpec(
     name="tesla_arc",
+    when=When(style=2, moment=1),
     families=frozenset({F.ROOM_EPI_2D, F.STOCHASTIC_ORGANIC, F.RHYTHMIC_CHOP}),
     duration=2.8,
     kind="spatial_spectacle",

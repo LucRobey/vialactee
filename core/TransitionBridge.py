@@ -7,6 +7,7 @@ project object and the rest of the project never sees sector internals.
 
 - build_music_snapshot:        Listener            -> MusicSnapshot        (Music door)
 - build_mode_profiles:         modes.json dict     -> Tuple[ModeProfile]   (Mode profiles door)
+- effect_places:               modes.json dict     -> {effect: When}       (When it comes up door; core/WhenBook.py)
 - build_installation_snapshot: Segment list        -> InstallationSnapshot (Installation door)
 - apply_orders:                TransitionOrders    -> OrderAck             (Orders + Acknowledgement doors;
                                                                             also forwards orders.palette to the mood sector)
@@ -30,6 +31,7 @@ from transitions.api import (
     PolicyError,
     SegmentDescriptor,
     TransitionOrders,
+    When,
 )
 
 
@@ -48,11 +50,12 @@ def _scene_name(ctx: Any) -> str:
     return str(getattr(raw, "value", raw) or "CHILL")
 
 
-def build_music_snapshot(listener: Any) -> MusicSnapshot:
-    """Freeze what the sector needs to know about the music this frame."""
+def build_music_snapshot(listener: Any, moment: int = 0) -> MusicSnapshot:
+    """Freeze what the sector needs to know about the music this frame. `moment`: core/Moment.py."""
     ctx = getattr(listener, "context", None)
     analyzer = getattr(listener, "analyzer", None)
-    lookahead = _f(getattr(analyzer, "lookahead_seconds", 5.0), 5.0)
+    signals = getattr(listener, "signals", None)
+    lookahead = _f(getattr(analyzer, "lookahead_seconds", 0.0), 0.0)
 
     if ctx is None:
         return MusicSnapshot(
@@ -92,7 +95,34 @@ def build_music_snapshot(listener: Any) -> MusicSnapshot:
         lookahead_seconds=lookahead,
         drop_countdown=_f(getattr(ctx, "drop_countdown", 0.0)),
         is_drop_imminent=bool(getattr(ctx, "is_drop_imminent", False)),
+        bar_position=int(_f(getattr(signals, "bar_position", None))),
+        is_kick_away=getattr(signals, "kick_present", None) is False,
+        style=str(getattr(signals, "style", None) or ""),
+        moment=moment,
     )
+
+
+def _modes_config() -> Dict[str, Any]:
+    """config/modes.json, from the cache that the segments share."""
+    if Segment.Segment._MODES_CONFIG_CACHE:
+        return next(iter(Segment.Segment._MODES_CONFIG_CACHE.values()))
+    config_path = os.path.join(os.path.dirname(__file__), "..", "config", "modes.json")
+    try:
+        key = (os.path.abspath(config_path), os.stat(config_path).st_mtime_ns)
+        with open(config_path, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        Segment.Segment._MODES_CONFIG_CACHE.clear()
+        Segment.Segment._MODES_CONFIG_CACHE[key] = cfg
+        return cfg
+    except Exception:
+        return {}
+
+
+def effect_places(modes_config: Optional[Dict[str, Any]] = None) -> Dict[str, When]:
+    """The first place of each effect on the map (`when` in config/modes.json)."""
+    cfg = _modes_config() if modes_config is None else modes_config
+    return {str(entry["name"]): When(**entry.get("when", {}))
+            for section in ("standard_modes", "global_modes") for entry in cfg.get(section, []) if entry.get("name")}
 
 
 def build_mode_profiles(
@@ -100,21 +130,7 @@ def build_mode_profiles(
     global_only: bool = False,
 ) -> Tuple[ModeProfile, ...]:
     """Build frozen ModeProfile objects from config/modes.json (or cached Segment config)."""
-    cfg = modes_config
-    if cfg is None:
-        if Segment.Segment._MODES_CONFIG_CACHE:
-            cfg = next(iter(Segment.Segment._MODES_CONFIG_CACHE.values()))
-        else:
-            config_path = os.path.join(os.path.dirname(__file__), "..", "config", "modes.json")
-            try:
-                key = (os.path.abspath(config_path), os.stat(config_path).st_mtime_ns)
-                with open(config_path, "r", encoding="utf-8") as f:
-                    cfg = json.load(f)
-                Segment.Segment._MODES_CONFIG_CACHE.clear()
-                Segment.Segment._MODES_CONFIG_CACHE[key] = cfg
-            except Exception:
-                cfg = {}
-
+    cfg = _modes_config() if modes_config is None else modes_config
     section = "global_modes" if global_only else "standard_modes"
     profiles: List[ModeProfile] = []
     for entry in (cfg or {}).get(section, []):

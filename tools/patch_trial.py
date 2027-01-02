@@ -1,4 +1,4 @@
-"""Tests the LED output of the Device Manager page, on the side of Light Guard, on simulated strips, and writes a result page.
+"""Tests the LED output of the Sound and lamps page, on the side of Light Guard, on simulated strips, and writes a result page.
 
     python tools/patch_trial.py         (about 1 minute, silent)
 

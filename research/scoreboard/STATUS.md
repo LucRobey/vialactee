@@ -1,6 +1,6 @@
 # Music lab: status
 
-Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2026-12-28 (20 tracks, 0 to 100). Do not edit by hand.
+Built by `research/scoreboard/status.py`. Production scores from the scoreboard of 2027-01-01 (20 tracks, 0 to 100). Do not edit by hand.
 
 ## Signals
 
@@ -9,31 +9,31 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `beat` | bridged | 95 | checked | 5 | 95 (`2026-12-09_beat_misses`) |
 | `bpm` | bridged | 84 | checked | 5 | 90 (`2026-12-04_octave_backbeat`) |
 | `no_beat` | produced | 91 | checked | 2 | 88 (`2026-12-08_no_beat_pulse`) |
-| `bar_position` | produced | 80 | checked | 5 | 85 (`2026-12-22_bar_snare_without_low`) |
-| `beats_per_bar` | empty | - | - | 1 | - |
+| `bar_position` | produced | 80 | checked | 6 | 85 (`2026-12-22_bar_snare_without_low`) |
+| `beats_per_bar` | produced | 100 | checked | 2 | 100 (`2026-12-28_beats_per_bar_three`) |
 | `beat_strength` | produced | 80 | one tool only | 3 | 81 (`2026-12-22_beat_strength_map`) |
 | `kick` | produced | 84 | checked | 2 | 87 (`2026-12-01_kick_false_alarms`) |
 | `snare` | produced | 86 | checked | 1 | 85 (`2026-12-25_snare_net`) |
 | `hat` | produced | 79 | checked | 1 | 79 (`2026-12-27_hat_net`) |
-| `tom` | empty | - | - | - | - |
-| `cymbal` | empty | - | - | - | - |
+| `tom` | empty | - | - | 1 | - |
+| `cymbal` | empty | - | - | 1 | 29 (`2026-12-28_cymbal_net`) |
 | `kick_present` | produced | 92 | checked | 4 | 90 (`2026-12-01_kick_present_hold_new_kicks`) |
 | `kick_level` | produced | 68 | checked | 1 | 68 (`2026-12-02_kick_level_envelope`) |
 | `drop` | bridged | 4 | one tool only | - | - |
-| `section_change` | bridged | 26 | one tool only | - | - |
+| `section_change` | produced | 44 | checked | 1 | 39 (`2026-12-29_new_part`) |
 | `breakdown` | produced | 89 | checked | 1 | 85 (`2026-12-22_breakdown_kick_gap`) |
 | `buildup` | bridged | - | - | - | - |
-| `riser` | empty | - | - | - | - |
+| `riser` | produced | 66 | checked | 1 | 66 (`2026-12-28_riser_climb`) |
 | `silence` | bridged | 98 | checked | - | - |
-| `bass_present` | produced | 84 | checked | 2 | 87 (`2026-12-27_bass_present_simple`) |
+| `bass_present` | produced | 86 | checked | 3 | 88 (`2026-12-29_family_ear`) |
 | `drums_present` | produced | 92 | checked | 2 | 89 (`2026-12-23_drums_present_kick_runs`) |
-| `vocal_present` | produced | 82 | checked | 4 | 81 (`2026-12-23_vocal_present_fine_notes`) |
-| `other_present` | empty | - | - | - | - |
+| `vocal_present` | produced | 84 | checked | 6 | 84 (`2026-12-29_strict_present`) |
+| `other_present` | produced | 84 | checked | 1 | 82 (`2026-12-28_layers_count`) |
 | `bass_level` | produced | 71 | checked | 1 | 80 (`2026-12-22_bass_level_low_bands`) |
 | `drums_level` | produced | 76 | checked | 1 | 78 (`2026-12-22_drums_level_rises`) |
-| `vocal_level` | produced | 78 | checked | 2 | 70 (`2026-12-28_vocal_level_net`) |
+| `vocal_level` | produced | 81 | checked | 5 | 77 (`2026-12-29_strict_ear`) |
 | `other_level` | produced | 70 | checked | 2 | 71 (`2026-12-22_voice_timbre`) |
-| `layers` | empty | - | - | - | - |
+| `layers` | produced | 64 | checked | 2 | 61 (`2026-12-29_family_ear`) |
 | `loudness` | produced | 95 | checked | 1 | 97 (`2026-11-30_loudness_bands`) |
 | `band_sub` | produced | 97 | checked | 1 | 97 (`2026-12-22_band_sub_level`) |
 | `band_bass` | produced | 83 | checked | 1 | 84 (`2026-11-27_bands_kick`) |
@@ -42,13 +42,25 @@ Built by `research/scoreboard/status.py`. Production scores from the scoreboard 
 | `brightness` | produced | 95 | checked | 1 | 91 (`2026-11-29_brightness_bands`) |
 | `fullness` | produced | 90 | checked | 2 | 88 (`2026-11-30_fullness_bands`) |
 | `chord` | produced | 87 | checked | 2 | 100 (`2026-12-27_chord_net`) |
+| `style` | produced | 94 | checked | - | - |
 
 ## Runs
 
 | Run | Target | Candidate | Open tracks | Check tracks | State | Outcome |
 |---|---|---|---|---|---|---|
+| `2026-12-29_strict_present` | vocal_present | StrictPresentAudioAnalyzer | vocal_present 84 | vocal_present 84 | decided | approved by the owner 2026-12-29. Owner: yes (2026-12-29). Vote in the main analyzer, pull request into january. |
+| `2026-12-29_strict_ear` | vocal_level | StrictEarAudioAnalyzer | vocal_level 85 | vocal_level 77 | decided | approved by the owner 2026-12-29. Owner: yes (2026-12-29). Second ear in the main analyzer, pull request into january. |
+| `2026-12-29_new_part` | section_change | NewPartAudioAnalyzer | section_change 44 | section_change 39 | decided | approved by the owner 2026-12-30. The owner, 2026-12-30: 'Yes, do that.' Promoted into music/SectionChangeSignal.py. |
+| `2026-12-29_family_ear` | vocal_level, bass_present, layers | FamilyEarAudioAnalyzer | vocal_level 87, bass_present 84, layers 66 | vocal_level 76, bass_present 88, layers 61 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: yes. |
+| `2026-12-29_false_voices` | vocal_present, vocal_level | FalseVoicesAudioAnalyzer | vocal_present 84, vocal_level 86 | vocal_present 80, vocal_level 74 | dropped | The three voice networks check each other: false voices of vocal_level 5.5% to 3.3% on the check songs, but its score falls 1.7 points (75.9 to 74.2), past the limit of 1. Main analyser unchanged. |
+| `2026-12-29_bar_position_live` | bar_position | BarLiveAudioAnalyzer | bar_position 77 | bar_position 84 | decided | approved by the owner 2026-12-29. The owner on 2026-12-29: 'yes merge', to the question whether the fix goes into the main analyser with a pull request. |
 | `2026-12-28_vocal_level_net` | vocal_level | VocalLevelNetAudioAnalyzer | vocal_level 86 | vocal_level 70 | decided | approved by the owner 2026-12-28. owner: add it (2026-12-28) |
+| `2026-12-28_tom_net` | tom | - | - | - | dropped | nine networks and their filters: good on Come Together only (F1 up to 80), 5 to 11 on the nine other open songs; stopped before the check |
+| `2026-12-28_riser_climb` | riser | RiserClimbAudioAnalyzer | riser 67 | riser 66 | decided | approved by the owner 2026-12-28. luc, 2026-12-28: yes |
+| `2026-12-28_layers_count` | layers, other_present | LayersCountAudioAnalyzer | layers 67, other_present 86 | layers 61, other_present 82 | decided | approved by the owner 2026-12-28. both go in it (2026-12-28) |
+| `2026-12-28_cymbal_net` | cymbal | CymbalNetAudioAnalyzer | cymbal 46 | cymbal 29 | dropped | a second network aimed at cymbals: pooled F1 70 on the open songs, 17 on the check songs, where it takes the hi-hats of electronic songs for cymbals |
 | `2026-12-28_chord_regraded` | chord | ChordNetAudioAnalyzer | chord 87 | chord 88 | decided | approved by the owner 2026-12-28. owner: yes, into the main analyser and pushed to january, with the grading fix (2026-12-28) |
+| `2026-12-28_beats_per_bar_three` | beats_per_bar | BeatsPerBarAudioAnalyzer | beats_per_bar 100 | beats_per_bar 100 | decided | approved by the owner 2026-12-28. luc, 2026-12-28: yes |
 | `2026-12-27_hat_net` | hat | HatNetAudioAnalyzer | hat 79 | hat 79 | decided | approved by the owner 2026-12-27. luc, 2026-12-27: 'great! let's continue', answering whether hat should go into the main analyser, be committed and pushed to january with its lab files and the updated truth |
 | `2026-12-27_chord_net` | chord | ChordNetAudioAnalyzer | chord 80 | chord 100 | dropped | chord: the grading read only the first instant of each song (its 80 and 100 mean nothing). Same candidate, graded again after the fix in 2026-12-28_chord_regraded |
 | `2026-12-27_bass_present_simple` | bass_present | BassPresentAudioAnalyzer | bass_present 81 | bass_present 87 | decided | approved by the owner 2026-12-27. owner, 2026-12-27: yes, into the main analyser and pushed to january |

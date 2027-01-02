@@ -1,6 +1,6 @@
 """The patch: which controller, which LEDs, and how many on each output.
 
-Chosen on the Device Manager page of the app and kept in config/patch.json, on this computer only. It wins
+Chosen on the Sound and lamps page of the app and kept in config/patch.json, on this computer only. It wins
 over the same settings of config/light_guard.json.
 """
 import ipaddress

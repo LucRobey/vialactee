@@ -5,6 +5,7 @@ transitions/catalog/shatter_ice.py - 3-Act Crystalline Freeze, Fracture & Gravit
 from typing import Optional
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ACTIVE_PARAMS, TransitionFamily as F, TransitionSpec, norm_coords
 
 
@@ -85,6 +86,7 @@ def apply_shatter_ice(
 
 SPEC = TransitionSpec(
     name="shatter_ice",
+    when=When(style=-1, moment=1),
     families=frozenset({F.ROOM_SWEEP_2D, F.STOCHASTIC_ORGANIC}),
     duration=3.2,
     kind="spatial_spectacle",

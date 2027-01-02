@@ -24,6 +24,10 @@ from modes.Beat_blast_kick_mode import Beat_blast_kick_mode
 from modes.Ripple_kick_mode import Ripple_kick_mode
 from modes.Band_vu_mode import Band_vu_mode
 from modes.Avalanche_bands_mode import Avalanche_bands_mode
+from modes.The_band_mode import The_band_mode
+from modes.The_bounce_mode import The_bounce_mode
+from modes.Daylight_mode import Daylight_mode
+from modes.Change_one_thing_mode import Change_one_thing_mode
 from tests.test_all_modes_musical_context import MockListener
 from tools.choreography_matrix import measure_mode_choreography, MATRIX_CONFIG, DEFAULT_NB_BANDS
 
@@ -39,7 +43,15 @@ GLOBAL_MODE_SPECS = [
     ("Ripple Kick", Ripple_kick_mode, "Ripple_kick_mode.py", "transient"),
     ("Band VU", Band_vu_mode, "Band_vu_mode.py", "spectrum"),
     ("Avalanche Bands", Avalanche_bands_mode, "Avalanche_bands_mode.py", "transient"),
+    # chosen by the owner on 2027-01-01
+    ("The Band", The_band_mode, "The_band_mode.py", "level"),
+    ("The Bounce", The_bounce_mode, "The_bounce_mode.py", "transient"),
+    ("Daylight", Daylight_mode, "Daylight_mode.py", "spectrum"),
+    ("Change One Thing", Change_one_thing_mode, "Change_one_thing_mode.py", "transient"),
 ]
+
+# They light some strips and leave the others black: a singer who is away, a ball at one height, one place at a time.
+PART_OF_THE_ROOM = (The_band_mode, The_bounce_mode, Change_one_thing_mode)
 
 
 class TestGlobalModes(unittest.TestCase):
@@ -67,6 +79,7 @@ class TestGlobalModes(unittest.TestCase):
         self.engine._energy = 0.80
         self.listener.asserved_fft_band = np.linspace(0.9, 0.4, 16, dtype=np.float64)
 
+        lit = {}
         for mode_name, mode_cls, _, _ in GLOBAL_MODE_SPECS:
             for seg_name, expected_role in expected_roles.items():
                 with self.subTest(mode=mode_name, segment=seg_name):
@@ -77,14 +90,19 @@ class TestGlobalModes(unittest.TestCase):
                     for step in range(4):
                         self.listener.beat_phase = (step * 0.18) % 1.0
                         mode.run()
+                    if mode_cls in PART_OF_THE_ROOM and seg_name != "studio_preview":
+                        lit[mode_name] = lit.get(mode_name, 0) + int(np.any(rgb > 0))
+                        continue
                     self.assertTrue(np.any(rgb > 0), f"{mode_name} on {seg_name} ({expected_role}) produced all-black buffer")
+        for mode_name, strips in lit.items():
+            self.assertGreaterEqual(strips, 1, f"{mode_name} left the whole room black")
 
     def test_silence_decay_and_flywheel_lost_resilience(self):
         """All 5 Global Modes stay alive when beat_trust == 0 and decay to black in sustained silence."""
         for mode_name, mode_cls, _, _ in GLOBAL_MODE_SPECS:
             with self.subTest(mode=mode_name):
-                rgb = np.zeros((45, 3), dtype=np.int32)
-                mode = mode_cls(mode_name, "Segment v2", self.listener, None, list(range(45)), rgb, {})
+                rgb = np.zeros((173, 3), dtype=np.int32)
+                mode = mode_cls(mode_name, "Segment v2", self.listener, None, list(range(173)), rgb, {})
 
                 # 1. Flywheel lost (beat_trust = 0) -> stays alive via continuous acoustic fallback
                 self.engine._is_silent = False

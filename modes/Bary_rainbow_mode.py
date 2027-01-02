@@ -5,11 +5,20 @@ Driven by spectrum (LEAD="spectrum"): ctx.vertical_center shifts the center hue 
 per-band FFT energy (asserved_fft_band) modulates radial brightness from center (bass) to tips (treble).
 self.beat_pulse() adds a faint rhythmic breath (SECONDARY=("beat",)), with zero level competition (Law 7).
 Zero runtime heap allocations.
+
+Since 2027-01-01 (owner's choice in the choreography lab): The colour at the centre follows how bright the sound is, smoothed over 0.8 s and stretched over the last 20 s.
+The picture is also smoother (6 Hz, was 14): the original passes 3 flashes a second on some songs.
+
+Signals read from listener.signals, each with a fallback for when the slot is empty:
+None of these signals is rated by the owner yet (docs/contracts/music_analyzer_contract.md, section 6.1, rule 6).
+
+    brightness   fallback: the vertical centre of the spectrum, as today
 """
 from typing import List, Dict, Any, Optional
 import numpy as np
 import modes.Mode as Mode
 import utils.rgb_hsv as RGB_HSV
+from modes.Kit_mode_base import AutoRange
 
 
 class Bary_rainbow_mode(Mode.Mode):
@@ -17,6 +26,7 @@ class Bary_rainbow_mode(Mode.Mode):
 
     Lead: spectrum (centroid hue pivot + radial band brightness). Secondary: beat (faint breath). Macro: hue drift via mood_pace, saturation via mood_accent.
     """
+    FRAME_DT: bool = True
     LEAD = "spectrum"
     SECONDARY = ("beat",)
 
@@ -31,6 +41,8 @@ class Bary_rainbow_mode(Mode.Mode):
             self.middle_index = [mid, mid]
 
         self.hue_drift: float = self.segment_phase_offset
+        self._bright: float = -1.0
+        self._range = AutoRange(20.0, 0.12)
 
         # Pre-allocated scratch arrays (ZERO runtime heap allocation)
         self.target_rgb: np.ndarray = np.zeros((self.nb_of_leds, 3), dtype=np.int32)
@@ -73,6 +85,10 @@ class Bary_rainbow_mode(Mode.Mode):
         # 2. Lead (spectrum): continuous center hue from spectral vertical_center + gentle macro drift
         self.hue_drift = (self.hue_drift + self.dt * 0.025 * self.mood_pace) % 1.0
         v_center = float(ctx.vertical_center if ctx is not None else 0.5)
+        bright = getattr(getattr(self.listener, "signals", None), "brightness", None)
+        if bright is not None:
+            self._bright = float(bright) if self._bright < 0.0 else self._bright + self.alpha(1.25) * (float(bright) - self._bright)
+            v_center = self._range(self._bright, self.dt)
         drift_nudge = 0.05 * np.sin(2.0 * np.pi * self.hue_drift)
         middle_hue = float(np.clip(v_center * 0.84 + drift_nudge, 0.02, 0.84))
 
@@ -108,4 +124,4 @@ class Bary_rainbow_mode(Mode.Mode):
             np.add(self.right_hues, middle_hue, out=self.right_hues)
 
         RGB_HSV.fromHSV_toRGB_vectorized(self.hues, sat, self.vals, out=self.target_rgb)
-        self.smooth_vectorized(self.alpha(14.0), self.target_rgb)
+        self.smooth_vectorized(self.alpha(6.0), self.target_rgb)

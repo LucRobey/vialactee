@@ -43,7 +43,7 @@ def _mean(values: List[Optional[float]]) -> Optional[float]:
 
 def signal_means(per_track: Dict[str, dict], name: str, ids: Optional[List[str]] = None) -> Tuple[Optional[float], int, bool]:
     """Average score of one signal over tracks. Returns (mean, tracks counted, graded on checked truth)."""
-    cells = [per_track[t]["signals"][name] for t in (ids or list(per_track))]
+    cells = [per_track[t]["signals"].get(name, {}) for t in (ids or list(per_track))]        # an older run does not know a newer signal
     scores = [_score(c) for c in cells]
     checked = any(c.get("produced") and c.get("checked") is not None for c in cells)
     return _mean(scores), sum(1 for s in scores if s is not None), checked

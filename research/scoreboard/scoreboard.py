@@ -46,7 +46,7 @@ AGREED_CURVES = {"kick_db": "kick_agree", "stem_drums_db": "drums_agree", "stem_
 AGREED_MIN_SHARE = 0.25
 # Stretches where a family plays, asked of two separation models: graded, as checked, only where both give the same answer,
 # unless the owner has checked the lane by ear: then the whole song counts.
-AGREED_PRESENCE = {"vocal_present": "vocals", "drums_present": "drums", "bass_present": "bass"}
+AGREED_PRESENCE = {"vocal_present": "vocals", "drums_present": "drums", "bass_present": "bass", "other_present": "other"}
 ALSO_AGREES = {"drums_present": "kick_present"}      # this lane must say the same too: the two tools miss quiet drums together
 VOICE_MIN_S = 20.0          # with less singing than this the voice curve is only what leaks from the other instruments: nothing to follow
 AGREED_MIN_S = 5.0          # and only with this much of both answers in the track, yes and no
@@ -79,6 +79,23 @@ def _span_grade(regions: List[dict], name: str) -> bool:
     total = sum(r["end"] - r["start"] for r in regions)
     strong = sum(r["end"] - r["start"] for r in regions if r.get("level") in grade.MAY_GRADE)
     return total > 0 and strong / total >= 0.8
+
+
+def _two_tools_agree(name: str, mask: np.ndarray, truth: dict, curves: Dict[str, np.ndarray], fps: float) -> Optional[np.ndarray]:
+    """Per frame: may the lane `name` ("is this family playing?", `mask`) grade here? Where the music is heard and two separation models
+    give the same answer, or everywhere it is heard when the owner has checked the lane by ear. None without a second model."""
+    family, loud = AGREED_PRESENCE[name], curves["loud_db"]
+    at = np.minimum((np.arange(len(mask)) * 20.0 / fps).astype(int), len(loud) - 1)
+    heard = (loud > SILENT_DB)[at]
+    if truth.get("owner", {}).get("layers", {}).get(name, {}).get("reviewed", False):
+        return heard
+    if f"stem_{family}_db_2" not in curves:
+        return None
+    ok = heard & (measures.presence_agreement(curves[f"stem_{family}_db"], curves[f"stem_{family}_db_2"], loud, measures.STEM_REL_DB[family])[at] > 0.5)
+    if name in ALSO_AGREES:
+        other = truth["regions"].get(ALSO_AGREES[name], [])
+        ok &= grade.regions_to_mask([(r["start"], r["end"]) for r in other], len(mask), fps) == mask
+    return ok
 
 
 def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.ndarray], fps: float, chord: Optional[np.ndarray] = None) -> Dict[str, Any]:
@@ -122,6 +139,10 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
     elif ref == "meter.beats_per_bar":
         score = grade.equal_score(est, np.full(n, truth["meter"]["beats_per_bar"], dtype=float))
         out.update(checked=NAN if truth["meter"]["conflict"] else score, all=score)
+    elif ref == "style.name":
+        from music.StyleSignal import STYLES
+        right = np.isin(est, [STYLES.index(s) for s in (truth["style"]["name"], *truth["style"].get("also", []))])[np.isfinite(est)].mean()
+        out.update(checked=float(right) if truth["style"]["level"] in grade.MAY_GRADE else NAN, all=float(right))
     elif ref.startswith("drums.pieces.") or ref in EVENT_TOL:
         if ref.startswith("drums.pieces."):
             rows = truth["drums"]["pieces"].get(ref.rsplit(".", 1)[1], [])
@@ -135,31 +156,36 @@ def grade_signal(sig: dict, est: np.ndarray, truth: dict, curves: Dict[str, np.n
         out.update(checked=strong["f1"] if strong["n_truth"] else NAN, all=every["f1"] if every["n_truth"] else NAN,
                    detail={"found": every["found"], "right": every["right"], "offset_ms": every["offset_ms"],
                            "n_truth": every["n_truth"], "n_est": every["n_est"]})
+    elif ref == "regions.riser":
+        score = grade.climb_score(np.nan_to_num(est) > 0, truth["regions"].get("riser", []), fps)
+        out.update(checked=score["f1"], all=score["f1"], detail=score)
     elif ref.startswith("regions."):
         name = ref.split(".", 1)[1]
         regions = [r for r in truth["regions"].get(name, []) if r.get("level") != "W"]      # weak truth never grades
         mask = grade.regions_to_mask([(r["start"], r["end"]) for r in regions], n, fps)
         res = grade.state_score(np.nan_to_num(est) > 0, mask, fps)
         out.update(checked=res["balanced"] if _span_grade(regions, name) else NAN, all=res["balanced"], detail=res)
-        family = AGREED_PRESENCE.get(name)
-        by_ear = truth.get("owner", {}).get("layers", {}).get(name, {}).get("reviewed", False)
-        if family and f"stem_{family}_db_2" in curves and not by_ear:
-            same = measures.presence_agreement(curves[f"stem_{family}_db"], curves[f"stem_{family}_db_2"], loud, measures.STEM_REL_DB[family])
-            at = np.minimum((np.arange(n) * 20.0 / fps).astype(int), len(loud) - 1)
-            ok = (same[at] > 0.5) & audible[at]
-            if name in ALSO_AGREES:
-                other = truth["regions"].get(ALSO_AGREES[name], [])
-                ok &= grade.regions_to_mask([(r["start"], r["end"]) for r in other], n, fps) == mask
-            res = grade.state_score(np.nan_to_num(est) > 0, mask, fps, ok)
-            enough = min((mask & ok).sum(), (~mask & ok).sum()) >= AGREED_MIN_S * fps
-            out.update(checked=res["balanced"] if enough else NAN, detail=res)
+        if name in AGREED_PRESENCE and not truth.get("owner", {}).get("layers", {}).get(name, {}).get("reviewed", False):
+            ok = _two_tools_agree(name, mask, truth, curves, fps)
+            if ok is not None:
+                res = grade.state_score(np.nan_to_num(est) > 0, mask, fps, ok)
+                enough = min((mask & ok).sum(), (~mask & ok).sum()) >= AGREED_MIN_S * fps
+                out.update(checked=res["balanced"] if enough else NAN, detail=res)
     elif ref.startswith("curves."):
         name = ref.split(".", 1)[1]
         curve = curves[name]
         if name == "layers":
-            step = int(round(fps / 20))
-            m = min(n // step, len(curve))
-            out.update(all=grade.equal_score(np.round(np.nanmean(grade.centred_ticks(est, step, m), axis=1)), curve[:m]))
+            # the truth is the count of the four lanes, the owner's corrections included; checked while two tools agree on all four
+            lanes = {lane: grade.regions_to_mask([(r["start"], r["end"]) for r in truth["regions"].get(lane, []) if r.get("level") != "W"], n, fps)
+                     for lane in AGREED_PRESENCE}
+            want, said = sum(m.astype(int) for m in lanes.values()), np.isfinite(est)
+            heard = audible[np.minimum((np.arange(n) * 20.0 / fps).astype(int), len(loud) - 1)] & said
+            right, oks = est == want, [_two_tools_agree(lane, m, truth, curves, fps) for lane, m in lanes.items()]
+            out.update(all=float(right[heard].mean()) if heard.any() else NAN)
+            if all(ok is not None for ok in oks):
+                ok = np.logical_and.reduce(oks) & heard
+                if ok.sum() >= AGREED_MIN_SHARE * max(1, heard.sum()):
+                    out.update(checked=float(right[ok].mean()), detail={"within_one": float((np.abs(est - want) <= 1)[ok].mean())})
         else:
             res = grade.follow_score(est, fps, curve, 20.0, audible)
             checked = res["corr"] if name in EXACT_CURVES else NAN
@@ -240,7 +266,7 @@ def run(models: List[str], only: List[str], workers: int, reuse: bool) -> dict:
                 rec = {k: z[k] for k in z.files}
             fps = float(rec["fps"])
             frame_ms = float(rec["frame_ms"]) if "frame_ms" in rec else NAN
-            signals = {s["name"]: grade_signal(s, rec[s["name"]] if s["name"] != "chord" else np.zeros(1), truth, curves, fps,
+            signals = {s["name"]: grade_signal(s, rec.get(s["name"], np.full(1, NAN)) if s["name"] != "chord" else np.zeros(1), truth, curves, fps,
                                                chord=rec["chord"]) for s in SPEC["signals"]}
             per_track[t["id"]] = {"signals": signals, "candidates": grade_candidates(rec, truth, curves, fps), "frame_ms": frame_ms}
         result["models"][model] = per_track

@@ -4,6 +4,7 @@ transitions/catalog/ember_dissolve.py - Sparkle / Spatial Dither Dissolve.
 
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import (
     ACTIVE_PARAMS,
     TransitionFamily as F,
@@ -39,6 +40,7 @@ def apply_ember_dissolve(rgb_old: np.ndarray, rgb_new: np.ndarray, progress: flo
 
 SPEC = TransitionSpec(
     name="ember_dissolve",
+    when=When(style=-2, moment=-1),
     families=frozenset({F.STOCHASTIC_ORGANIC, F.STAGGERABLE, F.MODE_COOPERATIVE}),
     duration=2.2,
     kind="strip_1d",

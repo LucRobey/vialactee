@@ -1,4 +1,4 @@
-/* Device Manager: where the music comes from, where the light goes, and whether both work.
+/* Sound and lamps: where the music comes from, where the light goes, and whether both work.
    The two halves know nothing of each other. The right one also works while the engine is stopped. */
 import {make} from '../make.js';
 import {openInput} from './devices_input.js';

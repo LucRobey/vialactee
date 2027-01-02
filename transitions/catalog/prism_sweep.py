@@ -5,6 +5,7 @@ transitions/catalog/prism_sweep.py - Chromatic Dispersion Rainbow Edge Wipe.
 import math
 import numpy as np
 
+from transitions.api import When
 from transitions.catalog._common import ACTIVE_PARAMS, TransitionFamily as F, TransitionSpec, get_u
 
 
@@ -37,6 +38,7 @@ def apply_prism_sweep(rgb_old: np.ndarray, rgb_new: np.ndarray, progress: float)
 
 SPEC = TransitionSpec(
     name="prism_sweep",
+    when=When(style=1, moment=-1),
     families=frozenset({F.STRIP_SWEEP_1D, F.STAGGERABLE, F.MODE_COOPERATIVE}),
     duration=2.0,
     kind="strip_1d",

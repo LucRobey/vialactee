@@ -3,6 +3,7 @@
 import {act, now, showClock, wish} from '../link.js';
 import {parts} from '../make.js';
 import {preview} from '../preview.js';
+import {inWords} from '../when.js';
 import {openCueEditor, openCuePanel} from './cues.js';
 import {openDeck, openFader} from './decks.js';
 import {sceneButtons} from './scene_buttons.js';
@@ -13,7 +14,8 @@ const HTML = `
   <section class="pn" aria-label="Output"><div class="logo">VIALACTÉE</div>
     <div class="pv"><span class="tag">Preview Output</span><canvas data-id="light" role="img" aria-label="The light sent to the lamps"></canvas></div>
     <div data-id="fader"></div>
-    <div class="signs"><a href="#devices" data-id="sound"></a><a href="#devices" data-id="lamps"></a></div></section>
+    <div class="signs"><a href="#devices" data-id="sound"></a><a href="#devices" data-id="lamps"></a></div>
+    <p class="hears">Hears: <b data-id="hears"></b></p></section>
   <section class="pn" aria-label="Cue List" data-id="cues"></section>
   <section class="pn touch" aria-label="Scenes"><div class="r"><b class="g nm" data-id="name"></b><button data-id="edit" hidden>Edit</button><button data-id="look">New look</button></div>
     <div class="st sim" data-id="list"></div>
@@ -73,6 +75,7 @@ function openDecks(box, edit) {
     if (guard.simulated && !lost) sign(at.lamps, null, '', '', 'Simulated lamps');
     else sign(at.lamps, lost ? null : guard.lamps, 'Lamps answering', 'Lamps not answering', 'Lamps unknown');
     at.look.disabled = !engine || engine.live.on;
+    at.hears.textContent = engine ? inWords(engine.hears) : 'not known';
     at.bpm.textContent = engine?.sound ? Math.round(engine.bpm) : '–';
     if (!engine) return;
     at.name.textContent = engine.place || (engine.live.on ? 'By hand' : 'Room effect');

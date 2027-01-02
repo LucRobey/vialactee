@@ -164,7 +164,7 @@ def test_every_effect_plays(name, setups):
     SetupStore("chandelier-1").save("chandelier", INVENTED[name])
     mm, leds = engine("chandelier-1")
     effects = sorted({effect for segment in mm.segments_list for effect in segment.modes} - {OFF})     # Off is dark on purpose
-    assert len(effects) >= 29
+    assert len(effects) >= 38
     still = SimpleNamespace(state="STABLE")
     sound = np.array([1.0, 1.0, 1.0, 0.0], np.float32)
     for effect in effects:

@@ -1,4 +1,4 @@
-"""core/LiveCommands.py - What the Live page of the full app can ask (core/ByHand.py). `applied` is false with a `message`."""
+"""core/LiveCommands.py - What the page By hand of the full app can ask (core/ByHand.py). `applied` is false with a `message`."""
 from typing import Any, Dict
 
 import core.ByHand as ByHand

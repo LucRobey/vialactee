@@ -1,0 +1,10 @@
+MultiBandOnsetAudioAnalyzer | level: over 0.3 with no voice 3.9%, under 0.15 while sung 2.7% | present: false 2.2 missed 10.5 | live: false 4.4 missed 14.0
+   level false     01:5 03:4 05:3 07:nan 09:0 11:nan 13:1 15:18 17:0 19:0
+   level lost      01:2 03:3 05:0 07:0 09:0 11:0 13:1 15:nan 17:nan 19:15
+   present false   01:1 03:7 05:8 07:1 09:2 11:nan 13:0 15:0 17:0 19:0
+   present missed  01:14 03:3 05:7 07:20 09:8 11:3 13:19 15:nan 17:nan 19:nan
+FalseVoicesAudioAnalyzer | level: over 0.3 with no voice 0.9%, under 0.15 while sung 5.0% | present: false 1.5 missed 11.8 | live: false 3.6 missed 15.2
+   level false     01:2 03:2 05:2 07:nan 09:0 11:nan 13:0 15:0 17:0 19:0
+   level lost      01:2 03:5 05:0 07:1 09:1 11:0 13:2 15:nan 17:nan 19:30
+   present false   01:1 03:5 05:5 07:1 09:1 11:nan 13:0 15:0 17:0 19:0
+   present missed  01:15 03:8 05:8 07:19 09:10 11:3 13:20 15:nan 17:nan 19:nan

@@ -9,13 +9,15 @@ import pygame
 from hardware.AnalyzerHud import AnalyzerHud
 from mood.api import create_mood_service
 
-# Height of the SHOW CONTROL (HOLD / LIVE + Global Mode Picker + Mood Picker) panel drawn under the Transition Tester.
-CONTROL_PANEL_H = 205
+# Height of the SHOW CONTROL (HOLD / LIVE + Global Mode Picker + Mood Picker + Style) panel drawn under the Transition Tester.
+CONTROL_PANEL_H = 285
 
 _FALLBACK_GLOBAL_MODES = [
     "Architectural VU Equalizer", "Concentric Radial Ripple", "Horizon Scanning Blade",
     "Monolithic Beat Blast", "Spectral Avalanche",
 ]
+
+STYLE_STATES = {"on": "counts in the next change", "off": "ignored", "no_effect": "changes nothing"}
 
 Command = Callable[[Dict[str, Any]], None]
 
@@ -59,6 +61,8 @@ class ShowControlPanel(AnalyzerHud):
         self.mood_target: str = self.mood_palette
         self.mood_progress, self.mood_is_transitioning, self.mood_auto_scene = 1.0, False, True
         self.mood_colors: List[Tuple[int, int, int]] = list(self._palette_swatches.get(self.mood_palette, ()))
+        self.style: Dict[str, Any] = {}
+        self._last_style_ts = 0.0
         self._row_rects: list = []
         self._modes_snapshot: Dict[str, Dict[str, Any]] = {}
         self._optimistic_modes: Dict[str, Tuple[str, float]] = {}
@@ -75,6 +79,7 @@ class ShowControlPanel(AnalyzerHud):
         self._rect_mood_next = pygame.Rect(px + 350, py + 134, 36, 26)
         self._rect_mood_apply = pygame.Rect(px + 56, py + 134, 288, 26)
         self._rect_mood_auto = pygame.Rect(px + 14, py + 166, 86, 20)
+        self._rect_style = pygame.Rect(px + 14, py + 192, 86, 20)
 
     @property
     def selected_global_mode(self) -> str:
@@ -127,6 +132,10 @@ class ShowControlPanel(AnalyzerHud):
         self._last_auto_ts, self.mood_auto_scene = time.monotonic(), not self.mood_auto_scene
         on_command({"type": "set_mood_auto", "auto_scene": self.mood_auto_scene})
 
+    def _toggle_style(self, on_command: Command) -> None:
+        self._last_style_ts = time.monotonic()
+        on_command({"type": "set_style_choice", "enabled": self.style.get("state") == "off"})
+
     def _cycle_segment_mode(self, name: str, delta: int, on_command: Command) -> None:
         """Send the previous/next local mode (wrapping) of a segment."""
         seg_id = name[len("segment_"):] if name.startswith("segment_") else name
@@ -166,6 +175,9 @@ class ShowControlPanel(AnalyzerHud):
         if self._rect_mood_auto.collidepoint(pos):
             self._toggle_mood_auto(on_command)
             return True
+        if self._rect_style.collidepoint(pos):
+            self._toggle_style(on_command)
+            return True
         for name, rect_prev, rect_next in self._row_rects:
             if rect_prev.collidepoint(pos) or rect_next.collidepoint(pos):
                 self._cycle_segment_mode(name, -1 if rect_prev.collidepoint(pos) else 1, on_command)
@@ -173,7 +185,7 @@ class ShowControlPanel(AnalyzerHud):
         return False
 
     def _handle_control_key(self, event: Any, on_command: Command) -> bool:
-        """Hotkeys H (hold), G (scope), M / Shift+M (mood) and A (mood auto)."""
+        """Hotkeys H (hold), G (scope), M / Shift+M (mood), A (mood auto) and S (style)."""
         if event.key == pygame.K_h:
             self._toggle_hold(on_command)
             return True
@@ -185,6 +197,9 @@ class ShowControlPanel(AnalyzerHud):
             return True
         if event.key == pygame.K_a:
             self._toggle_mood_auto(on_command)
+            return True
+        if event.key == pygame.K_s:
+            self._toggle_style(on_command)
             return True
         return False
 
@@ -259,6 +274,7 @@ class ShowControlPanel(AnalyzerHud):
     def _sync_control_state(self, td: Dict[str, Any], now: float) -> None:
         """Reconcile the panel's selections with the latest scope, lock and mood telemetry."""
         self.is_locked = bool(td.get("is_locked", False))
+        self.style = td["style"] if isinstance(td.get("style"), dict) else {}
 
         if now - self._last_scope_ts >= 0.5 and self._modes_snapshot:
             active = [v.get("mode") for v in self._modes_snapshot.values() if isinstance(v, dict) and v.get("mode")]
@@ -319,7 +335,8 @@ class ShowControlPanel(AnalyzerHud):
 
         hint = self._draw_scope_rows(screen, now)
         self._draw_mood_rows(screen, now, px, py)
-        screen.blit(self._hud_value(*hint), (px + 14, py + 188))
+        self._draw_style_rows(screen, now, px, py)
+        screen.blit(self._hud_value(*hint), (px + 14, py + 268))
 
     @staticmethod
     def _flash(now: float, last_ts: float, border: Tuple[int, int, int]) -> Tuple[int, int, int]:
@@ -350,6 +367,22 @@ class ShowControlPanel(AnalyzerHud):
         g_surf = self._hud_value(g_str, (255, 225, 120) if self.global_scope else (175, 215, 235))
         self._blit_clipped(screen, g_surf, self._rect_global_apply)
         return hint
+
+    def _draw_style_rows(self, screen: Any, now: float, px: int, py: int) -> None:
+        """Draw the STYLE switch, the style heard, and what it did to the modes of the last change."""
+        state = self.style.get("state", "no_effect")
+        on = state != "off"
+        bg, border = ((24, 78, 56), (90, 230, 160)) if on else ((95, 58, 20), (245, 180, 80))
+        self._draw_button(screen, self._rect_style, "STYLE: ON" if on else "STYLE: OFF", bg, self._flash(now, self._last_style_ts, border))
+        heard = self.style.get("heard") or "not known"
+        screen.blit(self._hud_value(f"{heard}: {STYLE_STATES.get(state, '')}", (230, 225, 190)), (px + 108, py + 195))
+        pick = self.style.get("pick") or []
+        if self.style.get("pickStyle"):
+            lines = [f"{p['mode']}: {self.style['pickStyle']} x{p['factor']:.1f}" for p in pick[:3]]
+        else:
+            lines = ["Last change: the style did not count" if pick else "Last change: none yet"]
+        for i, line in enumerate(lines):
+            screen.blit(self._hud_value(line, (190, 205, 225)), (px + 14, py + 217 + 16 * i))
 
     def _draw_mood_rows(self, screen: Any, now: float, px: int, py: int) -> None:
         """Draw the Mood picker, AUTO toggle, RGB swatches and crossfade progress."""

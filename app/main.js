@@ -1,4 +1,4 @@
-/* The frame of the app: the PIN, the pages, and the bottom line that never moves.
+/* The frame of the app: the PIN, the three places and their pages, the guide, and the bottom line that never moves.
    A page is a file in `pages` that exports open(box): it fills the box and may return
    {update(now), close()}. update is called at each new answer, and must not redraw a field in use. */
 import {enter, listen, lookNow, now, start, watch, wish} from './link.js';
@@ -12,43 +12,57 @@ import * as guide from './pages/guide.js';
 import {openCueBar} from './pages/cues.js';
 
 const $ = id => document.getElementById(id);
-const PAGES = {
-  chandelier: ['Chandelier', '', chandelier],
-  scenes: ['Scene List', 'run the night', scenes],
-  live: ['Live', 'play by hand', live],
-  builder: ['Scene Builder', 'make the scenes', builder],
-  music: ['Music Analyser', 'what it hears', music],
-  devices: ['Device Manager', 'sound in, light out', devices],
-  guide: ['Guide', 'words and ideas', guide],
+/* Three places, each with its pages: [address, name, file]. An address can go on after a slash (#builder/s-12ab):
+   that part is for the page itself. */
+const PLACES = {
+  Tonight: [['scenes', 'Scene List', scenes], ['live', 'By hand', live]],
+  Create: [['builder', 'Scenes', builder], ['builder/effects', 'Effects', builder], ['builder/transitions', 'Transitions', builder],
+    ['builder/colors', 'Colors', builder]],
+  Setup: [['devices', 'Sound and lamps', devices], ['chandelier', 'Chandelier', chandelier], ['music', 'What it hears', music]],
 };
 const showCues = openCueBar($('cues'));
 let page = null, sliding = 0, sayTimer;
 
 /* ---- pages ---- */
-const asked = () => location.hash.slice(1).split('/')[0];        // what follows a slash is for the page itself
-const chosen = () => asked() in PAGES ? asked() : 'scenes';
+const last = {};                // the address left in each place: coming back finds the same page
+function chosen() {
+  const parts = location.hash.slice(1).split('/'), all = Object.entries(PLACES).flatMap(([place, pages]) => pages.map(one => [place, ...one]));
+  return all.find(one => one[1] === parts.slice(0, 2).join('/')) ?? all.find(one => one[1] === parts[0]) ?? all[0];
+}
+function tab(text, on, onclick) {
+  const button = document.createElement('button');
+  button.textContent = text;
+  button.className = on ? 'on' : '';
+  button.onclick = onclick;
+  if (on) button.setAttribute('aria-current', 'page');
+  return button;
+}
 function openPage() {
+  const [place, address, , file] = chosen(), go = to => { location.hash = to };
   page?.close?.();
   $('here').replaceChildren();
   $('here').className = '';
-  page = PAGES[chosen()][2].open($('here')) || {};
-  for (const button of $('bar').children) {
-    const on = button.dataset.page === chosen();
-    button.classList.toggle('on', on);
-    button.setAttribute('aria-current', on ? 'page' : 'false');
-    if (on) button.scrollIntoView({block: 'nearest', inline: 'center'});        // on a phone the bar is wider than the screen
-  }
+  $('desk').scrollTop = 0;
+  page = file.open($('here')) || {};
+  last[place] = address === 'scenes' ? address : location.hash.slice(1);
+  $('bar').replaceChildren(...Object.entries(PLACES).map(([name, pages]) =>
+    tab(name, name === place, () => { if (name !== chosen()[0]) go(last[name] ?? pages[0][0]) })));
+  $('tabs').replaceChildren(...PLACES[place].map(([to, name]) => tab(name, to === address, () => go(to))));
   page.update?.(now);
 }
-$('bar').append(...Object.entries(PAGES).map(([key, [title, about]]) => {
-  const button = document.createElement('button');
-  button.className = 'sec';
-  button.dataset.page = key;
-  button.innerHTML = `<b>${title}</b> <span>${about}</span>`;
-  button.onclick = () => { location.hash = key };
-  return button;
-}));
-addEventListener('hashchange', () => { if (!$('desk').hidden) openPage() });
+addEventListener('hashchange', () => { if (!$('room').hidden) openPage() });
+
+/* ---- the guide: it opens over the page, and the bottom line stays ---- */
+function showGuide(open) {
+  if (open === !$('guide').hidden) return;
+  $('guide').hidden = !open;
+  $('desk').inert = open;
+  $('ask').setAttribute('aria-expanded', open);
+  if (open) guide.open($('guide'), () => showGuide(false));
+  else { $('guide').replaceChildren(); $('ask').focus() }
+}
+$('ask').onclick = () => showGuide(true);
+addEventListener('keydown', event => { if (event.key === 'Escape') showGuide(false) });
 
 /* ---- the bottom line ---- */
 const playing = engine => engine.place || (engine.live.on ? 'By hand' : 'Room effect');
@@ -105,10 +119,10 @@ $('master').oninput = async () => {
 
 /* ---- the PIN ---- */
 function door(closed) {
-  if ($('door').hidden !== closed && $('desk').hidden === closed) return;        // already so
+  if ($('door').hidden !== closed && $('room').hidden === closed) return;        // already so
   $('door').hidden = !closed;
-  $('desk').hidden = $('foot').hidden = closed;
-  if (closed) { page?.close?.(); page = null; $('pin').focus() } else openPage();
+  $('room').hidden = $('foot').hidden = closed;
+  if (closed) { showGuide(false); page?.close?.(); page = null; $('pin').focus() } else openPage();
 }
 $('door').querySelector('form').onsubmit = async event => {
   event.preventDefault();

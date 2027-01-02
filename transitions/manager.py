@@ -10,7 +10,9 @@ from dataclasses import replace
 import random
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from transitions.api import DrawnLook, LayerSpec, ModeProfile, MusicSnapshot, SceneSource, SegmentDescriptor, SegmentOrder
+from transitions.api import (
+    SHARP_TRANSITIONS, DrawnLook, LayerSpec, ModeProfile, MusicSnapshot, SceneSource, SegmentDescriptor, SegmentOrder,
+)
 from transitions.casting import CastResult, cast_transition
 from transitions.catalog import TECHNIQUE_CONFIGS, set_transition_params
 from transitions.director import Transition_Director
@@ -29,23 +31,14 @@ from transitions.stagger import (
     generate_staggered_configs,
     select_stagger_pattern,
 )
+from transitions.walk import TECHNIQUE as WALK, StripWalk
+from transitions.when import SIGN, WhenItComesUp, factors
 
 MIN_SHOWSTOPPER_DURATION: float = 1.5
 
 TRANSITION_TECHNIQUES: Dict[str, Dict[str, Any]] = dict(TECHNIQUE_CONFIGS)
 
-_HIGH_IMPACT_POOL: Tuple[str, ...] = (
-    "explosion", "supernova", "spiral", "tesla_arc", "shatter_ice", "liquid_geyser", "pendulum_sweep", "collider",
-)
-_RHYTHMIC_SHOWCASE_POOL: Tuple[str, ...] = (
-    "spiral", "zipper_merge", "collider", "fuse_detonate", "liquid_geyser", "pendulum_sweep", "vertical_wipe",
-)
-_STAGGERABLE_SHOWCASE_POOL: Tuple[str, ...] = (
-    "collider", "zipper_merge", "fuse_detonate", "vertical_wipe", "prism_sweep", "silk_wipe", "iris_open", "ember_dissolve",
-)
-_ATMOSPHERIC_POOL: Tuple[str, ...] = (
-    "spiral", "pendulum_sweep", "liquid_geyser", "breath_dip", "ember_dissolve", "prism_sweep", "luma_melt",
-)
+NEVER: float = -50.0         # added to the log weight of a mode that a person does not want now
 
 
 def _safe_float(val: Any, default: float = 0.0) -> float:
@@ -83,7 +76,12 @@ class LocalTransitionManager:
         self._downbeat_timeout: float = 1.20
         self._dwell_timer: float = 0.0
         self._orders: List[SegmentOrder] = []
+        self.walk: StripWalk = StripWalk()
         self._last_auto_technique: str = ""
+        self.may_walk: bool = False                 # this change may pass from strip to strip, one per bar
+        self.when = WhenItComesUp()
+        self._drawn: Tuple[str, Dict[str, float]] = ("", {})   # the style that counted in the last draw, and what the music did
+        self.last_pick: Tuple[str, Tuple[Tuple[str, float], ...]] = ("", ())
         self.scene: Optional[SceneSource] = None    # draws the looks in place of the policy
         self._look: Optional[DrawnLook] = None      # its last draw
         self.palette: str = ""                      # goes out with the orders
@@ -123,6 +121,7 @@ class LocalTransitionManager:
         self._compiled_policy = apply_layers(self._base_policy, layers, self.segments)
         self._layers = tuple(layers)
         self._pending_transition = None  # drawn under the previous layers
+        self.walk.cancel()
 
     def set_installation(
         self,
@@ -131,6 +130,7 @@ class LocalTransitionManager:
     ) -> None:
         """Update installation segment descriptors and mode profiles, recompiling policy."""
         self.segments = list(segments)
+        self.walk.cancel()
         self._segments_by_name = {s.name: s for s in self.segments}
         if modes:
             self.modes = tuple(modes)
@@ -146,14 +146,16 @@ class LocalTransitionManager:
         if not self.segments:
             return {}
         ctx = music if music is not None else self.music
-        look = self.scene.draw(ctx, True) if self.scene is not None else None
+        self.when.listen(ctx)
+        look = self.scene.draw(self._counted(ctx), True) if self.scene is not None else None
         if look is not None:
             for name, mode in look.modes.items():
                 self.set_active_mode(name, mode)
             return dict(look.modes)
         target_dna = self.evaluate_target_dna(ctx)
         cp = self.compiled_policy
-        res = cast_transition(cp, target_dna, self.segments, self.memory, allow_partial=False, wildcard=False)
+        res = cast_transition(cp, target_dna, self.segments, self.memory, allow_partial=False, wildcard=False,
+                              lean=self.when.log_weights(cp.mode_names))
         self.last_cast_result = res
         self.memory.record(res.full_cast_by_id, res.groupings_by_zone)
 
@@ -193,12 +195,15 @@ class LocalTransitionManager:
             is_beat_trustworthy = _safe_float(getattr(self.music, "beat_trust", 0.0)) >= 0.20
             if ((phase < 0.05 and is_beat_trustworthy) or is_beat) or self._pending_transition["elapsed"] >= self._downbeat_timeout:
                 pending, self._pending_transition = self._pending_transition, None
-                self._execute_transition(
-                    pending["allocation"],
-                    pending["config"],
-                    pending.get("cast_result"),
-                    pending.get("palette", ""),
-                )
+                self._execute_transition(pending["allocation"], pending["config"], pending.get("cast_result"), pending.get("palette", ""))
+
+        elif self.walk.active:
+            strip = self.walk.step(dt, self.music)
+            if strip is not None:
+                cfg = TRANSITION_TECHNIQUES[WALK]
+                self._orders.append(SegmentOrder(segment=strip[0], target_mode=strip[1], technique=WALK, duration=cfg["duration"]))
+                if self.director is not None:
+                    self.director.start_transition(dict(cfg))
 
     # 1. MUSIC MATCHMAKER: Live Context -> Target DNA
 
@@ -227,21 +232,27 @@ class LocalTransitionManager:
         max_reroll_groups: Optional[int] = None,
         wildcard: Optional[bool] = None,
         allow_partial: bool = True,
+        without: str = "",
     ) -> Dict[str, str]:
         """Delegates installation mode allocation to the Mode Coherence casting engine."""
         if not self.segments:
             return {}
         if self.scene is not None:
             self.last_cast_result = None
-            self._look = self.scene.draw(self.music, not allow_partial)
+            self._look = self.scene.draw(self._counted(self.music), not allow_partial)
             return dict(self._look.modes) if self._look is not None else {}
         self._look = None
         target = target_dna if isinstance(target_dna, dict) else self.evaluate_target_dna()
         cp = self.compiled_policy
+        lean = self.when.log_weights(cp.mode_names)
+        style = self.when.heard if lean and self.when.heard in SIGN else ""
+        if without:
+            lean, wildcard = {**lean, without: NEVER}, False
         res = cast_transition(
-            cp, target, self.segments, self.memory,
+            cp, target, self.segments, self.memory, lean=lean,
             max_reroll_groups=max_reroll_groups, wildcard=wildcard, allow_partial=allow_partial,
         )
+        self._drawn = (style, lean) if lean and not res.wildcard_triggered else ("", {})
         self.last_cast_result = res
         return dict(res.orders_by_segment_name)
 
@@ -257,31 +268,20 @@ class LocalTransitionManager:
                 return dict(TRANSITION_TECHNIQUES["directional_wipe"])
         return dict(TRANSITION_TECHNIQUES["smooth_cosine_crossfade"])
 
-    def roll_auto_transition_technique(self, context: Optional[Any] = None, staggered: bool = False) -> Dict[str, Any]:
-        """Rolls a varied 3-Act showcase transition from context-appropriate pools with anti-repeat memory."""
-        ctx = context if context is not None else self.music
-        energy = _safe_float(getattr(ctx, "energy", 0.5), 0.5) if ctx is not None else 0.5
-        salience = _safe_float(getattr(ctx, "salience", 0.5), 0.5) if ctx is not None else 0.5
-        is_drop = bool(getattr(ctx, "is_drop_impact", False)) if ctx is not None else False
-        is_rhythmic = bool(getattr(ctx, "is_rhythmic", False)) if ctx is not None else False
-        raw_scene = getattr(ctx, "scene", "") if ctx is not None else ""
-        scene = str(getattr(raw_scene, "value", getattr(raw_scene, "name", raw_scene)) or "").upper()
+    def _counted(self, music: MusicSnapshot) -> MusicSnapshot:
+        """The music as a scene may count with it: without its style and its energy when that is switched off."""
+        return music if self.when.enabled else replace(music, style="", moment=0)
 
-        if is_drop or energy >= 0.82:
-            pool = _HIGH_IMPACT_POOL
-        elif staggered:
-            if scene == "CHILL" and energy <= 0.25 and salience <= 0.25:
-                return dict(TRANSITION_TECHNIQUES["smooth_cosine_crossfade"])
-            pool = _STAGGERABLE_SHOWCASE_POOL
-        elif is_rhythmic or salience >= 0.50:
-            pool = _RHYTHMIC_SHOWCASE_POOL
-        else:
-            pool = _ATMOSPHERIC_POOL
-
-        candidates = [t for t in pool if t != self._last_auto_technique] or list(pool)
-        chosen = random.choice(candidates)
-        self._last_auto_technique = chosen
-        return dict(TRANSITION_TECHNIQUES[chosen])
+    def roll_auto_transition_technique(self, partial: bool = False) -> Dict[str, Any]:
+        """One of the transitions that come up by themselves, or of those the scene allows: the music makes some more likely
+        (transitions/when.py), and never the same twice in a row. `partial`: only some strips change, so a sharp one or
+        one that is drawn over the whole room stays out."""
+        allowed = (self.scene.techniques if self.scene is not None else ()) or tuple(self.when.transitions)
+        pool = [t for t in allowed if (t != WALK or self.may_walk)
+                and not (partial and (t in SHARP_TRANSITIONS or not is_staggerable(t)))]
+        pool = [t for t in pool if t != self._last_auto_technique] or pool or ["fade_in_out"]
+        chosen = self._last_auto_technique = random.choices(pool, weights=self.when.transition_weights(pool))[0]
+        return dict(TRANSITION_TECHNIQUES.get(chosen, TRANSITION_TECHNIQUES["fade_in_out"]))
 
     def generate_staggered_configs(
         self,
@@ -321,10 +321,9 @@ class LocalTransitionManager:
         if not allowed or not isinstance(config, dict):
             return config
         if "type" in config:
-            if config["type"] in allowed:
-                return config
-            return dict(TRANSITION_TECHNIQUES.get(random.choice(allowed), TRANSITION_TECHNIQUES["fade_in_out"]))
-        spare = allowed[0]
+            kept = config["type"] in allowed
+            return config if kept else dict(TRANSITION_TECHNIQUES.get(random.choice(allowed), TRANSITION_TECHNIQUES["fade_in_out"]))
+        spare = next((t for t in allowed if t != WALK), "fade_in_out")     # a walk has no order of its own for each strip
         return {name: cfg if cfg["type"] in allowed else {**cfg, "type": spare} for name, cfg in config.items()}
 
     def schedule_transition(
@@ -337,14 +336,16 @@ class LocalTransitionManager:
         max_reroll_groups: Optional[int] = None,
         wildcard: Optional[bool] = None,
         allow_partial: bool = True,
+        without: str = "",
     ) -> None:
         """Queues or immediately triggers an installation mode transition (supports micro-transitions via max_reroll_groups)."""
+        self.walk.cancel()
         if allocation is not None:
             target_alloc = allocation
             cast_res = self._look = None
         else:
             target_alloc = self.allocate_all_segments(
-                max_reroll_groups=max_reroll_groups, wildcard=wildcard, allow_partial=allow_partial,
+                max_reroll_groups=max_reroll_groups, wildcard=wildcard, allow_partial=allow_partial, without=without,
             )
             cast_res = self.last_cast_result
 
@@ -352,20 +353,15 @@ class LocalTransitionManager:
         palette = self._look.palette if self._look else ""
         if staggered:
             base_cfg = transition_config if (isinstance(transition_config, dict) and "type" in transition_config) else None
-            if base_cfg is None:
-                base_cfg = (
-                    dict(TRANSITION_TECHNIQUES["smooth_cosine_crossfade"])
-                    if is_partial
-                    else self.roll_auto_transition_technique(staggered=True)
-                )
-            base_cfg = self._permitted(base_cfg)
-            target_cfg = self.generate_staggered_configs(target_alloc, base_config=base_cfg, pattern=stagger_pattern)
+            base_cfg = self._permitted(base_cfg or self.roll_auto_transition_technique(is_partial))
+            if base_cfg["type"] == WALK:
+                target_cfg = base_cfg
+            else:
+                target_cfg = self.generate_staggered_configs(target_alloc, base_config=base_cfg, pattern=stagger_pattern)
         elif transition_config is not None:
             target_cfg = transition_config
-        elif is_partial:
-            target_cfg = dict(TRANSITION_TECHNIQUES["smooth_cosine_crossfade"])
         else:
-            target_cfg = self.roll_auto_transition_technique(staggered=False)
+            target_cfg = self.roll_auto_transition_technique(is_partial)
         target_cfg = self._permitted(target_cfg)
 
         if not quantize_downbeat:
@@ -392,6 +388,14 @@ class LocalTransitionManager:
         self.palette = palette
         self._orders.clear()
         if not allocation:
+            if self.director is not None:
+                self.director.is_pending = False
+            return
+
+        if isinstance(transition_config, dict) and transition_config.get("type") == WALK:
+            if self.walk.begin(allocation, self.segments):
+                self._remember(allocation, cast_result)
+                self._dwell_timer = 0.0
             if self.director is not None:
                 self.director.is_pending = False
             return
@@ -429,20 +433,7 @@ class LocalTransitionManager:
                     primary_tech = str(seg_cfg["type"])
 
         if emitted > 0:
-            # Record cast and groupings in history ONLY when orders are emitted (§4 Step 7)
-            if cast_result is not None:
-                self.memory.record(cast_result.full_cast_by_id, cast_result.groupings_by_zone)
-            elif self.segments:
-                cp = self.compiled_policy
-                manual_cast: Dict[str, str] = {}
-                for s in self.segments:
-                    sid = cp.segment_name_to_id.get(s.name, s.name)
-                    if not s.is_blocked and s.name in allocation:
-                        manual_cast[sid] = allocation[s.name]
-                    elif s.active_mode:
-                        manual_cast[sid] = s.active_mode
-                self.memory.record(manual_cast)
-
+            self._remember(allocation, cast_result)
             set_transition_params(roll_transition_params(primary_tech))
             if self.director is not None:
                 cfg = (
@@ -461,8 +452,24 @@ class LocalTransitionManager:
         elif self.director is not None:
             self.director.is_pending = False
 
+    def _remember(self, allocation: Dict[str, str], cast_result: Optional[CastResult]) -> None:
+        """Record cast and groupings in history, ONLY when orders are emitted or a walk starts (§4 Step 7)."""
+        style, lean = self._drawn if cast_result is not None else ("", {})
+        self.last_pick = (style, factors(lean, allocation.values()))
+        if cast_result is not None:
+            self.memory.record(cast_result.full_cast_by_id, cast_result.groupings_by_zone)
+        elif self.segments:
+            cp = self.compiled_policy
+            manual_cast: Dict[str, str] = {}
+            for s in self.segments:
+                sid = cp.segment_name_to_id.get(s.name, s.name)
+                if not s.is_blocked and s.name in allocation:
+                    manual_cast[sid] = allocation[s.name]
+                elif s.active_mode:
+                    manual_cast[sid] = s.active_mode
+            self.memory.record(manual_cast)
+
     def _discover_segment_cohorts(self) -> Tuple[List[str], List[List[str]]]:
-        """Discovers vertical pillars and horizontal rings from installation segments."""
         return discover_segment_cohorts(self.segments)
 
 

@@ -19,7 +19,7 @@
 @media(max-width:900px){
   .scenes{grid-template-columns:minmax(0,1fr)}
   .scenes .touch{display:block;order:-1}.scenes .mid>:first-child{order:-2}
-  .deck .st.sim,.deck h3,.deck .fxl{display:none}
+  .deck .st.sim,.deck:not(.live) :is(h3,.fxl){display:none}
   .split{grid-template-columns:minmax(0,1fr)}.tools .mini{min-width:44px;min-height:44px}
   .psd{flex:1 0 100%}
   /* one card for each cue */

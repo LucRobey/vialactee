@@ -106,7 +106,8 @@ installed (`run_adtof.py`) and a truth file per track was built: what exists tod
 | Information | Use for lights | Offline source | Have | Live later |
 |---|---|---|---|---|
 | Valence and arousal (happy-sad, calm-excited), per song or per segment | palette and speed presets (fits the repo's `mood/` work) | Music2Emo (not tried) | no | hard (per song offline: fine) |
-| Mood tags, genre, danceability | choose a mode family automatically | Music2Emo tags; CLAP text-audio matching (not tried) | no | hard |
+| Mood tags, danceability | choose a mode family automatically | Music2Emo tags; CLAP text-audio matching (not tried) | no | hard |
+| Style (rock and roll, pop, electro, techno) | the look of a whole song | Discogs-EffNet, tried on 69 songs (`run_style.py`, 2026-12-30): rock and electro clear; techno by a learned rule (`style_techno.py`, 2027-01-01: 16 of 20 check songs); pop not recognised | with about 30 s of music | medium |
 | Instrument presence over time | "guitar solo", "strings enter" | stems; tagging models (no good source found yet) | no | hard |
 
 ## What I would add first

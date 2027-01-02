@@ -1,5 +1,5 @@
 """
-core/SoundInput.py - Which sound the show listens to, chosen on the Device Manager page.
+core/SoundInput.py - Which sound the show listens to, chosen on the Sound and lamps page.
 
 - The choice is kept in config/sound_input.json, on this computer only (not in git): it is about the computer and
   not about the chandelier, so it is not in the saved setup.
@@ -23,7 +23,7 @@ STARTED = "started"             # what the program was started with
 LONGEST_DELAY_S = 0.5
 LONGEST_NAME = 200
 START_LABELS = {"spotify": "Virtual cable, played 5 s later", "spotify_aux": "Virtual cable to the aux output, played 5 s later",
-                "aux": "Aux input, played 5 s later", "mic": "The room", "custom": "Set by hand"}
+                "aux": "Aux input, played 5 s later", "mic": "The default input of this computer", "custom": "Set by hand"}
 NO_LIBRARY = "This computer cannot give its own sound yet: the library PyAudioWPatch is missing."
 
 
@@ -38,7 +38,7 @@ class SoundInput:
         self._source: Any = None        # connectors/Local_Microphone.py, when the sound comes from an input
         self._listener: Any = None
 
-        preset = str(infos.get("audio_preset", "spotify")).lower().strip()
+        preset = str(infos.get("audio_preset", Configuration_manager.DEFAULT_AUDIO_PRESET)).lower().strip()
         started_live = not song and preset.startswith("live_") and preset[5:] in LIVE
         # Shown as one more choice, when it is not one of the live inputs.
         self._start_label = None if started_live else "A song file" if song else START_LABELS.get(preset, "As it was started")

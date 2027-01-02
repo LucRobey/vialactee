@@ -73,7 +73,7 @@ The base class [`modes/Mode.py`](../../modes/Mode.py) provides pre-gated helpers
 
 | Helper on `self` | Signature / Type | Range | What It Computes |
 | :--- | :--- | :--- | :--- |
-| `self.dt` | `float` | `> 0.0` | Seconds since previous frame (falls back to `1/60`). |
+| `self.dt` | `float` | `> 0.0` | Seconds since previous frame (falls back to `1/60`). Without `FRAME_DT = True` on the class it is one analyzer tick (`1/60`), half of the time between two frames drawn at 30 FPS: new modes set `FRAME_DT = True`; the modes written before 2027-01-01 were tuned without it and keep their speed. |
 | `self.fps_ratio` | `float` | `~1.0..2.0` | `self.dt * 60.0` (`1.0` at 60 Hz, `2.0` at 30 FPS). |
 | `self.alpha(rate_hz)` | `float` | `[0.0, 1.0]` | Frame-rate independent exponential smoothing factor $1 - e^{-\text{dt} \cdot \text{rate\_hz}}$. |
 | `self.rhythm_lock` | `float` | `[0.0, 1.0]` | `beat_trust * (0.4 + 0.6 * rhythm_salience)`. Smoothly blends from `0.0` (ambient/unlocked) to `1.0` (locked percussive groove). |

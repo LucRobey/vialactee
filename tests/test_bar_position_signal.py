@@ -67,6 +67,14 @@ class TestBarPositionSignal(unittest.TestCase):
             right += seen[k] == music_beat % 4 + 1
         self.assertGreater(right / total, 0.9)
 
+    def test_counts_the_bar_with_live_sound(self):
+        seen, bp, _ = _run(30.0, bp=BarPositionSignal(0.0))       # no look-ahead: beats wait until they can be measured
+        beats = range(15 * FPS, 30 * FPS, EVERY)
+        self.assertGreater(sum(seen[k + 5] == (k // EVERY) % 4 + 1 for k in beats) / len(beats), 0.9)
+        self.assertLessEqual(len(bp._waiting), 3)
+        bp.reset()
+        self.assertEqual(bp._waiting, [])
+
     def test_switches_just_before_the_beat(self):
         seen, _, _ = _run(20.0)
         k = 18 * FPS                                        # a beat tick

@@ -31,6 +31,9 @@ Use this skill as the primary architectural authority for the Vialactée music-r
 
 ## 2. Core System Invariants
 
+### 0. Live Sound Is the Default
+The target is live music (owner's decision, 2026-12-30). Lights, modes, transitions and the analyzer know only the sound heard so far: design, test, film and score with no look-ahead (`fakeDelay` 0, the default everywhere). The 5-second look-ahead stays in the code as an option, maybe for bars: do not delete it, and build nothing that depends on it. `BUILDUP`, `DROP_IMPACT` and `drop_countdown` need it, so they stay silent live. See [AXIOM-05](../../../docs/axioms/AXIOM-05_LOOKAHEAD_SYNC.md).
+
 ### 1. Hardware Profiles (`full` vs `small`)
 * **`full` (Default)**: 1,304 LEDs across 11 segments on 2 channels (`segs_1`: 785 LEDs, `segs_2`: 519 LEDs). Uses `segments_full.json`.
 * **`small`**: 249 LEDs across 3 segments on 1 channel (`segs_1`: `s1` 49, `s2` 108, `s3` 92). Uses `segments_small.json`.

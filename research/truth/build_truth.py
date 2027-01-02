@@ -29,10 +29,10 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
-from research.truth import buildups, measures, meter
+from research.truth import buildups, measures, meter, risers, third_opinion
 from research.truth.labels import apply_labels, finalize
 from research.truth.report import write_report
-from research.truth.sections import section_changes
+from research.truth.sections import level_of, section_changes
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -40,6 +40,7 @@ TRIALS = REPO / "research" / "analyzer_trials"
 OUT = TRIALS / "output"
 TRACKS_DIR = HERE / "tracks"
 LABELS_DIR = HERE / "labels"
+STYLES = json.loads((HERE / "styles.json").read_text(encoding="utf-8"))
 DROP_MIN_JUMP_DB = 3.0   # a kick return with at least this jump in loudness is proposed as a drop
 FORMAT = 1
 PIPELINE = "auto-draft 0.1"
@@ -136,7 +137,8 @@ def trained_drum_hits(adtof: Optional[dict], measured_kicks: List[float], drumse
     kick: M2 when a low-band peak of the drum stem (a direct measurement) sits at the same instant, else M1.
     snare: M2 when DrumSep, a second tool, has it too, see second_snare_opinion().
     hat: M2 when DrumSep hears metal there too, see second_hat_opinion().
-    other pieces: M1 when the model finds the hit both in the mix and in the drum stem, W when in the mix only.
+    tom, cymbal: M2 when LarsNet hears them too, see third_opinion.py (applied afterwards).
+    without a second tool: M1 when the model finds the hit both in the mix and in the drum stem, W when in the mix only.
     (Mix and stem are two runs of the same model: that is a consistency check, not a second tool.)
     """
     if not adtof:
@@ -214,6 +216,8 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
             "drums": b.get("drums", []),
         })
     trained = trained_drum_hits(_load(OUT / "adtof" / f"{tid}.json"), info.get("kick_times", []), _load(OUT / "drumsep" / f"{tid}.json"))
+    if trained is not None and third_opinion.ready(OUT, tid):
+        trained.update(third_opinion.of_track(OUT, tid))
     if trained:
         by_piece = {k: np.array([h[0] for h in v if h[2] != "W"]) for k, v in trained.items()}
         for b in beats:
@@ -250,6 +254,7 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
             "beats_per_bar": bar_len, "beat_this_says": m_bt, "beatnet_says": m_bn,
             "conflict": bool(m_bt and m_bn and m_bt != m_bn),
         },
+        "style": STYLES[tid],
         "beats": beats,
         "regions": {
             "no_beat": nb_regs,
@@ -265,7 +270,8 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
                 for a, e in vocal_old.get("segments", [])
             ],
             "other_present": plain("other_present", "M1", "other stem level"),
-            "riser": [{**r, "level": "W", "source": "brightness rising"} for r in regs.get("riser", [])],
+            "riser": risers.of_track(OUT, tid) if all((OUT / m / tid / "drums.wav").exists() for m in risers.MODELS)
+            else [{**r, "level": "W", "source": "brightness rising"} for r in regs.get("riser", [])],
         },
         "moments": [{**m, "level": "M1"} for m in info.get("moments", [])],
         "drops": [
@@ -291,7 +297,7 @@ def build_track(track: dict, hand_all: dict) -> Optional[dict]:
                    **{f"{s}_level_agreement": info.get(f"{s}_level_agreement") for s in STEMS}},
     }
     changes = section_changes(beats, curves, measures.CURVE_HZ, info["duration"])
-    truth["sections"]["items"] = [{**c, "level": "M1"} for c in changes]
+    truth["sections"]["items"] = [{**c, "level": level_of(c["t"], info["duration"])} for c in changes]
     truth["sections"]["boundaries"] = [c["t"] for c in changes]
     # No tool finds build-ups or drops. A weak first guess (level W, never used to grade) saves the owner's time
     # in the review tool: research/truth/buildups.py.

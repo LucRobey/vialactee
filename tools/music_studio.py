@@ -94,17 +94,21 @@ def load_studio_model_class(model_name: str, repo_root: str) -> Type[BaseAudioAn
 
 class AudioStreamer:
     """
-    Sample-accurate audio streamer using sounddevice with 5.0s predictive lookahead.
-    Feeds future audio chunks to Listener in strict 735-sample increments (60 FPS parity)
+    Sample-accurate audio streamer using sounddevice with the look-ahead of the listener (0 by default: live sound).
+    Feeds audio chunks to Listener in strict 735-sample increments (60 FPS parity)
     while streaming speaker-time audio to physical speakers in perfect synchronization.
     """
+    HALF_WINDOW = 2048      # samples: half of the analyzer's window
 
     def __init__(self, audio_file_path: str, listener: Listener, sample_rate: int = 44100):
         self.file_path = audio_file_path
         self.listener = listener
         self.sample_rate = sample_rate
-        self.lookahead_seconds = getattr(listener.analyzer, 'lookahead_seconds', 5.0)
+        self.lookahead_seconds = getattr(listener.analyzer, 'lookahead_seconds', 0.0)
         self.lookahead_samples = int(self.lookahead_seconds * self.sample_rate)
+        # Live sound: the analyzer's window ends at the sound heard now, so its centre is half a window old
+        self.window_lag = 0 if self.lookahead_seconds > 0 else self.HALF_WINDOW
+        listener.dynamic_audio_latency = self.window_lag / self.sample_rate
         self.hop_samples = int(round(self.sample_rate / 60.0))  # Exactly 735 samples at 44100 Hz
 
         print(f"Loading audio: {os.path.basename(audio_file_path)}...")
@@ -192,7 +196,9 @@ class AudioStreamer:
         self.prime_analyzer(sync_offset_seconds)
 
     def prime_analyzer(self, sync_offset_seconds: float = 0.0) -> None:
-        start_ingest = self.get_actual_speaker_sample() + int(sync_offset_seconds * self.sample_rate)
+        # The 300 ticks end where the analyzer listens: the look-ahead after the speakers, or, live, the sound heard now
+        start_ingest = (self.get_actual_speaker_sample() + int(sync_offset_seconds * self.sample_rate)
+                        + self.lookahead_samples - self.window_lag - 300 * self.hop_samples)
         now = time.time()
 
         for i in range(300):
@@ -229,6 +235,7 @@ class AudioStreamer:
         target_ingest = (
             actual_speaker
             + self.lookahead_samples
+            - self.window_lag
             + int(sync_offset_seconds * self.sample_rate)
         )
 
@@ -311,7 +318,8 @@ class MusicStudioApp:
     CHROMA_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
     BAND_NAMES = ["Sub-Bass", "Bass", "Low-Mid", "Mid", "High-Mid", "Presence", "Brilliance", "Air"]
 
-    def __init__(self, song_path: str, nb_leds: int = 80, model_name: str = "MultiBandOnsetAudioAnalyzer"):
+    def __init__(self, song_path: str, nb_leds: int = 80, model_name: str = "MultiBandOnsetAudioAnalyzer",
+                 lookahead_seconds: float = 0.0):
         pygame.init()
         pygame.font.init()
 
@@ -353,7 +361,7 @@ class MusicStudioApp:
         dummy_infos = {
             "sensi": 1.0,
             "luminosite": 1.0,
-            "fakeDelay": 5.0,
+            "fakeDelay": float(lookahead_seconds),
             "useMicrophone": True,
             "nb_of_fft_band": self.nb_bands,
             "nb_of_chroma": 12,
@@ -361,8 +369,6 @@ class MusicStudioApp:
             "buffer_size": 4096
         }
         self.listener = Listener(dummy_infos, analyzer_class=self.model_class)
-        # Zero out microphone ADC delay for local file playback
-        self.listener.dynamic_audio_latency = 0.0
 
         # Audio Streamer setup
         self.streamer = AudioStreamer(song_path, self.listener)
@@ -850,7 +856,7 @@ class MusicStudioApp:
                 pygame.draw.circle(self.screen, (r, g, b), (cx, cy), rad)
 
     # =================================================================
-    # PANEL 1: 5.0-SECOND ODF LOOKAHEAD OSCILLOSCOPE
+    # PANEL 1: ODF OSCILLOSCOPE (with the look-ahead, if any)
     # =================================================================
 
     def _draw_panel_1_lookahead_oscilloscope(self) -> None:
@@ -863,10 +869,14 @@ class MusicStudioApp:
         pygame.draw.rect(self.screen, self.PANEL_BG, (px, py, pw, ph), border_radius=8)
         pygame.draw.rect(self.screen, self.PANEL_BORDER, (px, py, pw, ph), width=1, border_radius=8)
 
-        head_surf = self.get_text(self.font_main, "PREDICTIVE ONSET DETECTION (ODF) & 5.0-SECOND LOOKAHEAD OSCILLOSCOPE", self.ACCENT_CYAN)
+        ahead = self.listener.analyzer.lookahead_seconds
+        title = f"ONSET DETECTION (ODF) & {ahead:.1f}-SECOND LOOKAHEAD OSCILLOSCOPE" if ahead > 0 else "ONSET DETECTION (ODF) OSCILLOSCOPE, LIVE SOUND"
+        head_surf = self.get_text(self.font_main, title, self.ACCENT_CYAN)
         self.screen.blit(head_surf, (px + 16, py + 10))
 
-        sub_surf = self.get_text(self.font_small, "Future audio chunks streamed 5.0s ahead of speaker playback time — Wave travels RIGHT (Future) to LEFT (Speaker Now)", self.TEXT_DIM)
+        subtitle = (f"Audio heard {ahead:.1f}s ahead of the speakers — Wave travels RIGHT (Future) to LEFT (Speaker Now)" if ahead > 0
+                    else "Only the sound heard so far — Wave travels RIGHT (Now) to LEFT (Past)")
+        sub_surf = self.get_text(self.font_small, subtitle, self.TEXT_DIM)
         self.screen.blit(sub_surf, (px + 16, py + 30))
 
         # Salience & Gradient telemetry in top-right of Panel 1
@@ -1081,7 +1091,7 @@ class MusicStudioApp:
         ry += 26
         conf = float(np.clip(self.listener.beat_confidence, 0.0, 1.0))
         t_live = float(getattr(self.listener, 'live_beat_trust', conf))
-        conf_lbl2 = self.get_text(self.font_small, f"Live Trust (+5s): {int(t_live * 100)}% │ r = {conf:+.2f}", self.TEXT_DIM)
+        conf_lbl2 = self.get_text(self.font_small, f"Live Trust (+{self.listener.analyzer.lookahead_seconds:.0f}s): {int(t_live * 100)}% │ r = {conf:+.2f}", self.TEXT_DIM)
         self.screen.blit(conf_lbl2, (rx, ry))
 
         pygame.draw.rect(self.screen, (14, 16, 22), (rx, ry + 15, bar_w, bar_h), border_radius=3)
@@ -1831,6 +1841,8 @@ def main():
         default="MultiBandOnsetAudioAnalyzer",
         help="Rhythm analyzer model class (e.g. MultiBandOnsetAudioAnalyzer (default), DyadicMetricalAudioAnalyzer (half-beack), AudioAnalyzer, CostasLoopAudioAnalyzer, DualFlywheelAudioAnalyzer)"
     )
+    parser.add_argument("--lookahead", type=float, default=0.0,
+                        help="Seconds the analyzer hears before the speakers (default 0: live sound; 5 as with the preset 'spotify')")
     args = parser.parse_args()
 
     song_path = args.song
@@ -1860,7 +1872,8 @@ def main():
             pass
 
     try:
-        app = MusicStudioApp(song_path=song_path, nb_leds=args.leds, model_name=args.model)
+        app = MusicStudioApp(song_path=song_path, nb_leds=args.leds, model_name=args.model,
+                             lookahead_seconds=args.lookahead)
         app.run()
     finally:
         if is_win:

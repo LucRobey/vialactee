@@ -148,8 +148,12 @@ def cast_transition(
     max_reroll_groups: Optional[int] = None,
     wildcard: Optional[bool] = None,
     allow_partial: bool = True,
+    lean: Optional[Dict[str, float]] = None,
 ) -> CastResult:
-    """Run the 6-step Mode Coherence casting algorithm (with optional partial re-roll & wildcard)."""
+    """Run the 6-step Mode Coherence casting algorithm (with optional partial re-roll & wildcard).
+
+    `lean` is added to the log weight of each mode (transitions/when.py); a wildcard draw leaves it out.
+    """
     t0 = time.perf_counter()
     rand = rng if rng is not None else random
 
@@ -174,6 +178,8 @@ def cast_transition(
         dna = policy.mode_dna.get(mname, (0.5, 0.5, 0.5, 0.5))
         fit = compute_mode_fit(dna, target_dna)
         log_fit_scaled[mname] = inv_temp * math.log(max(1e-12, fit))
+        if lean and not is_wildcard:
+            log_fit_scaled[mname] += lean.get(mname, 0.0)
 
     # Map current active modes & blocked status by canonical segment ID
     active_by_id: Dict[str, str] = {}

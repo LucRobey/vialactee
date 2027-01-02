@@ -3,7 +3,7 @@ import { LEGO_MATH } from '../../utils/legoMath';
 import { FitBoard } from '../layout/FitBoard';
 import { GridSpot } from '../layout/GridSpot';
 import { NoticeBanner } from '../common/NoticeBanner';
-import { sendInstruction, subscribeModeMasterState, type SystemStatus } from '../../utils/controlBridge';
+import { sendInstruction, subscribeModeMasterState, type StyleChoice, type SystemStatus } from '../../utils/controlBridge';
 import { useBridgeStatus } from '../../utils/useBridgeStatus';
 import {
   buildDropWordPlacements,
@@ -45,6 +45,13 @@ const MOOD_PALETTES = [
   { name: 'Monochrome Chrome', colorClass: 'bg-chrome', accent: '#b0b8c0' },
 ] as const;
 
+const NO_STYLE: StyleChoice = { heard: '', state: 'no_effect', pickStyle: '', pick: [] };
+
+const describeLastPick = (style: StyleChoice) =>
+  style.pickStyle
+    ? `${style.pickStyle}: ${style.pick.map(p => `${p.mode} ×${p.factor.toFixed(1)}`).join(', ')}`
+    : 'The style did not count in the last change';
+
 const formatTelemetryValue = (value: number | null, suffix: string, digits = 0) => {
   if (value === null || Number.isNaN(value)) {
     return '--';
@@ -66,6 +73,7 @@ export const LiveDeck = () => {
   const [isHold, setIsHold] = useState(false);
   const [selectedTransition, setSelectedTransition] = useState('CUT');
   const [currentMood, setCurrentMood] = useState('Cyberpunk');
+  const [style, setStyle] = useState<StyleChoice>(NO_STYLE);
   const [systemTelemetry, setSystemTelemetry] = useState(EMPTY_SYSTEM);
   const bridgeStatus = useBridgeStatus();
 
@@ -113,6 +121,7 @@ export const LiveDeck = () => {
         setAutoTimeValue(state.autoTransitionTime);
       }
       setIsHold(state.transitionLocked);
+      setStyle(state.style);
       setSelectedTransition(state.selectedTransition);
 
       if (state.activeMood) {
@@ -387,9 +396,9 @@ export const LiveDeck = () => {
               </span>
             </div>
             <div className="status-item" style={{ textAlign: 'center' }}>
-              <span className="status-label" style={{ fontSize: '0.7rem' }}>DNA REGIME</span>
+              <span className="status-label" style={{ fontSize: '0.7rem' }}>STYLE</span>
               <span className="status-value" style={{ fontSize: '1.1rem', color: 'var(--lego-purple)', fontWeight: 800, letterSpacing: '1px' }}>
-                Live Random DNA
+                {style.heard || '--'}
               </span>
             </div>
             <div className="status-item" style={{ textAlign: 'right' }}>
@@ -433,9 +442,24 @@ export const LiveDeck = () => {
             borderTop: '2px solid #fff', borderLeft: '2px solid #ddd', borderBottom: '2px solid #999', borderRight: '2px solid #ccc',
             boxShadow: '2px 2px 5px rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center'
           }}>
-            <span style={{ color: '#000', fontWeight: '900', fontSize: '0.8rem', letterSpacing: '1px' }}>DNA REGIME</span>
+            <span style={{ color: '#000', fontWeight: '900', fontSize: '0.8rem', letterSpacing: '1px' }}>MODES FOLLOW STYLE</span>
           </div>
-          <div style={{ position: 'relative', width: '240px', height: '40px' }}>
+          <button
+            type="button"
+            className="rogue-piece"
+            aria-pressed={style.state !== 'off'}
+            title="Whether the style of the music counts when the next modes are drawn"
+            onClick={() => sendInstruction({
+              page: 'live_deck', action: 'set_style_choice', payload: { enabled: style.state === 'off' },
+            })}
+            style={{
+              position: 'relative', width: '70px', height: '40px', flexShrink: 0, cursor: 'pointer', color: '#000', fontWeight: 900, fontSize: '0.9rem',
+              backgroundColor: style.state === 'off' ? '#f4f4f4' : 'var(--lego-green)', border: '2px solid #999', borderRadius: '2px',
+            }}
+          >
+            {style.state === 'off' ? 'OFF' : 'ON'}
+          </button>
+          <div style={{ position: 'relative', flex: 1, minWidth: 0, height: '56px' }}>
             <div className="rogue-piece" style={{
               position: 'absolute', inset: 0,
               backgroundColor: '#f4f4f4', pointerEvents: 'none',
@@ -443,8 +467,8 @@ export const LiveDeck = () => {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               padding: '0 15px', boxShadow: '2px 2px 5px rgba(0,0,0,0.4)', borderRadius: '2px'
             }}>
-              <span style={{ color: '#000', fontWeight: '900', fontSize: '0.9rem', letterSpacing: '1px', pointerEvents: 'none' }}>
-                Live Random DNA
+              <span style={{ color: '#000', fontWeight: 700, fontSize: '0.75rem', lineHeight: 1.2, pointerEvents: 'none' }}>
+                {describeLastPick(style)}
               </span>
             </div>
           </div>

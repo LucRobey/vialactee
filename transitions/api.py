@@ -11,7 +11,7 @@ Rules (enforced by tests/governance/test_transition_isolation.py):
 - Only standard library + numpy appear here, so any side can import it freely.
 
 Doors (see docs/contracts/transition_contract.md):
-  IN : MusicSnapshot, InstallationSnapshot, requests (request_*, set_*), OrderAck
+  IN : MusicSnapshot, InstallationSnapshot, When, requests (request_*, set_*), OrderAck
   OUT: TransitionOrders (one entry per segment, optional palette request),
        blend() in place, TransitionStatus (state + progress)
 
@@ -22,7 +22,7 @@ Guarantees:
 """
 
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, Optional, Tuple
+from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 
 import numpy as np
 
@@ -56,9 +56,13 @@ class MusicSnapshot:
     is_verse_chorus_change: bool = False
     live_is_song_change: bool = False
     live_is_verse_chorus_change: bool = False
-    lookahead_seconds: float = 5.0
+    lookahead_seconds: float = 0.0      # live sound; 5.0 with the presets that delay the music
     drop_countdown: float = 0.0
     is_drop_imminent: bool = False
+    bar_position: int = 0               # 1 = first beat of the bar; 0 = not known
+    is_kick_away: bool = False
+    style: str = ""                     # "rock and roll", "pop", "electro", "techno", "other"; "" = not known
+    moment: int = 0                     # -1 = calm, 1 = strong, compared with the last minutes of this music
 
 
 # =============================================================================
@@ -71,6 +75,36 @@ class ModeProfile:
     name: str
     dna: Tuple[float, float, float, float] = (0.5, 0.5, 0.5, 0.5)
     tags: Tuple[str, ...] = ()
+
+
+# =============================================================================
+# DOOR: WHEN IT COMES UP (in)
+# =============================================================================
+
+@dataclass(frozen=True)
+class When:
+    """The music that suits an effect or a transition: it comes up more often then, and less often with the opposite."""
+    style: float = 0.0                             # -2 = rock, 0 = everything, 2 = electronic
+    moment: float = 0.0                            # -1 = calm moments, 0 = any, 1 = strong moments
+    techno: Optional[float] = None                 # another style for techno alone; None = as electronic music
+
+
+def transition_places() -> Dict[str, When]:
+    """The transitions that come up by themselves, each with its first place."""
+    from transitions.when import TRANSITIONS
+    return dict(TRANSITIONS)
+
+
+def chances(places: Mapping[str, When], style: str, moment: int) -> Dict[str, float]:
+    """What this music multiplies the chance of each one by, among these."""
+    from transitions.when import chances as find
+    return find(places, style, moment)
+
+
+def transition_shares(places: Mapping[str, When], style: str, moment: int) -> Dict[str, float]:
+    """The share of the changes that each transition takes with this music; they add up to 1."""
+    from transitions.when import WhenItComesUp
+    return WhenItComesUp.shares(places, style, moment)
 
 
 # =============================================================================
@@ -133,7 +167,7 @@ class SceneSource:
     every: float = 20.0                            # seconds between two automatic changes
     on_drop: bool = False                          # a drop changes the look too
     on_section: bool = False                       # a new section or a new song too
-    techniques: Tuple[str, ...] = ()               # () = every transition
+    techniques: Tuple[str, ...] = ()               # () = every transition that comes up by itself
 
 
 # =============================================================================
@@ -190,6 +224,17 @@ class TransitionStatus:
     technique: Optional[str] = None
     cooldown_remaining: float = 0.0
     is_pending: bool = False
+    style: str = ""                                # the style heard, "" = not known
+    style_state: str = "no_effect"                 # "on" | "off" | "no_effect"
+    last_pick_style: str = ""                      # the style that counted in the last change, "" = none did
+    last_pick: Tuple[Tuple[str, float], ...] = ()  # (mode, what the music multiplied its chance by)
+
+    def style_summary(self) -> Dict[str, Any]:
+        """The style and the reason for the last change, as the web page and the desktop panel receive them."""
+        return {
+            "heard": self.style, "state": self.style_state, "pickStyle": self.last_pick_style,
+            "pick": [{"mode": mode, "factor": factor} for mode, factor in self.last_pick],
+        }
 
 
 AVAILABLE_TRANSITIONS: Tuple[str, ...] = (
@@ -223,6 +268,7 @@ AVAILABLE_TRANSITIONS: Tuple[str, ...] = (
     "gravity_drop",
     "weird_glitch",
     "global_change",
+    "one_strip_per_bar",
 )
 
 # Transitions that flash, cut or shake.
@@ -314,8 +360,9 @@ class TransitionService:
         staggered: bool = False,
         stagger_pattern: Optional[Any] = None,
         duration: Optional[float] = None,
+        without: str = "",
     ) -> None:
-        """Ask for the next transition (beat-aligned). Technique None = sector decides."""
+        """Ask for the next transition (beat-aligned). Technique None = sector decides. `without`: not this mode."""
         raise NotImplementedError
 
     def request_drop(self) -> None:
@@ -328,6 +375,14 @@ class TransitionService:
         Locking also withdraws any transition still queued (not yet started); one already
         running finishes normally. Manual requests (`request_next`, `request_drop`) still work.
         """
+        raise NotImplementedError
+
+    def set_style_choice(self, enabled: bool) -> None:
+        """Whether the music counts in the draws (`When`). Never causes a change."""
+        raise NotImplementedError
+
+    def set_when(self, effects: Mapping[str, When], transitions: Mapping[str, When]) -> None:
+        """When each effect and each transition comes up, from the next draw. One that is not named fits any music."""
         raise NotImplementedError
 
     def settle(self, seconds: float) -> None:
@@ -408,6 +463,10 @@ __all__ = [
     "PolicyError",
     "MusicSnapshot",
     "ModeProfile",
+    "When",
+    "transition_places",
+    "chances",
+    "transition_shares",
     "SegmentDescriptor",
     "InstallationSnapshot",
     "LayerSpec",
