@@ -5,6 +5,8 @@
 
 Vialactée is an asynchronous, real-time Python orchestration server and audio-visual DSP engine designed to run on a Raspberry Pi 4B (and desktop simulation environments) to drive an interactive, mathematically mapped LED chandelier (1,304 WS2812B LEDs across 11 spatial segments).
 
+People use it through the app: the pages in [`app/`](../../app/), served by Light Guard ([`light_guard/`](../../light_guard/)), a separate program that owns the PIN, the brightness and the light sent to the lamps. `try_the_app.bat` starts both and opens the app. Its places are Tonight, Create and Setup ([`docs/contracts/app_contract.md`](../contracts/app_contract.md)). The old web page `wabb-interface/` is off by default.
+
 ---
 
 ## 1. Top-Level Execution Pipeline
@@ -13,15 +15,24 @@ Vialactée is an asynchronous, real-time Python orchestration server and audio-v
 graph TD
     %% External Inputs
     subgraph Inputs [External Audio & UI]
-        Wabb["Wabb-Interface (React + Vite Web App)"]
-        RoomAudio["Live Audio (Microphone / Line Input / Computer Sound)"]
+        App["The App (app/, in a browser)"]
+        Wabb["Wabb-Interface (Old Web Page, Off by Default)"]
+        RoomAudio["Live Audio (Computer Sound / Line Input / USB)"]
     end
 
     %% Network & Audio Ingestion Layer
     subgraph Connectors [Connectors Layer]
         Conn["Connector (aiohttp REST / WebSocket :8080)"]
-        Mic["Local_Microphone (PortAudio PCM Stream)"]
+        Mic["Local_Microphone (Live Sound of Every Input)"]
+        Door["App_Door (127.0.0.1:9012)"]
     end
+
+    Guard["Light Guard (Separate Program, :8020)"]
+    App -->|"PIN, Questions & Actions"| Guard
+    Guard -->|"Passes On Questions & Actions"| Door
+    Door --> ModeMaster
+    HwFac -->|"Light Guard Mode: Pictures"| Guard
+    Guard -->|Art-Net| Lamps["LED Controller"]
 
     Wabb -->|WebSocket Instructions| Conn
     Conn -->|State Snapshots (<= 10Hz)| Wabb
@@ -93,7 +104,7 @@ graph TD
 
 1. **The 30.0 FPS Visual Loop:**
    - Managed in `Mode_master.update()`.
-   - Budget: 33.33 ms frame period, $\le 20.0\text{ ms}$ compute cap on Pi 4B (AXIOM-01).
+   - Budget: 33.33 ms frame period, $\le 23.5\text{ ms}$ total compute on Pi 4B: two analyzer steps of $\le 3.5\text{ ms}$ and a display loop of $\le 16.5\text{ ms}$, never above $20.0\text{ ms}$ (AXIOM-01).
    - Hot-path operations are zero-allocation NumPy slice assignments (AXIOM-02).
 2. **The 60.0 Hz Audio Onset Sampling:**
    - Audio feature extraction in `music/MultiBandOnsetAudioAnalyzer.py` samples at 60 Hz to ensure precise onset detection.

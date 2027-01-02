@@ -1,10 +1,10 @@
 # Vialactée Agent Entry Point (AGENT.md)
 
-Vialactée is an asynchronous Python server (Raspberry Pi 4) that drives a 1,304-LED music-reactive chandelier from live audio, with a React remote (`wabb-interface/`). **This file is a pointer, not a spec.** It deliberately duplicates nothing: if a fact lives elsewhere, link to it. Do not add changelogs here (use `work_history/` and git).
+Vialactée is an asynchronous Python server (Raspberry Pi 4) that drives a 1,304-LED music-reactive chandelier from live audio. People use it through the app (`app/`, opened by `try_the_app.bat`, served by `light_guard/`). The React page `wabb-interface/` is the old one, off by default. **This file is a pointer, not a spec.** It deliberately duplicates nothing: if a fact lives elsewhere, link to it. Do not add changelogs here (use `work_history/` and git).
 
 ## Read order
 
-1. [`CONSTITUTION.md`](CONSTITUTION.md): the 5 non-negotiable technical laws (30 FPS / 20 ms budget, zero hot-path allocation, 500-line ratchet, wire compatibility, fast headless tests).
+1. [`CONSTITUTION.md`](CONSTITUTION.md): the 5 non-negotiable technical laws (30 FPS / 23.5 ms budget, zero hot-path allocation, 500-line ratchet, wire compatibility, fast headless tests).
 2. [`skills/vialactee-project/SKILL.md`](skills/vialactee-project/SKILL.md): directory map, system invariants, session and commit protocol.
 3. The domain skill for your task (table below), then the matching spec in [`docs/`](../docs/README.md).
 
@@ -15,6 +15,7 @@ Vialactée is an asynchronous Python server (Raspberry Pi 4) that drives a 1,304
 | Physical/mathematical laws (frame budget, allocation, geometry, network, sync, governance) | [`docs/axioms/`](../docs/axioms/README.md) (Tier 0, human RFC required to change) |
 | How a subsystem works (audio, rhythm, transitions, hardware, API) | [`docs/architecture/`](../docs/architecture/system_overview.md) |
 | Schemas, catalogs, contracts (config, modes, coordinates, `music.api`, `transitions.api`, `mood.api`) | [`docs/contracts/`](../docs/contracts/README.md), [`docs/reference/`](../docs/reference/configuration_schemas.md) |
+| The app: its pages, scenes, decks, cue lists, and when each effect comes up | [`docs/contracts/app_contract.md`](../docs/contracts/app_contract.md) |
 | How to author or operate something | [`docs/manuals/`](../docs/manuals/mode_authoring_guide.md) |
 | Why something was changed, what was tried | [`work_history/`](../work_history/README.md) + `git log` |
 | What a directory contains | [`docs/README.md`](../docs/README.md) and [`docs/architecture/`](../docs/architecture/system_overview.md) |

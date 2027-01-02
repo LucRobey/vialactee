@@ -1,5 +1,7 @@
 # Wabb-Interface UI Design System & Lego Blueprint
 
+> **This is about the old web page**, off by default. The app that replaces it is in [`app/`](../../app/) ([app contract](../contracts/app_contract.md)).
+
 > **Location:** `docs/manuals/web_ui_design_system.md` (Tier 2 Operational Manual)  
 > **Source Directory:** [`wabb-interface/src/`](../../wabb-interface/src/)  
 > **Operator Manual:** [`docs/manuals/web_interface_manual.md`](./web_interface_manual.md)  
